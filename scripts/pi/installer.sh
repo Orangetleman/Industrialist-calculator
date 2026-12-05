@@ -41,7 +41,7 @@ install -d -m 755 /etc/nginx/snippets
 cat >/etc/nginx/snippets/$NOM-entetes.conf <<'EOF'
 add_header X-Content-Type-Options "nosniff" always;
 add_header Referrer-Policy "strict-origin-when-cross-origin" always;
-add_header X-Frame-Options "SAMEORIGIN" always;
+add_header Content-Security-Policy "frame-ancestors 'self' https://myprisme.fr" always;
 EOF
 
 cat >/etc/nginx/sites-available/$NOM <<EOF
