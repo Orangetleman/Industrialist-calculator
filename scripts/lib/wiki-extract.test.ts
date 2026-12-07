@@ -1,7 +1,5 @@
 import { describe, expect, it } from "vitest";
 import {
-  fandomProduction,
-  parseAllTemplates,
   parseMamyflux,
   parseNumber,
   parsePollution,
@@ -69,17 +67,6 @@ describe("modèles wiki", () => {
       Research: "Steel",
     });
     expect(parseTemplate(page, "Item")).toBeNull();
-  });
-
-  it("lit les {{Production}} de Fandom, même mal formés", () => {
-    const page = `{{Production|input1=steel-ingot|Input1Amount=1|Mamyflux=4000MF|output1=steel-plate|Output1Amount=1|machine=Press|time=5.1}}
-{{Production|input1=steel-ingot|Input1Amount=20|Mamyflux=125kMF|time=8|output1=steel-plate|Output1Amount=20}|machine=Press MK2}}
-{{ProductionNeue|machine=Press}}`;
-    const all = parseAllTemplates(page, "Production").map(fandomProduction);
-    expect(all).toHaveLength(2);
-    expect(all[0]).toMatchObject({ machine: "Press", durationS: 5.1, energyMFps: 4000, inputs: { "steel-ingot": 1 }, outputs: { "steel-plate": 1 } });
-    // « 20} » n'est pas un nombre : null, pas d'invention.
-    expect(all[1]?.outputs["steel-plate"]).toBeNull();
   });
 });
 

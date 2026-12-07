@@ -67,7 +67,7 @@ describe("valeurs à vérifier : toutes, et des notes", () => {
     const every = allVerifyEntries(ctx);
     expect(every.length).toBeGreaterThan(plan.verify.length);
     const groups = new Set(every.map((x) => `${x.scope}|${x.id}`));
-    expect(groups.size).toBeGreaterThan(50);
+    expect(groups.size).toBeGreaterThan(30);
     for (const v of plan.verify.filter((x) => x.used)) expect(every.some((x) => x.id === v.id && x.used)).toBe(true);
     expect(renderVerify(ctx, { entries: every, all: true })).toContain("Pas utilisée par le dernier calcul");
   });

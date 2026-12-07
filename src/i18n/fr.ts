@@ -72,7 +72,7 @@ export const fr = {
   "recall.go": "Je joue toujours : compter {away}",
   "recall.close": "Fermer : j'ai arrêté à la fermeture du site",
   "footer.who.html": "Outil de fan, <b>non officiel</b>, fait par <b>Orangentleman</b> pour le jeu Roblox Industrialist.",
-  "footer.data.html": `Données : wiki Industrialist (<a href="https://industrialist.miraheze.org/wiki/Main_Page" target="_blank" rel="noopener">Miraheze</a>, CC BY-NC-SA 4.0, images comprises ; <a href="https://industrialist.fandom.com/wiki/Industrialist_Wiki" target="_blank" rel="noopener">Fandom</a>, CC BY-SA), relevés en jeu, et pour la pousse des arbres le calculateur communautaire lié depuis la page Tree. En cas d'écart, le Recipe Book du jeu fait foi.`,
+  "footer.data.html": `Données : wiki officiel Industrialist (<a href="https://industrialist.miraheze.org/wiki/Main_Page" target="_blank" rel="noopener">Miraheze</a>, CC BY-NC-SA 4.0, images comprises), relevés en jeu, et pour la pousse des arbres le calculateur communautaire lié depuis la page Tree. En cas d'écart, le Recipe Book du jeu fait foi.`,
 
   // ------------------------------------------------------------ titres des vues (onglet, « Revenir à »)
   "page.usine": "Mon usine",

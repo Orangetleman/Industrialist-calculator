@@ -256,7 +256,6 @@ async function fetchDesmos(pageTitle: string, cacheFile: string, label: string):
 async function main(): Promise<void> {
   console.log(`User-Agent : ${USER_AGENT}`);
   const runMiraheze = !ONLY || ONLY === "miraheze";
-  const runFandom = !ONLY || ONLY === "fandom";
   const machineNames: string[] = [];
   let itemNames: string[] = [];
 
@@ -276,14 +275,6 @@ async function main(): Promise<void> {
   if (runMiraheze) {
     await fetchDesmos("Tree", "desmos-tree.json", "calculateur des arbres");
     await fetchDesmos("Large Turbine", "desmos-large-turbine.json", "courbe des turbines");
-  }
-  if (runFandom) {
-    console.log("Fandom (contrôle croisé)");
-    if (!itemNames.length) {
-      const idx = loadIndex("miraheze");
-      itemNames = itemsFromRecipeModules(Object.keys(idx).filter((t) => t.startsWith("Module:Recipes/")));
-    }
-    report("pages items", await fetchPages("fandom", itemNames));
   }
   console.log(`Terminé : ${requestCount} requête(s).`);
 }

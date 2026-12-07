@@ -1,14 +1,14 @@
 {
   "_lisezMoi": "Traduction anglaise des notes des données (S32) : par fichier, le texte français tel qu'il est dans data/<fichier>, puis sa traduction. Les noms du jeu restent en anglais dans les deux langues. Une note qui change ici ou là perd sa traduction : le site la montre en français, marquée (FR), et le test src/i18n/data-notes.test.ts la compte. Section « site » : les notes que le site lui-même écrit avec une correction ou un relevé (src/ui), gardées en français dans les fichiers exportés et traduites à l'affichage.",
   "items.json": {
-    "Le Boiler a deux entrées d'eau (ports relevés en jeu) : « Water in (to convert to steam) » et « Hot water in », plus « Used water out ». Miraheze compte les deux entrées (6), le Fandom seulement l'eau convertie (3) : les deux ont raison (utilisateur, 2026-10-13). L'eau chaude vient d'un chauffe-eau (« Coolant out (put into boiler coolant in) ») : sans chauffe-eau, pas de vapeur.": "The Boiler has two water inputs (ports recorded in game): “Water in (to convert to steam)” and “Hot water in”, plus “Used water out”. Miraheze counts both inputs (6), Fandom only the water converted (3): both are right (user, 2026-10-13). The hot water comes from a water heater (“Coolant out (put into boiler coolant in)”): without a water heater, no steam."
+    "Le Boiler a deux entrées d'eau (ports relevés en jeu) : « Water in (to convert to steam) » et « Hot water in », plus « Used water out ». Miraheze compte les deux entrées (6 en tout). L'eau chaude vient d'un chauffe-eau (« Coolant out (put into boiler coolant in) ») : sans chauffe-eau, pas de vapeur.": "The Boiler has two water inputs (ports recorded in game): “Water in (to convert to steam)” and “Hot water in”, plus “Used water out”. Miraheze counts both inputs (6 in total). The hot water comes from a water heater (“Coolant out (put into boiler coolant in)”): without a water heater, no steam."
   },
   "machines.json": {
     "aucun nœud de recherche ne la débloque (ni RS/Data, ni infobox)": "no research node unlocks it (neither RS/Data nor the infobox)",
     "page commune à plusieurs bâtiments (« Pipes ») : valeurs non reprises": "page shared by several buildings (“Pipes”): values not used"
   },
   "recipes.json": {
-    "Le Boiler a deux entrées d'eau (ports relevés en jeu) : « Water in (to convert to steam) » et « Hot water in », plus « Used water out ». Miraheze compte les deux entrées (6), le Fandom seulement l'eau convertie (3) : les deux ont raison (utilisateur, 2026-10-13). L'eau chaude vient d'un chauffe-eau (« Coolant out (put into boiler coolant in) ») : sans chauffe-eau, pas de vapeur.": "The Boiler has two water inputs (ports recorded in game): “Water in (to convert to steam)” and “Hot water in”, plus “Used water out”. Miraheze counts both inputs (6), Fandom only the water converted (3): both are right (user, 2026-10-13). The hot water comes from a water heater (“Coolant out (put into boiler coolant in)”): without a water heater, no steam.",
+    "Le Boiler a deux entrées d'eau (ports relevés en jeu) : « Water in (to convert to steam) » et « Hot water in », plus « Used water out ». Miraheze compte les deux entrées (6 en tout). L'eau chaude vient d'un chauffe-eau (« Coolant out (put into boiler coolant in) ») : sans chauffe-eau, pas de vapeur.": "The Boiler has two water inputs (ports recorded in game): “Water in (to convert to steam)” and “Hot water in”, plus “Used water out”. Miraheze counts both inputs (6 in total). The hot water comes from a water heater (“Coolant out (put into boiler coolant in)”): without a water heater, no steam.",
     "« 0% - 5% (Normal) → ~363s (Normal) » : valeur arrondie (~) et dépendante de la pollution": "“0% - 5% (Normal) → ~363s (Normal)”: rounded value (~) that depends on pollution",
     "le wiki dit « au moins 2 » Oak Logs par arbre": "the wiki says “at least 2” Oak Logs per tree"
   },
@@ -57,13 +57,12 @@
   },
   "interfaces.json": {
     "sur le côté de la machine": "on the side of the machine",
-    "Le levier fait passer de 2 Plastic Bottle à 1 Plastic Casing toutes les 7 s. Fandom (2025) montrait « Gearbox » pour la caisse, une erreur du jeu corrigée depuis.": "The lever switches from 2 Plastic Bottle to 1 Plastic Casing every 7 s. Fandom (2025) showed “Gearbox” for the casing, a game error fixed since.",
+    "Le levier fait passer de 2 Plastic Bottle à 1 Plastic Casing toutes les 7 s.": "The lever switches from 2 Plastic Bottle to 1 Plastic Casing every 7 s.",
     "texte du levier « container » / « bottle » : réponse de l'utilisateur (S10) ; relevé du 2026-10-15 : « levier permet de passer de bouteille a caisse »": "lever text “container” / “bottle”: user's answer (S10); reading of 2026-10-15: “the lever switches from bottle to crate” (user's words)",
     "Deux positions pour trois crafts : en position « container », des Plastic Pellets donnent des Plastic Casing et des Hardened Plastic Pellets des Hardened Plastic Casing.": "Two positions for three crafts: in the “container” position, Plastic Pellets give Plastic Casing and Hardened Plastic Pellets give Hardened Plastic Casing.",
     "positions « bottle » et « container », Hardened Plastic Casing en position « container » : réponses de l'utilisateur (S10) ; relevé du 2026-10-15 : « levier permet de passé de bouteille a caisse »": "“bottle” and “container” positions, Hardened Plastic Casing in the “container” position: user's answers (S10); reading of 2026-10-15: “the lever switches from bottle to crate” (user's words)",
     "écran à l'avant de la machine": "screen on the front of the machine",
     "Le matériau se choisit à la pose et ne se change plus ensuite. L'eau en entrée, facultative, double la production (ce n'est pas un réglage : ce sont les crafts « avec eau »).": "The material is chosen when placing the machine and can't be changed afterwards. The optional water input doubles the output (it isn't a setting: these are the “with water” crafts).",
-    "même phrase que Miraheze": "same sentence as Miraheze",
     "le « carry » de l'utilisateur est la Quarry, comme le wiki l'explique (S10)": "the user's “carry” is the Quarry, as the wiki explains (S10)",
     "Écran à l'avant": "Screen on the front",
     "texte exact du choix à relever (le wiki n'écrit que « Soil & Clay »)": "exact text of the choice to be checked (the wiki only writes “Soil & Clay”)",
@@ -115,7 +114,6 @@
     "Pousse puis donne des Oak Logs quand un récolteur le coupe.": "Grows, then gives Oak Logs when a harvester cuts it.",
     "Bras robotisé : coupe les arbres mûrs à sa portée et dépose les Oak Logs dans une sortie.": "Robotic arm: cuts the grown trees within its reach and drops the Oak Logs into an output.",
     "Portée du récolteur vers les arbres, depuis son bord : 23 cases (27 depuis son centre, le bloc faisant 8 × 8).": "Harvester range to the trees, from its edge: 23 cells (27 from its center, the block being 8 × 8).",
-    "Avec plusieurs sorties à sa portée, le récolteur en choisit une, sans règle reproductible, et n'en change plus.": "With several outputs within its reach, the harvester picks one, with no rule you can reproduce, and keeps it.",
     "Reçoit les Oak Logs et les sort par tuyau.": "Receives the Oak Logs and sends them out by pipe.",
     "Cerveau du moteur ; porte les réglages.": "Brain of the engine; holds the settings.",
     "Un seul par moteur ; plusieurs cassent le moteur.": "Only one per engine; several break the engine.",
@@ -131,7 +129,7 @@
     "Sur un côté de vilebrequin ou du contrôleur.": "On a side of a crankshaft or of the controller.",
     "Posé contre le côté d'un vilebrequin : obligatoire.": "Placed against the side of a crankshaft: required.",
     "Posée contre le côté d'un vilebrequin : obligatoire.": "Placed against the side of a crankshaft: required.",
-    "Au moins une ; les gros moteurs (plus de 400 MT) peuvent en demander plusieurs. Fandom : une entrée d'air suffit pour 6 cylindres.": "At least one; big engines (over 400 MT) may need several. Fandom: one air intake is enough for 6 cylinders.",
+    "Au moins une ; les gros moteurs (plus de 400 MT) peuvent en demander plusieurs.": "At least one; big engines (over 400 MT) may need several.",
     "Évacue les gaz ; émet la pollution.": "Lets the gases out; gives off the pollution.",
     "Au moins un ; « rarement plus d'un » selon la page d'ensemble, mais les gros moteurs (plus de 400 MT) peuvent en demander plusieurs.": "At least one; “rarely more than one” according to the overview page, but big engines (over 400 MT) may need several.",
     "Entrée de carburant (fluide).": "Fuel input (fluid).",

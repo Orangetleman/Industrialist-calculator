@@ -61,8 +61,8 @@ npm run data
 
 Ce script enchaîne deux étapes, lançables séparément :
 
-1. `node scripts/fetch-wiki.ts` interroge l'API MediaWiki de [Miraheze](https://industrialist.miraheze.org) (source principale) et de [Fandom](https://industrialist.fandom.com) (contrôle), avec un User-Agent identifié, une pause entre les requêtes et un cache dans `.cache/wiki/`. Seules les pages modifiées sont rechargées (`--force` pour tout recharger, `--only=miraheze` ou `--only=fandom`). Tu peux ajouter un contact au User-Agent avec la variable d'environnement `WIKI_CONTACT`. Si un wiki bloque, le script s'arrête sans rien contourner.
-2. `node scripts/build-data.ts` transforme le cache en `data/*.json`, sans accès réseau, et réécrit `data/a-verifier.md` : valeurs manquantes, contradictions entre wikis, écarts avec la référence. La section « Notes manuelles » de ce fichier est conservée.
+1. `node scripts/fetch-wiki.ts` interroge l'API MediaWiki du wiki officiel, [Miraheze](https://industrialist.miraheze.org), avec un User-Agent identifié, une pause entre les requêtes et un cache dans `.cache/wiki/`. Seules les pages modifiées sont rechargées (`--force` pour tout recharger). Tu peux ajouter un contact au User-Agent avec la variable d'environnement `WIKI_CONTACT`. Si un wiki bloque, le script s'arrête sans rien contourner.
+2. `node scripts/build-data.ts` transforme le cache en `data/*.json`, sans accès réseau, et réécrit `data/a-verifier.md` : valeurs manquantes ou approximatives, écarts avec la référence. La section « Notes manuelles » de ce fichier est conservée.
 
 3. `node scripts/build-extension.ts` produit les données de l'extension : `logistics.json`
    (tuyaux, silos, dépôts), `power.json` (générateurs, poteaux, batteries), `research-stations.json`
@@ -99,4 +99,4 @@ reference/       calculateur d'origine du Crankshaft (fixture de test, pas une s
 
 ## Sources et licence des données
 
-Les données proviennent du wiki Industrialist ([Miraheze](https://industrialist.miraheze.org) et [Fandom](https://industrialist.fandom.com)). Ces contenus sont sous licence CC BY-SA. La pousse des arbres vient du calculateur communautaire lié depuis la page Tree.
+Les données proviennent du wiki officiel d'Industrialist ([Miraheze](https://industrialist.miraheze.org), licence CC BY-NC-SA 4.0). Le wiki Fandom, non officiel, n'est plus utilisé depuis le 2026-12-07 : en cas de désaccord, le wiki officiel fait foi. La pousse des arbres vient du calculateur communautaire lié depuis la page Tree.

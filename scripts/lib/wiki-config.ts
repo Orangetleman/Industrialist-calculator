@@ -1,15 +1,12 @@
 // Configuration commune aux scripts de récupération et de construction des données.
 
-export type WikiId = "miraheze" | "fandom";
+// Miraheze est le wiki officiel ; le Fandom (non officiel) n'est plus lu depuis le 2026-12-07.
+export type WikiId = "miraheze";
 
 export const WIKIS: Record<WikiId, { api: string; pageUrl: (title: string) => string }> = {
   miraheze: {
     api: "https://industrialist.miraheze.org/w/api.php",
     pageUrl: (t) => `https://industrialist.miraheze.org/wiki/${encodeURIComponent(t.replace(/ /g, "_")).replace(/%2F/g, "/").replace(/%3A/g, ":")}`,
-  },
-  fandom: {
-    api: "https://industrialist.fandom.com/api.php",
-    pageUrl: (t) => `https://industrialist.fandom.com/wiki/${encodeURIComponent(t.replace(/ /g, "_")).replace(/%2F/g, "/").replace(/%3A/g, ":")}`,
   },
 };
 

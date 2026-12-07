@@ -4,7 +4,7 @@
   "primary": "miraheze",
   "counts": {
    "recipes": 447,
-   "aVerifier": 109
+   "aVerifier": 22
   }
  },
  "recipes": [
@@ -54,42 +54,7 @@
      "fetchedAt": "2026-10-11T01:03:14.451Z"
     }
    ],
-   "verify": [
-    {
-     "field": "durationS",
-     "reason": "contradiction",
-     "detail": "Miraheze : 5 ; Fandom : 17.2",
-     "alternatives": [
-      {
-       "value": 17.2,
-       "source": {
-        "wiki": "fandom",
-        "url": "https://industrialist.fandom.com/wiki/Rubber",
-        "page": "Rubber",
-        "revisionId": 17020,
-        "fetchedAt": "2026-10-11T01:04:17.597Z"
-       }
-      }
-     ]
-    },
-    {
-     "field": "energyMFps",
-     "reason": "contradiction",
-     "detail": "Miraheze : 200000 ; Fandom : 3488",
-     "alternatives": [
-      {
-       "value": 3488,
-       "source": {
-        "wiki": "fandom",
-        "url": "https://industrialist.fandom.com/wiki/Rubber",
-        "page": "Rubber",
-        "revisionId": 17020,
-        "fetchedAt": "2026-10-11T01:04:17.597Z"
-       }
-      }
-     ]
-    }
-   ]
+   "verify": []
   },
   {
    "id": "advanced_assembler_03",
@@ -113,25 +78,7 @@
      "fetchedAt": "2026-10-11T01:03:14.451Z"
     }
    ],
-   "verify": [
-    {
-     "field": "energyMFps",
-     "reason": "contradiction",
-     "detail": "Miraheze : 200000 ; Fandom : 200",
-     "alternatives": [
-      {
-       "value": 200,
-       "source": {
-        "wiki": "fandom",
-        "url": "https://industrialist.fandom.com/wiki/Aluminium_Ingot",
-        "page": "Aluminium Ingot",
-        "revisionId": 16896,
-        "fetchedAt": "2026-10-11T01:04:07.047Z"
-       }
-      }
-     ]
-    }
-   ]
+   "verify": []
   },
   {
    "id": "advanced_assembler_04",
@@ -378,25 +325,7 @@
      "fetchedAt": "2026-10-11T01:03:14.451Z"
     }
    ],
-   "verify": [
-    {
-     "field": "outputs.filter",
-     "reason": "contradiction",
-     "detail": "Miraheze : 1 ; Fandom : 2",
-     "alternatives": [
-      {
-       "value": 2,
-       "source": {
-        "wiki": "fandom",
-        "url": "https://industrialist.fandom.com/wiki/Sand",
-        "page": "Sand",
-        "revisionId": 17021,
-        "fetchedAt": "2026-10-11T01:04:17.597Z"
-       }
-      }
-     ]
-    }
-   ]
+   "verify": []
   },
   {
    "id": "advanced_assembler_14",
@@ -497,25 +426,7 @@
      "fetchedAt": "2026-10-11T01:03:14.451Z"
     }
    ],
-   "verify": [
-    {
-     "field": "outputs.electric-motor",
-     "reason": "contradiction",
-     "detail": "Miraheze : 2 ; Fandom : 1",
-     "alternatives": [
-      {
-       "value": 1,
-       "source": {
-        "wiki": "fandom",
-        "url": "https://industrialist.fandom.com/wiki/Ferroaluminium_Magnet",
-        "page": "Ferroaluminium Magnet",
-        "revisionId": 17946,
-        "fetchedAt": "2026-10-11T01:04:10.068Z"
-       }
-      }
-     ]
-    }
-   ]
+   "verify": []
   },
   {
    "id": "advanced_assembler_18",
@@ -632,76 +543,7 @@
      "fetchedAt": "2026-10-11T01:03:14.457Z"
     }
    ],
-   "verify": [
-    {
-     "field": "inputs.crude-diesel",
-     "reason": "contradiction",
-     "detail": "Miraheze : 3.15 ; Fandom : 3",
-     "alternatives": [
-      {
-       "value": 3,
-       "source": {
-        "wiki": "fandom",
-        "url": "https://industrialist.fandom.com/wiki/Diesel/Crude_Diesel",
-        "page": "Diesel/Crude Diesel",
-        "revisionId": 19112,
-        "fetchedAt": "2026-10-11T01:04:08.524Z"
-       }
-      }
-     ]
-    },
-    {
-     "field": "outputs.poor-quality-diesel",
-     "reason": "contradiction",
-     "detail": "Miraheze : 2.87 ; Fandom : 2.7",
-     "alternatives": [
-      {
-       "value": 2.7,
-       "source": {
-        "wiki": "fandom",
-        "url": "https://industrialist.fandom.com/wiki/Diesel/Crude_Diesel",
-        "page": "Diesel/Crude Diesel",
-        "revisionId": 19112,
-        "fetchedAt": "2026-10-11T01:04:08.524Z"
-       }
-      }
-     ]
-    },
-    {
-     "field": "outputs.residue",
-     "reason": "contradiction",
-     "detail": "Miraheze : 0.28 ; Fandom : 0.3",
-     "alternatives": [
-      {
-       "value": 0.3,
-       "source": {
-        "wiki": "fandom",
-        "url": "https://industrialist.fandom.com/wiki/Diesel/Crude_Diesel",
-        "page": "Diesel/Crude Diesel",
-        "revisionId": 19112,
-        "fetchedAt": "2026-10-11T01:04:08.524Z"
-       }
-      }
-     ]
-    },
-    {
-     "field": "energyMFps",
-     "reason": "contradiction",
-     "detail": "Miraheze : 1000000 ; Fandom : 1200000",
-     "alternatives": [
-      {
-       "value": 1200000,
-       "source": {
-        "wiki": "fandom",
-        "url": "https://industrialist.fandom.com/wiki/Machine_Oil",
-        "page": "Machine Oil",
-        "revisionId": 19623,
-        "fetchedAt": "2026-10-11T01:04:14.589Z"
-       }
-      }
-     ]
-    }
-   ]
+   "verify": []
   },
   {
    "id": "advanced_diesel_refinery_02",
@@ -726,76 +568,7 @@
      "fetchedAt": "2026-10-11T01:03:14.457Z"
     }
    ],
-   "verify": [
-    {
-     "field": "inputs.diesel",
-     "reason": "contradiction",
-     "detail": "Miraheze : 2.59 ; Fandom : 3",
-     "alternatives": [
-      {
-       "value": 3,
-       "source": {
-        "wiki": "fandom",
-        "url": "https://industrialist.fandom.com/wiki/Diesel/Diesel",
-        "page": "Diesel/Diesel",
-        "revisionId": 16918,
-        "fetchedAt": "2026-10-11T01:04:10.062Z"
-       }
-      }
-     ]
-    },
-    {
-     "field": "outputs.refined-diesel",
-     "reason": "contradiction",
-     "detail": "Miraheze : 2.38 ; Fandom : 2.7",
-     "alternatives": [
-      {
-       "value": 2.7,
-       "source": {
-        "wiki": "fandom",
-        "url": "https://industrialist.fandom.com/wiki/Diesel/Diesel",
-        "page": "Diesel/Diesel",
-        "revisionId": 16918,
-        "fetchedAt": "2026-10-11T01:04:10.062Z"
-       }
-      }
-     ]
-    },
-    {
-     "field": "outputs.residue",
-     "reason": "contradiction",
-     "detail": "Miraheze : 0.21 ; Fandom : 0.3",
-     "alternatives": [
-      {
-       "value": 0.3,
-       "source": {
-        "wiki": "fandom",
-        "url": "https://industrialist.fandom.com/wiki/Diesel/Diesel",
-        "page": "Diesel/Diesel",
-        "revisionId": 16918,
-        "fetchedAt": "2026-10-11T01:04:10.062Z"
-       }
-      }
-     ]
-    },
-    {
-     "field": "energyMFps",
-     "reason": "contradiction",
-     "detail": "Miraheze : 1000000 ; Fandom : 1200000",
-     "alternatives": [
-      {
-       "value": 1200000,
-       "source": {
-        "wiki": "fandom",
-        "url": "https://industrialist.fandom.com/wiki/Machine_Oil",
-        "page": "Machine Oil",
-        "revisionId": 19623,
-        "fetchedAt": "2026-10-11T01:04:14.589Z"
-       }
-      }
-     ]
-    }
-   ]
+   "verify": []
   },
   {
    "id": "advanced_diesel_refinery_03",
@@ -820,76 +593,7 @@
      "fetchedAt": "2026-10-11T01:03:14.457Z"
     }
    ],
-   "verify": [
-    {
-     "field": "inputs.poor-quality-diesel",
-     "reason": "contradiction",
-     "detail": "Miraheze : 2.87 ; Fandom : 3",
-     "alternatives": [
-      {
-       "value": 3,
-       "source": {
-        "wiki": "fandom",
-        "url": "https://industrialist.fandom.com/wiki/Diesel/Diesel",
-        "page": "Diesel/Diesel",
-        "revisionId": 16918,
-        "fetchedAt": "2026-10-11T01:04:10.062Z"
-       }
-      }
-     ]
-    },
-    {
-     "field": "outputs.diesel",
-     "reason": "contradiction",
-     "detail": "Miraheze : 2.59 ; Fandom : 2.7",
-     "alternatives": [
-      {
-       "value": 2.7,
-       "source": {
-        "wiki": "fandom",
-        "url": "https://industrialist.fandom.com/wiki/Diesel/Diesel",
-        "page": "Diesel/Diesel",
-        "revisionId": 16918,
-        "fetchedAt": "2026-10-11T01:04:10.062Z"
-       }
-      }
-     ]
-    },
-    {
-     "field": "outputs.residue",
-     "reason": "contradiction",
-     "detail": "Miraheze : 0.28 ; Fandom : 0.3",
-     "alternatives": [
-      {
-       "value": 0.3,
-       "source": {
-        "wiki": "fandom",
-        "url": "https://industrialist.fandom.com/wiki/Diesel/Diesel",
-        "page": "Diesel/Diesel",
-        "revisionId": 16918,
-        "fetchedAt": "2026-10-11T01:04:10.062Z"
-       }
-      }
-     ]
-    },
-    {
-     "field": "energyMFps",
-     "reason": "contradiction",
-     "detail": "Miraheze : 1000000 ; Fandom : 1200000",
-     "alternatives": [
-      {
-       "value": 1200000,
-       "source": {
-        "wiki": "fandom",
-        "url": "https://industrialist.fandom.com/wiki/Machine_Oil",
-        "page": "Machine Oil",
-        "revisionId": 19623,
-        "fetchedAt": "2026-10-11T01:04:14.589Z"
-       }
-      }
-     ]
-    }
-   ]
+   "verify": []
   },
   {
    "id": "advanced_diesel_refinery_04",
@@ -914,76 +618,7 @@
      "fetchedAt": "2026-10-11T01:03:14.457Z"
     }
    ],
-   "verify": [
-    {
-     "field": "energyMFps",
-     "reason": "contradiction",
-     "detail": "Miraheze : 1000000 ; Fandom : 1200000",
-     "alternatives": [
-      {
-       "value": 1200000,
-       "source": {
-        "wiki": "fandom",
-        "url": "https://industrialist.fandom.com/wiki/Gasoline",
-        "page": "Gasoline",
-        "revisionId": 16941,
-        "fetchedAt": "2026-10-11T01:04:10.073Z"
-       }
-      }
-     ]
-    },
-    {
-     "field": "inputs.refined-diesel",
-     "reason": "contradiction",
-     "detail": "Miraheze : 2.38 ; Fandom : 3",
-     "alternatives": [
-      {
-       "value": 3,
-       "source": {
-        "wiki": "fandom",
-        "url": "https://industrialist.fandom.com/wiki/Gasoline",
-        "page": "Gasoline",
-        "revisionId": 16941,
-        "fetchedAt": "2026-10-11T01:04:10.073Z"
-       }
-      }
-     ]
-    },
-    {
-     "field": "outputs.gasoline",
-     "reason": "contradiction",
-     "detail": "Miraheze : 2.17 ; Fandom : 2.7",
-     "alternatives": [
-      {
-       "value": 2.7,
-       "source": {
-        "wiki": "fandom",
-        "url": "https://industrialist.fandom.com/wiki/Gasoline",
-        "page": "Gasoline",
-        "revisionId": 16941,
-        "fetchedAt": "2026-10-11T01:04:10.073Z"
-       }
-      }
-     ]
-    },
-    {
-     "field": "outputs.residue",
-     "reason": "contradiction",
-     "detail": "Miraheze : 0.21 ; Fandom : 0.3",
-     "alternatives": [
-      {
-       "value": 0.3,
-       "source": {
-        "wiki": "fandom",
-        "url": "https://industrialist.fandom.com/wiki/Gasoline",
-        "page": "Gasoline",
-        "revisionId": 16941,
-        "fetchedAt": "2026-10-11T01:04:10.073Z"
-       }
-      }
-     ]
-    }
-   ]
+   "verify": []
   },
   {
    "id": "advanced_electric_furnace_01",
@@ -1272,42 +907,7 @@
      "fetchedAt": "2026-10-11T01:03:14.461Z"
     }
    ],
-   "verify": [
-    {
-     "field": "durationS",
-     "reason": "contradiction",
-     "detail": "Miraheze : 40 ; Fandom : 30",
-     "alternatives": [
-      {
-       "value": 30,
-       "source": {
-        "wiki": "fandom",
-        "url": "https://industrialist.fandom.com/wiki/Yellowcake",
-        "page": "Yellowcake",
-        "revisionId": 19173,
-        "fetchedAt": "2026-10-11T01:04:20.579Z"
-       }
-      }
-     ]
-    },
-    {
-     "field": "outputs.yellowcake",
-     "reason": "contradiction",
-     "detail": "Miraheze : 4 ; Fandom : 8",
-     "alternatives": [
-      {
-       "value": 8,
-       "source": {
-        "wiki": "fandom",
-        "url": "https://industrialist.fandom.com/wiki/Yellowcake",
-        "page": "Yellowcake",
-        "revisionId": 19173,
-        "fetchedAt": "2026-10-11T01:04:20.579Z"
-       }
-      }
-     ]
-    }
-   ]
+   "verify": []
   },
   {
    "id": "advanced_oxidation_plant_02",
@@ -2048,25 +1648,7 @@
      "fetchedAt": "2026-10-11T01:03:14.467Z"
     }
    ],
-   "verify": [
-    {
-     "field": "inputs.coal",
-     "reason": "contradiction",
-     "detail": "Miraheze : 4 ; Fandom : 2",
-     "alternatives": [
-      {
-       "value": 2,
-       "source": {
-        "wiki": "fandom",
-        "url": "https://industrialist.fandom.com/wiki/Iron_Mix",
-        "page": "Iron Mix",
-        "revisionId": 16965,
-        "fetchedAt": "2026-10-11T01:04:11.539Z"
-       }
-      }
-     ]
-    }
-   ]
+   "verify": []
   },
   {
    "id": "blast_furnace_MK2_01",
@@ -2090,25 +1672,7 @@
      "fetchedAt": "2026-10-11T01:03:14.468Z"
     }
    ],
-   "verify": [
-    {
-     "field": "durationS",
-     "reason": "contradiction",
-     "detail": "Miraheze : 20 ; Fandom : 5",
-     "alternatives": [
-      {
-       "value": 5,
-       "source": {
-        "wiki": "fandom",
-        "url": "https://industrialist.fandom.com/wiki/Coal",
-        "page": "Coal",
-        "revisionId": 19335,
-        "fetchedAt": "2026-10-11T01:04:08.514Z"
-       }
-      }
-     ]
-    }
-   ]
+   "verify": []
   },
   {
    "id": "blast_furnace_MK2_02",
@@ -2132,25 +1696,7 @@
      "fetchedAt": "2026-10-11T01:03:14.468Z"
     }
    ],
-   "verify": [
-    {
-     "field": "durationS",
-     "reason": "contradiction",
-     "detail": "Miraheze : 20 ; Fandom : 5",
-     "alternatives": [
-      {
-       "value": 5,
-       "source": {
-        "wiki": "fandom",
-        "url": "https://industrialist.fandom.com/wiki/Coal",
-        "page": "Coal",
-        "revisionId": 19335,
-        "fetchedAt": "2026-10-11T01:04:08.514Z"
-       }
-      }
-     ]
-    }
-   ]
+   "verify": []
   },
   {
    "id": "blast_furnace_MK2_03",
@@ -2225,7 +1771,7 @@
     {
      "wiki": "jeu",
      "fetchedAt": "2026-10-12T10:00:00Z",
-     "note": "Le Boiler a deux entrées d'eau (ports relevés en jeu) : « Water in (to convert to steam) » et « Hot water in », plus « Used water out ». Miraheze compte les deux entrées (6), le Fandom seulement l'eau convertie (3) : les deux ont raison (utilisateur, 2026-10-13). L'eau chaude vient d'un chauffe-eau (« Coolant out (put into boiler coolant in) ») : sans chauffe-eau, pas de vapeur."
+     "note": "Le Boiler a deux entrées d'eau (ports relevés en jeu) : « Water in (to convert to steam) » et « Hot water in », plus « Used water out ». Miraheze compte les deux entrées (6 en tout). L'eau chaude vient d'un chauffe-eau (« Coolant out (put into boiler coolant in) ») : sans chauffe-eau, pas de vapeur."
     }
    ],
    "verify": []
@@ -3562,25 +3108,7 @@
      "fetchedAt": "2026-10-11T01:03:14.473Z"
     }
    ],
-   "verify": [
-    {
-     "field": "energyMFps",
-     "reason": "contradiction",
-     "detail": "Miraheze : 600000 ; Fandom : 60000",
-     "alternatives": [
-      {
-       "value": 60000,
-       "source": {
-        "wiki": "fandom",
-        "url": "https://industrialist.fandom.com/wiki/Hydrochloric_Acid",
-        "page": "Hydrochloric Acid",
-        "revisionId": 17922,
-        "fetchedAt": "2026-10-11T01:04:11.533Z"
-       }
-      }
-     ]
-    }
-   ]
+   "verify": []
   },
   {
    "id": "chemical_reactor_14",
@@ -3872,93 +3400,7 @@
      "fetchedAt": "2026-10-11T01:03:15.922Z"
     }
    ],
-   "verify": [
-    {
-     "field": "energyMFps",
-     "reason": "contradiction",
-     "detail": "Miraheze : -7000 ; Fandom : -4500",
-     "alternatives": [
-      {
-       "value": -4500,
-       "source": {
-        "wiki": "fandom",
-        "url": "https://industrialist.fandom.com/wiki/Coal",
-        "page": "Coal",
-        "revisionId": 19335,
-        "fetchedAt": "2026-10-11T01:04:08.514Z"
-       }
-      }
-     ]
-    },
-    {
-     "field": "inputs.coal",
-     "reason": "contradiction",
-     "detail": "Miraheze : 0.25 ; Fandom : 0.5",
-     "alternatives": [
-      {
-       "value": 0.5,
-       "source": {
-        "wiki": "fandom",
-        "url": "https://industrialist.fandom.com/wiki/Coal",
-        "page": "Coal",
-        "revisionId": 19335,
-        "fetchedAt": "2026-10-11T01:04:08.514Z"
-       }
-      }
-     ]
-    },
-    {
-     "field": "inputs.water",
-     "reason": "contradiction",
-     "detail": "Miraheze : 1.45 ; Fandom : 0.5",
-     "alternatives": [
-      {
-       "value": 0.5,
-       "source": {
-        "wiki": "fandom",
-        "url": "https://industrialist.fandom.com/wiki/Coal",
-        "page": "Coal",
-        "revisionId": 19335,
-        "fetchedAt": "2026-10-11T01:04:08.514Z"
-       }
-      }
-     ]
-    },
-    {
-     "field": "outputs.steam",
-     "reason": "contradiction",
-     "detail": "Miraheze : 3 ; Fandom : 0.3",
-     "alternatives": [
-      {
-       "value": 0.3,
-       "source": {
-        "wiki": "fandom",
-        "url": "https://industrialist.fandom.com/wiki/Coal",
-        "page": "Coal",
-        "revisionId": 19335,
-        "fetchedAt": "2026-10-11T01:04:08.514Z"
-       }
-      }
-     ]
-    },
-    {
-     "field": "durationS",
-     "reason": "contradiction",
-     "detail": "Miraheze : 1 ; Fandom : 2",
-     "alternatives": [
-      {
-       "value": 2,
-       "source": {
-        "wiki": "fandom",
-        "url": "https://industrialist.fandom.com/wiki/Steam",
-        "page": "Steam",
-        "revisionId": 17987,
-        "fetchedAt": "2026-10-11T01:04:17.605Z"
-       }
-      }
-     ]
-    }
-   ]
+   "verify": []
   },
   {
    "id": "coal_liquefaction_plant_01",
@@ -4006,25 +3448,7 @@
      "fetchedAt": "2026-10-11T01:03:15.924Z"
     }
    ],
-   "verify": [
-    {
-     "field": "inputs.coal",
-     "reason": "contradiction",
-     "detail": "Miraheze : 2 ; Fandom : 1",
-     "alternatives": [
-      {
-       "value": 1,
-       "source": {
-        "wiki": "fandom",
-        "url": "https://industrialist.fandom.com/wiki/Coal",
-        "page": "Coal",
-        "revisionId": 19335,
-        "fetchedAt": "2026-10-11T01:04:08.514Z"
-       }
-      }
-     ]
-    }
-   ]
+   "verify": []
   },
   {
    "id": "concrete_plant_01",
@@ -4241,42 +3665,7 @@
      "fetchedAt": "2026-10-11T01:03:15.928Z"
     }
    ],
-   "verify": [
-    {
-     "field": "durationS",
-     "reason": "contradiction",
-     "detail": "Miraheze : 15 ; Fandom : 17.2",
-     "alternatives": [
-      {
-       "value": 17.2,
-       "source": {
-        "wiki": "fandom",
-        "url": "https://industrialist.fandom.com/wiki/Chair",
-        "page": "Chair",
-        "revisionId": 18937,
-        "fetchedAt": "2026-10-11T01:04:07.054Z"
-       }
-      }
-     ]
-    },
-    {
-     "field": "energyMFps",
-     "reason": "contradiction",
-     "detail": "Miraheze : 4000 ; Fandom : 3488",
-     "alternatives": [
-      {
-       "value": 3488,
-       "source": {
-        "wiki": "fandom",
-        "url": "https://industrialist.fandom.com/wiki/Chair",
-        "page": "Chair",
-        "revisionId": 18937,
-        "fetchedAt": "2026-10-11T01:04:07.054Z"
-       }
-      }
-     ]
-    }
-   ]
+   "verify": []
   },
   {
    "id": "craft_assembler_02",
@@ -4300,42 +3689,7 @@
      "fetchedAt": "2026-10-11T01:03:15.928Z"
     }
    ],
-   "verify": [
-    {
-     "field": "durationS",
-     "reason": "contradiction",
-     "detail": "Miraheze : 15 ; Fandom : 17.2",
-     "alternatives": [
-      {
-       "value": 17.2,
-       "source": {
-        "wiki": "fandom",
-        "url": "https://industrialist.fandom.com/wiki/Tire",
-        "page": "Tire",
-        "revisionId": 17037,
-        "fetchedAt": "2026-10-11T01:04:19.082Z"
-       }
-      }
-     ]
-    },
-    {
-     "field": "energyMFps",
-     "reason": "contradiction",
-     "detail": "Miraheze : 4000 ; Fandom : 3488",
-     "alternatives": [
-      {
-       "value": 3488,
-       "source": {
-        "wiki": "fandom",
-        "url": "https://industrialist.fandom.com/wiki/Tire",
-        "page": "Tire",
-        "revisionId": 17037,
-        "fetchedAt": "2026-10-11T01:04:19.082Z"
-       }
-      }
-     ]
-    }
-   ]
+   "verify": []
   },
   {
    "id": "craft_assembler_03",
@@ -4359,42 +3713,7 @@
      "fetchedAt": "2026-10-11T01:03:15.928Z"
     }
    ],
-   "verify": [
-    {
-     "field": "durationS",
-     "reason": "contradiction",
-     "detail": "Miraheze : 15 ; Fandom : 17.2",
-     "alternatives": [
-      {
-       "value": 17.2,
-       "source": {
-        "wiki": "fandom",
-        "url": "https://industrialist.fandom.com/wiki/Aluminium_Ingot",
-        "page": "Aluminium Ingot",
-        "revisionId": 16896,
-        "fetchedAt": "2026-10-11T01:04:07.047Z"
-       }
-      }
-     ]
-    },
-    {
-     "field": "energyMFps",
-     "reason": "contradiction",
-     "detail": "Miraheze : 4000 ; Fandom : 3488",
-     "alternatives": [
-      {
-       "value": 3488,
-       "source": {
-        "wiki": "fandom",
-        "url": "https://industrialist.fandom.com/wiki/Aluminium_Ingot",
-        "page": "Aluminium Ingot",
-        "revisionId": 16896,
-        "fetchedAt": "2026-10-11T01:04:07.047Z"
-       }
-      }
-     ]
-    }
-   ]
+   "verify": []
   },
   {
    "id": "craft_assembler_04",
@@ -4418,42 +3737,7 @@
      "fetchedAt": "2026-10-11T01:03:15.928Z"
     }
    ],
-   "verify": [
-    {
-     "field": "durationS",
-     "reason": "contradiction",
-     "detail": "Miraheze : 15 ; Fandom : 17.2",
-     "alternatives": [
-      {
-       "value": 17.2,
-       "source": {
-        "wiki": "fandom",
-        "url": "https://industrialist.fandom.com/wiki/Copper_Wire",
-        "page": "Copper Wire",
-        "revisionId": 17051,
-        "fetchedAt": "2026-10-11T01:04:08.523Z"
-       }
-      }
-     ]
-    },
-    {
-     "field": "energyMFps",
-     "reason": "contradiction",
-     "detail": "Miraheze : 4000 ; Fandom : 3488",
-     "alternatives": [
-      {
-       "value": 3488,
-       "source": {
-        "wiki": "fandom",
-        "url": "https://industrialist.fandom.com/wiki/Copper_Wire",
-        "page": "Copper Wire",
-        "revisionId": 17051,
-        "fetchedAt": "2026-10-11T01:04:08.523Z"
-       }
-      }
-     ]
-    }
-   ]
+   "verify": []
   },
   {
    "id": "craft_assembler_05",
@@ -4477,42 +3761,7 @@
      "fetchedAt": "2026-10-11T01:03:15.928Z"
     }
    ],
-   "verify": [
-    {
-     "field": "durationS",
-     "reason": "contradiction",
-     "detail": "Miraheze : 15 ; Fandom : 17.2",
-     "alternatives": [
-      {
-       "value": 17.2,
-       "source": {
-        "wiki": "fandom",
-        "url": "https://industrialist.fandom.com/wiki/Crankshaft",
-        "page": "Crankshaft",
-        "revisionId": 17253,
-        "fetchedAt": "2026-10-11T01:04:08.523Z"
-       }
-      }
-     ]
-    },
-    {
-     "field": "energyMFps",
-     "reason": "contradiction",
-     "detail": "Miraheze : 4000 ; Fandom : 3488",
-     "alternatives": [
-      {
-       "value": 3488,
-       "source": {
-        "wiki": "fandom",
-        "url": "https://industrialist.fandom.com/wiki/Crankshaft",
-        "page": "Crankshaft",
-        "revisionId": 17253,
-        "fetchedAt": "2026-10-11T01:04:08.523Z"
-       }
-      }
-     ]
-    }
-   ]
+   "verify": []
   },
   {
    "id": "craft_assembler_06",
@@ -4536,42 +3785,7 @@
      "fetchedAt": "2026-10-11T01:03:15.928Z"
     }
    ],
-   "verify": [
-    {
-     "field": "durationS",
-     "reason": "contradiction",
-     "detail": "Miraheze : 15 ; Fandom : 17.2",
-     "alternatives": [
-      {
-       "value": 17.2,
-       "source": {
-        "wiki": "fandom",
-        "url": "https://industrialist.fandom.com/wiki/Crankshaft",
-        "page": "Crankshaft",
-        "revisionId": 17253,
-        "fetchedAt": "2026-10-11T01:04:08.523Z"
-       }
-      }
-     ]
-    },
-    {
-     "field": "energyMFps",
-     "reason": "contradiction",
-     "detail": "Miraheze : 4000 ; Fandom : 3488",
-     "alternatives": [
-      {
-       "value": 3488,
-       "source": {
-        "wiki": "fandom",
-        "url": "https://industrialist.fandom.com/wiki/Crankshaft",
-        "page": "Crankshaft",
-        "revisionId": 17253,
-        "fetchedAt": "2026-10-11T01:04:08.523Z"
-       }
-      }
-     ]
-    }
-   ]
+   "verify": []
   },
   {
    "id": "craft_assembler_07",
@@ -4595,52 +3809,7 @@
      "fetchedAt": "2026-10-11T01:03:15.928Z"
     }
    ],
-   "verify": [
-    {
-     "field": "durationS",
-     "reason": "contradiction",
-     "detail": "Miraheze : 15 ; Fandom : 17.2",
-     "alternatives": [
-      {
-       "value": 17.2,
-       "source": {
-        "wiki": "fandom",
-        "url": "https://industrialist.fandom.com/wiki/Black_Dye",
-        "page": "Black Dye",
-        "revisionId": 16898,
-        "fetchedAt": "2026-10-11T01:04:07.049Z"
-       }
-      }
-     ]
-    },
-    {
-     "field": "energyMFps",
-     "reason": "contradiction",
-     "detail": "Miraheze : 4000 ; Fandom : 3488000000",
-     "alternatives": [
-      {
-       "value": 3488000000,
-       "source": {
-        "wiki": "fandom",
-        "url": "https://industrialist.fandom.com/wiki/Black_Dye",
-        "page": "Black Dye",
-        "revisionId": 16898,
-        "fetchedAt": "2026-10-11T01:04:07.049Z"
-       }
-      },
-      {
-       "value": 3488,
-       "source": {
-        "wiki": "fandom",
-        "url": "https://industrialist.fandom.com/wiki/Planks",
-        "page": "Planks",
-        "revisionId": 17002,
-        "fetchedAt": "2026-10-11T01:04:16.109Z"
-       }
-      }
-     ]
-    }
-   ]
+   "verify": []
   },
   {
    "id": "craft_assembler_08",
@@ -4664,42 +3833,7 @@
      "fetchedAt": "2026-10-11T01:03:15.928Z"
     }
    ],
-   "verify": [
-    {
-     "field": "durationS",
-     "reason": "contradiction",
-     "detail": "Miraheze : 15 ; Fandom : 17.2",
-     "alternatives": [
-      {
-       "value": 17.2,
-       "source": {
-        "wiki": "fandom",
-        "url": "https://industrialist.fandom.com/wiki/Paper",
-        "page": "Paper",
-        "revisionId": 16999,
-        "fetchedAt": "2026-10-11T01:04:16.106Z"
-       }
-      }
-     ]
-    },
-    {
-     "field": "energyMFps",
-     "reason": "contradiction",
-     "detail": "Miraheze : 4000 ; Fandom : 3488",
-     "alternatives": [
-      {
-       "value": 3488,
-       "source": {
-        "wiki": "fandom",
-        "url": "https://industrialist.fandom.com/wiki/Paper",
-        "page": "Paper",
-        "revisionId": 16999,
-        "fetchedAt": "2026-10-11T01:04:16.106Z"
-       }
-      }
-     ]
-    }
-   ]
+   "verify": []
   },
   {
    "id": "crude_oil_separator_01",
@@ -5113,25 +4247,7 @@
      "fetchedAt": "2026-10-11T01:03:15.933Z"
     }
    ],
-   "verify": [
-    {
-     "field": "outputs.chlorine",
-     "reason": "contradiction",
-     "detail": "Miraheze : 60 ; Fandom : 30",
-     "alternatives": [
-      {
-       "value": 30,
-       "source": {
-        "wiki": "fandom",
-        "url": "https://industrialist.fandom.com/wiki/Sodium_Hydroxide_Solution",
-        "page": "Sodium Hydroxide Solution",
-        "revisionId": 17647,
-        "fetchedAt": "2026-10-11T01:04:17.602Z"
-       }
-      }
-     ]
-    }
-   ]
+   "verify": []
   },
   {
    "id": "electrolysis_plant_03",
@@ -5268,25 +4384,7 @@
      "fetchedAt": "2026-10-11T01:03:15.935Z"
     }
    ],
-   "verify": [
-    {
-     "field": "energyMFps",
-     "reason": "contradiction",
-     "detail": "Miraheze : 7500 ; Fandom : 15000",
-     "alternatives": [
-      {
-       "value": 15000,
-       "source": {
-        "wiki": "fandom",
-        "url": "https://industrialist.fandom.com/wiki/Machine_Oil",
-        "page": "Machine Oil",
-        "revisionId": 19623,
-        "fetchedAt": "2026-10-11T01:04:14.589Z"
-       }
-      }
-     ]
-    }
-   ]
+   "verify": []
   },
   {
    "id": "filtration_plant_05",
@@ -5358,7 +4456,7 @@
     {
      "wiki": "jeu",
      "fetchedAt": "2026-10-12T10:00:00Z",
-     "note": "Le Boiler a deux entrées d'eau (ports relevés en jeu) : « Water in (to convert to steam) » et « Hot water in », plus « Used water out ». Miraheze compte les deux entrées (6), le Fandom seulement l'eau convertie (3) : les deux ont raison (utilisateur, 2026-10-13). L'eau chaude vient d'un chauffe-eau (« Coolant out (put into boiler coolant in) ») : sans chauffe-eau, pas de vapeur."
+     "note": "Le Boiler a deux entrées d'eau (ports relevés en jeu) : « Water in (to convert to steam) » et « Hot water in », plus « Used water out ». Miraheze compte les deux entrées (6 en tout). L'eau chaude vient d'un chauffe-eau (« Coolant out (put into boiler coolant in) ») : sans chauffe-eau, pas de vapeur."
     }
    ],
    "verify": []
@@ -5434,42 +4532,7 @@
      "fetchedAt": "2026-10-11T01:03:15.937Z"
     }
    ],
-   "verify": [
-    {
-     "field": "inputs.coke-fuel",
-     "reason": "contradiction",
-     "detail": "Miraheze : 168 ; Fandom : 240",
-     "alternatives": [
-      {
-       "value": 240,
-       "source": {
-        "wiki": "fandom",
-        "url": "https://industrialist.fandom.com/wiki/Lead_Ingot",
-        "page": "Lead Ingot",
-        "revisionId": 17252,
-        "fetchedAt": "2026-10-11T01:04:13.102Z"
-       }
-      }
-     ]
-    },
-    {
-     "field": "inputs.water",
-     "reason": "contradiction",
-     "detail": "Miraheze : 3500 ; Fandom : 5000",
-     "alternatives": [
-      {
-       "value": 5000,
-       "source": {
-        "wiki": "fandom",
-        "url": "https://industrialist.fandom.com/wiki/Lead_Ingot",
-        "page": "Lead Ingot",
-        "revisionId": 17252,
-        "fetchedAt": "2026-10-11T01:04:13.102Z"
-       }
-      }
-     ]
-    }
-   ]
+   "verify": []
   },
   {
    "id": "foundry_02",
@@ -5519,42 +4582,7 @@
      "fetchedAt": "2026-10-11T01:03:15.937Z"
     }
    ],
-   "verify": [
-    {
-     "field": "inputs.coke-fuel",
-     "reason": "contradiction",
-     "detail": "Miraheze : 168 ; Fandom : 240",
-     "alternatives": [
-      {
-       "value": 240,
-       "source": {
-        "wiki": "fandom",
-        "url": "https://industrialist.fandom.com/wiki/Iron_Ingot",
-        "page": "Iron Ingot",
-        "revisionId": 16964,
-        "fetchedAt": "2026-10-11T01:04:11.538Z"
-       }
-      }
-     ]
-    },
-    {
-     "field": "inputs.water",
-     "reason": "contradiction",
-     "detail": "Miraheze : 3500 ; Fandom : 5000",
-     "alternatives": [
-      {
-       "value": 5000,
-       "source": {
-        "wiki": "fandom",
-        "url": "https://industrialist.fandom.com/wiki/Iron_Ingot",
-        "page": "Iron Ingot",
-        "revisionId": 16964,
-        "fetchedAt": "2026-10-11T01:04:11.538Z"
-       }
-      }
-     ]
-    }
-   ]
+   "verify": []
   },
   {
    "id": "foundry_04",
@@ -5604,59 +4632,7 @@
      "fetchedAt": "2026-10-11T01:03:15.937Z"
     }
    ],
-   "verify": [
-    {
-     "field": "inputs.coke-fuel",
-     "reason": "contradiction",
-     "detail": "Miraheze : 168 ; Fandom : 240",
-     "alternatives": [
-      {
-       "value": 240,
-       "source": {
-        "wiki": "fandom",
-        "url": "https://industrialist.fandom.com/wiki/Iron_Ingot",
-        "page": "Iron Ingot",
-        "revisionId": 16964,
-        "fetchedAt": "2026-10-11T01:04:11.538Z"
-       }
-      }
-     ]
-    },
-    {
-     "field": "inputs.water",
-     "reason": "contradiction",
-     "detail": "Miraheze : 3500 ; Fandom : 5000",
-     "alternatives": [
-      {
-       "value": 5000,
-       "source": {
-        "wiki": "fandom",
-        "url": "https://industrialist.fandom.com/wiki/Iron_Ingot",
-        "page": "Iron Ingot",
-        "revisionId": 16964,
-        "fetchedAt": "2026-10-11T01:04:11.538Z"
-       }
-      }
-     ]
-    },
-    {
-     "field": "outputs.iron-ingot",
-     "reason": "contradiction",
-     "detail": "Miraheze : 1200 ; Fandom : 1000",
-     "alternatives": [
-      {
-       "value": 1000,
-       "source": {
-        "wiki": "fandom",
-        "url": "https://industrialist.fandom.com/wiki/Iron_Ingot",
-        "page": "Iron Ingot",
-        "revisionId": 16964,
-        "fetchedAt": "2026-10-11T01:04:11.538Z"
-       }
-      }
-     ]
-    }
-   ]
+   "verify": []
   },
   {
    "id": "foundry_06",
@@ -5681,42 +4657,7 @@
      "fetchedAt": "2026-10-11T01:03:15.937Z"
     }
    ],
-   "verify": [
-    {
-     "field": "inputs.coal",
-     "reason": "contradiction",
-     "detail": "Miraheze : 1680 ; Fandom : 2400",
-     "alternatives": [
-      {
-       "value": 2400,
-       "source": {
-        "wiki": "fandom",
-        "url": "https://industrialist.fandom.com/wiki/Lead_Ingot",
-        "page": "Lead Ingot",
-        "revisionId": 17252,
-        "fetchedAt": "2026-10-11T01:04:13.102Z"
-       }
-      }
-     ]
-    },
-    {
-     "field": "inputs.water",
-     "reason": "contradiction",
-     "detail": "Miraheze : 3500 ; Fandom : 5000",
-     "alternatives": [
-      {
-       "value": 5000,
-       "source": {
-        "wiki": "fandom",
-        "url": "https://industrialist.fandom.com/wiki/Lead_Ingot",
-        "page": "Lead Ingot",
-        "revisionId": 17252,
-        "fetchedAt": "2026-10-11T01:04:13.102Z"
-       }
-      }
-     ]
-    }
-   ]
+   "verify": []
   },
   {
    "id": "foundry_07",
@@ -5766,42 +4707,7 @@
      "fetchedAt": "2026-10-11T01:03:15.937Z"
     }
    ],
-   "verify": [
-    {
-     "field": "inputs.coal",
-     "reason": "contradiction",
-     "detail": "Miraheze : 1680 ; Fandom : 2400",
-     "alternatives": [
-      {
-       "value": 2400,
-       "source": {
-        "wiki": "fandom",
-        "url": "https://industrialist.fandom.com/wiki/Iron_Ingot",
-        "page": "Iron Ingot",
-        "revisionId": 16964,
-        "fetchedAt": "2026-10-11T01:04:11.538Z"
-       }
-      }
-     ]
-    },
-    {
-     "field": "inputs.water",
-     "reason": "contradiction",
-     "detail": "Miraheze : 3500 ; Fandom : 5000",
-     "alternatives": [
-      {
-       "value": 5000,
-       "source": {
-        "wiki": "fandom",
-        "url": "https://industrialist.fandom.com/wiki/Iron_Ingot",
-        "page": "Iron Ingot",
-        "revisionId": 16964,
-        "fetchedAt": "2026-10-11T01:04:11.538Z"
-       }
-      }
-     ]
-    }
-   ]
+   "verify": []
   },
   {
    "id": "foundry_09",
@@ -5851,59 +4757,7 @@
      "fetchedAt": "2026-10-11T01:03:15.937Z"
     }
    ],
-   "verify": [
-    {
-     "field": "inputs.coal",
-     "reason": "contradiction",
-     "detail": "Miraheze : 1680 ; Fandom : 2400",
-     "alternatives": [
-      {
-       "value": 2400,
-       "source": {
-        "wiki": "fandom",
-        "url": "https://industrialist.fandom.com/wiki/Iron_Ingot",
-        "page": "Iron Ingot",
-        "revisionId": 16964,
-        "fetchedAt": "2026-10-11T01:04:11.538Z"
-       }
-      }
-     ]
-    },
-    {
-     "field": "inputs.water",
-     "reason": "contradiction",
-     "detail": "Miraheze : 3500 ; Fandom : 5000",
-     "alternatives": [
-      {
-       "value": 5000,
-       "source": {
-        "wiki": "fandom",
-        "url": "https://industrialist.fandom.com/wiki/Iron_Ingot",
-        "page": "Iron Ingot",
-        "revisionId": 16964,
-        "fetchedAt": "2026-10-11T01:04:11.538Z"
-       }
-      }
-     ]
-    },
-    {
-     "field": "outputs.iron-ingot",
-     "reason": "contradiction",
-     "detail": "Miraheze : 1200 ; Fandom : 1000",
-     "alternatives": [
-      {
-       "value": 1000,
-       "source": {
-        "wiki": "fandom",
-        "url": "https://industrialist.fandom.com/wiki/Iron_Ingot",
-        "page": "Iron Ingot",
-        "revisionId": 16964,
-        "fetchedAt": "2026-10-11T01:04:11.538Z"
-       }
-      }
-     ]
-    }
-   ]
+   "verify": []
   },
   {
    "id": "gas_burner_01",
@@ -5929,7 +4783,7 @@
     {
      "wiki": "jeu",
      "fetchedAt": "2026-10-12T10:00:00Z",
-     "note": "Le Boiler a deux entrées d'eau (ports relevés en jeu) : « Water in (to convert to steam) » et « Hot water in », plus « Used water out ». Miraheze compte les deux entrées (6), le Fandom seulement l'eau convertie (3) : les deux ont raison (utilisateur, 2026-10-13). L'eau chaude vient d'un chauffe-eau (« Coolant out (put into boiler coolant in) ») : sans chauffe-eau, pas de vapeur."
+     "note": "Le Boiler a deux entrées d'eau (ports relevés en jeu) : « Water in (to convert to steam) » et « Hot water in », plus « Used water out ». Miraheze compte les deux entrées (6 en tout). L'eau chaude vient d'un chauffe-eau (« Coolant out (put into boiler coolant in) ») : sans chauffe-eau, pas de vapeur."
     }
    ],
    "verify": []
@@ -5958,28 +4812,10 @@
     {
      "wiki": "jeu",
      "fetchedAt": "2026-10-12T10:00:00Z",
-     "note": "Le Boiler a deux entrées d'eau (ports relevés en jeu) : « Water in (to convert to steam) » et « Hot water in », plus « Used water out ». Miraheze compte les deux entrées (6), le Fandom seulement l'eau convertie (3) : les deux ont raison (utilisateur, 2026-10-13). L'eau chaude vient d'un chauffe-eau (« Coolant out (put into boiler coolant in) ») : sans chauffe-eau, pas de vapeur."
+     "note": "Le Boiler a deux entrées d'eau (ports relevés en jeu) : « Water in (to convert to steam) » et « Hot water in », plus « Used water out ». Miraheze compte les deux entrées (6 en tout). L'eau chaude vient d'un chauffe-eau (« Coolant out (put into boiler coolant in) ») : sans chauffe-eau, pas de vapeur."
     }
    ],
-   "verify": [
-    {
-     "field": "inputs.hydrogen",
-     "reason": "contradiction",
-     "detail": "Miraheze : 20 ; Fandom : 12",
-     "alternatives": [
-      {
-       "value": 12,
-       "source": {
-        "wiki": "fandom",
-        "url": "https://industrialist.fandom.com/wiki/Hydrogen",
-        "page": "Hydrogen",
-        "revisionId": 17649,
-        "fetchedAt": "2026-10-11T01:04:11.534Z"
-       }
-      }
-     ]
-    }
-   ]
+   "verify": []
   },
   {
    "id": "gas_centrifuge_01",
@@ -6141,7 +4977,7 @@
     {
      "wiki": "jeu",
      "fetchedAt": "2026-10-12T10:00:00Z",
-     "note": "Le Boiler a deux entrées d'eau (ports relevés en jeu) : « Water in (to convert to steam) » et « Hot water in », plus « Used water out ». Miraheze compte les deux entrées (6), le Fandom seulement l'eau convertie (3) : les deux ont raison (utilisateur, 2026-10-13). L'eau chaude vient d'un chauffe-eau (« Coolant out (put into boiler coolant in) ») : sans chauffe-eau, pas de vapeur."
+     "note": "Le Boiler a deux entrées d'eau (ports relevés en jeu) : « Water in (to convert to steam) » et « Hot water in », plus « Used water out ». Miraheze compte les deux entrées (6 en tout). L'eau chaude vient d'un chauffe-eau (« Coolant out (put into boiler coolant in) ») : sans chauffe-eau, pas de vapeur."
     }
    ],
    "verify": []
@@ -6190,42 +5026,7 @@
      "fetchedAt": "2026-10-11T01:03:17.445Z"
     }
    ],
-   "verify": [
-    {
-     "field": "durationS",
-     "reason": "contradiction",
-     "detail": "Miraheze : 1 ; Fandom : 3.67",
-     "alternatives": [
-      {
-       "value": 3.67,
-       "source": {
-        "wiki": "fandom",
-        "url": "https://industrialist.fandom.com/wiki/Distilled_Water",
-        "page": "Distilled Water",
-        "revisionId": 19367,
-        "fetchedAt": "2026-10-11T01:04:10.064Z"
-       }
-      }
-     ]
-    },
-    {
-     "field": "energyMFps",
-     "reason": "contradiction",
-     "detail": "Miraheze : 3000 ; Fandom : 11000",
-     "alternatives": [
-      {
-       "value": 11000,
-       "source": {
-        "wiki": "fandom",
-        "url": "https://industrialist.fandom.com/wiki/Distilled_Water",
-        "page": "Distilled Water",
-        "revisionId": 19367,
-        "fetchedAt": "2026-10-11T01:04:10.064Z"
-       }
-      }
-     ]
-    }
-   ]
+   "verify": []
   },
   {
    "id": "gold_acid_refinery_01",
@@ -6251,25 +5052,7 @@
      "fetchedAt": "2026-10-11T01:03:17.447Z"
     }
    ],
-   "verify": [
-    {
-     "field": "outputs.10-karat-gold",
-     "reason": "contradiction",
-     "detail": "Miraheze : 1 ; Fandom : 5",
-     "alternatives": [
-      {
-       "value": 5,
-       "source": {
-        "wiki": "fandom",
-        "url": "https://industrialist.fandom.com/wiki/Gold/10_Karat_Gold",
-        "page": "Gold/10 Karat Gold",
-        "revisionId": 16948,
-        "fetchedAt": "2026-10-11T01:04:07.037Z"
-       }
-      }
-     ]
-    }
-   ]
+   "verify": []
   },
   {
    "id": "gold_acid_refinery_02",
@@ -6503,25 +5286,7 @@
      "fetchedAt": "2026-10-11T01:03:17.447Z"
     }
    ],
-   "verify": [
-    {
-     "field": "inputs.deep-earth-fragment",
-     "reason": "contradiction",
-     "detail": "Miraheze : 5 ; Fandom : 2",
-     "alternatives": [
-      {
-       "value": 2,
-       "source": {
-        "wiki": "fandom",
-        "url": "https://industrialist.fandom.com/wiki/Acetic_Acid",
-        "page": "Acetic Acid",
-        "revisionId": 17651,
-        "fetchedAt": "2026-10-11T01:04:07.044Z"
-       }
-      }
-     ]
-    }
-   ]
+   "verify": []
   },
   {
    "id": "gold_acid_refinery_11",
@@ -7273,40 +6038,6 @@
      "field": "inputs.distilled-water",
      "reason": "non-sourcé",
      "detail": "Distilled Water apparaît deux fois ; quantités additionnées"
-    },
-    {
-     "field": "inputs.distilled-water",
-     "reason": "contradiction",
-     "detail": "Miraheze : 800 ; Fandom : 400",
-     "alternatives": [
-      {
-       "value": 400,
-       "source": {
-        "wiki": "fandom",
-        "url": "https://industrialist.fandom.com/wiki/Distilled_Water",
-        "page": "Distilled Water",
-        "revisionId": 19367,
-        "fetchedAt": "2026-10-11T01:04:10.064Z"
-       }
-      }
-     ]
-    },
-    {
-     "field": "outputs.distilled-water",
-     "reason": "contradiction",
-     "detail": "Miraheze : 400 ; Fandom : 800",
-     "alternatives": [
-      {
-       "value": 800,
-       "source": {
-        "wiki": "fandom",
-        "url": "https://industrialist.fandom.com/wiki/Distilled_Water",
-        "page": "Distilled Water",
-        "revisionId": 19367,
-        "fetchedAt": "2026-10-11T01:04:10.064Z"
-       }
-      }
-     ]
     }
    ]
   },
@@ -7456,25 +6187,7 @@
      "fetchedAt": "2026-10-11T01:03:17.450Z"
     }
    ],
-   "verify": [
-    {
-     "field": "outputs.raw-iron",
-     "reason": "contradiction",
-     "detail": "Miraheze : 40 ; Fandom : 20",
-     "alternatives": [
-      {
-       "value": 20,
-       "source": {
-        "wiki": "fandom",
-        "url": "https://industrialist.fandom.com/wiki/Raw_Iron",
-        "page": "Raw Iron",
-        "revisionId": 17897,
-        "fetchedAt": "2026-10-11T01:04:16.117Z"
-       }
-      }
-     ]
-    }
-   ]
+   "verify": []
   },
   {
    "id": "industrial_drill_02",
@@ -7497,25 +6210,7 @@
      "fetchedAt": "2026-10-11T01:03:17.450Z"
     }
    ],
-   "verify": [
-    {
-     "field": "outputs.raw-copper",
-     "reason": "contradiction",
-     "detail": "Miraheze : 40 ; Fandom : 20",
-     "alternatives": [
-      {
-       "value": 20,
-       "source": {
-        "wiki": "fandom",
-        "url": "https://industrialist.fandom.com/wiki/Raw_Copper",
-        "page": "Raw Copper",
-        "revisionId": 17441,
-        "fetchedAt": "2026-10-11T01:04:16.116Z"
-       }
-      }
-     ]
-    }
-   ]
+   "verify": []
   },
   {
    "id": "industrial_drill_03",
@@ -7538,25 +6233,7 @@
      "fetchedAt": "2026-10-11T01:03:17.450Z"
     }
    ],
-   "verify": [
-    {
-     "field": "outputs.bauxite-residue",
-     "reason": "contradiction",
-     "detail": "Miraheze : 2 ; Fandom : 1",
-     "alternatives": [
-      {
-       "value": 1,
-       "source": {
-        "wiki": "fandom",
-        "url": "https://industrialist.fandom.com/wiki/Bauxite_Residue",
-        "page": "Bauxite Residue",
-        "revisionId": 19530,
-        "fetchedAt": "2026-10-11T01:04:07.049Z"
-       }
-      }
-     ]
-    }
-   ]
+   "verify": []
   },
   {
    "id": "industrial_electric_furnace_01",
@@ -7579,25 +6256,7 @@
      "fetchedAt": "2026-10-11T01:03:17.451Z"
     }
    ],
-   "verify": [
-    {
-     "field": "energyMFps",
-     "reason": "contradiction",
-     "detail": "Miraheze : 200000 ; Fandom : 1000000",
-     "alternatives": [
-      {
-       "value": 1000000,
-       "source": {
-        "wiki": "fandom",
-        "url": "https://industrialist.fandom.com/wiki/Gold/24_Karat_Gold",
-        "page": "Gold/24 Karat Gold",
-        "revisionId": 19436,
-        "fetchedAt": "2026-10-11T01:04:07.041Z"
-       }
-      }
-     ]
-    }
-   ]
+   "verify": []
   },
   {
    "id": "industrial_electric_furnace_02",
@@ -7666,25 +6325,7 @@
      "fetchedAt": "2026-10-11T01:03:17.451Z"
     }
    ],
-   "verify": [
-    {
-     "field": "energyMFps",
-     "reason": "contradiction",
-     "detail": "Miraheze : 200000 ; Fandom : 1000000",
-     "alternatives": [
-      {
-       "value": 1000000,
-       "source": {
-        "wiki": "fandom",
-        "url": "https://industrialist.fandom.com/wiki/Gold/10_Karat_Gold",
-        "page": "Gold/10 Karat Gold",
-        "revisionId": 16948,
-        "fetchedAt": "2026-10-11T01:04:07.037Z"
-       }
-      }
-     ]
-    }
-   ]
+   "verify": []
   },
   {
    "id": "industrial_electric_furnace_05",
@@ -8063,7 +6704,7 @@
     {
      "wiki": "jeu",
      "fetchedAt": "2026-10-12T10:00:00Z",
-     "note": "Le Boiler a deux entrées d'eau (ports relevés en jeu) : « Water in (to convert to steam) » et « Hot water in », plus « Used water out ». Miraheze compte les deux entrées (6), le Fandom seulement l'eau convertie (3) : les deux ont raison (utilisateur, 2026-10-13). L'eau chaude vient d'un chauffe-eau (« Coolant out (put into boiler coolant in) ») : sans chauffe-eau, pas de vapeur."
+     "note": "Le Boiler a deux entrées d'eau (ports relevés en jeu) : « Water in (to convert to steam) » et « Hot water in », plus « Used water out ». Miraheze compte les deux entrées (6 en tout). L'eau chaude vient d'un chauffe-eau (« Coolant out (put into boiler coolant in) ») : sans chauffe-eau, pas de vapeur."
     }
    ],
    "verify": []
@@ -8092,7 +6733,7 @@
     {
      "wiki": "jeu",
      "fetchedAt": "2026-10-12T10:00:00Z",
-     "note": "Le Boiler a deux entrées d'eau (ports relevés en jeu) : « Water in (to convert to steam) » et « Hot water in », plus « Used water out ». Miraheze compte les deux entrées (6), le Fandom seulement l'eau convertie (3) : les deux ont raison (utilisateur, 2026-10-13). L'eau chaude vient d'un chauffe-eau (« Coolant out (put into boiler coolant in) ») : sans chauffe-eau, pas de vapeur."
+     "note": "Le Boiler a deux entrées d'eau (ports relevés en jeu) : « Water in (to convert to steam) » et « Hot water in », plus « Used water out ». Miraheze compte les deux entrées (6 en tout). L'eau chaude vient d'un chauffe-eau (« Coolant out (put into boiler coolant in) ») : sans chauffe-eau, pas de vapeur."
     }
    ],
    "verify": []
@@ -8121,7 +6762,7 @@
     {
      "wiki": "jeu",
      "fetchedAt": "2026-10-12T10:00:00Z",
-     "note": "Le Boiler a deux entrées d'eau (ports relevés en jeu) : « Water in (to convert to steam) » et « Hot water in », plus « Used water out ». Miraheze compte les deux entrées (6), le Fandom seulement l'eau convertie (3) : les deux ont raison (utilisateur, 2026-10-13). L'eau chaude vient d'un chauffe-eau (« Coolant out (put into boiler coolant in) ») : sans chauffe-eau, pas de vapeur."
+     "note": "Le Boiler a deux entrées d'eau (ports relevés en jeu) : « Water in (to convert to steam) » et « Hot water in », plus « Used water out ». Miraheze compte les deux entrées (6 en tout). L'eau chaude vient d'un chauffe-eau (« Coolant out (put into boiler coolant in) ») : sans chauffe-eau, pas de vapeur."
     }
    ],
    "verify": []
@@ -8150,7 +6791,7 @@
     {
      "wiki": "jeu",
      "fetchedAt": "2026-10-12T10:00:00Z",
-     "note": "Le Boiler a deux entrées d'eau (ports relevés en jeu) : « Water in (to convert to steam) » et « Hot water in », plus « Used water out ». Miraheze compte les deux entrées (6), le Fandom seulement l'eau convertie (3) : les deux ont raison (utilisateur, 2026-10-13). L'eau chaude vient d'un chauffe-eau (« Coolant out (put into boiler coolant in) ») : sans chauffe-eau, pas de vapeur."
+     "note": "Le Boiler a deux entrées d'eau (ports relevés en jeu) : « Water in (to convert to steam) » et « Hot water in », plus « Used water out ». Miraheze compte les deux entrées (6 en tout). L'eau chaude vient d'un chauffe-eau (« Coolant out (put into boiler coolant in) ») : sans chauffe-eau, pas de vapeur."
     }
    ],
    "verify": []
@@ -9154,42 +7795,7 @@
      "fetchedAt": "2026-10-11T01:03:17.459Z"
     }
    ],
-   "verify": [
-    {
-     "field": "inputs.oak-log",
-     "reason": "contradiction",
-     "detail": "Miraheze : 8 ; Fandom : 4",
-     "alternatives": [
-      {
-       "value": 4,
-       "source": {
-        "wiki": "fandom",
-        "url": "https://industrialist.fandom.com/wiki/Cut_Oak_Log",
-        "page": "Cut Oak Log",
-        "revisionId": 18401,
-        "fetchedAt": "2026-10-11T01:04:10.061Z"
-       }
-      }
-     ]
-    },
-    {
-     "field": "outputs.cut-oak-log",
-     "reason": "contradiction",
-     "detail": "Miraheze : 16 ; Fandom : 8",
-     "alternatives": [
-      {
-       "value": 8,
-       "source": {
-        "wiki": "fandom",
-        "url": "https://industrialist.fandom.com/wiki/Cut_Oak_Log",
-        "page": "Cut Oak Log",
-        "revisionId": 18401,
-        "fetchedAt": "2026-10-11T01:04:10.061Z"
-       }
-      }
-     ]
-    }
-   ]
+   "verify": []
   },
   {
    "id": "industrial_sawmill_02",
@@ -9212,42 +7818,7 @@
      "fetchedAt": "2026-10-11T01:03:17.459Z"
     }
    ],
-   "verify": [
-    {
-     "field": "inputs.cut-oak-log",
-     "reason": "contradiction",
-     "detail": "Miraheze : 8 ; Fandom : 4",
-     "alternatives": [
-      {
-       "value": 4,
-       "source": {
-        "wiki": "fandom",
-        "url": "https://industrialist.fandom.com/wiki/Chunk_Plank",
-        "page": "Chunk Plank",
-        "revisionId": 16904,
-        "fetchedAt": "2026-10-11T01:04:08.511Z"
-       }
-      }
-     ]
-    },
-    {
-     "field": "outputs.chunk-plank",
-     "reason": "contradiction",
-     "detail": "Miraheze : 8 ; Fandom : 4",
-     "alternatives": [
-      {
-       "value": 4,
-       "source": {
-        "wiki": "fandom",
-        "url": "https://industrialist.fandom.com/wiki/Chunk_Plank",
-        "page": "Chunk Plank",
-        "revisionId": 16904,
-        "fetchedAt": "2026-10-11T01:04:08.511Z"
-       }
-      }
-     ]
-    }
-   ]
+   "verify": []
   },
   {
    "id": "industrial_sawmill_03",
@@ -9270,42 +7841,7 @@
      "fetchedAt": "2026-10-11T01:03:17.459Z"
     }
    ],
-   "verify": [
-    {
-     "field": "inputs.chunk-plank",
-     "reason": "contradiction",
-     "detail": "Miraheze : 8 ; Fandom : 4",
-     "alternatives": [
-      {
-       "value": 4,
-       "source": {
-        "wiki": "fandom",
-        "url": "https://industrialist.fandom.com/wiki/Chunk_Plank",
-        "page": "Chunk Plank",
-        "revisionId": 16904,
-        "fetchedAt": "2026-10-11T01:04:08.511Z"
-       }
-      }
-     ]
-    },
-    {
-     "field": "outputs.planks",
-     "reason": "contradiction",
-     "detail": "Miraheze : 24 ; Fandom : 12",
-     "alternatives": [
-      {
-       "value": 12,
-       "source": {
-        "wiki": "fandom",
-        "url": "https://industrialist.fandom.com/wiki/Chunk_Plank",
-        "page": "Chunk Plank",
-        "revisionId": 16904,
-        "fetchedAt": "2026-10-11T01:04:08.511Z"
-       }
-      }
-     ]
-    }
-   ]
+   "verify": []
   },
   {
    "id": "industrial_sawmill_04",
@@ -9328,25 +7864,7 @@
      "fetchedAt": "2026-10-11T01:03:17.459Z"
     }
    ],
-   "verify": [
-    {
-     "field": "durationS",
-     "reason": "contradiction",
-     "detail": "Miraheze : 10 ; Fandom : 8",
-     "alternatives": [
-      {
-       "value": 8,
-       "source": {
-        "wiki": "fandom",
-        "url": "https://industrialist.fandom.com/wiki/Iron_Plate",
-        "page": "Iron Plate",
-        "revisionId": 16966,
-        "fetchedAt": "2026-10-11T01:04:13.099Z"
-       }
-      }
-     ]
-    }
-   ]
+   "verify": []
   },
   {
    "id": "ingot_molder_01",
@@ -9369,59 +7887,7 @@
      "fetchedAt": "2026-10-11T01:03:17.460Z"
     }
    ],
-   "verify": [
-    {
-     "field": "durationS",
-     "reason": "contradiction",
-     "detail": "Miraheze : 4 ; Fandom : 2",
-     "alternatives": [
-      {
-       "value": 2,
-       "source": {
-        "wiki": "fandom",
-        "url": "https://industrialist.fandom.com/wiki/Copper_Ingot",
-        "page": "Copper Ingot",
-        "revisionId": 16909,
-        "fetchedAt": "2026-10-11T01:04:08.519Z"
-       }
-      }
-     ]
-    },
-    {
-     "field": "inputs.liquid-copper",
-     "reason": "contradiction",
-     "detail": "Miraheze : 4 ; Fandom : 2",
-     "alternatives": [
-      {
-       "value": 2,
-       "source": {
-        "wiki": "fandom",
-        "url": "https://industrialist.fandom.com/wiki/Copper_Ingot",
-        "page": "Copper Ingot",
-        "revisionId": 16909,
-        "fetchedAt": "2026-10-11T01:04:08.519Z"
-       }
-      }
-     ]
-    },
-    {
-     "field": "outputs.copper-ingot",
-     "reason": "contradiction",
-     "detail": "Miraheze : 2 ; Fandom : 1",
-     "alternatives": [
-      {
-       "value": 1,
-       "source": {
-        "wiki": "fandom",
-        "url": "https://industrialist.fandom.com/wiki/Copper_Ingot",
-        "page": "Copper Ingot",
-        "revisionId": 16909,
-        "fetchedAt": "2026-10-11T01:04:08.519Z"
-       }
-      }
-     ]
-    }
-   ]
+   "verify": []
   },
   {
    "id": "ingot_molder_02",
@@ -9444,59 +7910,7 @@
      "fetchedAt": "2026-10-11T01:03:17.460Z"
     }
    ],
-   "verify": [
-    {
-     "field": "durationS",
-     "reason": "contradiction",
-     "detail": "Miraheze : 4 ; Fandom : 2",
-     "alternatives": [
-      {
-       "value": 2,
-       "source": {
-        "wiki": "fandom",
-        "url": "https://industrialist.fandom.com/wiki/Liquid_Sulfur",
-        "page": "Liquid Sulfur",
-        "revisionId": 17316,
-        "fetchedAt": "2026-10-11T01:04:13.112Z"
-       }
-      }
-     ]
-    },
-    {
-     "field": "inputs.liquid-sulfur",
-     "reason": "contradiction",
-     "detail": "Miraheze : 4 ; Fandom : 2",
-     "alternatives": [
-      {
-       "value": 2,
-       "source": {
-        "wiki": "fandom",
-        "url": "https://industrialist.fandom.com/wiki/Liquid_Sulfur",
-        "page": "Liquid Sulfur",
-        "revisionId": 17316,
-        "fetchedAt": "2026-10-11T01:04:13.112Z"
-       }
-      }
-     ]
-    },
-    {
-     "field": "outputs.sulfur",
-     "reason": "contradiction",
-     "detail": "Miraheze : 2 ; Fandom : 1",
-     "alternatives": [
-      {
-       "value": 1,
-       "source": {
-        "wiki": "fandom",
-        "url": "https://industrialist.fandom.com/wiki/Liquid_Sulfur",
-        "page": "Liquid Sulfur",
-        "revisionId": 17316,
-        "fetchedAt": "2026-10-11T01:04:13.112Z"
-       }
-      }
-     ]
-    }
-   ]
+   "verify": []
   },
   {
    "id": "ingot_molder_03",
@@ -9519,59 +7933,7 @@
      "fetchedAt": "2026-10-11T01:03:17.460Z"
     }
    ],
-   "verify": [
-    {
-     "field": "durationS",
-     "reason": "contradiction",
-     "detail": "Miraheze : 4 ; Fandom : 2",
-     "alternatives": [
-      {
-       "value": 2,
-       "source": {
-        "wiki": "fandom",
-        "url": "https://industrialist.fandom.com/wiki/Iron_Ingot",
-        "page": "Iron Ingot",
-        "revisionId": 16964,
-        "fetchedAt": "2026-10-11T01:04:11.538Z"
-       }
-      }
-     ]
-    },
-    {
-     "field": "inputs.liquid-iron",
-     "reason": "contradiction",
-     "detail": "Miraheze : 4 ; Fandom : 2",
-     "alternatives": [
-      {
-       "value": 2,
-       "source": {
-        "wiki": "fandom",
-        "url": "https://industrialist.fandom.com/wiki/Iron_Ingot",
-        "page": "Iron Ingot",
-        "revisionId": 16964,
-        "fetchedAt": "2026-10-11T01:04:11.538Z"
-       }
-      }
-     ]
-    },
-    {
-     "field": "outputs.iron-ingot",
-     "reason": "contradiction",
-     "detail": "Miraheze : 2 ; Fandom : 1",
-     "alternatives": [
-      {
-       "value": 1,
-       "source": {
-        "wiki": "fandom",
-        "url": "https://industrialist.fandom.com/wiki/Iron_Ingot",
-        "page": "Iron Ingot",
-        "revisionId": 16964,
-        "fetchedAt": "2026-10-11T01:04:11.538Z"
-       }
-      }
-     ]
-    }
-   ]
+   "verify": []
   },
   {
    "id": "ingot_molder_04",
@@ -9594,59 +7956,7 @@
      "fetchedAt": "2026-10-11T01:03:17.460Z"
     }
    ],
-   "verify": [
-    {
-     "field": "durationS",
-     "reason": "contradiction",
-     "detail": "Miraheze : 4 ; Fandom : 2",
-     "alternatives": [
-      {
-       "value": 2,
-       "source": {
-        "wiki": "fandom",
-        "url": "https://industrialist.fandom.com/wiki/Gold_Ingot",
-        "page": "Gold Ingot",
-        "revisionId": 16946,
-        "fetchedAt": "2026-10-11T01:04:11.526Z"
-       }
-      }
-     ]
-    },
-    {
-     "field": "inputs.liquid-gold",
-     "reason": "contradiction",
-     "detail": "Miraheze : 4 ; Fandom : 2",
-     "alternatives": [
-      {
-       "value": 2,
-       "source": {
-        "wiki": "fandom",
-        "url": "https://industrialist.fandom.com/wiki/Gold_Ingot",
-        "page": "Gold Ingot",
-        "revisionId": 16946,
-        "fetchedAt": "2026-10-11T01:04:11.526Z"
-       }
-      }
-     ]
-    },
-    {
-     "field": "outputs.gold-ingot",
-     "reason": "contradiction",
-     "detail": "Miraheze : 2 ; Fandom : 1",
-     "alternatives": [
-      {
-       "value": 1,
-       "source": {
-        "wiki": "fandom",
-        "url": "https://industrialist.fandom.com/wiki/Gold_Ingot",
-        "page": "Gold Ingot",
-        "revisionId": 16946,
-        "fetchedAt": "2026-10-11T01:04:11.526Z"
-       }
-      }
-     ]
-    }
-   ]
+   "verify": []
   },
   {
    "id": "ingot_molder_05",
@@ -9669,59 +7979,7 @@
      "fetchedAt": "2026-10-11T01:03:17.460Z"
     }
    ],
-   "verify": [
-    {
-     "field": "durationS",
-     "reason": "contradiction",
-     "detail": "Miraheze : 4 ; Fandom : 2",
-     "alternatives": [
-      {
-       "value": 2,
-       "source": {
-        "wiki": "fandom",
-        "url": "https://industrialist.fandom.com/wiki/Ferroaluminium_Alloy_Ingot",
-        "page": "Ferroaluminium Alloy Ingot",
-        "revisionId": 16935,
-        "fetchedAt": "2026-10-11T01:04:10.067Z"
-       }
-      }
-     ]
-    },
-    {
-     "field": "inputs.molten-ferroaluminium-alloy",
-     "reason": "contradiction",
-     "detail": "Miraheze : 4 ; Fandom : 2",
-     "alternatives": [
-      {
-       "value": 2,
-       "source": {
-        "wiki": "fandom",
-        "url": "https://industrialist.fandom.com/wiki/Ferroaluminium_Alloy_Ingot",
-        "page": "Ferroaluminium Alloy Ingot",
-        "revisionId": 16935,
-        "fetchedAt": "2026-10-11T01:04:10.067Z"
-       }
-      }
-     ]
-    },
-    {
-     "field": "outputs.ferroaluminium-alloy-ingot",
-     "reason": "contradiction",
-     "detail": "Miraheze : 2 ; Fandom : 1",
-     "alternatives": [
-      {
-       "value": 1,
-       "source": {
-        "wiki": "fandom",
-        "url": "https://industrialist.fandom.com/wiki/Ferroaluminium_Alloy_Ingot",
-        "page": "Ferroaluminium Alloy Ingot",
-        "revisionId": 16935,
-        "fetchedAt": "2026-10-11T01:04:10.067Z"
-       }
-      }
-     ]
-    }
-   ]
+   "verify": []
   },
   {
    "id": "ingot_molder_06",
@@ -9744,59 +8002,7 @@
      "fetchedAt": "2026-10-11T01:03:17.460Z"
     }
    ],
-   "verify": [
-    {
-     "field": "durationS",
-     "reason": "contradiction",
-     "detail": "Miraheze : 4 ; Fandom : 2",
-     "alternatives": [
-      {
-       "value": 2,
-       "source": {
-        "wiki": "fandom",
-        "url": "https://industrialist.fandom.com/wiki/Molten_Purple_Gold",
-        "page": "Molten Purple Gold",
-        "revisionId": 17309,
-        "fetchedAt": "2026-10-11T01:04:14.593Z"
-       }
-      }
-     ]
-    },
-    {
-     "field": "inputs.molten-purple-gold",
-     "reason": "contradiction",
-     "detail": "Miraheze : 4 ; Fandom : 2",
-     "alternatives": [
-      {
-       "value": 2,
-       "source": {
-        "wiki": "fandom",
-        "url": "https://industrialist.fandom.com/wiki/Molten_Purple_Gold",
-        "page": "Molten Purple Gold",
-        "revisionId": 17309,
-        "fetchedAt": "2026-10-11T01:04:14.593Z"
-       }
-      }
-     ]
-    },
-    {
-     "field": "outputs.purple-gold-ingot",
-     "reason": "contradiction",
-     "detail": "Miraheze : 2 ; Fandom : 1",
-     "alternatives": [
-      {
-       "value": 1,
-       "source": {
-        "wiki": "fandom",
-        "url": "https://industrialist.fandom.com/wiki/Molten_Purple_Gold",
-        "page": "Molten Purple Gold",
-        "revisionId": 17309,
-        "fetchedAt": "2026-10-11T01:04:14.593Z"
-       }
-      }
-     ]
-    }
-   ]
+   "verify": []
   },
   {
    "id": "ingot_molder_07",
@@ -9819,59 +8025,7 @@
      "fetchedAt": "2026-10-11T01:03:17.460Z"
     }
    ],
-   "verify": [
-    {
-     "field": "durationS",
-     "reason": "contradiction",
-     "detail": "Miraheze : 4 ; Fandom : 2",
-     "alternatives": [
-      {
-       "value": 2,
-       "source": {
-        "wiki": "fandom",
-        "url": "https://industrialist.fandom.com/wiki/Aluminium_Ingot",
-        "page": "Aluminium Ingot",
-        "revisionId": 16896,
-        "fetchedAt": "2026-10-11T01:04:07.047Z"
-       }
-      }
-     ]
-    },
-    {
-     "field": "inputs.liquid-aluminium",
-     "reason": "contradiction",
-     "detail": "Miraheze : 4 ; Fandom : 2",
-     "alternatives": [
-      {
-       "value": 2,
-       "source": {
-        "wiki": "fandom",
-        "url": "https://industrialist.fandom.com/wiki/Aluminium_Ingot",
-        "page": "Aluminium Ingot",
-        "revisionId": 16896,
-        "fetchedAt": "2026-10-11T01:04:07.047Z"
-       }
-      }
-     ]
-    },
-    {
-     "field": "outputs.aluminium-ingot",
-     "reason": "contradiction",
-     "detail": "Miraheze : 2 ; Fandom : 1",
-     "alternatives": [
-      {
-       "value": 1,
-       "source": {
-        "wiki": "fandom",
-        "url": "https://industrialist.fandom.com/wiki/Aluminium_Ingot",
-        "page": "Aluminium Ingot",
-        "revisionId": 16896,
-        "fetchedAt": "2026-10-11T01:04:07.047Z"
-       }
-      }
-     ]
-    }
-   ]
+   "verify": []
   },
   {
    "id": "ingot_molder_08",
@@ -9894,59 +8048,7 @@
      "fetchedAt": "2026-10-11T01:03:17.460Z"
     }
    ],
-   "verify": [
-    {
-     "field": "durationS",
-     "reason": "contradiction",
-     "detail": "Miraheze : 4 ; Fandom : 2",
-     "alternatives": [
-      {
-       "value": 2,
-       "source": {
-        "wiki": "fandom",
-        "url": "https://industrialist.fandom.com/wiki/Glass",
-        "page": "Glass",
-        "revisionId": 17678,
-        "fetchedAt": "2026-10-11T01:04:11.525Z"
-       }
-      }
-     ]
-    },
-    {
-     "field": "inputs.liquid-glass",
-     "reason": "contradiction",
-     "detail": "Miraheze : 4 ; Fandom : 2",
-     "alternatives": [
-      {
-       "value": 2,
-       "source": {
-        "wiki": "fandom",
-        "url": "https://industrialist.fandom.com/wiki/Glass",
-        "page": "Glass",
-        "revisionId": 17678,
-        "fetchedAt": "2026-10-11T01:04:11.525Z"
-       }
-      }
-     ]
-    },
-    {
-     "field": "outputs.glass",
-     "reason": "contradiction",
-     "detail": "Miraheze : 2 ; Fandom : 1",
-     "alternatives": [
-      {
-       "value": 1,
-       "source": {
-        "wiki": "fandom",
-        "url": "https://industrialist.fandom.com/wiki/Glass",
-        "page": "Glass",
-        "revisionId": 17678,
-        "fetchedAt": "2026-10-11T01:04:11.525Z"
-       }
-      }
-     ]
-    }
-   ]
+   "verify": []
   },
   {
    "id": "ingot_molder_09",
@@ -9969,59 +8071,7 @@
      "fetchedAt": "2026-10-11T01:03:17.460Z"
     }
    ],
-   "verify": [
-    {
-     "field": "durationS",
-     "reason": "contradiction",
-     "detail": "Miraheze : 4 ; Fandom : 2",
-     "alternatives": [
-      {
-       "value": 2,
-       "source": {
-        "wiki": "fandom",
-        "url": "https://industrialist.fandom.com/wiki/Lead_Ingot",
-        "page": "Lead Ingot",
-        "revisionId": 17252,
-        "fetchedAt": "2026-10-11T01:04:13.102Z"
-       }
-      }
-     ]
-    },
-    {
-     "field": "inputs.liquid-lead",
-     "reason": "contradiction",
-     "detail": "Miraheze : 8 ; Fandom : 4",
-     "alternatives": [
-      {
-       "value": 4,
-       "source": {
-        "wiki": "fandom",
-        "url": "https://industrialist.fandom.com/wiki/Lead_Ingot",
-        "page": "Lead Ingot",
-        "revisionId": 17252,
-        "fetchedAt": "2026-10-11T01:04:13.102Z"
-       }
-      }
-     ]
-    },
-    {
-     "field": "outputs.lead-ingot",
-     "reason": "contradiction",
-     "detail": "Miraheze : 4 ; Fandom : 2",
-     "alternatives": [
-      {
-       "value": 2,
-       "source": {
-        "wiki": "fandom",
-        "url": "https://industrialist.fandom.com/wiki/Lead_Ingot",
-        "page": "Lead Ingot",
-        "revisionId": 17252,
-        "fetchedAt": "2026-10-11T01:04:13.102Z"
-       }
-      }
-     ]
-    }
-   ]
+   "verify": []
   },
   {
    "id": "ingot_molder_10",
@@ -10044,59 +8094,7 @@
      "fetchedAt": "2026-10-11T01:03:17.460Z"
     }
    ],
-   "verify": [
-    {
-     "field": "durationS",
-     "reason": "contradiction",
-     "detail": "Miraheze : 4 ; Fandom : 2",
-     "alternatives": [
-      {
-       "value": 2,
-       "source": {
-        "wiki": "fandom",
-        "url": "https://industrialist.fandom.com/wiki/Brass_Ingot",
-        "page": "Brass Ingot",
-        "revisionId": 17061,
-        "fetchedAt": "2026-10-11T01:04:07.051Z"
-       }
-      }
-     ]
-    },
-    {
-     "field": "inputs.liquid-brass",
-     "reason": "contradiction",
-     "detail": "Miraheze : 8 ; Fandom : 4",
-     "alternatives": [
-      {
-       "value": 4,
-       "source": {
-        "wiki": "fandom",
-        "url": "https://industrialist.fandom.com/wiki/Brass_Ingot",
-        "page": "Brass Ingot",
-        "revisionId": 17061,
-        "fetchedAt": "2026-10-11T01:04:07.051Z"
-       }
-      }
-     ]
-    },
-    {
-     "field": "outputs.brass-ingot",
-     "reason": "contradiction",
-     "detail": "Miraheze : 4 ; Fandom : 2",
-     "alternatives": [
-      {
-       "value": 2,
-       "source": {
-        "wiki": "fandom",
-        "url": "https://industrialist.fandom.com/wiki/Brass_Ingot",
-        "page": "Brass Ingot",
-        "revisionId": 17061,
-        "fetchedAt": "2026-10-11T01:04:07.051Z"
-       }
-      }
-     ]
-    }
-   ]
+   "verify": []
   },
   {
    "id": "iron_drill_01",
@@ -10249,25 +8247,7 @@
      "fetchedAt": "2026-10-11T01:03:18.965Z"
     }
    ],
-   "verify": [
-    {
-     "field": "energyMFps",
-     "reason": "contradiction",
-     "detail": "Miraheze : 30000 ; Fandom : 600000",
-     "alternatives": [
-      {
-       "value": 600000,
-       "source": {
-        "wiki": "fandom",
-        "url": "https://industrialist.fandom.com/wiki/Crude_Oil",
-        "page": "Crude Oil",
-        "revisionId": 16914,
-        "fetchedAt": "2026-10-11T01:04:08.525Z"
-       }
-      }
-     ]
-    }
-   ]
+   "verify": []
   },
   {
    "id": "large_pumpjack_02",
@@ -10290,25 +8270,7 @@
      "fetchedAt": "2026-10-11T01:03:18.965Z"
     }
    ],
-   "verify": [
-    {
-     "field": "energyMFps",
-     "reason": "contradiction",
-     "detail": "Miraheze : 15000 ; Fandom : 300000",
-     "alternatives": [
-      {
-       "value": 300000,
-       "source": {
-        "wiki": "fandom",
-        "url": "https://industrialist.fandom.com/wiki/Crude_Oil",
-        "page": "Crude Oil",
-        "revisionId": 16914,
-        "fetchedAt": "2026-10-11T01:04:08.525Z"
-       }
-      }
-     ]
-    }
-   ]
+   "verify": []
   },
   {
    "id": "large_pumpjack_03",
@@ -10331,25 +8293,7 @@
      "fetchedAt": "2026-10-11T01:03:18.965Z"
     }
    ],
-   "verify": [
-    {
-     "field": "energyMFps",
-     "reason": "contradiction",
-     "detail": "Miraheze : 30000 ; Fandom : 600000",
-     "alternatives": [
-      {
-       "value": 600000,
-       "source": {
-        "wiki": "fandom",
-        "url": "https://industrialist.fandom.com/wiki/Crude_Oil",
-        "page": "Crude Oil",
-        "revisionId": 16914,
-        "fetchedAt": "2026-10-11T01:04:08.525Z"
-       }
-      }
-     ]
-    }
-   ]
+   "verify": []
   },
   {
    "id": "large_pumpjack_04",
@@ -10372,42 +8316,7 @@
      "fetchedAt": "2026-10-11T01:03:18.965Z"
     }
    ],
-   "verify": [
-    {
-     "field": "energyMFps",
-     "reason": "contradiction",
-     "detail": "Miraheze : 30000 ; Fandom : 600000",
-     "alternatives": [
-      {
-       "value": 600000,
-       "source": {
-        "wiki": "fandom",
-        "url": "https://industrialist.fandom.com/wiki/Acetic_Acid",
-        "page": "Acetic Acid",
-        "revisionId": 17651,
-        "fetchedAt": "2026-10-11T01:04:07.044Z"
-       }
-      }
-     ]
-    },
-    {
-     "field": "outputs.crude-oil",
-     "reason": "contradiction",
-     "detail": "Miraheze : 2 ; Fandom : 1",
-     "alternatives": [
-      {
-       "value": 1,
-       "source": {
-        "wiki": "fandom",
-        "url": "https://industrialist.fandom.com/wiki/Crude_Oil",
-        "page": "Crude Oil",
-        "revisionId": 16914,
-        "fetchedAt": "2026-10-11T01:04:08.525Z"
-       }
-      }
-     ]
-    }
-   ]
+   "verify": []
   },
   {
    "id": "lathe_01",
@@ -10522,42 +8431,7 @@
      "fetchedAt": "2026-10-11T01:03:18.967Z"
     }
    ],
-   "verify": [
-    {
-     "field": "energyMFps",
-     "reason": "contradiction",
-     "detail": "Miraheze : 100000 ; Fandom : 500000",
-     "alternatives": [
-      {
-       "value": 500000,
-       "source": {
-        "wiki": "fandom",
-        "url": "https://industrialist.fandom.com/wiki/Steel_Coil",
-        "page": "Steel Coil",
-        "revisionId": 17028,
-        "fetchedAt": "2026-10-11T01:04:17.606Z"
-       }
-      }
-     ]
-    },
-    {
-     "field": "outputs.steel-rod",
-     "reason": "contradiction",
-     "detail": "Miraheze : 60 ; Fandom : 30",
-     "alternatives": [
-      {
-       "value": 30,
-       "source": {
-        "wiki": "fandom",
-        "url": "https://industrialist.fandom.com/wiki/Steel_Coil",
-        "page": "Steel Coil",
-        "revisionId": 17028,
-        "fetchedAt": "2026-10-11T01:04:17.606Z"
-       }
-      }
-     ]
-    }
-   ]
+   "verify": []
   },
   {
    "id": "liquid_boiler_01",
@@ -10673,42 +8547,7 @@
      "fetchedAt": "2026-10-11T01:03:17.462Z"
     }
    ],
-   "verify": [
-    {
-     "field": "energyMFps",
-     "reason": "contradiction",
-     "detail": "Miraheze : 2250000 ; Fandom : 750000",
-     "alternatives": [
-      {
-       "value": 750000,
-       "source": {
-        "wiki": "fandom",
-        "url": "https://industrialist.fandom.com/wiki/LNG",
-        "page": "LNG",
-        "revisionId": 19311,
-        "fetchedAt": "2026-10-11T01:04:13.101Z"
-       }
-      }
-     ]
-    },
-    {
-     "field": "outputs.lng",
-     "reason": "contradiction",
-     "detail": "Miraheze : 6.6 ; Fandom : 7.2",
-     "alternatives": [
-      {
-       "value": 7.2,
-       "source": {
-        "wiki": "fandom",
-        "url": "https://industrialist.fandom.com/wiki/Refined_Gas",
-        "page": "Refined Gas",
-        "revisionId": 17895,
-        "fetchedAt": "2026-10-11T01:04:17.593Z"
-       }
-      }
-     ]
-    }
-   ]
+   "verify": []
   },
   {
    "id": "logic_assembler_01",
@@ -10809,25 +8648,7 @@
      "fetchedAt": "2026-10-11T01:03:18.973Z"
     }
    ],
-   "verify": [
-    {
-     "field": "energyMFps",
-     "reason": "contradiction",
-     "detail": "Miraheze : 62500 ; Fandom : 62.5",
-     "alternatives": [
-      {
-       "value": 62.5,
-       "source": {
-        "wiki": "fandom",
-        "url": "https://industrialist.fandom.com/wiki/Sulfuric_Acid",
-        "page": "Sulfuric Acid",
-        "revisionId": 17034,
-        "fetchedAt": "2026-10-11T01:04:19.079Z"
-       }
-      }
-     ]
-    }
-   ]
+   "verify": []
   },
   {
    "id": "oil_fracking_tower_02",
@@ -11228,25 +9049,7 @@
      "fetchedAt": "2026-10-11T01:03:18.976Z"
     }
    ],
-   "verify": [
-    {
-     "field": "inputs.oxygen",
-     "reason": "contradiction",
-     "detail": "Miraheze : 5 ; Fandom : 60",
-     "alternatives": [
-      {
-       "value": 60,
-       "source": {
-        "wiki": "fandom",
-        "url": "https://industrialist.fandom.com/wiki/Acetic_Acid",
-        "page": "Acetic Acid",
-        "revisionId": 17651,
-        "fetchedAt": "2026-10-11T01:04:07.044Z"
-       }
-      }
-     ]
-    }
-   ]
+   "verify": []
   },
   {
    "id": "oxidation_plant_06",
@@ -11388,42 +9191,7 @@
      "fetchedAt": "2026-10-11T01:03:18.977Z"
     }
    ],
-   "verify": [
-    {
-     "field": "durationS",
-     "reason": "contradiction",
-     "detail": "Miraheze : 7 ; Fandom : 5",
-     "alternatives": [
-      {
-       "value": 5,
-       "source": {
-        "wiki": "fandom",
-        "url": "https://industrialist.fandom.com/wiki/Plastic_Pellets",
-        "page": "Plastic Pellets",
-        "revisionId": 17963,
-        "fetchedAt": "2026-10-11T01:04:16.111Z"
-       }
-      }
-     ]
-    },
-    {
-     "field": "energyMFps",
-     "reason": "contradiction",
-     "detail": "Miraheze : 14000 ; Fandom : 1000000",
-     "alternatives": [
-      {
-       "value": 1000000,
-       "source": {
-        "wiki": "fandom",
-        "url": "https://industrialist.fandom.com/wiki/Plastic_Pellets",
-        "page": "Plastic Pellets",
-        "revisionId": 17963,
-        "fetchedAt": "2026-10-11T01:04:16.111Z"
-       }
-      }
-     ]
-    }
-   ]
+   "verify": []
   },
   {
    "id": "plastic_molding_machine_02",
@@ -11470,25 +9238,7 @@
      "fetchedAt": "2026-10-11T01:03:18.978Z"
     }
    ],
-   "verify": [
-    {
-     "field": "durationS",
-     "reason": "contradiction",
-     "detail": "Miraheze : 6 ; Fandom : 6.67",
-     "alternatives": [
-      {
-       "value": 6.67,
-       "source": {
-        "wiki": "fandom",
-        "url": "https://industrialist.fandom.com/wiki/MEG",
-        "page": "MEG",
-        "revisionId": 16987,
-        "fetchedAt": "2026-10-11T01:04:14.587Z"
-       }
-      }
-     ]
-    }
-   ]
+   "verify": []
   },
   {
    "id": "plastic_refinery_01",
@@ -11636,25 +9386,7 @@
      "fetchedAt": "2026-10-11T01:03:18.981Z"
     }
    ],
-   "verify": [
-    {
-     "field": "energyMFps",
-     "reason": "contradiction",
-     "detail": "Miraheze : 167000 ; Fandom : 160000",
-     "alternatives": [
-      {
-       "value": 160000,
-       "source": {
-        "wiki": "fandom",
-        "url": "https://industrialist.fandom.com/wiki/Copper_Wire",
-        "page": "Copper Wire",
-        "revisionId": 17051,
-        "fetchedAt": "2026-10-11T01:04:08.523Z"
-       }
-      }
-     ]
-    }
-   ]
+   "verify": []
   },
   {
    "id": "precision_assembler_04",
@@ -11775,25 +9507,7 @@
      "fetchedAt": "2026-10-11T01:03:18.981Z"
     }
    ],
-   "verify": [
-    {
-     "field": "outputs.mox-fuel-rod",
-     "reason": "contradiction",
-     "detail": "Miraheze : 1 ; Fandom : 2",
-     "alternatives": [
-      {
-       "value": 2,
-       "source": {
-        "wiki": "fandom",
-        "url": "https://industrialist.fandom.com/wiki/MOX_Fuel_Rod",
-        "page": "MOX Fuel Rod",
-        "revisionId": 19563,
-        "fetchedAt": "2026-10-11T01:04:14.588Z"
-       }
-      }
-     ]
-    }
-   ]
+   "verify": []
   },
   {
    "id": "precision_assembler_09",
@@ -11890,42 +9604,7 @@
      "fetchedAt": "2026-10-11T01:03:18.981Z"
     }
    ],
-   "verify": [
-    {
-     "field": "durationS",
-     "reason": "contradiction",
-     "detail": "Miraheze : 4 ; Fandom : 3.1",
-     "alternatives": [
-      {
-       "value": 3.1,
-       "source": {
-        "wiki": "fandom",
-        "url": "https://industrialist.fandom.com/wiki/Copper_Ingot",
-        "page": "Copper Ingot",
-        "revisionId": 16909,
-        "fetchedAt": "2026-10-11T01:04:08.519Z"
-       }
-      }
-     ]
-    },
-    {
-     "field": "energyMFps",
-     "reason": "contradiction",
-     "detail": "Miraheze : 1000 ; Fandom : 1290",
-     "alternatives": [
-      {
-       "value": 1290,
-       "source": {
-        "wiki": "fandom",
-        "url": "https://industrialist.fandom.com/wiki/Copper_Ingot",
-        "page": "Copper Ingot",
-        "revisionId": 16909,
-        "fetchedAt": "2026-10-11T01:04:08.519Z"
-       }
-      }
-     ]
-    }
-   ]
+   "verify": []
   },
   {
    "id": "press_02",
@@ -11948,42 +9627,7 @@
      "fetchedAt": "2026-10-11T01:03:18.981Z"
     }
    ],
-   "verify": [
-    {
-     "field": "durationS",
-     "reason": "contradiction",
-     "detail": "Miraheze : 4 ; Fandom : 5.1",
-     "alternatives": [
-      {
-       "value": 5.1,
-       "source": {
-        "wiki": "fandom",
-        "url": "https://industrialist.fandom.com/wiki/Iron_Ingot",
-        "page": "Iron Ingot",
-        "revisionId": 16964,
-        "fetchedAt": "2026-10-11T01:04:11.538Z"
-       }
-      }
-     ]
-    },
-    {
-     "field": "energyMFps",
-     "reason": "contradiction",
-     "detail": "Miraheze : 2000 ; Fandom : 784",
-     "alternatives": [
-      {
-       "value": 784,
-       "source": {
-        "wiki": "fandom",
-        "url": "https://industrialist.fandom.com/wiki/Iron_Ingot",
-        "page": "Iron Ingot",
-        "revisionId": 16964,
-        "fetchedAt": "2026-10-11T01:04:11.538Z"
-       }
-      }
-     ]
-    }
-   ]
+   "verify": []
   },
   {
    "id": "press_03",
@@ -12006,52 +9650,7 @@
      "fetchedAt": "2026-10-11T01:03:18.981Z"
     }
    ],
-   "verify": [
-    {
-     "field": "durationS",
-     "reason": "contradiction",
-     "detail": "Miraheze : 4 ; Fandom : 5.1",
-     "alternatives": [
-      {
-       "value": 5.1,
-       "source": {
-        "wiki": "fandom",
-        "url": "https://industrialist.fandom.com/wiki/Steel_Ingot",
-        "page": "Steel Ingot",
-        "revisionId": 18096,
-        "fetchedAt": "2026-10-11T01:04:19.074Z"
-       }
-      }
-     ]
-    },
-    {
-     "field": "energyMFps",
-     "reason": "contradiction",
-     "detail": "Miraheze : 12500 ; Fandom : 9804",
-     "alternatives": [
-      {
-       "value": 9804,
-       "source": {
-        "wiki": "fandom",
-        "url": "https://industrialist.fandom.com/wiki/Steel_Ingot",
-        "page": "Steel Ingot",
-        "revisionId": 18096,
-        "fetchedAt": "2026-10-11T01:04:19.074Z"
-       }
-      },
-      {
-       "value": 4000,
-       "source": {
-        "wiki": "fandom",
-        "url": "https://industrialist.fandom.com/wiki/Steel_Plate",
-        "page": "Steel Plate",
-        "revisionId": 17030,
-        "fetchedAt": "2026-10-11T01:04:19.076Z"
-       }
-      }
-     ]
-    }
-   ]
+   "verify": []
   },
   {
    "id": "press_04",
@@ -12074,42 +9673,7 @@
      "fetchedAt": "2026-10-11T01:03:18.981Z"
     }
    ],
-   "verify": [
-    {
-     "field": "durationS",
-     "reason": "contradiction",
-     "detail": "Miraheze : 4 ; Fandom : 5.1",
-     "alternatives": [
-      {
-       "value": 5.1,
-       "source": {
-        "wiki": "fandom",
-        "url": "https://industrialist.fandom.com/wiki/Plank%5E2",
-        "page": "Plank^2",
-        "revisionId": 17001,
-        "fetchedAt": "2026-10-11T01:04:16.108Z"
-       }
-      }
-     ]
-    },
-    {
-     "field": "energyMFps",
-     "reason": "contradiction",
-     "detail": "Miraheze : 6250 ; Fandom : 784",
-     "alternatives": [
-      {
-       "value": 784,
-       "source": {
-        "wiki": "fandom",
-        "url": "https://industrialist.fandom.com/wiki/Plank%5E2",
-        "page": "Plank^2",
-        "revisionId": 17001,
-        "fetchedAt": "2026-10-11T01:04:16.108Z"
-       }
-      }
-     ]
-    }
-   ]
+   "verify": []
   },
   {
    "id": "press_05",
@@ -12132,42 +9696,7 @@
      "fetchedAt": "2026-10-11T01:03:18.981Z"
     }
    ],
-   "verify": [
-    {
-     "field": "durationS",
-     "reason": "contradiction",
-     "detail": "Miraheze : 4 ; Fandom : 5.1",
-     "alternatives": [
-      {
-       "value": 5.1,
-       "source": {
-        "wiki": "fandom",
-        "url": "https://industrialist.fandom.com/wiki/Iron_Plate",
-        "page": "Iron Plate",
-        "revisionId": 16966,
-        "fetchedAt": "2026-10-11T01:04:13.099Z"
-       }
-      }
-     ]
-    },
-    {
-     "field": "energyMFps",
-     "reason": "contradiction",
-     "detail": "Miraheze : 6250 ; Fandom : 59",
-     "alternatives": [
-      {
-       "value": 59,
-       "source": {
-        "wiki": "fandom",
-        "url": "https://industrialist.fandom.com/wiki/Iron_Plate",
-        "page": "Iron Plate",
-        "revisionId": 16966,
-        "fetchedAt": "2026-10-11T01:04:13.099Z"
-       }
-      }
-     ]
-    }
-   ]
+   "verify": []
   },
   {
    "id": "press_mk2_01",
@@ -12190,25 +9719,7 @@
      "fetchedAt": "2026-10-11T01:03:18.982Z"
     }
    ],
-   "verify": [
-    {
-     "field": "energyMFps",
-     "reason": "contradiction",
-     "detail": "Miraheze : 50000 ; Fandom : 75000",
-     "alternatives": [
-      {
-       "value": 75000,
-       "source": {
-        "wiki": "fandom",
-        "url": "https://industrialist.fandom.com/wiki/Iron_Ingot",
-        "page": "Iron Ingot",
-        "revisionId": 16964,
-        "fetchedAt": "2026-10-11T01:04:11.538Z"
-       }
-      }
-     ]
-    }
-   ]
+   "verify": []
   },
   {
    "id": "press_mk2_02",
@@ -12231,35 +9742,7 @@
      "fetchedAt": "2026-10-11T01:03:18.982Z"
     }
    ],
-   "verify": [
-    {
-     "field": "energyMFps",
-     "reason": "contradiction",
-     "detail": "Miraheze : 75000 ; Fandom : 500000",
-     "alternatives": [
-      {
-       "value": 500000,
-       "source": {
-        "wiki": "fandom",
-        "url": "https://industrialist.fandom.com/wiki/Steel_Ingot",
-        "page": "Steel Ingot",
-        "revisionId": 18096,
-        "fetchedAt": "2026-10-11T01:04:19.074Z"
-       }
-      },
-      {
-       "value": 125000,
-       "source": {
-        "wiki": "fandom",
-        "url": "https://industrialist.fandom.com/wiki/Steel_Plate",
-        "page": "Steel Plate",
-        "revisionId": 17030,
-        "fetchedAt": "2026-10-11T01:04:19.076Z"
-       }
-      }
-     ]
-    }
-   ]
+   "verify": []
   },
   {
    "id": "press_mk2_03",
@@ -12282,25 +9765,7 @@
      "fetchedAt": "2026-10-11T01:03:18.982Z"
     }
    ],
-   "verify": [
-    {
-     "field": "energyMFps",
-     "reason": "contradiction",
-     "detail": "Miraheze : 25000 ; Fandom : 75000",
-     "alternatives": [
-      {
-       "value": 75000,
-       "source": {
-        "wiki": "fandom",
-        "url": "https://industrialist.fandom.com/wiki/Copper_Ingot",
-        "page": "Copper Ingot",
-        "revisionId": 16909,
-        "fetchedAt": "2026-10-11T01:04:08.519Z"
-       }
-      }
-     ]
-    }
-   ]
+   "verify": []
   },
   {
    "id": "press_mk2_04",
@@ -12323,25 +9788,7 @@
      "fetchedAt": "2026-10-11T01:03:18.982Z"
     }
    ],
-   "verify": [
-    {
-     "field": "energyMFps",
-     "reason": "contradiction",
-     "detail": "Miraheze : 250000 ; Fandom : 1250000",
-     "alternatives": [
-      {
-       "value": 1250000,
-       "source": {
-        "wiki": "fandom",
-        "url": "https://industrialist.fandom.com/wiki/Powdered_Tungsten_Carbide",
-        "page": "Powdered Tungsten Carbide",
-        "revisionId": 17007,
-        "fetchedAt": "2026-10-11T01:04:16.114Z"
-       }
-      }
-     ]
-    }
-   ]
+   "verify": []
   },
   {
    "id": "press_mk2_05",
@@ -12364,42 +9811,7 @@
      "fetchedAt": "2026-10-11T01:03:18.982Z"
     }
    ],
-   "verify": [
-    {
-     "field": "energyMFps",
-     "reason": "contradiction",
-     "detail": "Miraheze : 75000 ; Fandom : 500000",
-     "alternatives": [
-      {
-       "value": 500000,
-       "source": {
-        "wiki": "fandom",
-        "url": "https://industrialist.fandom.com/wiki/Gear",
-        "page": "Gear",
-        "revisionId": 17833,
-        "fetchedAt": "2026-10-11T01:04:11.523Z"
-       }
-      }
-     ]
-    },
-    {
-     "field": "outputs.gear",
-     "reason": "contradiction",
-     "detail": "Miraheze : 20 ; Fandom : 10",
-     "alternatives": [
-      {
-       "value": 10,
-       "source": {
-        "wiki": "fandom",
-        "url": "https://industrialist.fandom.com/wiki/Gear",
-        "page": "Gear",
-        "revisionId": 17833,
-        "fetchedAt": "2026-10-11T01:04:11.523Z"
-       }
-      }
-     ]
-    }
-   ]
+   "verify": []
   },
   {
    "id": "press_mk2_06",
@@ -12472,25 +9884,7 @@
      "fetchedAt": "2026-10-11T01:03:20.449Z"
     }
    ],
-   "verify": [
-    {
-     "field": "outputs.residue",
-     "reason": "contradiction",
-     "detail": "Miraheze : 4 ; Fandom : 8",
-     "alternatives": [
-      {
-       "value": 8,
-       "source": {
-        "wiki": "fandom",
-        "url": "https://industrialist.fandom.com/wiki/Gold/10_Karat_Gold",
-        "page": "Gold/10 Karat Gold",
-        "revisionId": 16948,
-        "fetchedAt": "2026-10-11T01:04:07.037Z"
-       }
-      }
-     ]
-    }
-   ]
+   "verify": []
   },
   {
    "id": "pressurized_water_filter_03",
@@ -13008,25 +10402,7 @@
      "fetchedAt": "2026-10-11T01:03:20.453Z"
     }
    ],
-   "verify": [
-    {
-     "field": "energyMFps",
-     "reason": "contradiction",
-     "detail": "Miraheze : 25000 ; Fandom : 50000",
-     "alternatives": [
-      {
-       "value": 50000,
-       "source": {
-        "wiki": "fandom",
-        "url": "https://industrialist.fandom.com/wiki/Copper_Plate",
-        "page": "Copper Plate",
-        "revisionId": 16911,
-        "fetchedAt": "2026-10-11T01:04:08.521Z"
-       }
-      }
-     ]
-    }
-   ]
+   "verify": []
   },
   {
    "id": "roller_mk2_02",
@@ -13072,25 +10448,7 @@
      "fetchedAt": "2026-10-11T01:03:20.453Z"
     }
    ],
-   "verify": [
-    {
-     "field": "energyMFps",
-     "reason": "contradiction",
-     "detail": "Miraheze : 75000 ; Fandom : 200000",
-     "alternatives": [
-      {
-       "value": 200000,
-       "source": {
-        "wiki": "fandom",
-        "url": "https://industrialist.fandom.com/wiki/Steel_Coil",
-        "page": "Steel Coil",
-        "revisionId": 17028,
-        "fetchedAt": "2026-10-11T01:04:17.606Z"
-       }
-      }
-     ]
-    }
-   ]
+   "verify": []
   },
   {
    "id": "roller_mk2_04",
@@ -13113,25 +10471,7 @@
      "fetchedAt": "2026-10-11T01:03:20.453Z"
     }
    ],
-   "verify": [
-    {
-     "field": "energyMFps",
-     "reason": "contradiction",
-     "detail": "Miraheze : 25000 ; Fandom : 50000",
-     "alternatives": [
-      {
-       "value": 50000,
-       "source": {
-        "wiki": "fandom",
-        "url": "https://industrialist.fandom.com/wiki/Gold_Ingot",
-        "page": "Gold Ingot",
-        "revisionId": 16946,
-        "fetchedAt": "2026-10-11T01:04:11.526Z"
-       }
-      }
-     ]
-    }
-   ]
+   "verify": []
   },
   {
    "id": "sand_excavator_01",
@@ -13175,25 +10515,7 @@
      "fetchedAt": "2026-10-11T01:03:20.455Z"
     }
    ],
-   "verify": [
-    {
-     "field": "energyMFps",
-     "reason": "contradiction",
-     "detail": "Miraheze : 3000 ; Fandom : 2927",
-     "alternatives": [
-      {
-       "value": 2927,
-       "source": {
-        "wiki": "fandom",
-        "url": "https://industrialist.fandom.com/wiki/Cut_Oak_Log",
-        "page": "Cut Oak Log",
-        "revisionId": 18401,
-        "fetchedAt": "2026-10-11T01:04:10.061Z"
-       }
-      }
-     ]
-    }
-   ]
+   "verify": []
   },
   {
    "id": "sawmill_02",
@@ -13216,25 +10538,7 @@
      "fetchedAt": "2026-10-11T01:03:20.455Z"
     }
    ],
-   "verify": [
-    {
-     "field": "energyMFps",
-     "reason": "contradiction",
-     "detail": "Miraheze : 3000 ; Fandom : 2927",
-     "alternatives": [
-      {
-       "value": 2927,
-       "source": {
-        "wiki": "fandom",
-        "url": "https://industrialist.fandom.com/wiki/Chunk_Plank",
-        "page": "Chunk Plank",
-        "revisionId": 16904,
-        "fetchedAt": "2026-10-11T01:04:08.511Z"
-       }
-      }
-     ]
-    }
-   ]
+   "verify": []
   },
   {
    "id": "sawmill_03",
@@ -13257,25 +10561,7 @@
      "fetchedAt": "2026-10-11T01:03:20.455Z"
     }
    ],
-   "verify": [
-    {
-     "field": "energyMFps",
-     "reason": "contradiction",
-     "detail": "Miraheze : 3000 ; Fandom : 2927",
-     "alternatives": [
-      {
-       "value": 2927,
-       "source": {
-        "wiki": "fandom",
-        "url": "https://industrialist.fandom.com/wiki/Chunk_Plank",
-        "page": "Chunk Plank",
-        "revisionId": 16904,
-        "fetchedAt": "2026-10-11T01:04:08.511Z"
-       }
-      }
-     ]
-    }
-   ]
+   "verify": []
   },
   {
    "id": "sawmill_04",
@@ -13298,25 +10584,7 @@
      "fetchedAt": "2026-10-11T01:03:20.455Z"
     }
    ],
-   "verify": [
-    {
-     "field": "energyMFps",
-     "reason": "contradiction",
-     "detail": "Miraheze : 3000 ; Fandom : 2927",
-     "alternatives": [
-      {
-       "value": 2927,
-       "source": {
-        "wiki": "fandom",
-        "url": "https://industrialist.fandom.com/wiki/Iron_Ingot",
-        "page": "Iron Ingot",
-        "revisionId": 16964,
-        "fetchedAt": "2026-10-11T01:04:11.538Z"
-       }
-      }
-     ]
-    }
-   ]
+   "verify": []
   },
   {
    "id": "scrubber_01",
@@ -13693,42 +10961,7 @@
      "fetchedAt": "2026-10-11T01:03:20.459Z"
     }
    ],
-   "verify": [
-    {
-     "field": "inputs.hydrochloric-acid",
-     "reason": "contradiction",
-     "detail": "Miraheze : 5.6 ; Fandom : 4",
-     "alternatives": [
-      {
-       "value": 4,
-       "source": {
-        "wiki": "fandom",
-        "url": "https://industrialist.fandom.com/wiki/Bauxite_Residue",
-        "page": "Bauxite Residue",
-        "revisionId": 19530,
-        "fetchedAt": "2026-10-11T01:04:07.049Z"
-       }
-      }
-     ]
-    },
-    {
-     "field": "inputs.deep-earth-fragment",
-     "reason": "contradiction",
-     "detail": "Miraheze : 29 ; Fandom : 20",
-     "alternatives": [
-      {
-       "value": 20,
-       "source": {
-        "wiki": "fandom",
-        "url": "https://industrialist.fandom.com/wiki/Bauxite_Residue",
-        "page": "Bauxite Residue",
-        "revisionId": 19530,
-        "fetchedAt": "2026-10-11T01:04:07.049Z"
-       }
-      }
-     ]
-    }
-   ]
+   "verify": []
   },
   {
    "id": "trommel_04",
@@ -13780,25 +11013,7 @@
      "fetchedAt": "2026-10-11T01:03:20.459Z"
     }
    ],
-   "verify": [
-    {
-     "field": "outputs.bauxite-residue",
-     "reason": "contradiction",
-     "detail": "Miraheze : 14 ; Fandom : 7",
-     "alternatives": [
-      {
-       "value": 7,
-       "source": {
-        "wiki": "fandom",
-        "url": "https://industrialist.fandom.com/wiki/Raw_Lead",
-        "page": "Raw Lead",
-        "revisionId": 17055,
-        "fetchedAt": "2026-10-11T01:04:16.118Z"
-       }
-      }
-     ]
-    }
-   ]
+   "verify": []
   },
   {
    "id": "uranium_drill_01",
@@ -14009,42 +11224,7 @@
      "fetchedAt": "2026-10-11T01:03:20.464Z"
     }
    ],
-   "verify": [
-    {
-     "field": "inputs.water",
-     "reason": "contradiction",
-     "detail": "Miraheze : 64 ; Fandom : 32",
-     "alternatives": [
-      {
-       "value": 32,
-       "source": {
-        "wiki": "fandom",
-        "url": "https://industrialist.fandom.com/wiki/Distilled_Water",
-        "page": "Distilled Water",
-        "revisionId": 19367,
-        "fetchedAt": "2026-10-11T01:04:10.064Z"
-       }
-      }
-     ]
-    },
-    {
-     "field": "outputs.distilled-water",
-     "reason": "contradiction",
-     "detail": "Miraheze : 64 ; Fandom : 32",
-     "alternatives": [
-      {
-       "value": 32,
-       "source": {
-        "wiki": "fandom",
-        "url": "https://industrialist.fandom.com/wiki/Distilled_Water",
-        "page": "Distilled Water",
-        "revisionId": 19367,
-        "fetchedAt": "2026-10-11T01:04:10.064Z"
-       }
-      }
-     ]
-    }
-   ]
+   "verify": []
   },
   {
    "id": "water_treatment_plant_02",

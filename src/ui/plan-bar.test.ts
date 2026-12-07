@@ -26,7 +26,7 @@ const plan = solve(data, all, { item: "crankshaft", ratePerMin: 60, criterion: "
 const v: ViewCtx = { data, plan, settings: DEFAULT_SETTINGS, corrections: {}, goal: "objet", ifaces: IF.machines };
 const text = (html: string) => html.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
 const base: PlanBarInput = { goal: "objet", criteria: DEFAULT_SETTINGS.criteria.objet, filter: NO_FILTER, fixed: {}, forced: {}, msettings: {}, ifaces: IF.machines, diesel: null, advanced: 0 };
-const gear = plan.steps.find((s) => s.key === "gear")!;
+const iron = plan.steps.find((s) => s.key === "iron-ingot")!;
 
 describe("mots de joueur", () => {
   it("le champ et le doute, avec leurs unités", () => {
@@ -53,8 +53,8 @@ describe("barre « Ton plan »", () => {
     expect(n).toBeGreaterThan(0);
     expect(t).toContain(`${n} valeur${n > 1 ? "s" : ""} à vérifier`);
     // Chaque ligne mène à sa correction, en mots de joueur (plus de « energyMFps »).
-    expect(html).toContain('data-fix="recette|press_mk2_05|outputs.gear|gear"');
-    expect(t).toContain("Gear (Press MK2) : sortie Gear — 20 (Miraheze) ou 10 (Fandom)");
+    expect(html).toContain('data-fix="machine|foundry|pollutionPerHour|iron-ingot"');
+    expect(t).toContain("Iron Ingot (Foundry) : pollution de Foundry — plage 0.05-0.29%/h");
     expect(t).not.toContain("energyMFps");
   });
 
@@ -98,11 +98,11 @@ describe("barre « Ton plan »", () => {
 describe("⚠ cliquables et barre du bloc", () => {
   it("ligne de la liste et module de l'usine : le même ⚠", () => {
     const rows = buildRows(v);
-    expect(rows.find((r) => r.key === "gear")!.warn).toContain('data-fix="recette|press_mk2_05|');
+    expect(rows.find((r) => r.key === "iron-ingot")!.warn).toContain('data-fix="machine|foundry|');
     expect(rows.find((r) => r.key === "crankshaft")!.warn).toBeUndefined();
     expect(renderBuildList(v, rows, new Set())).toContain('class="warn-btn"');
-    const warn = (k: string) => (k === "gear" ? warnButton(v, stepWarnings(v, gear)) : "");
-    const f = { boxes: [{ key: "gear", label: "1 × Press MK2", sub: "Gear" }, { key: "crankshaft", label: "5 × Craft Assembler", sub: "Crankshaft" }] } as unknown as Parameters<typeof renderFactoryModules>[0];
+    const warn = (k: string) => (k === "iron-ingot" ? warnButton(v, stepWarnings(v, iron)) : "");
+    const f = { boxes: [{ key: "iron-ingot", label: "1 × Foundry", sub: "Iron Ingot" }, { key: "crankshaft", label: "5 × Craft Assembler", sub: "Crankshaft" }] } as unknown as Parameters<typeof renderFactoryModules>[0];
     const html = renderFactoryModules(f, new Set(), warn);
     expect(html.match(/warn-btn/g)).toHaveLength(1);
   });
@@ -116,7 +116,7 @@ describe("⚠ cliquables et barre du bloc", () => {
     expect(hud).toContain('data-mf-ban="press-mk2"');
     expect(hud).toContain('data-focus="gear"');
     expect(t).toContain("Voir le module dans l'usine");
-    expect(t).toContain("sortie Gear à vérifier : 20 (Miraheze) ou 10 (Fandom) — corriger");
+    expect(text(renderFlowHud(v, "iron-ingot", () => "depot"))).toContain("pollution de Foundry à vérifier : plage 0.05-0.29%/h");
     // Objectif RP : rien à régler, l'ancien bouton du plan de pose reste.
     const rp = renderFlowHud({ ...v, goal: "recherche" }, "gear", () => "depot");
     expect(rp).not.toContain("Tu peux régler");

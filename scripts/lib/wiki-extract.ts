@@ -118,7 +118,7 @@ export function parseTemplate(content: string, name: string): Record<string, str
   return out;
 }
 
-/** Tous les modèles {{Production|…}} d'une page (format Fandom). */
+/** Tous les modèles {{Nom|…}} d'une page. */
 export function parseAllTemplates(content: string, name: string): Record<string, string>[] {
   const out: Record<string, string>[] = [];
   const re = new RegExp(`\\{\\{\\s*${name}\\s*\\|`, "g");
@@ -128,39 +128,6 @@ export function parseAllTemplates(content: string, name: string): Record<string,
     if (t) out.push(t);
   }
   return out;
-}
-
-export type FandomRecipe = {
-  machine: string;
-  durationS: number | null;
-  energyMFps: number | null;
-  inputs: Record<string, number | null>;
-  outputs: Record<string, number | null>;
-  raw: Record<string, string>;
-};
-
-/** Convertit un {{Production}} de Fandom (clés insensibles à la casse, items en slug). */
-export function fandomProduction(t: Record<string, string>): FandomRecipe | null {
-  const p: Record<string, string> = {};
-  for (const [k, v] of Object.entries(t)) p[k.toLowerCase()] = v;
-  if (!p.machine) return null;
-  const io = (kind: "input" | "output"): Record<string, number | null> => {
-    const out: Record<string, number | null> = {};
-    for (let i = 1; i <= 9; i++) {
-      const item = p[`${kind}${i}`];
-      if (!item) continue;
-      out[slugify(item)] = parseNumber(p[`${kind}${i}amount`]);
-    }
-    return out;
-  };
-  return {
-    machine: p.machine.trim(),
-    durationS: parseNumber(p.time),
-    energyMFps: parseMamyflux(p.mamyflux),
-    inputs: io("input"),
-    outputs: io("output"),
-    raw: t,
-  };
 }
 
 /** Retire le balisage wiki courant (gras, liens, modèles simples). */

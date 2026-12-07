@@ -67,7 +67,7 @@ export const en: { [K in keyof typeof fr]: Msg } = {
   "recall.go": "Still playing: count {away}",
   "recall.close": "Close: I stopped when the site closed",
   "footer.who.html": "Fan-made, <b>unofficial</b> tool by <b>Orangentleman</b> for the Roblox game Industrialist.",
-  "footer.data.html": `Data: Industrialist wiki (<a href="https://industrialist.miraheze.org/wiki/Main_Page" target="_blank" rel="noopener">Miraheze</a>, CC BY-NC-SA 4.0, images included; <a href="https://industrialist.fandom.com/wiki/Industrialist_Wiki" target="_blank" rel="noopener">Fandom</a>, CC BY-SA), in-game readings, and for tree growth the community calculator linked from the Tree page. If they differ, the in-game Recipe Book wins.`,
+  "footer.data.html": `Data: official Industrialist wiki (<a href="https://industrialist.miraheze.org/wiki/Main_Page" target="_blank" rel="noopener">Miraheze</a>, CC BY-NC-SA 4.0, images included), in-game readings, and for tree growth the community calculator linked from the Tree page. If they differ, the in-game Recipe Book wins.`,
 
   // ------------------------------------------------------------ titres des vues
   "page.usine": "My factory",

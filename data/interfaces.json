@@ -14,10 +14,9 @@
      ]
     }
    ],
-   "notes": "Le levier fait passer de 2 Plastic Bottle à 1 Plastic Casing toutes les 7 s. Fandom (2025) montrait « Gearbox » pour la caisse, une erreur du jeu corrigée depuis.",
+   "notes": "Le levier fait passer de 2 Plastic Bottle à 1 Plastic Casing toutes les 7 s.",
    "sources": [
     { "wiki": "miraheze", "url": "https://industrialist.miraheze.org/wiki/Plastic_Molding_Machine", "page": "Plastic Molding Machine", "revisionId": 40259, "fetchedAt": "2026-10-11T01:03:32.710Z", "note": "« by triggering the lever at the machine's side, it will switch between producing two Plastic Bottles or one Plastic Casing »" },
-    { "wiki": "fandom", "url": "https://industrialist.fandom.com/wiki/Plastic_Molding_Machine", "page": "Plastic Molding Machine", "revisionId": 15123, "fetchedAt": "2026-10-17T16:45:00.000Z", "note": "levier : « Bottle option », « Casing option (mislabeled as Gearbox) »" },
     { "wiki": "jeu", "fetchedAt": "2026-10-17T16:50:00.000Z", "note": "texte du levier « container » / « bottle » : réponse de l'utilisateur (S10) ; relevé du 2026-10-15 : « levier permet de passer de bouteille a caisse »" }
    ]
   },
@@ -59,7 +58,6 @@
    "sources": [
     { "wiki": "miraheze", "url": "https://industrialist.miraheze.org/wiki/Quarry", "page": "Quarry", "revisionId": 43392, "fetchedAt": "2026-10-17T16:40:00.000Z", "note": "« The type of material can be chosen on placement through a screen that is at the front of the machine. After the selection is made, it cannot be reversed »" },
     { "wiki": "miraheze", "url": "https://industrialist.miraheze.org/wiki/Clay", "page": "Clay", "revisionId": 42892, "fetchedAt": "2026-10-17T16:40:00.000Z", "note": "« selecting the \"Soil & Clay\" option in the Quarry setup menu »" },
-    { "wiki": "fandom", "url": "https://industrialist.fandom.com/wiki/Quarry", "page": "Quarry", "revisionId": 19673, "fetchedAt": "2026-10-17T16:45:00.000Z", "note": "même phrase que Miraheze" },
     { "wiki": "jeu", "fetchedAt": "2026-10-17T16:50:00.000Z", "note": "le « carry » de l'utilisateur est la Quarry, comme le wiki l'explique (S10)" }
    ]
   },
@@ -74,8 +72,7 @@
    "notes": "L'écran règle la vitesse (en hausse : +5 % d'entrées et de sorties et +10 % d'énergie, jusqu'à 2× et 3× ; en baisse : −5 % et −7 %, jusqu'à 0,5× et 0,33×) et l'efficacité (jusqu'à 0,83× d'entrées pour 2× d'énergie, ou 1,25× d'entrées pour 0,8× d'énergie). La durée d'un craft ne change pas. Les valeurs des crafts du wiki sont celles de l'écran à 1× ; le calcul les multiplie par les trois nombres affichés par l'écran.",
    "sources": [
     { "wiki": "miraheze", "url": "https://industrialist.miraheze.org/wiki/Chemical_Plant", "page": "Chemical Plant", "revisionId": 42600, "fetchedAt": "2026-10-11T01:03:28.147Z", "note": "section « Modifying Settings » : « The monitor displays the current Power Input, Resource Input, and Resource Output multipliers. By default they should all be set to 1x » ; « * Speed and Efficiency at 100% » sous les crafts" },
-    { "wiki": "miraheze", "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Chemical_Plant", "page": "Module:Recipes/Chemical Plant", "revisionId": 33782, "fetchedAt": "2026-10-11T01:03:14.472Z", "note": "entrées « plant_speed_efficency », sorties « plant_speed », énergie « plant_speed_efficency »" },
-    { "wiki": "fandom", "url": "https://industrialist.fandom.com/wiki/Chemical_Plant", "page": "Chemical Plant", "revisionId": 18916, "fetchedAt": "2026-10-17T16:45:00.000Z", "note": "« It has a screen to increase efficiency or decrease, to increase Speed or decrease »" }
+    { "wiki": "miraheze", "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Chemical_Plant", "page": "Module:Recipes/Chemical Plant", "revisionId": 33782, "fetchedAt": "2026-10-11T01:03:14.472Z", "note": "entrées « plant_speed_efficency », sorties « plant_speed », énergie « plant_speed_efficency »" }
    ]
   },
   "electric-water-heater": {

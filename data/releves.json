@@ -41,7 +41,7 @@
  },
  "hotWater": {
   "item": { "id": "hot-water", "name": "Hot Water" },
-  "note": "Le Boiler a deux entrées d'eau (ports relevés en jeu) : « Water in (to convert to steam) » et « Hot water in », plus « Used water out ». Miraheze compte les deux entrées (6), le Fandom seulement l'eau convertie (3) : les deux ont raison (utilisateur, 2026-10-13). L'eau chaude vient d'un chauffe-eau (« Coolant out (put into boiler coolant in) ») : sans chauffe-eau, pas de vapeur.",
+  "note": "Le Boiler a deux entrées d'eau (ports relevés en jeu) : « Water in (to convert to steam) » et « Hot water in », plus « Used water out ». Miraheze compte les deux entrées (6 en tout). L'eau chaude vient d'un chauffe-eau (« Coolant out (put into boiler coolant in) ») : sans chauffe-eau, pas de vapeur.",
   "heaters": ["firebox_01", "gas_burner_01", "gas_burner_02", "industrial_firebox_09", "industrial_firebox_10", "industrial_firebox_11", "industrial_firebox_12", "geothermal_well_01"],
   "boilers": { "boiler_01": { "water": 3, "hot-water": 3 } }
  },

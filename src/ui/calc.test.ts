@@ -41,9 +41,8 @@ describe("panneau d'un bloc", () => {
     // Le craft sur sa ligne, comme dans Recettes, et le lien vers sa fiche sur ce craft.
     expect(html).toContain('data-rc-craft="press_mk2_05"');
     expect(html).toContain('href="#recettes/objet/gear/press_mk2_05"');
-    // Les deux valeurs à vérifier mènent à la correction ; la durée vient du wiki.
-    expect(html).toContain('data-rc-focus="recipes|press_mk2_05|outputs.gear"');
-    expect(html).toContain('data-rc-focus="recipes|press_mk2_05|energyMFps"');
+    // Plus rien à vérifier depuis le retrait du Fandom (2026-12-07) ; la durée vient du wiki.
+    expect(html).not.toContain('data-rc-focus="recipes|press_mk2_05|');
     expect(t).toContain("durée : wiki");
   });
 
@@ -129,7 +128,7 @@ describe("source d'une valeur", () => {
     const ca = data.recipes.get("craft_assembler_05")!;
     expect(sourceTag(ca, "durationS")).toContain("relevé en jeu");
     expect(sourceTag(data.recipes.get("advanced_assembler_05")!, "durationS", "durée")).toMatch(/durée : wiki/);
-    expect(sourceTag(data.recipes.get("foundry_05")!, "outputs.iron-ingot")).toContain("</svg> à vérifier : Miraheze : 1200 ; Fandom : 1000");
+    expect(sourceTag(data.recipes.get("tree_01")!, "outputs.oak-log")).toContain("</svg> à vérifier : le wiki dit « au moins 2 »");
   });
 });
 

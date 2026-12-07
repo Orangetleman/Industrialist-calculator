@@ -1,5 +1,6 @@
 // Construit data/*.json et data/a-verifier.md à partir du cache .cache/wiki/
-// (aucun accès réseau). Source principale : Miraheze. Contrôle croisé : Fandom.
+// (aucun accès réseau). Source unique des wikis : Miraheze, le wiki officiel
+// (le Fandom n'est plus lu : décision de l'utilisateur du 2026-12-07).
 //
 //   node scripts/build-data.ts
 //
@@ -12,9 +13,7 @@ import { join } from "node:path";
 import { extractModuleTable, type LuaValue } from "./lib/lua-literal.ts";
 import type { CachedPage, WikiId } from "./lib/wiki-config.ts";
 import {
-  fandomProduction,
   desmosTreeFormula,
-  parseAllTemplates,
   parseMamyflux,
   parseNumber,
   parsePollution,
@@ -24,7 +23,6 @@ import {
   wikiQuote,
   researchNodes,
   slugify,
-  type FandomRecipe,
 } from "./lib/wiki-extract.ts";
 import type {
   DataMeta,
@@ -52,8 +50,8 @@ const NOTES_END = "<!-- notes-manuelles:fin -->";
 
 // ---------------------------------------------------------------- cache
 type Index = Record<string, { file: string; title: string; revid: number | null; missing?: boolean }>;
-const indexes: Record<WikiId, Index> = { miraheze: {}, fandom: {} };
-for (const w of ["miraheze", "fandom"] as WikiId[]) {
+const indexes: Record<WikiId, Index> = { miraheze: {} };
+for (const w of ["miraheze"] as WikiId[]) {
   const f = join(CACHE, w, "_index.json");
   if (existsSync(f)) indexes[w] = JSON.parse(readFileSync(f, "utf8"));
 }
@@ -416,70 +414,11 @@ for (const [id, names] of [...itemNames].sort(([a], [b]) => a.localeCompare(b)))
   items.push({ id, name, isFluid, sellValue, researchValue, ...(description ? { description } : {}), sources: p ? [sourceOf(p)] : [], verify });
 }
 
-// ---------------------------------------------------------------- contrôle croisé Fandom
-type FandomSeen = FandomRecipe & { source: Source };
-const fandomRecipes = new Map<string, FandomSeen>();
-const fandomUnreadable: string[] = [];
-for (const title of Object.keys(indexes.fandom).sort()) {
-  const p = page("fandom", title);
-  if (!p) continue;
-  for (const t of parseAllTemplates(p.content, "Production")) {
-    const f = fandomProduction(t);
-    if (!f) {
-      fandomUnreadable.push(`[${p.title}](${p.url}) : {{Production}} sans machine`);
-      continue;
-    }
-    const sig = JSON.stringify([slugify(f.machine), f.durationS, f.energyMFps, Object.entries(f.inputs).sort(), Object.entries(f.outputs).sort()]);
-    if (!fandomRecipes.has(sig)) fandomRecipes.set(sig, { ...f, source: sourceOf(p) });
-  }
-}
 const sameKeys = (a: Record<string, unknown>, b: Record<string, unknown>) => {
   const ka = Object.keys(a).sort();
   const kb = Object.keys(b).sort();
   return ka.length === kb.length && ka.every((k, i) => k === kb[i]);
 };
-const fandomOnly: FandomSeen[] = [];
-const fandomAmbiguous: FandomSeen[] = [];
-let fandomAgree = 0;
-let fandomConflicts = 0;
-for (const f of fandomRecipes.values()) {
-  const m = slugify(f.machine);
-  const cands = recipes.filter((r) => r.machine === m && sameKeys(r.inputs, f.inputs) && sameKeys(r.outputs, f.outputs));
-  if (!cands.length) {
-    fandomOnly.push(f);
-    continue;
-  }
-  const amountsEqual = (r: Recipe) =>
-    [...Object.entries(f.inputs).map(([k, v]) => [r.inputs[k], v]), ...Object.entries(f.outputs).map(([k, v]) => [r.outputs[k], v])].every(
-      ([a, b]) => typeof a === "number" && typeof b === "number" && nearlyEqual(a, b),
-    );
-  const exact = cands.filter(amountsEqual);
-  const target = exact.length === 1 ? exact[0]! : cands.length === 1 ? cands[0]! : null;
-  if (!target) {
-    if (!exact.length) fandomAmbiguous.push(f);
-    continue;
-  }
-  let conflict = false;
-  const check = (field: string, mh: number | null, fd: number | null) => {
-    if (fd === null || mh === null) return;
-    if (target.verify.some((v) => v.field === field && v.reason === "variable")) return;
-    if (nearlyEqual(mh, fd)) return;
-    conflict = true;
-    const existing = target.verify.find((v) => v.field === field && v.reason === "contradiction");
-    if (existing) {
-      if (!existing.alternatives?.some((a) => a.value === fd)) existing.alternatives = [...(existing.alternatives ?? []), { value: fd, source: f.source }];
-    } else {
-      target.verify.push({ field, reason: "contradiction", detail: `Miraheze : ${mh} ; Fandom : ${fd}`, alternatives: [{ value: fd, source: f.source }] });
-    }
-  };
-  check("durationS", target.durationS, f.durationS);
-  check("energyMFps", target.energyMFps, f.energyMFps);
-  for (const [k, v] of Object.entries(f.inputs)) check(`inputs.${k}`, target.inputs[k] ?? null, v);
-  for (const [k, v] of Object.entries(f.outputs)) check(`outputs.${k}`, target.outputs[k] ?? null, v);
-  if (conflict) fandomConflicts++;
-  else fandomAgree++;
-}
-
 // ---------------------------------------------------------------- concordance avec la référence
 type FixtureRecipe = { key: string; product: string; machine: string; durationS: number; energyMFps: number; inputs: Record<string, number>; outputs: Record<string, number> };
 const fixture: { recipes: FixtureRecipe[] } = JSON.parse(readFileSync(FIXTURE, "utf8"));
@@ -588,7 +527,7 @@ L.push("# Données à vérifier");
 L.push("");
 L.push(`> Fichier généré par \`node scripts/build-data.ts\` à partir du cache du ${latestFetch.slice(0, 10)}. Ne modifie que la section « Notes manuelles » en bas : le reste est réécrit à chaque génération.`);
 L.push(">");
-L.push("> Source principale : **Miraheze**. Contrôle croisé : **Fandom**. Les corrections vont dans `data/overrides.json`, ou se saisissent directement dans l'appli.");
+L.push("> Source principale : **Miraheze**. Le Fandom, non officiel, n'est plus lu. Les corrections vont dans `data/overrides.json`, ou se saisissent directement dans l'appli.");
 L.push("");
 L.push("## Résumé");
 L.push("");
@@ -598,8 +537,6 @@ L.push(`| recipes.json | ${recipes.length} | ${flagged(recipes)} |`);
 L.push(`| machines.json | ${machines.length} | ${flagged(machines)} |`);
 L.push(`| items.json | ${items.length} | ${flagged(items)} |`);
 L.push(`| research.json | ${nodes.length} | ${flagged(nodes)} |`);
-L.push("");
-L.push(`Contrôle Fandom : ${fandomRecipes.size} recettes distinctes lues, ${fandomAgree} identiques à Miraheze, ${fandomConflicts} en contradiction, ${fandomOnly.length} absentes de Miraheze, ${fandomAmbiguous.length} ambiguës.`);
 L.push("");
 
 L.push("## Concordance avec la référence (`reference/ligne-vilebrequin.html`)");
@@ -650,26 +587,6 @@ for (const [reason, title, help] of recipeSections) {
   }
   L.push("");
 }
-if (fandomOnly.length) {
-  L.push(`### Recettes présentes seulement sur Fandom — ${fandomOnly.length}`);
-  L.push("");
-  L.push("Fandom n'est plus mis à jour : ces recettes ont peut-être été retirées du jeu ou renommées. Elles ne sont **pas** dans les données.");
-  L.push("");
-  L.push("| Machine | Entrées → sorties | Durée | Énergie | Page |");
-  L.push("|---|---|---|---|---|");
-  for (const f of fandomOnly.sort((a, b) => a.machine.localeCompare(b.machine))) {
-    const io = `${Object.entries(f.inputs).map(([k, v]) => `${fmt(v)} ${k}`).join(" + ") || "∅"} → ${Object.entries(f.outputs).map(([k, v]) => `${fmt(v)} ${k}`).join(" + ")}`;
-    L.push(`| ${esc(f.machine)} | ${esc(io)} | ${fmt(f.durationS)} | ${fmt(f.energyMFps)} | ${srcLink(f.source)} |`);
-  }
-  L.push("");
-}
-if (fandomAmbiguous.length) {
-  L.push(`### Recettes Fandom non comparables (plusieurs candidates Miraheze) — ${fandomAmbiguous.length}`);
-  L.push("");
-  for (const f of fandomAmbiguous) L.push(`- ${f.machine} : ${Object.keys(f.inputs).join(" + ") || "∅"} → ${Object.keys(f.outputs).join(" + ")} (${srcLink(f.source)})`);
-  L.push("");
-}
-
 L.push("## Machines");
 L.push("");
 const mFlags = machines.filter((m) => m.verify.length);
@@ -712,12 +629,6 @@ if (unproduced.length) {
   L.push("Le moteur les signalera comme « source inconnue » s'ils apparaissent dans une chaîne.");
   L.push("");
 }
-if (fandomUnreadable.length) {
-  L.push("## Modèles Fandom illisibles");
-  L.push("");
-  for (const u of fandomUnreadable) L.push(`- ${u}`);
-  L.push("");
-}
 L.push("## Notes manuelles");
 L.push("");
 L.push(NOTES_START);
@@ -730,6 +641,5 @@ console.log(`recipes.json   ${recipes.length} recettes (${flagged(recipes)} à v
 console.log(`machines.json  ${machines.length} machines (${flagged(machines)} à vérifier), ${bands.length} plages de pousse des arbres`);
 console.log(`items.json     ${items.length} items (${flagged(items)} à vérifier)`);
 console.log(`research.json  ${nodes.length} nœuds (${flagged(nodes)} à vérifier)`);
-console.log(`Fandom         ${fandomAgree} identiques, ${fandomConflicts} contradictions, ${fandomOnly.length} absentes de Miraheze, ${fandomAmbiguous.length} ambiguës`);
 console.log(`Référence      ${concordanceOk.length} recettes identiques, ${concordance.length} écart(s) documenté(s)`);
 if (globalIssues.length) console.log(`⚠ ${globalIssues.length} problème(s) de structure (voir a-verifier.md)`);

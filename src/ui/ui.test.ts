@@ -304,9 +304,9 @@ describe("panneau « à vérifier »", () => {
   const plan = solve(data, all, { item: "crankshaft", finalMachines: 15, criterion: "energy" });
   it("propose une saisie pour les champs corrigeables", () => {
     const html = renderVerify({ data, plan, settings: DEFAULT_SETTINGS, corrections: {} });
-    expect(html).toContain('data-id="craft_assembler_05"');
-    expect(html).toContain('data-field="durationS"');
-    expect(html).toContain("17,2");
+    expect(html).toContain('data-id="tree_01"');
+    expect(html).toContain('data-field="outputs.oak-log"');
+    expect(html).toContain("au moins 2");
   });
 });
 

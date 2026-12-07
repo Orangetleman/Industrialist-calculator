@@ -2,18 +2,16 @@
 
 > Fichier généré par `node scripts/build-data.ts` à partir du cache du 2026-10-12. Ne modifie que la section « Notes manuelles » en bas : le reste est réécrit à chaque génération.
 >
-> Source principale : **Miraheze**. Contrôle croisé : **Fandom**. Les corrections vont dans `data/overrides.json`, ou se saisissent directement dans l'appli.
+> Source principale : **Miraheze**. Le Fandom, non officiel, n'est plus lu. Les corrections vont dans `data/overrides.json`, ou se saisissent directement dans l'appli.
 
 ## Résumé
 
 | Fichier | Objets | Dont à vérifier |
 |---|---|---|
-| recipes.json | 447 | 109 |
+| recipes.json | 447 | 22 |
 | machines.json | 264 | 19 |
 | items.json | 213 | 2 |
 | research.json | 149 | 24 |
-
-Contrôle Fandom : 409 recettes distinctes lues, 254 identiques à Miraheze, 101 en contradiction, 54 absentes de Miraheze, 0 ambiguës.
 
 ## Concordance avec la référence (`reference/ligne-vilebrequin.html`)
 
@@ -31,172 +29,6 @@ Identiques : Steel Rod (Roller) = `roller_03` ; Steel Ingot (Blast Furnace) = `b
 | Oak Log (Tree) <!-- ref:oak:durationS --> | durationS | 345 | 363 | `tree_01` |
 
 ## Recettes
-
-### Contradictions (valeur Miraheze retenue) — 88
-
-Le moteur utilise la valeur Miraheze et affiche l'alternative.
-
-| Recette | Machine | Entrées → sorties | Champ | Détail | Alternatives |
-|---|---|---|---|---|---|
-| [`advanced_assembler_02`](https://industrialist.miraheze.org/wiki/Module:Recipes/Advanced_Assembler) | Advanced Assembler | 1 Tire Rim + 4 Rubber → 1 Tire | durationS | Miraheze : 5 ; Fandom : 17.2 | 17.2 ([fandom](https://industrialist.fandom.com/wiki/Rubber)) |
-| [`advanced_assembler_02`](https://industrialist.miraheze.org/wiki/Module:Recipes/Advanced_Assembler) | Advanced Assembler | 1 Tire Rim + 4 Rubber → 1 Tire | energyMFps | Miraheze : 200000 ; Fandom : 3488 | 3488 ([fandom](https://industrialist.fandom.com/wiki/Rubber)) |
-| [`advanced_assembler_03`](https://industrialist.miraheze.org/wiki/Module:Recipes/Advanced_Assembler) | Advanced Assembler | 2 Aluminium Ingot + 4 Steel Ingot → 1 Tire Rim | energyMFps | Miraheze : 200000 ; Fandom : 200 | 200 ([fandom](https://industrialist.fandom.com/wiki/Aluminium_Ingot)) |
-| [`advanced_assembler_13`](https://industrialist.miraheze.org/wiki/Module:Recipes/Advanced_Assembler) | Advanced Assembler | 5 Coal + 2 Iron Coil + 2 Paper + 2 Sand → 1 Filter | outputs.filter | Miraheze : 1 ; Fandom : 2 | 2 ([fandom](https://industrialist.fandom.com/wiki/Sand)) |
-| [`advanced_assembler_17`](https://industrialist.miraheze.org/wiki/Module:Recipes/Advanced_Assembler) | Advanced Assembler | 4 Electromagnet + 0.2 Ferroaluminium Magnet + 2 Steel Rod + 4 Steel Plate + 2 Machine Oil → 2 Electric Motor | outputs.electric-motor | Miraheze : 2 ; Fandom : 1 | 1 ([fandom](https://industrialist.fandom.com/wiki/Ferroaluminium_Magnet)) |
-| [`advanced_diesel_refinery_01`](https://industrialist.miraheze.org/wiki/Module:Recipes/Advanced_Diesel_Refinery) | Advanced Diesel Refinery | 0.15 Machine Oil + 3.15 Crude Diesel → 0.28 Residue + 2.87 Poor Quality Diesel | inputs.crude-diesel | Miraheze : 3.15 ; Fandom : 3 | 3 ([fandom](https://industrialist.fandom.com/wiki/Diesel/Crude_Diesel)) |
-| [`advanced_diesel_refinery_01`](https://industrialist.miraheze.org/wiki/Module:Recipes/Advanced_Diesel_Refinery) | Advanced Diesel Refinery | 0.15 Machine Oil + 3.15 Crude Diesel → 0.28 Residue + 2.87 Poor Quality Diesel | outputs.poor-quality-diesel | Miraheze : 2.87 ; Fandom : 2.7 | 2.7 ([fandom](https://industrialist.fandom.com/wiki/Diesel/Crude_Diesel)) |
-| [`advanced_diesel_refinery_01`](https://industrialist.miraheze.org/wiki/Module:Recipes/Advanced_Diesel_Refinery) | Advanced Diesel Refinery | 0.15 Machine Oil + 3.15 Crude Diesel → 0.28 Residue + 2.87 Poor Quality Diesel | outputs.residue | Miraheze : 0.28 ; Fandom : 0.3 | 0.3 ([fandom](https://industrialist.fandom.com/wiki/Diesel/Crude_Diesel)) |
-| [`advanced_diesel_refinery_01`](https://industrialist.miraheze.org/wiki/Module:Recipes/Advanced_Diesel_Refinery) | Advanced Diesel Refinery | 0.15 Machine Oil + 3.15 Crude Diesel → 0.28 Residue + 2.87 Poor Quality Diesel | energyMFps | Miraheze : 1000000 ; Fandom : 1200000 | 1200000 ([fandom](https://industrialist.fandom.com/wiki/Machine_Oil)) |
-| [`advanced_diesel_refinery_02`](https://industrialist.miraheze.org/wiki/Module:Recipes/Advanced_Diesel_Refinery) | Advanced Diesel Refinery | 0.15 Machine Oil + 2.59 Diesel → 0.21 Residue + 2.38 Refined Diesel | inputs.diesel | Miraheze : 2.59 ; Fandom : 3 | 3 ([fandom](https://industrialist.fandom.com/wiki/Diesel/Diesel)) |
-| [`advanced_diesel_refinery_02`](https://industrialist.miraheze.org/wiki/Module:Recipes/Advanced_Diesel_Refinery) | Advanced Diesel Refinery | 0.15 Machine Oil + 2.59 Diesel → 0.21 Residue + 2.38 Refined Diesel | outputs.refined-diesel | Miraheze : 2.38 ; Fandom : 2.7 | 2.7 ([fandom](https://industrialist.fandom.com/wiki/Diesel/Diesel)) |
-| [`advanced_diesel_refinery_02`](https://industrialist.miraheze.org/wiki/Module:Recipes/Advanced_Diesel_Refinery) | Advanced Diesel Refinery | 0.15 Machine Oil + 2.59 Diesel → 0.21 Residue + 2.38 Refined Diesel | outputs.residue | Miraheze : 0.21 ; Fandom : 0.3 | 0.3 ([fandom](https://industrialist.fandom.com/wiki/Diesel/Diesel)) |
-| [`advanced_diesel_refinery_02`](https://industrialist.miraheze.org/wiki/Module:Recipes/Advanced_Diesel_Refinery) | Advanced Diesel Refinery | 0.15 Machine Oil + 2.59 Diesel → 0.21 Residue + 2.38 Refined Diesel | energyMFps | Miraheze : 1000000 ; Fandom : 1200000 | 1200000 ([fandom](https://industrialist.fandom.com/wiki/Machine_Oil)) |
-| [`advanced_diesel_refinery_03`](https://industrialist.miraheze.org/wiki/Module:Recipes/Advanced_Diesel_Refinery) | Advanced Diesel Refinery | 0.15 Machine Oil + 2.87 Poor Quality Diesel → 0.28 Residue + 2.59 Diesel | inputs.poor-quality-diesel | Miraheze : 2.87 ; Fandom : 3 | 3 ([fandom](https://industrialist.fandom.com/wiki/Diesel/Diesel)) |
-| [`advanced_diesel_refinery_03`](https://industrialist.miraheze.org/wiki/Module:Recipes/Advanced_Diesel_Refinery) | Advanced Diesel Refinery | 0.15 Machine Oil + 2.87 Poor Quality Diesel → 0.28 Residue + 2.59 Diesel | outputs.diesel | Miraheze : 2.59 ; Fandom : 2.7 | 2.7 ([fandom](https://industrialist.fandom.com/wiki/Diesel/Diesel)) |
-| [`advanced_diesel_refinery_03`](https://industrialist.miraheze.org/wiki/Module:Recipes/Advanced_Diesel_Refinery) | Advanced Diesel Refinery | 0.15 Machine Oil + 2.87 Poor Quality Diesel → 0.28 Residue + 2.59 Diesel | outputs.residue | Miraheze : 0.28 ; Fandom : 0.3 | 0.3 ([fandom](https://industrialist.fandom.com/wiki/Diesel/Diesel)) |
-| [`advanced_diesel_refinery_03`](https://industrialist.miraheze.org/wiki/Module:Recipes/Advanced_Diesel_Refinery) | Advanced Diesel Refinery | 0.15 Machine Oil + 2.87 Poor Quality Diesel → 0.28 Residue + 2.59 Diesel | energyMFps | Miraheze : 1000000 ; Fandom : 1200000 | 1200000 ([fandom](https://industrialist.fandom.com/wiki/Machine_Oil)) |
-| [`advanced_diesel_refinery_04`](https://industrialist.miraheze.org/wiki/Module:Recipes/Advanced_Diesel_Refinery) | Advanced Diesel Refinery | 0.15 Machine Oil + 2.38 Refined Diesel → 0.21 Residue + 2.17 Gasoline | energyMFps | Miraheze : 1000000 ; Fandom : 1200000 | 1200000 ([fandom](https://industrialist.fandom.com/wiki/Gasoline)) |
-| [`advanced_diesel_refinery_04`](https://industrialist.miraheze.org/wiki/Module:Recipes/Advanced_Diesel_Refinery) | Advanced Diesel Refinery | 0.15 Machine Oil + 2.38 Refined Diesel → 0.21 Residue + 2.17 Gasoline | inputs.refined-diesel | Miraheze : 2.38 ; Fandom : 3 | 3 ([fandom](https://industrialist.fandom.com/wiki/Gasoline)) |
-| [`advanced_diesel_refinery_04`](https://industrialist.miraheze.org/wiki/Module:Recipes/Advanced_Diesel_Refinery) | Advanced Diesel Refinery | 0.15 Machine Oil + 2.38 Refined Diesel → 0.21 Residue + 2.17 Gasoline | outputs.gasoline | Miraheze : 2.17 ; Fandom : 2.7 | 2.7 ([fandom](https://industrialist.fandom.com/wiki/Gasoline)) |
-| [`advanced_diesel_refinery_04`](https://industrialist.miraheze.org/wiki/Module:Recipes/Advanced_Diesel_Refinery) | Advanced Diesel Refinery | 0.15 Machine Oil + 2.38 Refined Diesel → 0.21 Residue + 2.17 Gasoline | outputs.residue | Miraheze : 0.21 ; Fandom : 0.3 | 0.3 ([fandom](https://industrialist.fandom.com/wiki/Gasoline)) |
-| [`advanced_oxidation_plant_01`](https://industrialist.miraheze.org/wiki/Module:Recipes/Advanced_Oxidation_Plant) | Advanced Oxidation Plant | 10 Mixed Uranium Oxides + 100 Oxygen + 100 Sulfuric Acid → 4 Yellowcake | durationS | Miraheze : 40 ; Fandom : 30 | 30 ([fandom](https://industrialist.fandom.com/wiki/Yellowcake)) |
-| [`advanced_oxidation_plant_01`](https://industrialist.miraheze.org/wiki/Module:Recipes/Advanced_Oxidation_Plant) | Advanced Oxidation Plant | 10 Mixed Uranium Oxides + 100 Oxygen + 100 Sulfuric Acid → 4 Yellowcake | outputs.yellowcake | Miraheze : 4 ; Fandom : 8 | 8 ([fandom](https://industrialist.fandom.com/wiki/Yellowcake)) |
-| [`blast_furnace_14`](https://industrialist.miraheze.org/wiki/Module:Recipes/Blast_Furnace) | Blast Furnace | 4 Coal + 4 Rock → 4 Iron Mix | inputs.coal | Miraheze : 4 ; Fandom : 2 | 2 ([fandom](https://industrialist.fandom.com/wiki/Iron_Mix)) |
-| [`blast_furnace_MK2_01`](https://industrialist.miraheze.org/wiki/Module:Recipes/Blast_Furnace_MK2) | Blast Furnace MK2 | 300 Coal + 100 Iron Ingot → 200 Steel Ingot | durationS | Miraheze : 20 ; Fandom : 5 | 5 ([fandom](https://industrialist.fandom.com/wiki/Coal)) |
-| [`blast_furnace_MK2_02`](https://industrialist.miraheze.org/wiki/Module:Recipes/Blast_Furnace_MK2) | Blast Furnace MK2 | 200 Coal + 50 Oak Log → 300 Coke Fuel | durationS | Miraheze : 20 ; Fandom : 5 | 5 ([fandom](https://industrialist.fandom.com/wiki/Coal)) |
-| [`chemical_reactor_13`](https://industrialist.miraheze.org/wiki/Module:Recipes/Chemical_Reactor) | Chemical Reactor | 20 Chlorine + 20 Hydrogen + 5 Distilled Water → 5 Hydrochloric Acid | energyMFps | Miraheze : 600000 ; Fandom : 60000 | 60000 ([fandom](https://industrialist.fandom.com/wiki/Hydrochloric_Acid)) |
-| [`coal_generator_01`](https://industrialist.miraheze.org/wiki/Module:Recipes/Coal_Generator) | Coal Generator | 0.25 Coal + 1.45 Water → 3 Steam | energyMFps | Miraheze : -7000 ; Fandom : -4500 | -4500 ([fandom](https://industrialist.fandom.com/wiki/Coal)) |
-| [`coal_generator_01`](https://industrialist.miraheze.org/wiki/Module:Recipes/Coal_Generator) | Coal Generator | 0.25 Coal + 1.45 Water → 3 Steam | inputs.coal | Miraheze : 0.25 ; Fandom : 0.5 | 0.5 ([fandom](https://industrialist.fandom.com/wiki/Coal)) |
-| [`coal_generator_01`](https://industrialist.miraheze.org/wiki/Module:Recipes/Coal_Generator) | Coal Generator | 0.25 Coal + 1.45 Water → 3 Steam | inputs.water | Miraheze : 1.45 ; Fandom : 0.5 | 0.5 ([fandom](https://industrialist.fandom.com/wiki/Coal)) |
-| [`coal_generator_01`](https://industrialist.miraheze.org/wiki/Module:Recipes/Coal_Generator) | Coal Generator | 0.25 Coal + 1.45 Water → 3 Steam | outputs.steam | Miraheze : 3 ; Fandom : 0.3 | 0.3 ([fandom](https://industrialist.fandom.com/wiki/Coal)) |
-| [`coal_generator_01`](https://industrialist.miraheze.org/wiki/Module:Recipes/Coal_Generator) | Coal Generator | 0.25 Coal + 1.45 Water → 3 Steam | durationS | Miraheze : 1 ; Fandom : 2 | 2 ([fandom](https://industrialist.fandom.com/wiki/Steam)) |
-| [`compact_coal_power_plant_01`](https://industrialist.miraheze.org/wiki/Module:Recipes/Compact_Coal_Power_Plant) | Compact Coal Power Plant | 2 Coal →  | inputs.coal | Miraheze : 2 ; Fandom : 1 | 1 ([fandom](https://industrialist.fandom.com/wiki/Coal)) |
-| [`craft_assembler_01`](https://industrialist.miraheze.org/wiki/Module:Recipes/Craft_Assembler) | Craft Assembler | 12 Planks + 20 Nails → 1 Chair | durationS | Miraheze : 15 ; Fandom : 17.2 | 17.2 ([fandom](https://industrialist.fandom.com/wiki/Chair)) |
-| [`craft_assembler_01`](https://industrialist.miraheze.org/wiki/Module:Recipes/Craft_Assembler) | Craft Assembler | 12 Planks + 20 Nails → 1 Chair | energyMFps | Miraheze : 4000 ; Fandom : 3488 | 3488 ([fandom](https://industrialist.fandom.com/wiki/Chair)) |
-| [`craft_assembler_02`](https://industrialist.miraheze.org/wiki/Module:Recipes/Craft_Assembler) | Craft Assembler | 1 Tire Rim + 4 Rubber → 1 Tire | durationS | Miraheze : 15 ; Fandom : 17.2 | 17.2 ([fandom](https://industrialist.fandom.com/wiki/Tire)) |
-| [`craft_assembler_02`](https://industrialist.miraheze.org/wiki/Module:Recipes/Craft_Assembler) | Craft Assembler | 1 Tire Rim + 4 Rubber → 1 Tire | energyMFps | Miraheze : 4000 ; Fandom : 3488 | 3488 ([fandom](https://industrialist.fandom.com/wiki/Tire)) |
-| [`craft_assembler_03`](https://industrialist.miraheze.org/wiki/Module:Recipes/Craft_Assembler) | Craft Assembler | 2 Aluminium Ingot + 4 Steel Ingot → 1 Tire Rim | durationS | Miraheze : 15 ; Fandom : 17.2 | 17.2 ([fandom](https://industrialist.fandom.com/wiki/Aluminium_Ingot)) |
-| [`craft_assembler_03`](https://industrialist.miraheze.org/wiki/Module:Recipes/Craft_Assembler) | Craft Assembler | 2 Aluminium Ingot + 4 Steel Ingot → 1 Tire Rim | energyMFps | Miraheze : 4000 ; Fandom : 3488 | 3488 ([fandom](https://industrialist.fandom.com/wiki/Aluminium_Ingot)) |
-| [`craft_assembler_04`](https://industrialist.miraheze.org/wiki/Module:Recipes/Craft_Assembler) | Craft Assembler | 20 Rubber + 40 Copper Wire → 40 Insulated Wire | durationS | Miraheze : 15 ; Fandom : 17.2 | 17.2 ([fandom](https://industrialist.fandom.com/wiki/Copper_Wire)) |
-| [`craft_assembler_04`](https://industrialist.miraheze.org/wiki/Module:Recipes/Craft_Assembler) | Craft Assembler | 20 Rubber + 40 Copper Wire → 40 Insulated Wire | energyMFps | Miraheze : 4000 ; Fandom : 3488 | 3488 ([fandom](https://industrialist.fandom.com/wiki/Copper_Wire)) |
-| [`craft_assembler_05`](https://industrialist.miraheze.org/wiki/Module:Recipes/Craft_Assembler) | Craft Assembler | 2 Steel Rod + 4 Gear → 1 Crankshaft | durationS | Miraheze : 15 ; Fandom : 17.2 | 17.2 ([fandom](https://industrialist.fandom.com/wiki/Crankshaft)) |
-| [`craft_assembler_05`](https://industrialist.miraheze.org/wiki/Module:Recipes/Craft_Assembler) | Craft Assembler | 2 Steel Rod + 4 Gear → 1 Crankshaft | energyMFps | Miraheze : 4000 ; Fandom : 3488 | 3488 ([fandom](https://industrialist.fandom.com/wiki/Crankshaft)) |
-| [`craft_assembler_06`](https://industrialist.miraheze.org/wiki/Module:Recipes/Craft_Assembler) | Craft Assembler | 2 Plastic Casing + 1 Crankshaft → 1 Gearbox | durationS | Miraheze : 15 ; Fandom : 17.2 | 17.2 ([fandom](https://industrialist.fandom.com/wiki/Crankshaft)) |
-| [`craft_assembler_06`](https://industrialist.miraheze.org/wiki/Module:Recipes/Craft_Assembler) | Craft Assembler | 2 Plastic Casing + 1 Crankshaft → 1 Gearbox | energyMFps | Miraheze : 4000 ; Fandom : 3488 | 3488 ([fandom](https://industrialist.fandom.com/wiki/Crankshaft)) |
-| [`craft_assembler_07`](https://industrialist.miraheze.org/wiki/Module:Recipes/Craft_Assembler) | Craft Assembler | 6 Black Dye + 3 Planks → 1 Toy | durationS | Miraheze : 15 ; Fandom : 17.2 | 17.2 ([fandom](https://industrialist.fandom.com/wiki/Black_Dye)) |
-| [`craft_assembler_07`](https://industrialist.miraheze.org/wiki/Module:Recipes/Craft_Assembler) | Craft Assembler | 6 Black Dye + 3 Planks → 1 Toy | energyMFps | Miraheze : 4000 ; Fandom : 3488000000 | 3488000000 ([fandom](https://industrialist.fandom.com/wiki/Black_Dye)), 3488 ([fandom](https://industrialist.fandom.com/wiki/Planks)) |
-| [`craft_assembler_08`](https://industrialist.miraheze.org/wiki/Module:Recipes/Craft_Assembler) | Craft Assembler | 9 Black Dye + 6 Paper → 2 Present Box | durationS | Miraheze : 15 ; Fandom : 17.2 | 17.2 ([fandom](https://industrialist.fandom.com/wiki/Paper)) |
-| [`craft_assembler_08`](https://industrialist.miraheze.org/wiki/Module:Recipes/Craft_Assembler) | Craft Assembler | 9 Black Dye + 6 Paper → 2 Present Box | energyMFps | Miraheze : 4000 ; Fandom : 3488 | 3488 ([fandom](https://industrialist.fandom.com/wiki/Paper)) |
-| [`electrolysis_plant_02`](https://industrialist.miraheze.org/wiki/Module:Recipes/Electrolysis_Plant) | Electrolysis Plant | 8 Concentrated Salt Solution → 60 Chlorine + 6 Sodium Hydroxide Solution | outputs.chlorine | Miraheze : 60 ; Fandom : 30 | 30 ([fandom](https://industrialist.fandom.com/wiki/Sodium_Hydroxide_Solution)) |
-| [`filtration_plant_04`](https://industrialist.miraheze.org/wiki/Module:Recipes/Filtration_Plant) | Filtration Plant | 4 Refined Diesel → 2.4 Machine Oil | energyMFps | Miraheze : 7500 ; Fandom : 15000 | 15000 ([fandom](https://industrialist.fandom.com/wiki/Machine_Oil)) |
-| [`foundry_01`](https://industrialist.miraheze.org/wiki/Module:Recipes/Foundry) | Foundry | 2000 Raw Lead + 168 Coke Fuel + 3500 Water → 1000 Lead Ingot | inputs.coke-fuel | Miraheze : 168 ; Fandom : 240 | 240 ([fandom](https://industrialist.fandom.com/wiki/Lead_Ingot)) |
-| [`foundry_01`](https://industrialist.miraheze.org/wiki/Module:Recipes/Foundry) | Foundry | 2000 Raw Lead + 168 Coke Fuel + 3500 Water → 1000 Lead Ingot | inputs.water | Miraheze : 3500 ; Fandom : 5000 | 5000 ([fandom](https://industrialist.fandom.com/wiki/Lead_Ingot)) |
-| [`foundry_03`](https://industrialist.miraheze.org/wiki/Module:Recipes/Foundry) | Foundry | 2000 Raw Iron + 168 Coke Fuel + 3500 Water → 1000 Iron Ingot | inputs.coke-fuel | Miraheze : 168 ; Fandom : 240 | 240 ([fandom](https://industrialist.fandom.com/wiki/Iron_Ingot)) |
-| [`foundry_03`](https://industrialist.miraheze.org/wiki/Module:Recipes/Foundry) | Foundry | 2000 Raw Iron + 168 Coke Fuel + 3500 Water → 1000 Iron Ingot | inputs.water | Miraheze : 3500 ; Fandom : 5000 | 5000 ([fandom](https://industrialist.fandom.com/wiki/Iron_Ingot)) |
-| [`foundry_05`](https://industrialist.miraheze.org/wiki/Module:Recipes/Foundry) | Foundry | 400 Treated Raw Iron + 168 Coke Fuel + 3500 Water → 1200 Iron Ingot | inputs.coke-fuel | Miraheze : 168 ; Fandom : 240 | 240 ([fandom](https://industrialist.fandom.com/wiki/Iron_Ingot)) |
-| [`foundry_05`](https://industrialist.miraheze.org/wiki/Module:Recipes/Foundry) | Foundry | 400 Treated Raw Iron + 168 Coke Fuel + 3500 Water → 1200 Iron Ingot | inputs.water | Miraheze : 3500 ; Fandom : 5000 | 5000 ([fandom](https://industrialist.fandom.com/wiki/Iron_Ingot)) |
-| [`foundry_05`](https://industrialist.miraheze.org/wiki/Module:Recipes/Foundry) | Foundry | 400 Treated Raw Iron + 168 Coke Fuel + 3500 Water → 1200 Iron Ingot | outputs.iron-ingot | Miraheze : 1200 ; Fandom : 1000 | 1000 ([fandom](https://industrialist.fandom.com/wiki/Iron_Ingot)) |
-| [`foundry_06`](https://industrialist.miraheze.org/wiki/Module:Recipes/Foundry) | Foundry | 2000 Raw Lead + 1680 Coal + 3500 Water → 1000 Lead Ingot | inputs.coal | Miraheze : 1680 ; Fandom : 2400 | 2400 ([fandom](https://industrialist.fandom.com/wiki/Lead_Ingot)) |
-| [`foundry_06`](https://industrialist.miraheze.org/wiki/Module:Recipes/Foundry) | Foundry | 2000 Raw Lead + 1680 Coal + 3500 Water → 1000 Lead Ingot | inputs.water | Miraheze : 3500 ; Fandom : 5000 | 5000 ([fandom](https://industrialist.fandom.com/wiki/Lead_Ingot)) |
-| [`foundry_08`](https://industrialist.miraheze.org/wiki/Module:Recipes/Foundry) | Foundry | 2000 Raw Iron + 1680 Coal + 3500 Water → 1000 Iron Ingot | inputs.coal | Miraheze : 1680 ; Fandom : 2400 | 2400 ([fandom](https://industrialist.fandom.com/wiki/Iron_Ingot)) |
-| [`foundry_08`](https://industrialist.miraheze.org/wiki/Module:Recipes/Foundry) | Foundry | 2000 Raw Iron + 1680 Coal + 3500 Water → 1000 Iron Ingot | inputs.water | Miraheze : 3500 ; Fandom : 5000 | 5000 ([fandom](https://industrialist.fandom.com/wiki/Iron_Ingot)) |
-| [`foundry_10`](https://industrialist.miraheze.org/wiki/Module:Recipes/Foundry) | Foundry | 400 Treated Raw Iron + 1680 Coal + 3500 Water → 1200 Iron Ingot | inputs.coal | Miraheze : 1680 ; Fandom : 2400 | 2400 ([fandom](https://industrialist.fandom.com/wiki/Iron_Ingot)) |
-| [`foundry_10`](https://industrialist.miraheze.org/wiki/Module:Recipes/Foundry) | Foundry | 400 Treated Raw Iron + 1680 Coal + 3500 Water → 1200 Iron Ingot | inputs.water | Miraheze : 3500 ; Fandom : 5000 | 5000 ([fandom](https://industrialist.fandom.com/wiki/Iron_Ingot)) |
-| [`foundry_10`](https://industrialist.miraheze.org/wiki/Module:Recipes/Foundry) | Foundry | 400 Treated Raw Iron + 1680 Coal + 3500 Water → 1200 Iron Ingot | outputs.iron-ingot | Miraheze : 1200 ; Fandom : 1000 | 1000 ([fandom](https://industrialist.fandom.com/wiki/Iron_Ingot)) |
-| [`gas_burner_02`](https://industrialist.miraheze.org/wiki/Module:Recipes/Gas_Burner) | Gas Burner | 20 Hydrogen + 30 Water → 30 Hot Water | inputs.hydrogen | Miraheze : 20 ; Fandom : 12 | 12 ([fandom](https://industrialist.fandom.com/wiki/Hydrogen)) |
-| [`geothermal_well_03`](https://industrialist.miraheze.org/wiki/Module:Recipes/Geothermal_Well) | Geothermal Well | 9.09 Distilled Water → 6.05 Distilled Water | durationS | Miraheze : 1 ; Fandom : 3.67 | 3.67 ([fandom](https://industrialist.fandom.com/wiki/Distilled_Water)) |
-| [`geothermal_well_03`](https://industrialist.miraheze.org/wiki/Module:Recipes/Geothermal_Well) | Geothermal Well | 9.09 Distilled Water → 6.05 Distilled Water | energyMFps | Miraheze : 3000 ; Fandom : 11000 | 11000 ([fandom](https://industrialist.fandom.com/wiki/Distilled_Water)) |
-| [`gold_acid_refinery_01`](https://industrialist.miraheze.org/wiki/Module:Recipes/Gold_Acid_Refinery) | Gold Acid Refinery | 2 Acetic Acid + 6 Water + 1 Rich Soil → 8 Residue + 1 10 Karat Gold | outputs.10-karat-gold | Miraheze : 1 ; Fandom : 5 | 5 ([fandom](https://industrialist.fandom.com/wiki/Gold/10_Karat_Gold)) |
-| [`gold_acid_refinery_10`](https://industrialist.miraheze.org/wiki/Module:Recipes/Gold_Acid_Refinery) | Gold Acid Refinery | 2 Acetic Acid + 5 Water + 5 Deep Earth Fragment → 5 Residue + 5 Coal | inputs.deep-earth-fragment | Miraheze : 5 ; Fandom : 2 | 2 ([fandom](https://industrialist.fandom.com/wiki/Acetic_Acid)) |
-| [`heat_exchanger_01`](https://industrialist.miraheze.org/wiki/Module:Recipes/Heat_Exchanger) | Heat Exchanger | 800 Distilled Water → 400 Distilled Water + 12000 High Pressure Steam | inputs.distilled-water | Miraheze : 800 ; Fandom : 400 | 400 ([fandom](https://industrialist.fandom.com/wiki/Distilled_Water)) |
-| [`heat_exchanger_01`](https://industrialist.miraheze.org/wiki/Module:Recipes/Heat_Exchanger) | Heat Exchanger | 800 Distilled Water → 400 Distilled Water + 12000 High Pressure Steam | outputs.distilled-water | Miraheze : 400 ; Fandom : 800 | 800 ([fandom](https://industrialist.fandom.com/wiki/Distilled_Water)) |
-| [`industrial_drill_01`](https://industrialist.miraheze.org/wiki/Module:Recipes/Industrial_Drill) | Industrial Drill | 720 Steam → 40 Raw Iron | outputs.raw-iron | Miraheze : 40 ; Fandom : 20 | 20 ([fandom](https://industrialist.fandom.com/wiki/Raw_Iron)) |
-| [`industrial_drill_02`](https://industrialist.miraheze.org/wiki/Module:Recipes/Industrial_Drill) | Industrial Drill | 720 Steam → 40 Raw Copper | outputs.raw-copper | Miraheze : 40 ; Fandom : 20 | 20 ([fandom](https://industrialist.fandom.com/wiki/Raw_Copper)) |
-| [`industrial_drill_03`](https://industrialist.miraheze.org/wiki/Module:Recipes/Industrial_Drill) | Industrial Drill | 720 Steam → 2 Bauxite Residue | outputs.bauxite-residue | Miraheze : 2 ; Fandom : 1 | 1 ([fandom](https://industrialist.fandom.com/wiki/Bauxite_Residue)) |
-| [`industrial_electric_furnace_01`](https://industrialist.miraheze.org/wiki/Module:Recipes/Industrial_Electric_Furnace) | Industrial Electric Furnace | 1 24 Karat Gold → 1 Liquid Gold | energyMFps | Miraheze : 200000 ; Fandom : 1000000 | 1000000 ([fandom](https://industrialist.fandom.com/wiki/Gold/24_Karat_Gold)) |
-| [`industrial_electric_furnace_04`](https://industrialist.miraheze.org/wiki/Module:Recipes/Industrial_Electric_Furnace) | Industrial Electric Furnace | 1 10 Karat Gold → 0.1 Liquid Gold | energyMFps | Miraheze : 200000 ; Fandom : 1000000 | 1000000 ([fandom](https://industrialist.fandom.com/wiki/Gold/10_Karat_Gold)) |
-| [`industrial_sawmill_01`](https://industrialist.miraheze.org/wiki/Module:Recipes/Industrial_Sawmill) | Industrial Sawmill | 8 Oak Log → 16 Cut Oak Log | inputs.oak-log | Miraheze : 8 ; Fandom : 4 | 4 ([fandom](https://industrialist.fandom.com/wiki/Cut_Oak_Log)) |
-| [`industrial_sawmill_01`](https://industrialist.miraheze.org/wiki/Module:Recipes/Industrial_Sawmill) | Industrial Sawmill | 8 Oak Log → 16 Cut Oak Log | outputs.cut-oak-log | Miraheze : 16 ; Fandom : 8 | 8 ([fandom](https://industrialist.fandom.com/wiki/Cut_Oak_Log)) |
-| [`industrial_sawmill_02`](https://industrialist.miraheze.org/wiki/Module:Recipes/Industrial_Sawmill) | Industrial Sawmill | 8 Cut Oak Log → 8 Chunk Plank | inputs.cut-oak-log | Miraheze : 8 ; Fandom : 4 | 4 ([fandom](https://industrialist.fandom.com/wiki/Chunk_Plank)) |
-| [`industrial_sawmill_02`](https://industrialist.miraheze.org/wiki/Module:Recipes/Industrial_Sawmill) | Industrial Sawmill | 8 Cut Oak Log → 8 Chunk Plank | outputs.chunk-plank | Miraheze : 8 ; Fandom : 4 | 4 ([fandom](https://industrialist.fandom.com/wiki/Chunk_Plank)) |
-| [`industrial_sawmill_03`](https://industrialist.miraheze.org/wiki/Module:Recipes/Industrial_Sawmill) | Industrial Sawmill | 8 Chunk Plank → 24 Planks | inputs.chunk-plank | Miraheze : 8 ; Fandom : 4 | 4 ([fandom](https://industrialist.fandom.com/wiki/Chunk_Plank)) |
-| [`industrial_sawmill_03`](https://industrialist.miraheze.org/wiki/Module:Recipes/Industrial_Sawmill) | Industrial Sawmill | 8 Chunk Plank → 24 Planks | outputs.planks | Miraheze : 24 ; Fandom : 12 | 12 ([fandom](https://industrialist.fandom.com/wiki/Chunk_Plank)) |
-| [`industrial_sawmill_04`](https://industrialist.miraheze.org/wiki/Module:Recipes/Industrial_Sawmill) | Industrial Sawmill | 3 Iron Ingot → 12 Iron Plate | durationS | Miraheze : 10 ; Fandom : 8 | 8 ([fandom](https://industrialist.fandom.com/wiki/Iron_Plate)) |
-| [`ingot_molder_01`](https://industrialist.miraheze.org/wiki/Module:Recipes/Ingot_Molder) | Ingot Molder | 4 Liquid Copper → 2 Copper Ingot | durationS | Miraheze : 4 ; Fandom : 2 | 2 ([fandom](https://industrialist.fandom.com/wiki/Copper_Ingot)) |
-| [`ingot_molder_01`](https://industrialist.miraheze.org/wiki/Module:Recipes/Ingot_Molder) | Ingot Molder | 4 Liquid Copper → 2 Copper Ingot | inputs.liquid-copper | Miraheze : 4 ; Fandom : 2 | 2 ([fandom](https://industrialist.fandom.com/wiki/Copper_Ingot)) |
-| [`ingot_molder_01`](https://industrialist.miraheze.org/wiki/Module:Recipes/Ingot_Molder) | Ingot Molder | 4 Liquid Copper → 2 Copper Ingot | outputs.copper-ingot | Miraheze : 2 ; Fandom : 1 | 1 ([fandom](https://industrialist.fandom.com/wiki/Copper_Ingot)) |
-| [`ingot_molder_02`](https://industrialist.miraheze.org/wiki/Module:Recipes/Ingot_Molder) | Ingot Molder | 4 Liquid Sulfur → 2 Sulfur | durationS | Miraheze : 4 ; Fandom : 2 | 2 ([fandom](https://industrialist.fandom.com/wiki/Liquid_Sulfur)) |
-| [`ingot_molder_02`](https://industrialist.miraheze.org/wiki/Module:Recipes/Ingot_Molder) | Ingot Molder | 4 Liquid Sulfur → 2 Sulfur | inputs.liquid-sulfur | Miraheze : 4 ; Fandom : 2 | 2 ([fandom](https://industrialist.fandom.com/wiki/Liquid_Sulfur)) |
-| [`ingot_molder_02`](https://industrialist.miraheze.org/wiki/Module:Recipes/Ingot_Molder) | Ingot Molder | 4 Liquid Sulfur → 2 Sulfur | outputs.sulfur | Miraheze : 2 ; Fandom : 1 | 1 ([fandom](https://industrialist.fandom.com/wiki/Liquid_Sulfur)) |
-| [`ingot_molder_03`](https://industrialist.miraheze.org/wiki/Module:Recipes/Ingot_Molder) | Ingot Molder | 4 Liquid Iron → 2 Iron Ingot | durationS | Miraheze : 4 ; Fandom : 2 | 2 ([fandom](https://industrialist.fandom.com/wiki/Iron_Ingot)) |
-| [`ingot_molder_03`](https://industrialist.miraheze.org/wiki/Module:Recipes/Ingot_Molder) | Ingot Molder | 4 Liquid Iron → 2 Iron Ingot | inputs.liquid-iron | Miraheze : 4 ; Fandom : 2 | 2 ([fandom](https://industrialist.fandom.com/wiki/Iron_Ingot)) |
-| [`ingot_molder_03`](https://industrialist.miraheze.org/wiki/Module:Recipes/Ingot_Molder) | Ingot Molder | 4 Liquid Iron → 2 Iron Ingot | outputs.iron-ingot | Miraheze : 2 ; Fandom : 1 | 1 ([fandom](https://industrialist.fandom.com/wiki/Iron_Ingot)) |
-| [`ingot_molder_04`](https://industrialist.miraheze.org/wiki/Module:Recipes/Ingot_Molder) | Ingot Molder | 4 Liquid Gold → 2 Gold Ingot | durationS | Miraheze : 4 ; Fandom : 2 | 2 ([fandom](https://industrialist.fandom.com/wiki/Gold_Ingot)) |
-| [`ingot_molder_04`](https://industrialist.miraheze.org/wiki/Module:Recipes/Ingot_Molder) | Ingot Molder | 4 Liquid Gold → 2 Gold Ingot | inputs.liquid-gold | Miraheze : 4 ; Fandom : 2 | 2 ([fandom](https://industrialist.fandom.com/wiki/Gold_Ingot)) |
-| [`ingot_molder_04`](https://industrialist.miraheze.org/wiki/Module:Recipes/Ingot_Molder) | Ingot Molder | 4 Liquid Gold → 2 Gold Ingot | outputs.gold-ingot | Miraheze : 2 ; Fandom : 1 | 1 ([fandom](https://industrialist.fandom.com/wiki/Gold_Ingot)) |
-| [`ingot_molder_05`](https://industrialist.miraheze.org/wiki/Module:Recipes/Ingot_Molder) | Ingot Molder | 4 Molten Ferroaluminium Alloy → 2 Ferroaluminium Alloy Ingot | durationS | Miraheze : 4 ; Fandom : 2 | 2 ([fandom](https://industrialist.fandom.com/wiki/Ferroaluminium_Alloy_Ingot)) |
-| [`ingot_molder_05`](https://industrialist.miraheze.org/wiki/Module:Recipes/Ingot_Molder) | Ingot Molder | 4 Molten Ferroaluminium Alloy → 2 Ferroaluminium Alloy Ingot | inputs.molten-ferroaluminium-alloy | Miraheze : 4 ; Fandom : 2 | 2 ([fandom](https://industrialist.fandom.com/wiki/Ferroaluminium_Alloy_Ingot)) |
-| [`ingot_molder_05`](https://industrialist.miraheze.org/wiki/Module:Recipes/Ingot_Molder) | Ingot Molder | 4 Molten Ferroaluminium Alloy → 2 Ferroaluminium Alloy Ingot | outputs.ferroaluminium-alloy-ingot | Miraheze : 2 ; Fandom : 1 | 1 ([fandom](https://industrialist.fandom.com/wiki/Ferroaluminium_Alloy_Ingot)) |
-| [`ingot_molder_06`](https://industrialist.miraheze.org/wiki/Module:Recipes/Ingot_Molder) | Ingot Molder | 4 Molten Purple Gold → 2 Purple Gold Ingot | durationS | Miraheze : 4 ; Fandom : 2 | 2 ([fandom](https://industrialist.fandom.com/wiki/Molten_Purple_Gold)) |
-| [`ingot_molder_06`](https://industrialist.miraheze.org/wiki/Module:Recipes/Ingot_Molder) | Ingot Molder | 4 Molten Purple Gold → 2 Purple Gold Ingot | inputs.molten-purple-gold | Miraheze : 4 ; Fandom : 2 | 2 ([fandom](https://industrialist.fandom.com/wiki/Molten_Purple_Gold)) |
-| [`ingot_molder_06`](https://industrialist.miraheze.org/wiki/Module:Recipes/Ingot_Molder) | Ingot Molder | 4 Molten Purple Gold → 2 Purple Gold Ingot | outputs.purple-gold-ingot | Miraheze : 2 ; Fandom : 1 | 1 ([fandom](https://industrialist.fandom.com/wiki/Molten_Purple_Gold)) |
-| [`ingot_molder_07`](https://industrialist.miraheze.org/wiki/Module:Recipes/Ingot_Molder) | Ingot Molder | 4 Liquid Aluminium → 2 Aluminium Ingot | durationS | Miraheze : 4 ; Fandom : 2 | 2 ([fandom](https://industrialist.fandom.com/wiki/Aluminium_Ingot)) |
-| [`ingot_molder_07`](https://industrialist.miraheze.org/wiki/Module:Recipes/Ingot_Molder) | Ingot Molder | 4 Liquid Aluminium → 2 Aluminium Ingot | inputs.liquid-aluminium | Miraheze : 4 ; Fandom : 2 | 2 ([fandom](https://industrialist.fandom.com/wiki/Aluminium_Ingot)) |
-| [`ingot_molder_07`](https://industrialist.miraheze.org/wiki/Module:Recipes/Ingot_Molder) | Ingot Molder | 4 Liquid Aluminium → 2 Aluminium Ingot | outputs.aluminium-ingot | Miraheze : 2 ; Fandom : 1 | 1 ([fandom](https://industrialist.fandom.com/wiki/Aluminium_Ingot)) |
-| [`ingot_molder_08`](https://industrialist.miraheze.org/wiki/Module:Recipes/Ingot_Molder) | Ingot Molder | 4 Liquid Glass → 2 Glass | durationS | Miraheze : 4 ; Fandom : 2 | 2 ([fandom](https://industrialist.fandom.com/wiki/Glass)) |
-| [`ingot_molder_08`](https://industrialist.miraheze.org/wiki/Module:Recipes/Ingot_Molder) | Ingot Molder | 4 Liquid Glass → 2 Glass | inputs.liquid-glass | Miraheze : 4 ; Fandom : 2 | 2 ([fandom](https://industrialist.fandom.com/wiki/Glass)) |
-| [`ingot_molder_08`](https://industrialist.miraheze.org/wiki/Module:Recipes/Ingot_Molder) | Ingot Molder | 4 Liquid Glass → 2 Glass | outputs.glass | Miraheze : 2 ; Fandom : 1 | 1 ([fandom](https://industrialist.fandom.com/wiki/Glass)) |
-| [`ingot_molder_09`](https://industrialist.miraheze.org/wiki/Module:Recipes/Ingot_Molder) | Ingot Molder | 8 Liquid Lead → 4 Lead Ingot | durationS | Miraheze : 4 ; Fandom : 2 | 2 ([fandom](https://industrialist.fandom.com/wiki/Lead_Ingot)) |
-| [`ingot_molder_09`](https://industrialist.miraheze.org/wiki/Module:Recipes/Ingot_Molder) | Ingot Molder | 8 Liquid Lead → 4 Lead Ingot | inputs.liquid-lead | Miraheze : 8 ; Fandom : 4 | 4 ([fandom](https://industrialist.fandom.com/wiki/Lead_Ingot)) |
-| [`ingot_molder_09`](https://industrialist.miraheze.org/wiki/Module:Recipes/Ingot_Molder) | Ingot Molder | 8 Liquid Lead → 4 Lead Ingot | outputs.lead-ingot | Miraheze : 4 ; Fandom : 2 | 2 ([fandom](https://industrialist.fandom.com/wiki/Lead_Ingot)) |
-| [`ingot_molder_10`](https://industrialist.miraheze.org/wiki/Module:Recipes/Ingot_Molder) | Ingot Molder | 8 Liquid Brass → 4 Brass Ingot | durationS | Miraheze : 4 ; Fandom : 2 | 2 ([fandom](https://industrialist.fandom.com/wiki/Brass_Ingot)) |
-| [`ingot_molder_10`](https://industrialist.miraheze.org/wiki/Module:Recipes/Ingot_Molder) | Ingot Molder | 8 Liquid Brass → 4 Brass Ingot | inputs.liquid-brass | Miraheze : 8 ; Fandom : 4 | 4 ([fandom](https://industrialist.fandom.com/wiki/Brass_Ingot)) |
-| [`ingot_molder_10`](https://industrialist.miraheze.org/wiki/Module:Recipes/Ingot_Molder) | Ingot Molder | 8 Liquid Brass → 4 Brass Ingot | outputs.brass-ingot | Miraheze : 4 ; Fandom : 2 | 2 ([fandom](https://industrialist.fandom.com/wiki/Brass_Ingot)) |
-| [`large_pumpjack_01`](https://industrialist.miraheze.org/wiki/Module:Recipes/Large_Pumpjack) | Large Pumpjack | ∅ → 1 Crude Oil | energyMFps | Miraheze : 30000 ; Fandom : 600000 | 600000 ([fandom](https://industrialist.fandom.com/wiki/Crude_Oil)) |
-| [`large_pumpjack_02`](https://industrialist.miraheze.org/wiki/Module:Recipes/Large_Pumpjack) | Large Pumpjack | 1 Hydrochloric Acid → 2.5 Crude Oil | energyMFps | Miraheze : 15000 ; Fandom : 300000 | 300000 ([fandom](https://industrialist.fandom.com/wiki/Crude_Oil)) |
-| [`large_pumpjack_03`](https://industrialist.miraheze.org/wiki/Module:Recipes/Large_Pumpjack) | Large Pumpjack | 1 Sulfuric Acid → 3 Crude Oil | energyMFps | Miraheze : 30000 ; Fandom : 600000 | 600000 ([fandom](https://industrialist.fandom.com/wiki/Crude_Oil)) |
-| [`large_pumpjack_04`](https://industrialist.miraheze.org/wiki/Module:Recipes/Large_Pumpjack) | Large Pumpjack | 1 Acetic Acid → 2 Crude Oil | energyMFps | Miraheze : 30000 ; Fandom : 600000 | 600000 ([fandom](https://industrialist.fandom.com/wiki/Acetic_Acid)) |
-| [`large_pumpjack_04`](https://industrialist.miraheze.org/wiki/Module:Recipes/Large_Pumpjack) | Large Pumpjack | 1 Acetic Acid → 2 Crude Oil | outputs.crude-oil | Miraheze : 2 ; Fandom : 1 | 1 ([fandom](https://industrialist.fandom.com/wiki/Crude_Oil)) |
-| [`lathe_05`](https://industrialist.miraheze.org/wiki/Module:Recipes/Lathe) | Lathe | 60 Steel Coil → 60 Steel Rod | energyMFps | Miraheze : 100000 ; Fandom : 500000 | 500000 ([fandom](https://industrialist.fandom.com/wiki/Steel_Coil)) |
-| [`lathe_05`](https://industrialist.miraheze.org/wiki/Module:Recipes/Lathe) | Lathe | 60 Steel Coil → 60 Steel Rod | outputs.steel-rod | Miraheze : 60 ; Fandom : 30 | 30 ([fandom](https://industrialist.fandom.com/wiki/Steel_Coil)) |
-| [`lng_plant_01`](https://industrialist.miraheze.org/wiki/Module:Recipes/LNG_Plant) | LNG Plant | 120 Refined Gas → 6.6 LNG | energyMFps | Miraheze : 2250000 ; Fandom : 750000 | 750000 ([fandom](https://industrialist.fandom.com/wiki/LNG)) |
-| [`lng_plant_01`](https://industrialist.miraheze.org/wiki/Module:Recipes/LNG_Plant) | LNG Plant | 120 Refined Gas → 6.6 LNG | outputs.lng | Miraheze : 6.6 ; Fandom : 7.2 | 7.2 ([fandom](https://industrialist.fandom.com/wiki/Refined_Gas)) |
-| [`oil_fracking_tower_01`](https://industrialist.miraheze.org/wiki/Module:Recipes/Oil_Fracking_Tower) | Oil Fracking Tower | 16 Sand + 7.5 Sulfuric Acid + 40 Water + 200 Steam → 100 Fracking Oil | energyMFps | Miraheze : 62500 ; Fandom : 62.5 | 62.5 ([fandom](https://industrialist.fandom.com/wiki/Sulfuric_Acid)) |
-| [`oxidation_plant_05`](https://industrialist.miraheze.org/wiki/Module:Recipes/Oxidation_Plant) | Oxidation Plant | 60 Ethanol + 5 Oxygen → 60 Acetic Acid | inputs.oxygen | Miraheze : 5 ; Fandom : 60 | 60 ([fandom](https://industrialist.fandom.com/wiki/Acetic_Acid)) |
-| [`plastic_molding_machine_01`](https://industrialist.miraheze.org/wiki/Module:Recipes/Plastic_Molding_Machine) | Plastic Molding Machine | 20 Plastic Pellets → 2 Plastic Bottle | durationS | Miraheze : 7 ; Fandom : 5 | 5 ([fandom](https://industrialist.fandom.com/wiki/Plastic_Pellets)) |
-| [`plastic_molding_machine_01`](https://industrialist.miraheze.org/wiki/Module:Recipes/Plastic_Molding_Machine) | Plastic Molding Machine | 20 Plastic Pellets → 2 Plastic Bottle | energyMFps | Miraheze : 14000 ; Fandom : 1000000 | 1000000 ([fandom](https://industrialist.fandom.com/wiki/Plastic_Pellets)) |
-| [`plastic_production_facility_01`](https://industrialist.miraheze.org/wiki/Module:Recipes/Plastic_Production_Facility) | Plastic Production Facility | 1 MEG + 1 PTA → 80 Plastic Pellets | durationS | Miraheze : 6 ; Fandom : 6.67 | 6.67 ([fandom](https://industrialist.fandom.com/wiki/MEG)) |
-| [`precision_assembler_03`](https://industrialist.miraheze.org/wiki/Module:Recipes/Precision_Assembler) | Precision Assembler | 6 Logic Plate + 16 Copper Wire + 5 Semiconductor + 10 Gold Wire → 1 8x Microchip | energyMFps | Miraheze : 167000 ; Fandom : 160000 | 160000 ([fandom](https://industrialist.fandom.com/wiki/Copper_Wire)) |
-| [`precision_assembler_08`](https://industrialist.miraheze.org/wiki/Module:Recipes/Precision_Assembler) | Precision Assembler | 1 Zirconium Rod + 20 Plutonium Oxide Pellets + 10 Yellowcake → 1 MOX Fuel Rod | outputs.mox-fuel-rod | Miraheze : 1 ; Fandom : 2 | 2 ([fandom](https://industrialist.fandom.com/wiki/MOX_Fuel_Rod)) |
-| [`press_01`](https://industrialist.miraheze.org/wiki/Module:Recipes/Press) | Press | 1 Copper Ingot → 1 Copper Plate | durationS | Miraheze : 4 ; Fandom : 3.1 | 3.1 ([fandom](https://industrialist.fandom.com/wiki/Copper_Ingot)) |
-| [`press_01`](https://industrialist.miraheze.org/wiki/Module:Recipes/Press) | Press | 1 Copper Ingot → 1 Copper Plate | energyMFps | Miraheze : 1000 ; Fandom : 1290 | 1290 ([fandom](https://industrialist.fandom.com/wiki/Copper_Ingot)) |
-| [`press_02`](https://industrialist.miraheze.org/wiki/Module:Recipes/Press) | Press | 1 Iron Ingot → 1 Iron Plate | durationS | Miraheze : 4 ; Fandom : 5.1 | 5.1 ([fandom](https://industrialist.fandom.com/wiki/Iron_Ingot)) |
-| [`press_02`](https://industrialist.miraheze.org/wiki/Module:Recipes/Press) | Press | 1 Iron Ingot → 1 Iron Plate | energyMFps | Miraheze : 2000 ; Fandom : 784 | 784 ([fandom](https://industrialist.fandom.com/wiki/Iron_Ingot)) |
-| [`press_03`](https://industrialist.miraheze.org/wiki/Module:Recipes/Press) | Press | 1 Steel Ingot → 1 Steel Plate | durationS | Miraheze : 4 ; Fandom : 5.1 | 5.1 ([fandom](https://industrialist.fandom.com/wiki/Steel_Ingot)) |
-| [`press_03`](https://industrialist.miraheze.org/wiki/Module:Recipes/Press) | Press | 1 Steel Ingot → 1 Steel Plate | energyMFps | Miraheze : 12500 ; Fandom : 9804 | 9804 ([fandom](https://industrialist.fandom.com/wiki/Steel_Ingot)), 4000 ([fandom](https://industrialist.fandom.com/wiki/Steel_Plate)) |
-| [`press_04`](https://industrialist.miraheze.org/wiki/Module:Recipes/Press) | Press | 1 Planks → 0.25 Plank^2 | durationS | Miraheze : 4 ; Fandom : 5.1 | 5.1 ([fandom](https://industrialist.fandom.com/wiki/Plank%5E2)) |
-| [`press_04`](https://industrialist.miraheze.org/wiki/Module:Recipes/Press) | Press | 1 Planks → 0.25 Plank^2 | energyMFps | Miraheze : 6250 ; Fandom : 784 | 784 ([fandom](https://industrialist.fandom.com/wiki/Plank%5E2)) |
-| [`press_05`](https://industrialist.miraheze.org/wiki/Module:Recipes/Press) | Press | 1 Iron Plate → 0.25 Iron Plate^2 | durationS | Miraheze : 4 ; Fandom : 5.1 | 5.1 ([fandom](https://industrialist.fandom.com/wiki/Iron_Plate)) |
-| [`press_05`](https://industrialist.miraheze.org/wiki/Module:Recipes/Press) | Press | 1 Iron Plate → 0.25 Iron Plate^2 | energyMFps | Miraheze : 6250 ; Fandom : 59 | 59 ([fandom](https://industrialist.fandom.com/wiki/Iron_Plate)) |
-| [`press_mk2_01`](https://industrialist.miraheze.org/wiki/Module:Recipes/Press_MK2) | Press MK2 | 20 Iron Ingot → 20 Iron Plate | energyMFps | Miraheze : 50000 ; Fandom : 75000 | 75000 ([fandom](https://industrialist.fandom.com/wiki/Iron_Ingot)) |
-| [`press_mk2_02`](https://industrialist.miraheze.org/wiki/Module:Recipes/Press_MK2) | Press MK2 | 20 Steel Ingot → 20 Steel Plate | energyMFps | Miraheze : 75000 ; Fandom : 500000 | 500000 ([fandom](https://industrialist.fandom.com/wiki/Steel_Ingot)), 125000 ([fandom](https://industrialist.fandom.com/wiki/Steel_Plate)) |
-| [`press_mk2_03`](https://industrialist.miraheze.org/wiki/Module:Recipes/Press_MK2) | Press MK2 | 20 Copper Ingot → 20 Copper Plate | energyMFps | Miraheze : 25000 ; Fandom : 75000 | 75000 ([fandom](https://industrialist.fandom.com/wiki/Copper_Ingot)) |
-| [`press_mk2_04`](https://industrialist.miraheze.org/wiki/Module:Recipes/Press_MK2) | Press MK2 | 3 Powdered Tungsten Carbide → 1.5 Tungsten Carbide Plate | energyMFps | Miraheze : 250000 ; Fandom : 1250000 | 1250000 ([fandom](https://industrialist.fandom.com/wiki/Powdered_Tungsten_Carbide)) |
-| [`press_mk2_05`](https://industrialist.miraheze.org/wiki/Module:Recipes/Press_MK2) | Press MK2 | 20 Steel Plate → 20 Gear | energyMFps | Miraheze : 75000 ; Fandom : 500000 | 500000 ([fandom](https://industrialist.fandom.com/wiki/Gear)) |
-| [`press_mk2_05`](https://industrialist.miraheze.org/wiki/Module:Recipes/Press_MK2) | Press MK2 | 20 Steel Plate → 20 Gear | outputs.gear | Miraheze : 20 ; Fandom : 10 | 10 ([fandom](https://industrialist.fandom.com/wiki/Gear)) |
-| [`pressurized_water_filter_02`](https://industrialist.miraheze.org/wiki/Module:Recipes/Pressurized_Water_Filter) | Pressurized Water Filter | 4 10 Karat Gold + 20 Water → 4 Residue + 2 12 Karat Gold | outputs.residue | Miraheze : 4 ; Fandom : 8 | 8 ([fandom](https://industrialist.fandom.com/wiki/Gold/10_Karat_Gold)) |
-| [`roller_mk2_01`](https://industrialist.miraheze.org/wiki/Module:Recipes/Roller_MK2) | Roller MK2 | 20 Copper Plate → 120 Copper Wire | energyMFps | Miraheze : 25000 ; Fandom : 50000 | 50000 ([fandom](https://industrialist.fandom.com/wiki/Copper_Plate)) |
-| [`roller_mk2_03`](https://industrialist.miraheze.org/wiki/Module:Recipes/Roller_MK2) | Roller MK2 | 20 Steel Ingot → 20 Steel Coil | energyMFps | Miraheze : 75000 ; Fandom : 200000 | 200000 ([fandom](https://industrialist.fandom.com/wiki/Steel_Coil)) |
-| [`roller_mk2_04`](https://industrialist.miraheze.org/wiki/Module:Recipes/Roller_MK2) | Roller MK2 | 4 Gold Ingot → 40 Gold Wire | energyMFps | Miraheze : 25000 ; Fandom : 50000 | 50000 ([fandom](https://industrialist.fandom.com/wiki/Gold_Ingot)) |
-| [`sawmill_01`](https://industrialist.miraheze.org/wiki/Module:Recipes/Sawmill) | Sawmill | 1 Oak Log → 2 Cut Oak Log | energyMFps | Miraheze : 3000 ; Fandom : 2927 | 2927 ([fandom](https://industrialist.fandom.com/wiki/Cut_Oak_Log)) |
-| [`sawmill_02`](https://industrialist.miraheze.org/wiki/Module:Recipes/Sawmill) | Sawmill | 1 Cut Oak Log → 1 Chunk Plank | energyMFps | Miraheze : 3000 ; Fandom : 2927 | 2927 ([fandom](https://industrialist.fandom.com/wiki/Chunk_Plank)) |
-| [`sawmill_03`](https://industrialist.miraheze.org/wiki/Module:Recipes/Sawmill) | Sawmill | 1 Chunk Plank → 3 Planks | energyMFps | Miraheze : 3000 ; Fandom : 2927 | 2927 ([fandom](https://industrialist.fandom.com/wiki/Chunk_Plank)) |
-| [`sawmill_04`](https://industrialist.miraheze.org/wiki/Module:Recipes/Sawmill) | Sawmill | 1 Iron Ingot → 4 Iron Plate | energyMFps | Miraheze : 3000 ; Fandom : 2927 | 2927 ([fandom](https://industrialist.fandom.com/wiki/Iron_Ingot)) |
-| [`trommel_03`](https://industrialist.miraheze.org/wiki/Module:Recipes/Trommel) | Trommel | 5.6 Hydrochloric Acid + 29 Deep Earth Fragment → 11.2 18 Karat Gold + 10 Bauxite Residue | inputs.hydrochloric-acid | Miraheze : 5.6 ; Fandom : 4 | 4 ([fandom](https://industrialist.fandom.com/wiki/Bauxite_Residue)) |
-| [`trommel_03`](https://industrialist.miraheze.org/wiki/Module:Recipes/Trommel) | Trommel | 5.6 Hydrochloric Acid + 29 Deep Earth Fragment → 11.2 18 Karat Gold + 10 Bauxite Residue | inputs.deep-earth-fragment | Miraheze : 29 ; Fandom : 20 | 20 ([fandom](https://industrialist.fandom.com/wiki/Bauxite_Residue)) |
-| [`trommel_05`](https://industrialist.miraheze.org/wiki/Module:Recipes/Trommel) | Trommel | 28 Water + 14 Treated Rock → 7 10 Karat Gold + 14 Rich Soil + 7 Raw Lead + 14 Bauxite Residue | outputs.bauxite-residue | Miraheze : 14 ; Fandom : 7 | 7 ([fandom](https://industrialist.fandom.com/wiki/Raw_Lead)) |
-| [`water_treatment_plant_01`](https://industrialist.miraheze.org/wiki/Module:Recipes/Water_Treatment_Plant) | Water Treatment Plant | 64 Water + 90 Steam → 64 Distilled Water | inputs.water | Miraheze : 64 ; Fandom : 32 | 32 ([fandom](https://industrialist.fandom.com/wiki/Distilled_Water)) |
-| [`water_treatment_plant_01`](https://industrialist.miraheze.org/wiki/Module:Recipes/Water_Treatment_Plant) | Water Treatment Plant | 64 Water + 90 Steam → 64 Distilled Water | outputs.distilled-water | Miraheze : 64 ; Fandom : 32 | 32 ([fandom](https://industrialist.fandom.com/wiki/Distilled_Water)) |
 
 ### Valeurs variables (dépendent d'un réglage du jeu) — 18
 
@@ -300,67 +132,6 @@ Le wiki donne une valeur de base et un mode (vitesse du Chemical Plant, tempéra
 | [`heat_exchanger_01`](https://industrialist.miraheze.org/wiki/Module:Recipes/Heat_Exchanger) | Heat Exchanger | 800 Distilled Water → 400 Distilled Water + 12000 High Pressure Steam | inputs.distilled-water | Distilled Water apparaît deux fois ; quantités additionnées |  |
 | [`vertical_heat_exchanger_01`](https://industrialist.miraheze.org/wiki/Module:Recipes/Vertical_Heat_Exchanger) | Vertical Heat Exchanger | 800 Distilled Water → 400 Distilled Water + 12000 High Pressure Steam | inputs.distilled-water | Distilled Water apparaît deux fois ; quantités additionnées |  |
 
-### Recettes présentes seulement sur Fandom — 54
-
-Fandom n'est plus mis à jour : ces recettes ont peut-être été retirées du jeu ou renommées. Elles ne sont **pas** dans les données.
-
-| Machine | Entrées → sorties | Durée | Énergie | Page |
-|---|---|---|---|---|
-| Advanced Oil Seperator | 500 steam + 40 crude-oil → 5 residue + 4 coke-fuel + 20 light-oil + 12 hydrogen-sulfide | 10 | 2500000 | [fandom](https://industrialist.fandom.com/wiki/Coke_Fuel) |
-| Advanced Oil Seperator | 500 steam + 40 heavy-oil → 10 residue + 44 coke-fuel | 10 | 2500000 | [fandom](https://industrialist.fandom.com/wiki/Coke_Fuel) |
-| Advanced Oil Seperator | 500 steam + 40 fracking-oil → 15 residue + 20 heavy-oil | 10 | 2500000 | [fandom](https://industrialist.fandom.com/wiki/Fracking_Oil) |
-| Advanced Oil Seperator | 500 steam + 40 light-oil → 15 residue + 10 heavy-oil + 6 hydrogen-sulfide | 10 | 2500000 | [fandom](https://industrialist.fandom.com/wiki/Heavy_Oil) |
-| Alloyer | 4 iron-ingot + 2 aluminium-ingot → 2 molten-ferroaluminium-alloy | — | 150000 | [fandom](https://industrialist.fandom.com/wiki/Iron_Ingot) |
-| Atmospheric Distillation Plant | 200 fracking-oil → 10 residue + 40 heavy-oil + 80 light-oil + 10 naphta + 20 gasoline + 720 water-free-gas + 20 crude-oil | 8 | 625000 | [fandom](https://industrialist.fandom.com/wiki/Crude_Oil) |
-| Chemical Reactor | 5 microchip-scrap + 5 sulfuric-acid → 5 gold-ingot | 6 | 500000 | [fandom](https://industrialist.fandom.com/wiki/Gold_Ingot) |
-| Chemical Reactor | 16 heavy-oil + 10 naphta → 4 residue + 8 rubber | 6 | 500000 | [fandom](https://industrialist.fandom.com/wiki/Heavy_Oil) |
-| Chemical Reactor | 5 microchip-scrap + 5 sulfuric-acid → 1 gold-ingot | 6 | 500000 | [fandom](https://industrialist.fandom.com/wiki/Microchip_Scrap) |
-| Chemical Reactor | 1.4 sulfuric-acid + 4 lithium-ore + 2 lithium-carbonate → 4 lithium-sulfate | 2 | 1500000 | [fandom](https://industrialist.fandom.com/wiki/Sulfuric_Acid) |
-| Concrete Plant | 10 cement + 20 aggregate → 20 wet-concrete | 10 | 4000 | [fandom](https://industrialist.fandom.com/wiki/Wet_Concrete) |
-| Diesel Refinery | 0.34 diesel → 0.31 gasoline + 0.03 residue | 1 | 1000 | [fandom](https://industrialist.fandom.com/wiki/Diesel/Refined_Diesel) |
-| Foundry | 2000 raw-lead + 240 coke-fuel → 1000 lead-ingot | 182 | 6000000 | [fandom](https://industrialist.fandom.com/wiki/Coke_Fuel) |
-| Foundry | 2000 raw-copper + 240 coke-fuel → 1000 copper-ingot | 182 | 6000000 | [fandom](https://industrialist.fandom.com/wiki/Coke_Fuel) |
-| Foundry | 2000 raw-iron + 240 coke-fuel → 1000 iron-ingot | 182 | 6000000 | [fandom](https://industrialist.fandom.com/wiki/Coke_Fuel) |
-| Foundry | 400 treated-raw-copper + 240 coke-fuel → 1000 copper-ingot | 182 | 6000000 | [fandom](https://industrialist.fandom.com/wiki/Coke_Fuel) |
-| Foundry | 400 treated-raw-iron + 240 coke-fuel → 1000 iron-ingot | 182 | 6000000 | [fandom](https://industrialist.fandom.com/wiki/Coke_Fuel) |
-| HV Transformer | 0.5 machine-oil →  | 1 | — | [fandom](https://industrialist.fandom.com/wiki/Machine_Oil) |
-| Industrial Firebox | 12 distilled-water → 12 distilled-water | 1 | 0 | [fandom](https://industrialist.fandom.com/wiki/Distilled_Water) |
-| Industrial Firebox | 12 filtered-water → 12 filtered-water | 1 | 0 | [fandom](https://industrialist.fandom.com/wiki/Filtered_Water) |
-| Industrial Firebox | 4.5 liquid-sulfur → 9 sulfur-dioxide | 1 | — | [fandom](https://industrialist.fandom.com/wiki/Liquid_Sulfur) |
-| Industrial Firebox | 1 oak-log → 16 sodium-carbonate | 1 | 0 | [fandom](https://industrialist.fandom.com/wiki/Oak_Log) |
-| Industrial Oil Seperator | 20 steam + 4 heavy-oil → 0.5 residue + 2 machine-oil + 1 light-oil | 5 | 100000 | [fandom](https://industrialist.fandom.com/wiki/Heavy_Oil) |
-| Industrial Sawmill | 8 chunk-plank + — steam → 24 planks | 10 | 0 | [fandom](https://industrialist.fandom.com/wiki/Planks) |
-| Large Diesel Engine | 20 crude-diesel + 1 machine-oil + 15 distilled-water →  | 10 | — | [fandom](https://industrialist.fandom.com/wiki/Distilled_Water) |
-| Large Diesel Engine | 15 poor-quality-diesel + 1 machine-oil + 15 distilled-water →  | 10 | — | [fandom](https://industrialist.fandom.com/wiki/Distilled_Water) |
-| Large Diesel Engine | 10 diesel + 1 machine-oil + 15 distilled-water →  | 10 | — | [fandom](https://industrialist.fandom.com/wiki/Distilled_Water) |
-| Large Diesel Engine | 7 refined-diesel + 1 machine-oil + 15 distilled-water →  | 10 | — | [fandom](https://industrialist.fandom.com/wiki/Distilled_Water) |
-| Large Diesel Engine | 20 crude-diesel + 1 machine-oil + 20 water →  | 10 | — | [fandom](https://industrialist.fandom.com/wiki/Machine_Oil) |
-| Large Diesel Engine | 15 poor-quality-diesel + 1 machine-oil + 20 water →  | 10 | — | [fandom](https://industrialist.fandom.com/wiki/Machine_Oil) |
-| Large Diesel Engine | 10 diesel + 1 machine-oil + 20 water →  | 10 | — | [fandom](https://industrialist.fandom.com/wiki/Machine_Oil) |
-| Large Diesel Engine | 7 refined-diesel + 1 machine-oil + 20 water →  | 10 | — | [fandom](https://industrialist.fandom.com/wiki/Machine_Oil) |
-| Large Diesel Engine | 20 crude-diesel + 1 machine-oil + 7.5 filtered-water →  | 10 | — | [fandom](https://industrialist.fandom.com/wiki/Machine_Oil) |
-| Large Diesel Engine | 15 poor-quality-diesel + 1 machine-oil + 7.5 filtered-water →  | 10 | — | [fandom](https://industrialist.fandom.com/wiki/Machine_Oil) |
-| Large Diesel Engine | 10 diesel + 1 machine-oil + 7.5 filtered-water →  | 10 | — | [fandom](https://industrialist.fandom.com/wiki/Machine_Oil) |
-| Large Diesel Engine | 7 refined-diesel + 1 machine-oil + 7.5 filtered-water →  | 10 | — | [fandom](https://industrialist.fandom.com/wiki/Machine_Oil) |
-| Large Turbine | 90 steam → 3 water | 1 | — | [fandom](https://industrialist.fandom.com/wiki/Steam) |
-| Logic Assembler | ∅ → — microchip-scrap | — | — | [fandom](https://industrialist.fandom.com/wiki/Microchip_Scrap) |
-| Ore Enrichment Facility | 50 spent-fuel + 1 hydrochloric-acid + 120 nitrogen → 5 mixed-fissile-nitrstes + 95 fission-byproducts + 5 residue | 10 | 500000 | [fandom](https://industrialist.fandom.com/wiki/Fission_Byproducts) |
-| Ore Enrichment Facility | 50 spent-fuel + 1 sulfuric-acid + 120 nitrogen → 7 mixed-fissile-nitrstes + 95 fission-byproducts + 5 residue | 10 | 500000 | [fandom](https://industrialist.fandom.com/wiki/Fission_Byproducts) |
-| Ore Enrichment Facility | 20 raw-uranium + 1 hydrochloric-acid + — sodium-hydroxide-solution → 5 mixed-uranium-oxidies + 20 sand + 60 residue | 10 | 500000 | [fandom](https://industrialist.fandom.com/wiki/Raw_Uranium) |
-| Ore Enrichment Facility | 20 raw-uranium + 1 sulfuric-acid + 1 sodium-hydroxide-solution → 6 mixed-uranium-oxidies + 10 sand + 60 residue | 10 | 500 | [fandom](https://industrialist.fandom.com/wiki/Raw_Uranium) |
-| precision assembler | 1 zirconium-rod + 30 yellowcake → 1 low-enrichment-rod | 5 | 1000000 | [fandom](https://industrialist.fandom.com/wiki/Yellowcake) |
-| Presents Packing Machine | 1 toy + 1 present-box + 0.1 machine-oil → 1 packed-present | 1.375 | 100000 | [fandom](https://industrialist.fandom.com/wiki/Machine_Oil) |
-| Presents Packing Machine | 1 toy + 1 present-box → 1 packed-present | 11 | 100000 | [fandom](https://industrialist.fandom.com/wiki/Present_Box) |
-| Presents Packing Machine | 1 toy + 1 present-box + 4 water → 1 packed-present | 7.333 | 100000 | [fandom](https://industrialist.fandom.com/wiki/Present_Box) |
-| Presents Packing Machine | 1 toy + 1 present-box + 4 filtered-water → 1 packed-present | 5.5 | 100000 | [fandom](https://industrialist.fandom.com/wiki/Present_Box) |
-| Pressurized Water Filter | 5 deep-earth-fragment + 20 water → 2.5 naphta + 10 coal | 5 | 200000 | [fandom](https://industrialist.fandom.com/wiki/Coal) |
-| Research Station2 | 0.3 machine-oil → — rp | 3.67 | 11000 | [fandom](https://industrialist.fandom.com/wiki/Machine_Oil) |
-| Small Turbine | 18 steam → 0.6 water | 1 | — | [fandom](https://industrialist.fandom.com/wiki/Steam) |
-| Soil Excavator | ∅ → 1 soil | 1 | 200000 | [fandom](https://industrialist.fandom.com/wiki/Soil) |
-| Steam Cracking Plant | 20 heavy-oil + 3 hydrogen → 15 naphta + 5 residue | 3 | 60000 | [fandom](https://industrialist.fandom.com/wiki/Heavy_Oil) |
-| Steam Cracking Plant | 20 naphta + 3 hydrogen → 15 light-oil + 5 residue | 3 | 60000 | [fandom](https://industrialist.fandom.com/wiki/Hydrogen) |
-| Steam Turbine | 0.3 steam → 0.09 water | 1 | — | [fandom](https://industrialist.fandom.com/wiki/Steam) |
-
 ## Machines
 
 | Machine | Champ | Raison | Détail | Alternatives |
@@ -427,17 +198,10 @@ La façon dont elles se débloquent en jeu n'est pas précisée par le wiki ; à
 **Items sans aucune recette de production** (7) : Deep Earth Fragment, Low Pressure Steam, Medium Earth Fragment, Microchip Scrap, Raw Uranium, Raw Zirconium, Spent Fuel.
 Le moteur les signalera comme « source inconnue » s'ils apparaissent dans une chaîne.
 
-## Modèles Fandom illisibles
-
-- [Semiconductor](https://industrialist.fandom.com/wiki/Semiconductor) : {{Production}} sans machine
-- [Silicon](https://industrialist.fandom.com/wiki/Silicon) : {{Production}} sans machine
-- [Spent Fuel](https://industrialist.fandom.com/wiki/Spent_Fuel) : {{Production}} sans machine
-- [Spent Fuel](https://industrialist.fandom.com/wiki/Spent_Fuel) : {{Production}} sans machine
-
 <!-- extension:debut -->
 ## Extension : énergie, logistique, RP, monde
 
-Lu dans le cache du 2026-10-12 : 76 bâtiments d'énergie, 43 pièces de tuyauterie, 6 silos, 5 dépôts, formules RP et faits du monde. Ports relevés en jeu : **46** bâtiment(s) (voir RELEVES.md).
+Lu dans le cache du 2026-10-12 : 76 bâtiments d'énergie, 43 pièces de tuyauterie, 6 silos, 5 dépôts, formules RP et faits du monde. Ports relevés en jeu : **96** bâtiment(s) (voir RELEVES.md).
 
 Toutes les formules et tous les faits attendus ont été reconnus.
 
@@ -513,6 +277,7 @@ Toutes les formules et tous les faits attendus ont été reconnus.
 <!-- notes-manuelles:debut -->
 _Ajoute ici tes remarques ou relevés en jeu. Cette section est conservée à chaque régénération._
 
+- **2026-12-07, wiki Fandom retiré** : décision de l'utilisateur, le wiki officiel (Miraheze) fait foi pour toutes les ambiguïtés entre wikis. Le Fandom n'est plus téléchargé ni comparé ; ses valeurs ont été retirées des données (recettes, `modular.json`, `interfaces.json`). Les mentions du Fandom plus bas dans ces notes sont l'historique des sessions passées.
 - **2026-10-12, vapeur des Boilers** : en jeu, la vapeur en sortie de Boiler tourne souvent entre
   105 et 115 °C au maximum, loin des 190 °C donnés par le wiki pour une installation à Firebox.
   À 110 °C, une Large Turbine produit environ 132 kMF/s au lieu de 320 kMF/s (courbe des
@@ -921,137 +686,3 @@ n'est pas repris : une recette ajoutée doit avoir une sortie, ce que le moteur 
 - **POL-15** (S50, 2026-11-06) Igloo Farm Controller : l'interrupteur applique le +50 % de bûches, mais le plan dessine et compte un Tree Farm Controller (l'Igloo coûte 1 500 $, 4 × 4 ; absent de nos machines). Candy Cane Tree (sans bonus) non modélisé.
 - **DIF-01** (S51, 2026-11-11) Difficulté : liste des recherches bloquées prise chez Industrialist Calculator (`researchRules.ts`) ; le wiki (Game Difficulties) ne cite que des familles (renouvelables, batteries, poteaux…). En Impossible², le wiki ajoute le Power Rate Calculator, absent de la liste. Seules les recherches citées sont bloquées (décision du 2026-11-11), à confirmer en jeu.
 <!-- notes-manuelles:fin -->
-
-## S40 — Règles de recherche prises chez Industrialist Calculator (2026-10-27)
-
-- Multiplicateur d'argent de la RS3 : log₂(v + 1) si v < 1, sinon log₄(v) + 1, v = prix moyen ÷ 600 ; ×2 avec « RS4 buff ». À confronter au wiki.
-- Satellite buff : paraboles = √(S × R) + S sans arrondi (le wiki arrondit) ; efficacité linéaire (supposition, RP-03).
-- Bonus RS4 sous le plafond : plafond T4 × 0,000025 × nombre de RS4. Absent du wiki relevé.
-- Pollution et mois : formules de Pollywrath (arbres, Residue ASU, Igloo Farm) ; origine wiki à trouver.
-
-## S48 — Moteur de recherche (2026-10-31)
-
-- Efficacité des paraboles : le moteur prend min(100 %, paraboles ÷ (S + √(S × R))), sans arrondi, linéaire (source : Industrialist Calculator). Le nombre de paraboles conseillé reste ⌈S + √(S × R)⌉ (wiki). À vérifier avec RP-03.
-- Bonus des RS4 sous le plafond : wiki = plafond ÷ 40 000 × n × 6 ÷ t (t = 5 ticks), Industrialist Calculator = plafond × 0,000025 × n, soit 1,2 fois moins. Le moteur garde le wiki (RP-09).
-- « RS4 buff » (facteur d'argent des RS3 × 2) : absent du wiki relevé, non repris.
-- Capture du 2026-10-18 : wiki et Industrialist Calculator donnent le même résultat (+2,93 RP/s des paraboles, 7 paraboles ≥ 2,63 nécessaires → 100 %).
-- **BAS-11** (réponses de l'utilisateur, 2026-10-31, S56) : seul un port de sortie fait sortir quelque chose, et seulement
-  ce que la machine produit ; un port d'entrée ne fait rien ressortir (pas de traversée d'une machine). Un tuyau collé à
-  n'importe quel port du même type, **même un port de sortie**, amène sa ressource à la bonne entrée ; ce que la machine
-  produit sort uniquement par son port de sortie, dans le flux branché directement dessus (testé en jeu, 2026-10-31).
-  **Q4 (réponse)** : quand la sortie de A touche B, seul ce que B consomme passe ; le surplus reste dans A, qui
-  ralentit, pour qu'on voie le bouchon (surproduction) et ses effets sur les étapes d'avant. Un croisement collé à un port y fait entrer
-  ses deux flux, venus de n'importe où. Débit d'un contact : pas de limite connue, seule la vitesse de la machine compte
-  (« je pense pas que ça soit limité ») ; rien trouvé sur les wikis : **à vérifier en jeu**.
-- **2026-11-01, sens des tuyaux droits (S57, réponse de l'utilisateur)** : un tuyau droit a une entrée et une sortie
-  définies à la pose ; posé dans le mauvais sens, il coupe le flux (les liaisons ne se font pas). **Fait** : coupure dans le
-  calcul, tuyau qui clignote avec une infobulle ; plans générés et tracés orientés dans le sens du flux. Couleurs des
-  boutons en jeu, seulement indicatives : sorties violettes, entrées jaunes, tuyaux bleus (2e voie d'un croisement rouge),
-  électricité rouge et bleu puis vert et jaune, logique jaune.
-- **BAS-12** (S56, répondu par l'utilisateur le 2026-11-01) : (a) **oui, testé en jeu** : un croisement objet × fluide
-  collé à un port par la bonne paire de ports (son côté qui touche le port est du type du port) fait entrer ses deux flux,
-  l'objet et le fluide. **Fait** : l'autre voie entre quel que soit son type. (b) un tuyau au sens indéterminé (autre
-  qu'un tuyau droit) qui ne porte qu'un flux et touche un port de sortie reçoit d'office la production (le joueur peut
-  retirer cette liaison à la main) : une entrée amenée ainsi par un port de sortie bouche la production, l'emplacement
-  est impossible, **sauf si ce port de sortie ne sert pas au craft** : il reste libre. **Fait** : un port de sortie dont
-  les objets relevés ou l'infobulle nomment d'autres ressources et aucun produit de la recette ne fait rien sortir
-  (**corrigé le 2026-11-01, S57** : le « Used water out » du Boiler n'en est pas un, l'eau usée est un produit du craft
-  et sort par ce port ; le moteur la fait bien sortir). (c) les flux se règlent d'un bouton à l'autre sur tout ce qui en porte (machines,
-  tuyaux) : une sortie collée peut viser n'importe quel port du même type de la machine suivante, même un port de sortie.
-  **Fait** : le collage essaie tous ces ports et le montage porte la liaison (`Layout.routes`). Reste : collage d'une
-  machine à une machine seulement. **Supposition de vérification** : une pièce de tier III d'une case sans ports relevés
-  (Pipe Fluid Turn2…) est jugée avec la forme de la même pièce en tier I (son débit reste le sien) ; à relever.
-  **Confirmé par l'utilisateur le 2026-11-01** : le bac à sable donne désormais cette forme aux coudes, tés et croix
-  du tier III sans relevé (Pipe Fluid Turn2, Junction2, Section2), qui se dessinent et se raccordent comme les autres.
-  Un module dont la recette du bac à sable a d'autres entrées que le plan (Boiler : eau et eau chaude) n'est pas vérifié.
-- **BAS-13** (2026-11-01, à vérifier en jeu) : une machine à plusieurs ports de sortie du même type, sans relevé de ce qui
-  sort par lequel (objets du port ou infobulle), par exemple la Steam Cracking Plant (éthylène et paraxylène) : on suppose
-  que les produits prennent les ports de sortie **dans l'ordre de la recette** (plan de pose et bac à sable). Avant, le
-  plan donnait le premier port au produit principal et le bac à sable au premier produit de la recette : les deux flux
-  se croisaient. Question : en jeu, quel produit sort par quel port (et peut-on le régler aux boutons) ?
-  **Répondu le 2026-11-01** : c'est l'infobulle du bouton (port) en jeu qui dit quel produit sort par ce port (ou entre
-  par cette entrée). Le moteur s'en sert déjà quand elle est relevée ; l'ordre de la recette ne sert que faute de relevé.
-  Reste à relever les infobulles des ports de sortie de la Steam Cracking Plant (et des autres machines à plusieurs sorties).
-- **BAS-14** (S39, réponses de l'utilisateur du 2026-11-02) : six pièces de `logistics.json` sont, sous un autre nom, des
-  bâtiments de l'éditeur : Pipe Fluid Turn2 / Junction2 / Section2 = Fluid Pipe Turn2 / Junction2 / Section2 (relevés en
-  jeu le 2026-10-17 : le bac à sable les utilise, la forme empruntée au tier I ne sert plus pour elles), Pipe Valve = Pipe
-  Value, Item Rate Meter = Item Meter, Fluid Rate Meter = Fluid Meter (lien `EDITOR_ID` de `src/engine/sandbox/catalog.ts`).
-  Pipe Valve : ports **fluide** et non objet (correction de l'utilisateur, `ports.json` corrigé). **À vérifier** : (a) prix
-  et taille des compteurs, qui diffèrent d'une source à l'autre : 2 560 $ et 4 × 4 studs (Miraheze, page « Pipes »,
-  section Special Pipes) contre 7 500 $ et 1 × 1 (machines.json, catégorie Logic) ; le bac à sable garde le prix de la
-  page « Pipes ». (b) Les ports fluide de la Pipe Valve (2 × 2) sont relevés sur une seule case : ont-ils 2 cases de
-  large comme les autres ports fluide des grands bâtiments ?
-  **Répondu le 2026-11-02** : (a) 7 500 $ et 1 × 1 sont justes : le bac à sable prend désormais le prix et la taille de
-  machines.json pour les pièces reliées. (b) Non, les ports de la Pipe Valve font bien 1 case.
-
-## MET — Page « Méthodes de calcul » (remarque n° 16, 2026-11-16)
-
-- **MET-01** Le joueur de la remarque n° 16 voit environ 400 Trommel pour du Purple Gold. Avec toutes les
-  recherches débloquées, pollution 0 % et 60 Purple Gold Ingot/min, le site en pose de 13 à 88 selon la priorité
-  (88 avec « La chaîne la plus courte »). Sa progression, son débit et sa priorité ne sont pas connus : à demander
-  pour reproduire son plan et dire si c'est un manque de recherches, un débit plus élevé ou un défaut de l'arrondi
-  en machines entières (le site ne garantit pas le minimum en machines entières, voir la page).
-- **MET-02** Limites écrites sur la page, tirées du code (optimize.ts) : un prix, une pollution ou une consommation
-  inconnus comptent pour zéro dans l'optimisation ; « le moins de matières premières » additionne toutes les
-  matières sans distinction d'unité. À décider : faut-il pénaliser les valeurs inconnues comme la taille (10 000
-  cases) ou pondérer les matières premières ?
-
-### Mineshaft Drill (remarque joueur n°16, 2026-11-16)
-
-Modélisé dans `data/mineshaft.json` et `src/engine/mineshaft.ts` : une recette par profondeur = le cycle d'une
-tête (extraction jusqu'à 0 % de durabilité, aller-retour du puits, changement de tête). Source principale : page
-Mineshaft Drill de Miraheze (révision 44241) et ses tableaux `Template:Mineshaft-Drill-Table/*`. Ce qui vient
-d'Industrialist Calculator (`special_recipes/mineshaft_drill.ts`, Pollywrath, MIT) est marqué « source :
-Industrialist Calculator ». Comparaison complète : `COMPARAISON-POLLYWRATH.md` § 6.
-
-- **MSD-01** **Resource Modifier** : le wiki écrit « perte = 0,5 × tête × acide × Resource Modifier × Speed
-  Modifier » sans donner le Resource Modifier. Compté 1 (comme Industrialist Calculator). Dépend-il de l'objet
-  extrait ou de la profondeur ? À relever en jeu (durée de vie d'une tête à une profondeur connue).
-- **MSD-02** **Trajet à chaque changement de tête** : compté aller-retour (2 × profondeur ÷ 50 m/s, ÷ 100 avec
-  Machine Oil), source : Industrialist Calculator. Le wiki donne la vitesse (50 m/s) mais ne dit pas si la tête
-  remonte à chaque changement. À 8 000 m : 320 s par tête, soit 20 % du cycle.
-- **MSD-03** **Durée d'un changement de tête** : 12 s, source : Industrialist Calculator ; absente du wiki.
-- **MSD-04** **Énergie** : le wiki dit 0,1 MMF/s en permanence + 3 MMF/s en forage (3,1 MMF/s), seulement le
-  passif au changement de tête. Industrialist Calculator compte 2 MMF/s en extraction, 0,5 en trajet, 0,1 au
-  changement (contradiction sur l'extraction). Retenu : 3,1 MMF/s en extraction (wiki) **et en trajet** (borne
-  haute, faute de source), 0,1 au changement. Le courant doit être HV : le calcul le compte comme de l'énergie
-  ordinaire (HV Transformer non compté).
-- **MSD-05** **Acide** : 10 L/s Water, 3 L/s Acetic, 1,5 L/s Hydrochloric, 1 L/s Sulfuric (wiki). Compté
-  seulement pendant l'extraction (source : Industrialist Calculator) ; le wiki ne dit pas s'il coule pendant le
-  trajet et le changement.
-- **MSD-06** **Dynamite et premier puits** : la dynamite ne sert qu'à creuser le puits plus vite (24 m / 5 s,
-  wiki) ; le premier forage (1 m/s, 2 m/s avec huile) n'est pas compté : le calcul est en régime établi. Durée
-  de vie d'une tête : 100 % ÷ perte, sans arrondi (Industrialist Calculator arrondit à la seconde au-dessus).
-- **MSD-07** **Écarts de rendement wiki / Industrialist Calculator** : 2 000 m Raw Lead 9,3 / 9,27 ; 4 000 m
-  Table Salt 58,84 / 58,54 ; 7 000 m Rock absent du wiki / 11,65 chez eux ; 7 800 m Medium Earth Fragment 6,67 /
-  7,67 ; 8 200 à 9 000 m : le wiki arrondit à 0,1 (ex. 8 400 m Raw Uranium 0,2 / 0,15) ; 100 m : seulement chez
-  eux (identique à 300 m). Valeurs du wiki retenues. À relever en jeu : 7 000 m et 7 800 m.
-
-### Export vers Industrialist Calculator (lot G1 de l'éditeur de graphe, 2026-11-20)
-
-- **GRA-01** **Rang des prises** : leurs arêtes désignent une prise par son rang (`sourceIndex`,
-  `targetIndex`) dans la liste des sorties / entrées de leur recette. L'export prend le rang dans nos listes
-  (`data/recipes.json`). Vérifié seulement sur leur graphe tutoriel « Gearbox » : 21 arêtes sur 21 entre recettes
-  connues tombent juste ainsi (les 9 autres touchent des recettes sans équivalent). Les autres recettes ne sont
-  pas contrôlées.
-- **GRA-02** **Fichier exporté non encore ouvert chez eux** : l'export (`src/engine/graph/pollywrath-export.ts`)
-  est relu par notre import, pas encore par leur site. `globalSettings` ne porte que `global_pollution` (leur
-  `difficulty`, leurs recherches débloquées, etc. ne sont pas écrits, faute de correspondance sûre). À essayer
-  dans leur panneau « Saves » au lot G5. **G5 (2026-11-23)** : l'export est maintenant dans l'éditeur (bouton
-  Fichier). **Ouvert dans leur site le 2026-11-23** (à la demande de l'utilisateur) : panneau Saves, import du
-  `Gearbox_save.json` (Gearbox 120/min, 18 nœuds, 19 liaisons ; Steam Cracking Plant et Tree laissés de côté) →
-  « Gearbox (Imported), Nodes: 18 », chargé sans erreur (nombres de machines décimaux acceptés). Leur bilan :
-  Gearbox +2/s (= 120/min), manques seulement Ethylene 1,33/s et Paraxylene 0,5/s (ce que faisait la recette
-  laissée de côté ; notre aperçu disait 80/min et 30/min), excédents Crude Oil 0,889/s et Water 2,22/s (notre
-  équilibre : 53,3/min et 133/min), Coal 0,37/s. Aucun autre manque : les 19 liaisons tombent sur les bonnes
-  prises (confirme GRA-01 pour ces recettes). **Coal comparé le
-  2026-11-25** : Gearbox 120/min, priorité énergie, 20 nœuds exportés, chargés chez eux : Coal +0,1481/s (8,889/min chez nous),
-  Crude Oil 0,8889/s (53,33), Hydrogen 0,8889/s (53,33), Water 4,9429/s (296,57), manques Ethylene 1,3333/s (80), Paraxylene 0,5/s (30),
-  Oak Log 0,6667/s (40) : tout est identique. `difficulty` essayé le même jour et retiré : leur site refuse le fichier si la liste de
-  recherches ne va pas avec (« unlockedResearchIds contains research … unavailable in hard mode »). Reste ouvert : les champs de
-  `globalSettings` autres que la pollution (recherches : pas de correspondance sûre). **Groupes (2026-11-24)** : format relevé dans leur dépôt
-  (commit 1c9ff48, `src/types/saves.ts`, `src/persistence/saveMigrations.ts`), lus et écrits ; un export avec un
-  groupe replié chargé dans leur site (groupe replié, 3 membres cachés, même prise mandataire) et leur sauvegarde
-  relue par notre import. **Groupe déplié essayé chez eux le 2026-11-24** : export Gearbox (19 nœuds, « Group 1 »
-  déplié, 2 membres, 2 prises mandataires de chaque côté) accepté et chargé ; groupe resté déplié, membres visibles
-  à leur place, cadre recalculé par leur site (1862, −26 au lieu de 1880, 16) ; même bilan qu'au premier essai.
