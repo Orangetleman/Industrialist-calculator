@@ -18,7 +18,7 @@
   },
   "searched": [
    "Wiki Miraheze (source principale) : pages de chaque bloc, pages d'ensemble, guide de la ferme, FAQ 13, images des pages (portée des arroseurs, guide, schémas du moteur).",
-   "Wiki Fandom (non officiel) : lu jusqu'au 2026-12-07, puis retiré à la demande de l'utilisateur ; seul le wiki officiel (Miraheze) fait foi.",
+   "Wiki Fandom (non officiel, plus mis à jour) : pages de chaque bloc, Tree Farm Setups, Modular Turbine, Diesel Engine Info Panel DEBUG. Depuis le 2026-12-07, le wiki officiel (Miraheze) tranche toute ambiguïté ; on ne garde du Fandom que ce que lui seul donne.",
    "Recherche Internet générale (guides, vidéos, forums, 2026-10-16) : aucune donnée chiffrée en dehors du wiki. Une vidéo YouTube (shorts/poznU5nxYzA) n'a pas pu être lue (page de consentement).",
    "Le Discord public cité par le wiki n'est pas consultable sans compte."
   ]
@@ -46,6 +46,9 @@
   "mh-img-sprinkler-range2": { "wiki": "miraheze", "url": "https://industrialist.miraheze.org/wiki/File:Sprinkler_Range2.png", "page": "File:Sprinkler Range2.png", "fetchedAt": "2026-10-16", "note": "image de la page Tree Farm Sprinkler (découverte de Milza, envoi du 2026-10-11) : 46 arbres autour d'un arroseur" },
   "mh-img-tree-guide": { "wiki": "miraheze", "url": "https://industrialist.miraheze.org/wiki/File:Treefarmguide8.png", "page": "File:Treefarmguide1.png à Treefarmguide9.png", "fetchedAt": "2026-10-16", "note": "étapes illustrées du guide de la ferme (envoi du 2026-02-28)" },
 
+  "fd-tree-controller": { "wiki": "fandom", "url": "https://industrialist.fandom.com/wiki/Tree_Farm/Tree_Farm_Controller", "page": "Tree Farm/Tree Farm Controller", "revisionId": 15511, "fetchedAt": "2026-10-16" },
+  "fd-tree-output": { "wiki": "fandom", "url": "https://industrialist.fandom.com/wiki/Tree_Farm/Tree_Farm_Output", "page": "Tree Farm/Tree Farm Output", "revisionId": 19144, "fetchedAt": "2026-10-16" },
+  "fd-tree-setups": { "wiki": "fandom", "url": "https://industrialist.fandom.com/wiki/Tree_Farm/Tree_Farm_Setups", "page": "Tree Farm/Tree Farm Setups", "revisionId": 17662, "fetchedAt": "2026-10-16", "note": "page marquée « Stub » et « Bad Guide » par le Fandom" },
 
   "mh-mde": { "wiki": "miraheze", "url": "https://industrialist.miraheze.org/wiki/Modular_Diesel_Engine", "page": "Modular Diesel Engine", "revisionId": 43199, "fetchedAt": "2026-10-16" },
   "mh-mde-controller": { "wiki": "miraheze", "url": "https://industrialist.miraheze.org/wiki/Diesel_Engine_Controller", "page": "Diesel Engine Controller", "revisionId": 42737, "fetchedAt": "2026-10-16" },
@@ -62,6 +65,10 @@
   "mh-img-mde-setup": { "wiki": "miraheze", "url": "https://industrialist.miraheze.org/wiki/File:MDESetup.png", "page": "File:MDESetup.png", "fetchedAt": "2026-10-16", "note": "position légendée des blocs d'un moteur à 6 cylindres (envoi du 2026-02-16)" },
   "mh-img-1c-engine": { "wiki": "miraheze", "url": "https://industrialist.miraheze.org/wiki/File:1CEngine.png", "page": "File:1CEngine.png", "fetchedAt": "2026-10-16", "note": "graphique « One column engine » par Alteria (envoi du 2025-05-14)" },
 
+  "fd-mde-cylinder": { "wiki": "fandom", "url": "https://industrialist.fandom.com/wiki/Modular_Diesel_Engine/Diesel_Engine_Cylinder", "page": "Modular Diesel Engine/Diesel Engine Cylinder", "revisionId": 18263, "fetchedAt": "2026-10-16" },
+  "fd-mde-air": { "wiki": "fandom", "url": "https://industrialist.fandom.com/wiki/Modular_Diesel_Engine/Diesel_Engine_Air_Input", "page": "Modular Diesel Engine/Diesel Engine Air Input", "revisionId": 18261, "fetchedAt": "2026-10-16" },
+  "fd-mde-panel": { "wiki": "fandom", "url": "https://industrialist.fandom.com/wiki/Modular_Diesel_Engine/Diesel_Engine_Info_Panel", "page": "Modular Diesel Engine/Diesel Engine Info Panel", "revisionId": 14781, "fetchedAt": "2026-10-16" },
+  "fd-mde-debug": { "wiki": "fandom", "url": "https://industrialist.fandom.com/wiki/Modular_Diesel_Engine/Diesel_Engine_Info_Panel_DEBUG", "page": "Modular Diesel Engine/Diesel Engine Info Panel DEBUG", "revisionId": 18466, "fetchedAt": "2026-10-16" },
 
   "mh-mt": { "wiki": "miraheze", "url": "https://industrialist.miraheze.org/wiki/Modular_Turbine", "page": "Modular Turbine", "revisionId": 43037, "fetchedAt": "2026-10-16" },
   "mh-mt-input": { "wiki": "miraheze", "url": "https://industrialist.miraheze.org/wiki/Turbine_Input", "page": "Turbine Input", "revisionId": 42905, "fetchedAt": "2026-10-16" },
@@ -71,7 +78,8 @@
   "mh-mt-generator": { "wiki": "miraheze", "url": "https://industrialist.miraheze.org/wiki/Turbine_Generator", "page": "Turbine Generator", "revisionId": 43598, "fetchedAt": "2026-10-16" },
   "mh-mt-output": { "wiki": "miraheze", "url": "https://industrialist.miraheze.org/wiki/Turbine_Output", "page": "Turbine Output", "revisionId": 43056, "fetchedAt": "2026-10-16" },
   "mh-cpp-guide": { "wiki": "miraheze", "url": "https://industrialist.miraheze.org/wiki/Coal_Power_Plant/Guide", "page": "Coal Power Plant/Guide", "revisionId": 43424, "fetchedAt": "2026-10-16", "note": "guide tiré du tutoriel du Discord : deux Coal Power Plants, deux Heat Exchangers" },
-  "mh-hps": { "wiki": "miraheze", "url": "https://industrialist.miraheze.org/wiki/High_Pressure_Steam", "page": "High Pressure Steam", "revisionId": 42379, "fetchedAt": "2026-10-16" }
+  "mh-hps": { "wiki": "miraheze", "url": "https://industrialist.miraheze.org/wiki/High_Pressure_Steam", "page": "High Pressure Steam", "revisionId": 42379, "fetchedAt": "2026-10-16" },
+  "fd-mt-output": { "wiki": "fandom", "url": "https://industrialist.fandom.com/wiki/Modular_Turbine/Turbine_Output", "page": "Modular Turbine/Turbine Output", "revisionId": 17826, "fetchedAt": "2026-10-16" }
  },
  "assemblies": [
   {
@@ -104,6 +112,7 @@
       { "key": "placement", "text": "Placement libre ; conseillé au centre des arbres.", "value": "centre conseillé", "status": "sourcé", "sources": ["mh-tree-controller"] },
       { "key": "powerPerTreeMF", "text": "Consommation : 200 kMF par arbre coupé, pour chaque récolteur.", "value": 200000, "unit": "MF", "status": "sourcé", "sources": ["mh-tree-controller", "mh-harvester"] },
       { "key": "powerCapacityMF", "text": "Réserve d'énergie du contrôleur.", "value": 1000000, "unit": "MF", "status": "sourcé", "sources": ["mh-tree-controller"] },
+      { "key": "powerTransferMFps", "text": "Débit électrique maximal du contrôleur (Fandom seulement ; Miraheze laisse le champ vide).", "value": 600000, "unit": "MF/s", "status": "sourcé", "sources": ["fd-tree-controller"] },
       { "key": "powerPort", "text": "Prise électrique sur le dessus, case [3,5 ; 4] (data/ports.json) : seul bloc de la ferme relevé avec une prise.", "value": { "side": "dessus", "cell": [3.5, 4] }, "status": "sourcé", "sources": ["jeu-ports-2026-10-16"] }
      ]
     },
@@ -154,7 +163,8 @@
       { "key": "ports", "text": "Ni port ni prise électrique : il est alimenté par le contrôleur qui l'a à sa portée.", "value": { "ports": [], "power": false }, "status": "sourcé", "sources": ["user-mod-2026-10-16", "jeu-ports-2026-10-16"] },
       { "key": "powerPerTree", "text": "200 kMF par arbre coupé, sur 11 s ; le contrôleur doit avoir au moins 200 kMF en réserve.", "value": { "MF": 200000, "seconds": 11 }, "status": "sourcé", "sources": ["mh-harvester"] },
       { "key": "treesPerHarvester", "text": "Le guide Miraheze fait suivre 22 arbres à chaque récolteur (88 arbres, 4 récolteurs). Le maximum réel n'est pas connu.", "value": { "guide": 22 }, "status": "sourcé", "sources": ["mh-tree-guide", "user-mod-2026-10-16"], "question": "MOD-09" },
-      { "key": "powerCapacity", "text": "Réserve d'énergie du récolteur : 0 MF (Miraheze).", "value": { "capacityMF": 0 }, "status": "sourcé", "sources": ["mh-harvester"] }
+      { "key": "powerCapacity", "text": "Réserve d'énergie du récolteur : 0 MF (Miraheze).", "value": { "capacityMF": 0 }, "status": "sourcé", "sources": ["mh-harvester"] },
+      { "key": "multipleOutputs", "text": "Avec plusieurs sorties à sa portée, le récolteur en choisit une, sans règle reproductible, et n'en change plus.", "value": null, "status": "sourcé", "sources": ["fd-tree-output"] }
      ]
     },
     {
@@ -176,6 +186,13 @@
      "status": "sourcé",
      "sources": ["mh-tree-guide", "mh-img-tree-guide"],
      "note": "Incohérences du guide : 4 récolteurs à 650 $ font 2 600 $, pas 1 950 $ (le total serait 17 690 $). Et 88 arbres en 363 s à 200 kMF chacun font environ 48,5 kMF/s, pas 18,8 kMF/s. Voir MOD-09."
+    },
+    {
+     "id": "setups-fandom",
+     "text": "Fermes de joueurs du Fandom : Lober707 (68 × 20 studs, 41 kMF/s, 20 260 $, 0,134 Oak Log/s à −1 500 % de pollution) ; Reapercon (0,9275 Oak Log/s) ; BlueST_2S (environ 1,3 Oak Log/s à 1 500 % de pollution, 1,5 au mieux).",
+     "status": "sourcé",
+     "sources": ["fd-tree-setups"],
+     "note": "Page notée « Bad Guide » par le Fandom ; schémas seulement en images."
     }
    ]
   },
@@ -239,6 +256,8 @@
      "facts": [
       { "key": "faces", "text": "Sur un côté de vilebrequin ou du contrôleur.", "value": { "side": ["diesel-engine-crankshaft", "diesel-engine-controller"] }, "status": "sourcé", "sources": ["mh-mde-cylinder", "jeu-ports-2026-10-18"] },
       { "key": "facesRequired", "text": "Posé contre le côté d'un vilebrequin : obligatoire.", "value": {"side": true}, "status": "sourcé", "sources": ["user-s12-2026-10-18", "mh-mde-cylinder"] },
+      { "key": "torquePerCylinderMT", "text": "Fandom : un cylindre donne 39,87 MT (39,8666…).", "value": 39.8667, "unit": "MT", "status": "sourcé", "sources": ["fd-mde-cylinder"], "note": "Sans précision sur le rapport air/carburant ni l'accélérateur ; le tableau Miraheze donne un couple qui varie avec le rapport (199 à 319 MT pour 6 cylindres)." },
+      { "key": "exhaustPerCylinder", "text": "Fandom (panneau de débogage) : chaque cylindre ajoute 100 au maximum d'échappement.", "value": 100, "status": "sourcé", "sources": ["fd-mde-cylinder"] },
       { "key": "minUseful", "text": "Le plus petit moteur utile : 3 cylindres, rapport 10, accélérateur 100 %, un peu moins de 1 MMF/s.", "value": { "cylinders": 3, "airFuel": 10, "throttle": 100, "powerMFps": "< 1000000" }, "status": "sourcé", "sources": ["mh-mde-cylinder"] },
       { "key": "efficientCounts", "text": "Nombres de cylindres les plus économes : environ 32 (31,7), puis 63, 94, 127, 158, 189, 220, 251, 283, 314.", "value": [32, 63, 94, 127, 158, 189, 220, 251, 283, 314], "status": "sourcé", "sources": ["mh-mde"] }
      ]
@@ -249,7 +268,8 @@
      "facts": [
       { "key": "faces", "text": "Sur un côté de vilebrequin ou du contrôleur.", "value": { "side": ["diesel-engine-crankshaft", "diesel-engine-controller"] }, "status": "sourcé", "sources": ["mh-mde-air", "jeu-ports-2026-10-18"] },
       { "key": "facesRequired", "text": "Posée contre le côté d'un vilebrequin : obligatoire.", "value": {"side": true}, "status": "sourcé", "sources": ["user-s12-2026-10-18", "mh-mde-air"] },
-      { "key": "count", "text": "Au moins une ; les gros moteurs (plus de 400 MT) peuvent en demander plusieurs.", "value": { "min": 1 }, "status": "sourcé", "sources": ["mh-mde-air"], "question": "MOD-14" },
+      { "key": "count", "text": "Au moins une ; les gros moteurs (plus de 400 MT) peuvent en demander plusieurs. Fandom : une entrée d'air suffit pour 6 cylindres.", "value": { "min": 1, "cylindersPerInput": 6 }, "status": "sourcé", "sources": ["mh-mde-air", "fd-mde-air"], "question": "MOD-14" },
+      { "key": "debugAir", "text": "Fandom (panneau de débogage) : l'air est compté sur 3 000 par entrée d'air.", "value": 3000, "status": "sourcé", "sources": ["fd-mde-debug"] },
       { "key": "needsExhaust", "text": "Ne marche qu'avec un échappement.", "value": true, "status": "sourcé", "sources": ["mh-mde-air"] }
      ]
     },
@@ -259,7 +279,8 @@
      "facts": [
       { "key": "faces", "text": "Sur un côté de vilebrequin ou du contrôleur.", "value": { "side": ["diesel-engine-crankshaft", "diesel-engine-controller"] }, "status": "sourcé", "sources": ["mh-mde-exhaust", "jeu-ports-2026-10-18"] },
       { "key": "facesRequired", "text": "Posé contre le côté d'un vilebrequin : obligatoire.", "value": {"side": true}, "status": "sourcé", "sources": ["user-s12-2026-10-18", "mh-mde-exhaust"] },
-      { "key": "count", "text": "Au moins un ; « rarement plus d'un » selon la page d'ensemble, mais les gros moteurs (plus de 400 MT) peuvent en demander plusieurs.", "value": { "min": 1 }, "status": "sourcé", "sources": ["mh-mde-exhaust", "mh-mde"], "question": "MOD-14" }
+      { "key": "count", "text": "Au moins un ; « rarement plus d'un » selon la page d'ensemble, mais les gros moteurs (plus de 400 MT) peuvent en demander plusieurs.", "value": { "min": 1 }, "status": "sourcé", "sources": ["mh-mde-exhaust", "mh-mde"], "question": "MOD-14" },
+      { "key": "debugExhaust", "text": "Fandom (panneau de débogage) : l'échappement est compté sur 600 par échappement.", "value": 600, "status": "sourcé", "sources": ["fd-mde-debug"] }
      ]
     },
     {
@@ -306,7 +327,8 @@
      "facts": [
       { "key": "faces", "text": "Sur un côté de vilebrequin ou du contrôleur.", "value": { "side": ["diesel-engine-crankshaft", "diesel-engine-controller"] }, "status": "sourcé", "sources": ["mh-mde-panel", "jeu-ports-2026-10-18"] },
       { "key": "facesRequired", "text": "Posé contre le côté d'un vilebrequin : obligatoire.", "value": {"side": true}, "status": "sourcé", "sources": ["user-s12-2026-10-18", "mh-mde-panel"] },
-      { "key": "required", "text": "Pas nécessaire au fonctionnement.", "value": false, "status": "sourcé", "sources": ["mh-mde"] }
+      { "key": "required", "text": "Pas nécessaire au fonctionnement.", "value": false, "status": "sourcé", "sources": ["mh-mde"] },
+      { "key": "fuelReading", "text": "Fandom : la consommation affichée (L/s) doit être multipliée par le rapport air/carburant pour obtenir la vraie consommation.", "value": null, "status": "sourcé", "sources": ["fd-mde-panel"], "question": "MOD-12" }
      ]
     },
     {
@@ -450,6 +472,7 @@
       { "key": "count", "text": "Une seule par turbine.", "value": { "min": 1, "max": 1 }, "status": "sourcé", "sources": ["mh-mt-output"] },
       { "key": "faces", "text": "Juste après le générateur.", "value": { "back": ["turbine-generator"] }, "status": "sourcé", "sources": ["mh-mt-output"] },
       { "key": "facesRequired", "text": "Derrière obligatoire : juste après le générateur.", "value": {"back": true}, "status": "sourcé", "sources": ["user-s12-2026-10-18", "mh-mt-output"] },
+      { "key": "flowLps", "text": "Fandom : sort de 0 à 24 kL/s de Low Pressure Steam.", "value": { "max": 24000 }, "unit": "L/s", "status": "sourcé", "sources": ["fd-mt-output"] },
       { "key": "steamPort", "text": "Position du port de sortie de vapeur.", "value": null, "status": "inconnu", "sources": [], "question": "MOD-10" }
      ]
     }

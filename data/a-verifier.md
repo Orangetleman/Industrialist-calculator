@@ -277,7 +277,7 @@ Toutes les formules et tous les faits attendus ont été reconnus.
 <!-- notes-manuelles:debut -->
 _Ajoute ici tes remarques ou relevés en jeu. Cette section est conservée à chaque régénération._
 
-- **2026-12-07, wiki Fandom retiré** : décision de l'utilisateur, le wiki officiel (Miraheze) fait foi pour toutes les ambiguïtés entre wikis. Le Fandom n'est plus téléchargé ni comparé ; ses valeurs ont été retirées des données (recettes, `modular.json`, `interfaces.json`). Les mentions du Fandom plus bas dans ces notes sont l'historique des sessions passées.
+- **2026-12-07, wiki Fandom retiré** : décision de l'utilisateur, le wiki officiel (Miraheze) fait foi pour toutes les ambiguïtés entre wikis. Le Fandom n'est plus téléchargé ni comparé ; ses valeurs en contradiction ont été retirées (recettes, `modular.json`, `interfaces.json`). Ce que seul le Fandom donne, sans équivalent sur Miraheze (couple d'un cylindre, panneau de débogage, débit du contrôleur de ferme, sortie de la turbine, sorties multiples du récolteur, fermes de joueurs, entrée d'air pour 6 cylindres), est gardé dans `modular.json` avec sa source. Les mentions du Fandom plus bas dans ces notes sont l'historique des sessions passées.
 - **2026-10-12, vapeur des Boilers** : en jeu, la vapeur en sortie de Boiler tourne souvent entre
   105 et 115 °C au maximum, loin des 190 °C donnés par le wiki pour une installation à Firebox.
   À 110 °C, une Large Turbine produit environ 132 kMF/s au lieu de 320 kMF/s (courbe des
