@@ -1008,18 +1008,18 @@
   "wind-turbine1": {
    "footprint": { "w": 2, "h": 2 },
    "ports": [
-    { "type": "énergie", "direction": "entrée", "side": "dessus", "cell": [2, 1] }
+    { "type": "énergie", "direction": "sortie", "side": "dessus", "cell": [2, 1] }
    ],
    "buildCategory": "Power",
-   "source": { "wiki": "saisie", "fetchedAt": "2026-12-09T19:08:03.284Z", "note": "relevé d'un joueur dans l'éditeur de bâtiments (n20, intégré le 2026-12-09)" }
+   "source": { "wiki": "saisie", "fetchedAt": "2026-12-09T19:08:03.284Z", "note": "relevé d'un joueur dans l'éditeur de bâtiments (n20, intégré le 2026-12-09 ; prise passée d'« entrée » à « sortie » : c'est un générateur)" }
   },
   "wind-turbine2": {
    "footprint": { "w": 4, "h": 4 },
    "ports": [
-    { "type": "énergie", "direction": "entrée", "side": "dessus", "cell": [1, 1] }
+    { "type": "énergie", "direction": "sortie", "side": "dessus", "cell": [1, 1] }
    ],
    "buildCategory": "Power",
-   "source": { "wiki": "saisie", "fetchedAt": "2026-12-09T19:08:20.403Z", "note": "relevé d'un joueur dans l'éditeur de bâtiments (n20, intégré le 2026-12-09)" }
+   "source": { "wiki": "saisie", "fetchedAt": "2026-12-09T19:08:20.403Z", "note": "relevé d'un joueur dans l'éditeur de bâtiments (n20, intégré le 2026-12-09 ; prise passée d'« entrée » à « sortie » : c'est un générateur)" }
   }
  }
 }
