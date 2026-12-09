@@ -828,6 +828,10 @@ ul.vrows { list-style: none; margin: 0; padding: 0; display: flex; flex-directio
 .vfield { font-weight: 600; }
 .vvals { overflow-wrap: anywhere; }
 .vdetail { color: var(--muted); font-size: .8rem; margin: 0; }
+/* Doute décrit en entier (2026-12-09) : ce qu'on sait, ce qui manque, pour régler. */
+.vdoubt { display: flex; flex-direction: column; gap: 4px; font-size: .85rem; max-width: 75ch; margin: 2px 0; }
+.vdoubt p { margin: 0; }
+.vdoubt .vraw { color: var(--muted); font-size: .78rem; }
 .fix label { font-size: .75rem; color: var(--muted); width: 100%; }
 .badge { font-family: var(--f-mono); font-size: .7rem; border-radius: 4px; padding: 1px 6px; white-space: nowrap; border: 1px solid var(--line); }
 .badge.contradiction, .badge.approximatif { border-color: var(--warn); color: var(--warn); }

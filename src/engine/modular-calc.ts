@@ -10,6 +10,7 @@ import { crankshaftsFor, DIESEL_IDS, FARM_IDS, type FarmGeometry, type FarmPole,
 import { fact, rule, treeGrid, type ModAssembly, type ModFact, type ModularFile } from "./modular.ts";
 import type { Machine, Recipe, Source, VerifyFlag } from "./types.ts";
 import { msg, type Message } from "./message.ts";
+import { doubtHelp } from "./doubts.ts";
 
 const asNum = (v: unknown): number | null => (typeof v === "number" && Number.isFinite(v) ? v : null);
 
@@ -522,15 +523,15 @@ export function applyModular(recipes: Map<string, Recipe>, machines: Map<string,
       r.farm = { waterItem: "water", waterLpsPerTree: rates.waterLpsPerSprinkler.value / perSpr, energyPerCutMF: rates.energyPerCutMF.value, ...(geometry ? { geometry } : {}) };
       r.sources = [...r.sources, ...src];
       if (rates.treesPerHarvester.question) {
-        r.verify = [...r.verify, { field: "parts", reason: "approximatif", detail: msg("farm.harvesters", { n: perHarv }) }];
+        r.verify = [...r.verify, { field: "parts", reason: "approximatif", detail: msg("farm.harvesters", { n: perHarv }), help: doubtHelp("farmHarvesters", { n: perHarv }) }];
       }
     }
   }
   for (const c of dieselConfigs(file, readings)) {
     if (!c.parts.every((p) => machines.has(p.machine))) continue;
-    const verify: VerifyFlag[] = [{ field: "pollutionPerHour", reason: "manquant", detail: msg("diesel.pollution") }];
-    if (c.throttleAssumed) verify.push({ field: "energyMFps", reason: "approximatif", detail: msg("diesel.throttle") });
-    if (!c.partsComplete) verify.push({ field: "parts", reason: "manquant", detail: msg("diesel.parts") });
+    const verify: VerifyFlag[] = [{ field: "pollutionPerHour", reason: "manquant", detail: msg("diesel.pollution"), help: doubtHelp("dieselPollution") }];
+    if (c.throttleAssumed) verify.push({ field: "energyMFps", reason: "approximatif", detail: msg("diesel.throttle"), help: doubtHelp("dieselThrottle") });
+    if (!c.partsComplete) verify.push({ field: "parts", reason: "manquant", detail: msg("diesel.parts"), help: doubtHelp("dieselParts") });
     recipes.set(c.id, {
       id: c.id,
       machine: "diesel-engine-controller",
@@ -551,10 +552,10 @@ export function applyModular(recipes: Map<string, Recipe>, machines: Map<string,
   for (const c of cppSetups(file)) {
     if (!machines.has("coal-power-plant") || !c.parts.every((p) => machines.has(p.machine))) continue;
     const power = c.powerPerTurbineMFps * c.turbinesPerPlant;
-    const verify: VerifyFlag[] = [{ field: "energyMFps", reason: "approximatif", detail: msg("cpp.unreliable") }];
-    if (c.powerOpenEnded) verify.push({ field: "energyMFps", reason: "approximatif", detail: msg("cpp.openEnded", { mf: c.powerPerTurbineMFps / 1e6 }) });
-    if (c.coalAssumed) verify.push({ field: "inputs.coal", reason: "approximatif", detail: msg("cpp.coal15", { coal: c.coalPerSec }) });
-    verify.push({ field: "selfLoad", reason: "manquant", detail: msg("cpp.selfLoad", { mf: (c.selfLoadMFps ?? 0) / 1e6 }) });
+    const verify: VerifyFlag[] = [{ field: "energyMFps", reason: "approximatif", detail: msg("cpp.unreliable"), help: doubtHelp("cppUnreliable") }];
+    if (c.powerOpenEnded) verify.push({ field: "energyMFps", reason: "approximatif", detail: msg("cpp.openEnded", { mf: c.powerPerTurbineMFps / 1e6 }), help: doubtHelp("cppOpenEnded", { mf: c.powerPerTurbineMFps / 1e6 }) });
+    if (c.coalAssumed) verify.push({ field: "inputs.coal", reason: "approximatif", detail: msg("cpp.coal15", { coal: c.coalPerSec }), help: doubtHelp("cppCoal15", { coal: c.coalPerSec }) });
+    verify.push({ field: "selfLoad", reason: "manquant", detail: msg("cpp.selfLoad", { mf: (c.selfLoadMFps ?? 0) / 1e6 }), help: doubtHelp("cppSelfLoad", { mf: (c.selfLoadMFps ?? 0) / 1e6 }) });
     recipes.set(c.id, {
       id: c.id,
       machine: "coal-power-plant",

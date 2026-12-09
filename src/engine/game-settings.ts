@@ -3,6 +3,7 @@
 // la pollution) vient d'Industrialist Calculator, qui la dit supposée (data/a-verifier.md, POL-13).
 
 import { msg } from "./message.ts";
+import { doubtHelp } from "./doubts.ts";
 import type { Machine, Recipe, Source } from "./types.ts";
 
 /** Valeur par défaut d'Industrialist Calculator (décision S40). */
@@ -67,6 +68,6 @@ export function addTreeScrubber(machines: Map<string, Machine>, recipes: Map<str
     research: null,
     pollutionPerHour: -AT_ZERO,
     sources: [source],
-    verify: [{ field: "pollutionPerHour", reason: "approximatif", detail: msg("scrubber.curve") }],
+    verify: [{ field: "pollutionPerHour", reason: "approximatif", detail: msg("scrubber.curve"), help: doubtHelp("treeScrubber") }],
   } as Recipe);
 }

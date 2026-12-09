@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maquette — Doutes décrits en entier</title>
+<link rel="stylesheet" href="../src/styles.css">
+<style>
+/* Maquette seulement : ce qui serait ajouté à styles.css. */
+body { padding: 16px; background: var(--bg); }
+.mq { max-width: 1000px; margin: 0 auto 40px; display: flex; flex-direction: column; gap: 10px; }
+.mq > h2.mq-t { font-size: 1.05rem; color: var(--accent); border-bottom: 2px solid var(--accent); padding-bottom: 4px; margin-top: 18px; }
+.mq-note { font-size: .85rem; color: var(--muted); max-width: 80ch; }
+.cols { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+@media (max-width: 760px) { .cols { grid-template-columns: 1fr; } }
+.cols > div > h3 { font-size: .85rem; margin: 0 0 4px; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+/* Proposé : les trois parties du doute, chacune sur sa ligne, l'intitulé en gras. */
+.vdoubt { display: flex; flex-direction: column; gap: 4px; font-size: .88rem; margin: 4px 0; max-width: 75ch; }
+.vdoubt p { margin: 0; }
+.vdoubt b { color: var(--text); }
+.vdoubt .wiki-raw { font-size: .78rem; color: var(--muted); }
+.mq-q { background: var(--warn-soft); border-radius: 8px; padding: 8px 12px; font-size: .88rem; }
+.mq-q li { margin: 4px 0; }
+</style>
+</head>
+<body>
+<div class="mq">
+<h1>Maquette — Chaque doute décrit en entier</h1>
+<p class="mq-note">Contribuer › Valeurs à vérifier, et la même chose dans « À régler » du plan. Modèle : les doutes de la Coal
+Power Plant (<code>eng.cpp.unreliable</code>, ENR-01 à 03). Faits repris de <code>data/a-verifier.md</code>,
+<code>COMPARAISON-POLLYWRATH.md</code> et <code>data/mineshaft.json</code> ; aucune valeur de jeu ajoutée.</p>
+
+<h2 class="mq-t">1. Une machine sans recherche connue (12 machines, même texte avec leur nom)</h2>
+<div class="cols">
+<div class="old"><h3>Avant (en ligne)</h3>
+<div class="verify-group panel"><h3>Machine Industrial Press</h3>
+<ul class="vrows"><li class="vrow"><div class="vhead"><span class="vfield">nœud de recherche</span> <span class="badge manquant">manquant</span></div>
+<div class="vvals">Retenu : <b class="num">—</b> selon <a href="#">Miraheze</a> 2026-10-11</div>
+<div class="vdetail">aucun nœud de recherche ne la débloque (ni RS/Data, ni infobox)</div>
+<p class="muted vdetail">Cette valeur ne se corrige pas ici.</p></li></ul></div>
+</div>
+<div><h3>Après</h3>
+<div class="verify-group panel"><h3>Machine Industrial Press</h3>
+<ul class="vrows"><li class="vrow"><div class="vhead"><span class="vfield">nœud de recherche</span> <span class="badge manquant">manquant</span></div>
+<div class="vvals">Retenu : <b class="num">—</b> selon <a href="#">Miraheze</a> 2026-10-11</div>
+<div class="vdoubt">
+<p><b>Ce qu'on sait :</b> la page Industrial Press du wiki Miraheze la classe en édition limitée (« Limited ») ; ni sa fiche ni l'arbre de recherche du wiki (Module:RS/Data) ne nomment de recherche qui la débloque.</p>
+<p><b>Ce qui manque :</b> comment on l'obtient en jeu : par une recherche (laquelle), par un achat ou un événement.</p>
+<p><b>Pour régler :</b> en jeu, chercher l'Industrial Press dans l'arbre de recherche et dans la boutique, puis dire comment elle se débloque avec « Envoyer une remarque » (en haut de la page), une capture si possible.</p>
+<p class="wiki-raw">Note du wiki : aucun nœud de recherche ne la débloque (ni RS/Data, ni infobox).</p>
+</div>
+<p class="muted vdetail">Cette valeur ne se corrige pas ici.</p></li></ul></div>
+</div>
+</div>
+
+<h2 class="mq-t">2. Mineshaft Drill : durée du cycle (14 crafts, même texte)</h2>
+<div class="cols">
+<div class="old"><h3>Avant (en ligne)</h3>
+<div class="verify-group panel"><h3>Craft : Mineshaft Drill → Raw Iron</h3>
+<ul class="vrows"><li class="vrow"><div class="vhead"><span class="vfield">durée du cycle (s)</span> <span class="badge approximatif">approximatif</span></div>
+<div class="vvals">Retenu : <b class="num">2 330,813</b> selon <a href="#">Miraheze</a> 2026-11-16</div>
+<div class="vdetail">Cycle d'une tête = extraction + aller-retour du puits + 12 s de changement : trajet et changement pris chez Industrialist Calculator (MSD-02, MSD-03) ; « Resource Modifier » du wiki inconnu, compté 1 (MSD-01).</div></li></ul></div>
+</div>
+<div><h3>Après</h3>
+<div class="verify-group panel"><h3>Craft : Mineshaft Drill → Raw Iron</h3>
+<ul class="vrows"><li class="vrow"><div class="vhead"><span class="vfield">durée du cycle (s)</span> <span class="badge approximatif">approximatif</span></div>
+<div class="vvals">Retenu : <b class="num">2 330,813</b> selon <a href="#">Miraheze</a> 2026-11-16</div>
+<div class="vdoubt">
+<p><b>Ce qu'on sait :</b> le site compte le cycle d'une tête de forage comme extraction + aller-retour dans le puits + changement de tête. Le wiki Miraheze (page Mineshaft Drill) donne la vitesse dans le puits (50 m/s, 100 m/s avec Machine Oil) et la perte de durabilité d'une tête, qui dépend de la tête, de l'acide et d'un « Resource Modifier » qu'il ne chiffre pas.</p>
+<p><b>Ce qui manque :</b> le wiki ne dit pas si la tête fait l'aller-retour à chaque changement, ni combien de temps dure le changement ; le site reprend ceux d'Industrialist Calculator (aller-retour à chaque tête, 12 s). Le Resource Modifier est compté 1.</p>
+<p><b>Pour régler :</b> en jeu, sur un Mineshaft Drill à une profondeur connue (tête Steel, Hydrochloric Acid, sans huile, comme le réglage par défaut du site), chronométrer la remontée et la redescente au changement de tête, et le temps du changement lui-même ; noter aussi combien de temps dure une tête de 100 % à 0 %. Envoyer les temps avec la profondeur et l'objet extrait par « Envoyer une remarque ».</p>
+</div>
+<form class="fix"><label>Valeur relevée en jeu</label> <input placeholder="actuel : 2 330,813"> <button type="button">Appliquer</button></form></li></ul></div>
+</div>
+</div>
+
+<h2 class="mq-t">Questions</h2>
+<ol class="mq-q">
+<li><b>Forme</b> : trois lignes « Ce qu'on sait / Ce qui manque / Pour régler », intitulés en gras, à la place de la ligne actuelle. [oui ; la note brute du wiki gardée en petit dessous quand elle apporte quelque chose]</li>
+<li><b>Périmètre</b> : les doutes que le site affiche (recettes et machines : ~20 familles de textes, ~150 lignes), plus les doutes du moteur (Mineshaft, moteur diesel, ferme, Tree Scrubber). Les drapeaux de l'arbre de recherche (23 « tous requis »), des objets, de <code>power.json</code> et <code>logistics.json</code> ne sont affichés nulle part comme doutes : on les laisse. [oui]</li>
+<li><b>Où écrire les textes</b> : une description par famille de doute dans un fichier de traductions du site (<code>src/i18n/vues/doutes.fr.ts</code> et <code>.en.ts</code>), choisie d'après le champ, la raison et la machine ; les données (<code>data/*.json</code>) et leur générateur ne changent pas. [oui : pas besoin de régénérer depuis le cache du wiki]</li>
+<li><b>Comment envoyer</b> : quand le champ se corrige sur place, renvoyer à « Valeur relevée en jeu » juste dessous ; sinon à « Envoyer une remarque ». [oui]</li>
+<li><b>Doutes sans fait connu</b> (Cat Assembler « maxwell », Logic Assembler « semi-random », entrées en double du Heat Exchanger) : dire franchement qu'on ne sait pas ce que le mode change, et quoi chronométrer ou compter. [oui]</li>
+<li><b>Fiches MSD-01 à MSD-07</b> : citées par le site et par <code>data/mineshaft.json</code>, elles ne sont pas dans <code>data/a-verifier.md</code>. Les y rétablir d'après <code>COMPARAISON-POLLYWRATH.md</code>, et ajouter une fiche par famille qui n'en a pas (DOU-01…). [oui]</li>
+<li><b>Lots</b> : 1) machines (recherche, pollution) ; 2) recettes du wiki (modes variables, doublons, arbre) ; 3) moteur (Mineshaft, diesel, ferme, Tree Scrubber, Firebox, Gas Burner) ; un commit par lot, déploiement à la fin. [oui]</li>
+</ol>
+</div>
+</body>
+</html>

@@ -149,7 +149,14 @@ export function renderVerify(ctx: Ctx, opts: { entries?: VerifyEntry[]; notes?: 
         const fid = `fix-${v.id}-${v.flag.field}`;
         const alts = (v.flag.alternatives ?? []).map((a) => `<b class="num">${esc(showValue(a.value, v.flag.field, (id) => machineN(ctx, id)))}</b> ${t("vf.according", { src: sourceLink(a.source) })}`).join(semi());
         // Pour une contradiction, le détail répète les valeurs : on le remplace par « retenu / autre ».
-        const detail = v.flag.reason === "contradiction" && alts ? "" : `<div class="vdetail">${txtHtml(v.flag.detail)}</div>`;
+        // Doute décrit en entier (2026-12-09) : ce qu'on sait, ce qui manque, pour régler ; la note brute des
+        // données reste dessous, en petit.
+        const h = v.flag.help;
+        const detail = h
+          ? `<div class="vdoubt"><p><b>${t("vf.known")}</b> ${txtHtml(h.known)}</p><p><b>${t("vf.missing")}</b> ${txtHtml(h.missing)}</p><p><b>${t("vf.fix")}</b> ${txtHtml(h.fix)}</p>${typeof v.flag.detail === "string" && v.flag.detail ? `<p class="vraw">${t("vf.rawNote", { x: txtHtml(v.flag.detail) })}</p>` : ""}</div>`
+          : v.flag.reason === "contradiction" && alts
+            ? ""
+            : `<div class="vdetail">${txtHtml(v.flag.detail)}</div>`;
         const nk = noteKey(scopeKey, v.id, v.flag.field);
         const note = notes[nk];
         const noteBox = `<details class="vnote"${note ? " open" : ""}><summary>${t(note ? "vf.note.mine" : "vf.note.leave")}</summary>

@@ -6,6 +6,7 @@
 
 import { indexProducers, type GameData } from "./data.ts";
 import { msg } from "./message.ts";
+import { doubtHelp } from "./doubts.ts";
 import type { Recipe, Source, VerifyFlag } from "./types.ts";
 
 type Formula = { kind: "linear" | "pow" | "square" | "hcl"; a?: number; p?: number; text: string };
@@ -133,7 +134,7 @@ export function mineshaftDepths(file: MineshaftFile, choice: MineshaftChoice): n
   return [...new Set([...best.values()].map((b) => b.depth))].sort((a, b) => a - b);
 }
 
-const flag = (field: string, reason: VerifyFlag["reason"], detail: VerifyFlag["detail"]): VerifyFlag => ({ field, reason, detail });
+const flag = (field: string, reason: VerifyFlag["reason"], detail: VerifyFlag["detail"], help: VerifyFlag["help"]): VerifyFlag => ({ field, reason, detail, help });
 
 /** Recette d'un cycle de tête à cette profondeur. */
 export function mineshaftRecipe(file: MineshaftFile, depth: number, choice: MineshaftChoice, research: string | null, nameOf: (id: string) => string = (id) => id): Recipe | null {
@@ -143,10 +144,10 @@ export function mineshaftRecipe(file: MineshaftFile, depth: number, choice: Mine
   const acid = file.durability.acids.find((a) => a.id === choice.acid)!;
   const table = file.sources.tables.find((s) => s.page === file.depths.find((d) => d.depth === depth)!.table);
   const verify: VerifyFlag[] = [
-    flag("durationS", "approximatif", msg("msd.duration")),
-    flag("energyMFps", "approximatif", msg("msd.energy")),
+    flag("durationS", "approximatif", msg("msd.duration"), doubtHelp("msdCycle")),
+    flag("energyMFps", "approximatif", msg("msd.energy"), doubtHelp("msdEnergy")),
   ];
-  if (acid.item) verify.push(flag(`inputs.${acid.item}`, "approximatif", msg("msd.acid")));
+  if (acid.item) verify.push(flag(`inputs.${acid.item}`, "approximatif", msg("msd.acid"), doubtHelp("msdAcid")));
   return {
     id: `${MINESHAFT_PREFIX}${depth}`,
     machine: file.meta.machine,

@@ -700,4 +700,48 @@ n'est pas repris : une recette ajoutée doit avoir une sortie, ce que le moteur 
   6,58 MMF/s pour les têtes de forage. Par centrale ou pour les deux ? À retirer de la puissance ou non ? Les 2 L/s de
   Sodium Hydroxide Solution et d'HCl (polisseurs) sont-ils une consommation continue de la centrale ?
 - **DIF-01** (S51, 2026-11-11) Difficulté : liste des recherches bloquées prise chez Industrialist Calculator (`researchRules.ts`) ; le wiki (Game Difficulties) ne cite que des familles (renouvelables, batteries, poteaux…). En Impossible², le wiki ajoute le Power Rate Calculator, absent de la liste. Seules les recherches citées sont bloquées (décision du 2026-11-11), à confirmer en jeu.
+- **2026-12-09, doutes décrits en entier** (demande de l'utilisateur) : chaque valeur à vérifier affichée par le site
+  (Contribuer › Valeurs à vérifier) dit ce qu'on sait (valeurs et sources), ce qui manque, et quoi relever en jeu
+  (où, avec quel réglage, comment l'envoyer). Textes : `src/i18n/vues/doutes.fr.ts` et `.en.ts` ; posés par
+  `src/engine/doubts.ts` ; le test `src/engine/doubts.test.ts` vérifie qu'aucun doute affiché n'en manque. Le
+  `detail` des données reste la version courte (pastilles, menu « À régler »). Fiches des familles sans numéro :
+- **DOU-01** (2026-12-09) Machines sans recherche connue (12 : Advanced Diesel Refinery, Advanced Electric Furnace,
+  American Oil Rig, Cat Assembler, Fancy Coal Drill, Industrial Drill, Industrial Press, OG Oil Rig, Residue Refinery,
+  Sand Excavator, Soil Excavator, Uranium Drill) : ni l'infobox ni Module:RS/Data. Toutes « Limited » sur Miraheze sauf
+  l'Industrial Drill. Le site ne s'en sert que si le joueur les coche (Mon usine › Machines spéciales possédées). À
+  relever : le nœud qui les débloque, ou comment on les obtient.
+- **DOU-02** (2026-12-09) Pollution donnée en plage : Foundry (0,05 à 0,29 %/h), Large Diesel Engine (0,432 à
+  0,648 %/h). Borne haute retenue (prudence, 2026-10-13). À relever : ce qui la fait varier et la valeur de chaque cas.
+- **DOU-03** (2026-12-09) Chemical Plant : pollution « Depends on recipes », sans chiffre ; comptée inconnue. À relever
+  recette par recette.
+- **DOU-04** (2026-12-09) Air Separation Unit, Residue : le module dit « world_pollution » sans quantité ; les plans
+  appliquent la formule de la page (« Formulae » : 1 L/s jusqu'à 10 %, pollution ÷ 10, 20 L/s dès 200 %). Voir POL-14.
+  À confirmer en jeu.
+- **DOU-05** (2026-12-09) Cat Assembler : énergie de mode « maxwell », base 0 MF, mode non expliqué ; comptée 0.
+- **DOU-06** (2026-12-09) Logic Assembler (2x Microchip) : durée « semi-random » sans valeur de base ; le craft est
+  inutilisable par le calcul tant qu'une durée moyenne n'est pas relevée.
+- **DOU-07** (2026-12-09) Entrées citées deux fois par le module de recettes, additionnées : Chemical Reactor (Gold
+  Ingot, Sulfuric Acid, 7), Heat Exchanger et Vertical Heat Exchanger (Distilled Water, 800). Somme réelle ou doublon
+  du wiki ?
+- **DOU-08** (2026-12-09) Tree : « au moins 2 » Oak Logs par arbre (2 comptés) ; pousse en valeurs arrondies selon la
+  pollution (« ~363 s » de 0 à 5 %).
+- **DOU-09** (2026-12-09) Firebox : vapeur « around 190 » °C sur la page, contre 105 à 115 °C relevés en sortie de
+  Boiler (2026-10-12, `releves.json` `steamObservedC`). À relever : température et puissance d'une installation.
+- **DOU-10** (2026-12-09) Gas Burner : 4,5 à 5 MMF/s par brûleur, borne basse retenue. À relever selon le gaz.
+- **MSD-01 à MSD-07** (remarque n°16, 2026-11-16 ; fiches rétablies le 2026-12-09, elles étaient citées par
+  `data/mineshaft.json` et le site sans figurer ici) : Mineshaft Drill, écarts entre la page Miraheze (rév. 44241) et
+  Industrialist Calculator (détail : `COMPARAISON-POLLYWRATH.md`).
+  - **MSD-01** « Resource Modifier » de la perte de durabilité (0,5 × tête × acide × Resource Modifier × Speed
+    Modifier) : non chiffré par le wiki, compté 1.
+  - **MSD-02** Trajet : le wiki donne 50 m/s (100 avec Machine Oil) sans dire si la tête fait l'aller-retour à chaque
+    changement ; repris d'Industrialist Calculator : aller-retour 2 × profondeur ÷ vitesse à chaque tête.
+  - **MSD-03** Changement de tête : non dit par le wiki ; 12 s repris d'Industrialist Calculator.
+  - **MSD-04** Énergie : wiki 3,1 MMF/s en forage (0,1 au repos + 3), consommation au repos au changement ; trajet
+    compté 3,1 faute de source (Industrialist Calculator : 2 / 0,5 / 0,1 MMF/s).
+  - **MSD-05** Acide : compté pendant l'extraction seulement, comme Industrialist Calculator ; le wiki ne dit rien.
+  - **MSD-06** Durée de vie d'une tête : 100 ÷ perte, sans arrondi (Industrialist Calculator arrondit au-dessus) ;
+    non dite par le wiki.
+  - **MSD-07** Rendements : écarts de décimales avec Industrialist Calculator (2 000 m Raw Lead 9,27 / wiki 9,3 ;
+    4 000 m Table Salt 58,54 / 58,84 ; 7 000 m Rock absent du wiki ; 7 800 m Medium Earth Fragment 7,67 / 6,67) ;
+    valeurs du wiki retenues.
 <!-- notes-manuelles:fin -->

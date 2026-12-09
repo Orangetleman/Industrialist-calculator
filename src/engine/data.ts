@@ -26,6 +26,7 @@ import { applyModular, type DieselReading } from "./modular-calc.ts";
 import type { ModularFile } from "./modular.ts";
 import { applyMineshaft, type MineshaftFile } from "./mineshaft.ts";
 import { msg, type Message } from "./message.ts";
+import { describeDoubts, pollutionRangeHelp } from "./doubts.ts";
 
 export type GameData = {
   items: Map<string, Item>;
@@ -99,12 +100,17 @@ export function buildGameData(files: RawFiles, overrides: OverridesFile[] = []):
     const p = m.pollutionPerHour;
     if (!Array.isArray(p)) continue;
     m.pollutionPerHour = Math.max(p[0], p[1]);
-    for (const f of m.verify) if (f.field === "pollutionPerHour") f.detail = msg("data.pollutionMax", { detail: { note: f.detail }, p: m.pollutionPerHour });
+    for (const f of m.verify) {
+      if (f.field !== "pollutionPerHour") continue;
+      f.detail = msg("data.pollutionMax", { detail: { note: f.detail }, p: m.pollutionPerHour });
+      f.help = pollutionRangeHelp(spacedName(m.name), p, m.pollutionPerHour);
+    }
   }
   if (files.interfaces) resolveScreenFlags(recipes, files.interfaces.machines);
   // S29 : « Water Pump2 », « Research Station4 »… (nom du wiki et du jeu, chiffre collé) s'affichent
   // « Water Pump 2 », « Research Station 4 » : plus lisible (choix de l'utilisateur, 2026-10-24).
   for (const m of machines.values()) m.name = spacedName(m.name);
+  describeDoubts({ items, machines, recipes });
   return { data: { items, machines, recipes, nodes, producers: indexProducers(recipes), treeGrowth: structuredClone(files.machines.treeGrowth), removed }, errors, applied };
 }
 

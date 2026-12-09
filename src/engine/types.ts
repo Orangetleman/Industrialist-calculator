@@ -38,7 +38,15 @@ export type VerifyFlag = {
   /** Mode du wiki pour une valeur variable (ex. "plant_speed_efficency"). */
   mode?: string;
   alternatives?: Alternative[];
+  /**
+   * Le doute décrit en entier (2026-12-09), pour que n'importe qui puisse le régler : ce qu'on sait (valeurs et
+   * sources), ce qui manque, et quoi relever en jeu. Écrit par src/engine/doubts.ts ; `detail` reste la version courte.
+   */
+  help?: DoubtHelp;
 };
+
+/** Les trois parties d'un doute décrit en entier (messages du moteur, catalogue src/i18n/vues/doutes.*.ts). */
+export type DoubtHelp = { known: Text; missing: Text; fix: Text };
 
 export type Item = {
   id: string;

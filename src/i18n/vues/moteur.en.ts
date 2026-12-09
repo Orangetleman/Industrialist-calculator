@@ -1,6 +1,7 @@
 // Catalogue anglais, messages du moteur (S32) : les mêmes clés que moteur.fr.ts.
 import type { Msg } from "../fr.ts";
 import type { moteurFr } from "./moteur.fr.ts";
+import { doutesEn } from "./doutes.en.ts";
 
 export const moteurEn: { [K in keyof typeof moteurFr]: Msg } = {
   // ------------------------------------------------------------ morceaux de phrase
@@ -128,10 +129,10 @@ export const moteurEn: { [K in keyof typeof moteurFr]: Msg } = {
   "eng.diesel.parts": "blocks other than controller, cylinders and generator to be checked in game: list and prices incomplete",
   "eng.cpp.setup": "Coal Power Plant — {n} turbines {t}",
   "eng.cpp.note": "One plant, one Heat Exchanger and {n} modular turbines ({hpt} HPT, 1 IPT, {lpt} LPT each, each fed by half the exchanger): {mf} MMF/s for {coal} Coal/s (Coal Feeder at 27.5%). This is half the efficient build of the Miraheze Coal Power Plant guide (two plants, 340 MMF/s, 88 Coal/s).",
-  "eng.cpp.unreliable": "Unreliable figures. What we know: the Miraheze Coal Power Plant guide (game version 1.0) gives 340 MMF/s for two plants, two Heat Exchangers and four 0:5 turbines, burning 88 Coal/s; developer sob_ad's tables give 84 to 85 MMF/s per 0:5 turbine at 6 kL/s and 230 to 285 °C. What's missing: version 1.1 reworks the plant and changes the turbines, and the guide gives neither the steam temperature nor its flow. To settle it: in a 1.1 world, build one plant, one Heat Exchanger and two 0:5 turbines, Coal Feeder at 27.5%, then record each Turbine Generator's power and the steam temperature and flow at the exchanger's output, and send the reading (Contribute).",
-  "eng.cpp.openEnded": "sob_ad's tables give \"{mf} MMF/s and more\" per 1:5 turbine: the lower bound is used. To settle it: record a 1:5 turbine's power with its steam temperature.",
-  "eng.cpp.coal15": "Coal unknown for 1:5 turbines: {coal} Coal/s is the guide's 0:5 build value. Steam above 330 °C likely needs more coal. To settle it: record the Coal Feeder setting (4 Coal/s per 2.5% step, Coal Power Plant page) that gives steam above 330 °C, and the power obtained.",
-  "eng.cpp.selfLoad": "The plant's own consumption isn't subtracted from its power. What we know: the guide gives {mf} MMF/s at the reference setting, idle systems included, without saying whether it's for one plant or both; it also mentions making sodium hydroxide and hydrochloric acid (2 L/s each) for the polishers, without saying whether that's continuous. To settle it: record in game what a running plant draws (Power Rate Calculator or the plant's panel) and whether the polishers consume continuously.",
+  "eng.cpp.unreliable": "unreliable figures: guide for game version 1.0, while 1.1 reworks the plant",
+  "eng.cpp.openEnded": "“{mf} MMF/s and more” per 1:5 turbine: lower bound used",
+  "eng.cpp.coal15": "coal unknown for 1:5 turbines: {coal} Coal/s, the 0:5 build's value",
+  "eng.cpp.selfLoad": "the plant's own consumption ({mf} MMF/s according to the guide) isn't subtracted from its power",
   "eng.turbine.unreliable": "Modular turbine: production figures unreliable (no known formula, only the developer's tables); it isn't used in the calculation.",
 
   // ------------------------------------------------------------ pousse des arbres (pollution.ts)
@@ -250,4 +251,5 @@ export const moteurEn: { [K in keyof typeof moteurFr]: Msg } = {
   "eng.msd.acid": "Acid counted only while extracting, as in Industrialist Calculator (MSD-05).",
   "eng.msd.note": "{head} · {acid}{oil}: one head lasts {extract} s of extraction; cycle {cycle} s ({pct}% of the time extracting).",
   "eng.msd.noAcid": "no acid",
+  ...doutesEn,
 };
