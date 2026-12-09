@@ -126,6 +126,12 @@ export const moteurEn: { [K in keyof typeof moteurFr]: Msg } = {
   "eng.diesel.pollution": "exhaust pollution for this configuration unknown",
   "eng.diesel.throttle": "throttle not given by the controller table: assumed at 100%",
   "eng.diesel.parts": "blocks other than controller, cylinders and generator to be checked in game: list and prices incomplete",
+  "eng.cpp.setup": "Coal Power Plant — {n} turbines {t}",
+  "eng.cpp.note": "One plant, one Heat Exchanger and {n} modular turbines ({hpt} HPT, 1 IPT, {lpt} LPT each, each fed by half the exchanger): {mf} MMF/s for {coal} Coal/s (Coal Feeder at 27.5%). This is half the efficient build of the Miraheze Coal Power Plant guide (two plants, 340 MMF/s, 88 Coal/s).",
+  "eng.cpp.unreliable": "Unreliable figures. What we know: the Miraheze Coal Power Plant guide (game version 1.0) gives 340 MMF/s for two plants, two Heat Exchangers and four 0:5 turbines, burning 88 Coal/s; developer sob_ad's tables give 84 to 85 MMF/s per 0:5 turbine at 6 kL/s and 230 to 285 °C. What's missing: version 1.1 reworks the plant and changes the turbines, and the guide gives neither the steam temperature nor its flow. To settle it: in a 1.1 world, build one plant, one Heat Exchanger and two 0:5 turbines, Coal Feeder at 27.5%, then record each Turbine Generator's power and the steam temperature and flow at the exchanger's output, and send the reading (Contribute).",
+  "eng.cpp.openEnded": "sob_ad's tables give \"{mf} MMF/s and more\" per 1:5 turbine: the lower bound is used. To settle it: record a 1:5 turbine's power with its steam temperature.",
+  "eng.cpp.coal15": "Coal unknown for 1:5 turbines: {coal} Coal/s is the guide's 0:5 build value. Steam above 330 °C likely needs more coal. To settle it: record the Coal Feeder setting (4 Coal/s per 2.5% step, Coal Power Plant page) that gives steam above 330 °C, and the power obtained.",
+  "eng.cpp.selfLoad": "The plant's own consumption isn't subtracted from its power. What we know: the guide gives {mf} MMF/s at the reference setting, idle systems included, without saying whether it's for one plant or both; it also mentions making sodium hydroxide and hydrochloric acid (2 L/s each) for the polishers, without saying whether that's continuous. To settle it: record in game what a running plant draws (Power Rate Calculator or the plant's panel) and whether the polishers consume continuously.",
   "eng.turbine.unreliable": "Modular turbine: production figures unreliable (no known formula, only the developer's tables); it isn't used in the calculation.",
 
   // ------------------------------------------------------------ pousse des arbres (pollution.ts)
@@ -139,6 +145,10 @@ export const moteurEn: { [K in keyof typeof moteurFr]: Msg } = {
   "eng.plan.finalMachines": "Can't turn {n} machines into a rate: {item} has no usable recipe.",
   "eng.plan.noDepot": "No usable sell depot (unlocked, with a known rate): nothing can be sold.{how}",
   "eng.plan.noDepot.how": " Unlock: {list}.",
+  "eng.plan.source.mde.locked": "Modular Diesel Engine unavailable (Modular Diesel Engines research not unlocked, or no setup with this fuel): all sources are compared.",
+  "eng.plan.source.cpp.locked": "Coal Power Plant unavailable (Coal Power Plant and Modular Turbines research to unlock): all sources are compared.",
+  "eng.plan.source.mde.noFuel": "\"No fuel\" rules out the modular Diesel Engine: all fuel-free sources are compared.",
+  "eng.plan.source.cpp.noFuel": "\"No fuel\" rules out the Coal Power Plant: all fuel-free sources are compared.",
   "eng.plan.noEnergy": "The calculation failed: no power source usable with your progress and these options.",
   "eng.plan.failed": "The chain calculation failed.",
   "eng.plan.noSale": "The calculation failed (nothing can be sold with your progress).",

@@ -860,7 +860,7 @@ function computeResearch(): ResearchView | null {
 function goalSig(): string {
   const g = settings.goal;
   if (g === "argent") return `argent|${settings.money}`;
-  if (g === "énergie") return `énergie|${settings.energyMFps}|${settings.energyGuaranteed}|${settings.energyNoFuel}`;
+  if (g === "énergie") return `énergie|${settings.energyMFps}|${settings.energyGuaranteed}|${settings.energyNoFuel}|${settings.energySource}|${settings.cppTurbines}`;
   if (g === "objet") return `objet|${settings.item}|${settings.mode}|${settings.mode === "rate" ? settings.rate : settings.machines}`;
   return g;
 }
@@ -1196,7 +1196,7 @@ function ensurePlan(): void {
     goal === "argent"
       ? { moneyPerMin: settings.money }
       : goal === "énergie"
-        ? { energyMFps: settings.energyMFps, guaranteedEnergy: settings.energyGuaranteed, noFuel: settings.energyNoFuel }
+        ? { energyMFps: settings.energyMFps, guaranteedEnergy: settings.energyGuaranteed, noFuel: settings.energyNoFuel, energySource: settings.energySource, cppTurbines: settings.cppTurbines }
         : settings.mode === "rate"
           ? { ratePerMin: settings.rate }
           : { finalMachines: settings.machines },
@@ -1392,6 +1392,8 @@ function syncForm(): void {
   set("energy", isBlank("énergie") ? "" : String(Number((settings.energyMFps / (settings.energyUnit === "M" ? 1e6 : 1e3)).toFixed(4))));
   $<HTMLSelectElement>("energy-mode").value = settings.energyGuaranteed ? "garantie" : "moyenne";
   input("no-fuel").checked = settings.energyNoFuel;
+  $<HTMLSelectElement>("energy-source").value = settings.energySource;
+  $<HTMLSelectElement>("cpp-turbines").value = settings.cppTurbines;
   set("distance", settings.distanceTiles === null ? "" : String(settings.distanceTiles));
   $<HTMLSelectElement>("rp-mode").value = settings.rpMode;
   set("rp-rate", settings.rpRate === null ? "" : String(settings.rpRate));
@@ -1424,6 +1426,8 @@ function renderPlanPage(): void {
     else a.removeAttribute("aria-current");
   }
   for (const el of document.querySelectorAll<HTMLElement>("#query [data-goals], #plan-drawer [data-goals]")) el.hidden = !el.dataset.goals!.split(" ").includes(goal);
+  // Turbines de la centrale : sans objet quand la source est le moteur diesel modulaire.
+  if (goal === "énergie" && settings.energySource === "mde") $("cpp-turbines-label").hidden = true;
   $("rp-rate-label").hidden = goal !== "recherche" || settings.rpMode !== "rate";
   $("rp-node-label").hidden = goal !== "recherche" || settings.rpMode !== "node";
   $("rp-minutes-label").hidden = goal !== "recherche" || settings.rpMode === "rate";
@@ -1453,7 +1457,7 @@ function renderPlanPage(): void {
     goal === "énergie"
       ? t("adv.note.energy", {
           list: ENERGY_FILE.notComputed
-            .filter((n) => n.machine !== "diesel-engine-generator")
+            .filter((n) => n.machine !== "diesel-engine-generator" && n.machine !== "coal-power-plant")
             .map((n) => (n.machine === "turbine-generator" ? t("adv.note.turbine") : (data.machines.get(n.machine)?.name ?? n.machine)))
             .join(", "),
         })
@@ -4798,6 +4802,14 @@ function bindPlan(): void {
   });
   $("energy-mode").addEventListener("change", (e) => {
     settings.energyGuaranteed = (e.target as HTMLSelectElement).value === "garantie";
+    update();
+  });
+  $("energy-source").addEventListener("change", (e) => {
+    settings.energySource = (e.target as HTMLSelectElement).value as Settings["energySource"];
+    update();
+  });
+  $("cpp-turbines").addEventListener("change", (e) => {
+    settings.cppTurbines = (e.target as HTMLSelectElement).value as Settings["cppTurbines"];
     update();
   });
   num("distance", (v) => (v === null ? ((settings.distanceTiles = null), true) : v >= 0 ? ((settings.distanceTiles = v), true) : false), true);

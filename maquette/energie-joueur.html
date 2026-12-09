@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maquette — Énergie : retours d'un joueur (MDE, Coal Power Plant)</title>
+<link rel="stylesheet" href="../src/styles.css">
+<style>
+/* Maquette seulement : ce qui serait ajouté à styles.css. */
+body { padding: 16px; background: var(--bg); }
+.mq { max-width: 1000px; margin: 0 auto 40px; display: flex; flex-direction: column; gap: 10px; }
+.mq > h2.mq-t { font-size: 1.05rem; color: var(--accent); border-bottom: 2px solid var(--accent); padding-bottom: 4px; margin-top: 18px; }
+.mq-note { font-size: .85rem; color: var(--muted); max-width: 80ch; }
+.mq-q { background: var(--warn-soft); border-radius: 8px; padding: 6px 10px; font-size: .86rem; }
+.box { display: flex; flex-direction: column; gap: 8px; padding: 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
+.box h4 { margin: 0; font-size: .95rem; }
+.row { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; font-size: .88rem; }
+.row label { display: inline-flex; gap: 6px; align-items: center; }
+input.num { width: 5em; }
+table.cfg { border-collapse: collapse; font-size: .84rem; width: 100%; }
+table.cfg td, table.cfg th { padding: 4px 8px 4px 0; text-align: left; border-top: 1px solid var(--line); }
+table.cfg tr.on td { background: var(--accent-soft); font-weight: 600; }
+.tag { font-size: .72rem; border-radius: 999px; padding: 0 7px; border: 1px solid currentColor; white-space: nowrap; }
+.tag.wiki { color: var(--steel); } .tag.joueur { color: var(--accent); } .tag.unk { color: var(--warn); background: var(--warn-soft); border-color: transparent; }
+.cols { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+@media (max-width: 760px) { .cols { grid-template-columns: 1fr; } }
+.old { opacity: .75; }
+</style>
+</head>
+<body>
+<div class="mq">
+<h1>Maquette — Énergie : retours d'un joueur</h1>
+<p class="mq-note">Chiffres = ceux de <code>data/modular.json</code> (Miraheze, tableaux du développeur sob_ad) et de la page
+<em>Coal Power Plant/Guide</em> (Miraheze, rév. 45150 du 2026-12-08). Aucun chiffre inventé ; ce qui est déduit est marqué.</p>
+
+<h2 class="mq-t">1. Formulaire « De l'énergie » : une ligne « Source » en plus</h2>
+<div class="box">
+  <div class="row">
+    <label>Puissance voulue <input class="num" type="number" value="500"> <select><option>MMF/s</option></select></label>
+    <label>Production <select><option>en moyenne sur la journée</option></select></label>
+  </div>
+  <div class="row">
+    <label>Source
+      <select>
+        <option selected>Automatique : moteur diesel modulaire, Coal Power Plant au-delà de 100 MMF/s</option>
+        <option>Moteur diesel modulaire (32 cylindres, 14 : 59)</option>
+        <option>Coal Power Plant</option>
+        <option>Laisser le calcul choisir (comme aujourd'hui)</option>
+      </select>
+    </label>
+  </div>
+  <p class="mq-note">« Laisser le calcul choisir » garde le comportement actuel (Large Diesel Engine, éolien, Firebox selon les priorités). Le seuil de 100 MMF/s vient du joueur : c'est un choix du site, pas une valeur du jeu.</p>
+</div>
+
+<h2 class="mq-t">2. Ce que donne le plan (avant / après)</h2>
+<div class="cols">
+  <div class="box old">
+    <h4>Aujourd'hui (reproduit sur le site, tout débloqué)</h4>
+    <table class="cfg">
+      <tr><th>Voulu</th><th>Priorité « machines » (défaut)</th></tr>
+      <tr><td>10 MMF/s</td><td>3 Large Diesel Engine + chaîne de Crude Diesel (23 étapes)</td></tr>
+      <tr><td>100 MMF/s</td><td>24 Large Diesel Engine</td></tr>
+      <tr><td>500 MMF/s</td><td>109 Large Diesel Engine</td></tr>
+    </table>
+    <p class="mq-note">Priorité « prix » : 157 puis 783 Firebox ; « matières premières » : 142 858 éoliennes pour 100 MMF/s.</p>
+  </div>
+  <div class="box">
+    <h4>Proposé (source automatique)</h4>
+    <table class="cfg">
+      <tr><th>Voulu</th><th>Plan</th><th>Carburant</th></tr>
+      <tr><td>10 MMF/s</td><td>4 moteurs diesel modulaires 32 cyl. (12 MMF/s)</td><td>0,368 L/s Refined Diesel</td></tr>
+      <tr><td>100 MMF/s</td><td>34 moteurs (102 MMF/s)</td><td>3,13 L/s Refined Diesel</td></tr>
+      <tr class="on"><td>500 MMF/s</td><td>3 Coal Power Plants (510 MMF/s) <span class="tag unk">non fiable</span></td><td>132 Coal/s</td></tr>
+    </table>
+    <p class="mq-note">Un moteur 32 cylindres, 14 : 59 : 3 MMF/s pour 0,092 L/s, soit 0,031 L par MMF. Un Large Diesel Engine au Refined Diesel : 0,14 L par MMF (7 L toutes les 10 s pour 5 MMF/s), 4,5 fois plus.</p>
+  </div>
+</div>
+
+<h2 class="mq-t">3. Bloc « Coal Power Plant » dans le plan</h2>
+<div class="box">
+  <h4>Coal Power Plant × 3 — 510 MMF/s <span class="tag unk">non fiable</span></h4>
+  <table class="cfg">
+    <tr><th>Par centrale</th><th>Valeur</th><th>Source</th></tr>
+    <tr><td>Coal Power Plant</td><td>1 (100 × 42, 10 001 984 $)</td><td><span class="tag wiki">wiki</span></td></tr>
+    <tr><td>Heat Exchanger</td><td>1</td><td><span class="tag wiki">guide</span></td></tr>
+    <tr><td>Turbines modulaires</td><td>2, chacune 0 HPT · 1 IPT · 5 LPT (« 0 : 5 »)</td><td><span class="tag wiki">guide</span> <span class="tag joueur">joueur</span></td></tr>
+    <tr><td>Puissance</td><td>170 MMF/s (2 × 85)</td><td><span class="tag wiki">guide : 340 pour 2 centrales</span></td></tr>
+    <tr><td>Charbon</td><td>44 Coal/s (Coal Feeder 27,5 %)</td><td><span class="tag wiki">guide : 88/s pour 2</span></td></tr>
+    <tr><td>Consommation propre</td><td>?</td><td><span class="tag unk">ENR-03</span></td></tr>
+  </table>
+  <div class="row">
+    <label>Turbines <select><option selected>0 : 5 (vapeur 230 à 285 °C, 84-85 MMF/s par turbine)</option><option>1 : 5 (vapeur au-dessus de 330 °C, 101 MMF/s et plus)</option></select></label>
+  </div>
+  <p class="mq-note">« Par centrale » = moitié du montage du guide (deux centrales) : déduction. Badge « non fiable » : décision déjà prise pour toute turbine modulaire, et la 1.1 refait la Coal Power Plant et les turbines (NUC-10, étude nucléaire).</p>
+</div>
+
+<h2 class="mq-t">4. Moteur diesel modulaire : réglage par défaut</h2>
+<div class="box">
+  <div class="row"><span>Carburant <select><option>Refined Diesel</option></select></span>
+    <span>Configuration <select><option selected>32 cylindres · 14 : 59 · 0,031 L/MMF</option><option>6 cylindres · rapport 13 · …</option></select></span></div>
+  <p class="mq-note">Aujourd'hui le critère « carburant » choisit déjà cette configuration ; elle deviendrait la configuration imposée par défaut, quel que soit le critère.</p>
+</div>
+</div>
+</body>
+</html>

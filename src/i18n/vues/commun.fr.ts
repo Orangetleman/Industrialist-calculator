@@ -25,6 +25,8 @@ export const communFr = {
   "field.machine": "machine",
   "field.sellValue": "prix de vente ($)",
   "field.researchValue": "facteur RP",
+  "field.parts": "bâtiments de l'installation",
+  "field.selfLoad": "consommation propre",
 
   // ------------------------------------------------------------ saisie
   "parse.size": "format attendu : 8x8",

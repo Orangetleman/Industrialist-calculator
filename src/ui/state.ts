@@ -3,6 +3,8 @@
 import { cleanDieselChoice, type DieselChoice } from "./diesel.ts";
 import { getItem, setItem } from "./profile-store.ts";
 import { cleanMineshaftChoice, type MineshaftChoice } from "../engine/mineshaft.ts";
+import { CPP_TURBINES, type CppTurbines } from "../engine/modular-calc.ts";
+import type { EnergySource } from "../engine/solve.ts";
 import { normalPriority, POSE_CRITERIA, type PoseCriterion } from "../engine/build/module.ts";
 import type { Criterion } from "../engine/choose.ts";
 import type { MachineFilter } from "../engine/machine-filter.ts";
@@ -131,6 +133,9 @@ export type Settings = {
   energyMFps: number;
   energyGuaranteed: boolean;
   energyNoFuel: boolean;
+  /** Objectif énergie : source (automatique, moteur diesel modulaire, Coal Power Plant, toutes comparées) et turbines de la centrale. */
+  energySource: EnergySource;
+  cppTurbines: CppTurbines;
   /** Distance jusqu'aux machines, en cases (Short Pipes) ; le moteur compte en tuiles (2 cases). */
   distanceTiles: number | null;
   /** Plans de pose : seulement des tuyaux de tier III. */
@@ -194,6 +199,8 @@ export const DEFAULT_SETTINGS: Settings = {
   rpSatellites: true,
   rpLogic: false,
   rpCurrent: true,
+  energySource: "auto",
+  cppTurbines: "0:5",
 };
 
 const KEY_SETTINGS = "ind-calc:v1:settings";
@@ -246,6 +253,8 @@ export function cleanSettings(s: Partial<Settings>): Settings {
   if (!(out.energyMFps > 0)) out.energyMFps = DEFAULT_SETTINGS.energyMFps;
   out.energyGuaranteed = out.energyGuaranteed === true;
   out.energyNoFuel = out.energyNoFuel === true;
+  if (!(["auto", "mde", "cpp", "libre"] as unknown[]).includes(out.energySource)) out.energySource = DEFAULT_SETTINGS.energySource;
+  if (!(CPP_TURBINES as readonly unknown[]).includes(out.cppTurbines)) out.cppTurbines = DEFAULT_SETTINGS.cppTurbines;
   if (out.distanceTiles !== null && !(out.distanceTiles >= 0)) out.distanceTiles = null;
   out.tier3Only = out.tier3Only === true;
   out.posePriority = normalPriority(Array.isArray(out.posePriority) ? out.posePriority : undefined);

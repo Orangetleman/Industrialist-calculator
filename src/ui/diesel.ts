@@ -30,7 +30,8 @@ export function saveDieselReadings(list: DieselReading[]): void {
 
 /** Choix du moteur pour un plan : carburant, critère, configuration imposée (null : selon le critère). */
 export type DieselChoice = { fuel: string; mode: DieselPickMode; config: string | null };
-export const DEFAULT_DIESEL: DieselChoice = { fuel: "refined-diesel", mode: "carburant", config: null };
+/** Par défaut, le moteur 32 cylindres, rapport 14, accélérateur 59 % (Miraheze ; retour d'un joueur, ENR-01). */
+export const DEFAULT_DIESEL: DieselChoice = { fuel: "refined-diesel", mode: "carburant", config: "moteur:32cyl-af14-t59" };
 
 export function cleanDieselChoice(x: unknown): DieselChoice | null {
   if (!x || typeof x !== "object") return null;

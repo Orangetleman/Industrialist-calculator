@@ -1,7 +1,8 @@
 // Calcul des machines modulaires (S13), à partir de data/modular.json seulement :
 //   - ferme d'arbres : bois, eau et électricité selon arbres, arroseurs, réservoirs et récolteurs ;
 //   - moteur diesel : les configurations relevées sur les wikis (pas de formule connue, MOD-12) ;
-//   - turbine : hors du calcul, « non fiable » (MOD-16).
+//   - turbine : seule, hors du calcul, « non fiable » (MOD-16) ; dans le montage du guide de la Coal
+//     Power Plant, comptée comme installation énergétique marquée non fiable (retour d'un joueur, ENR-01).
 // `applyModular` change les recettes du jeu pour le solveur (étape Oak Log = ferme, moteurs =
 // installations énergétiques). Pur : ni DOM ni stockage.
 
@@ -396,6 +397,85 @@ export function turbineReliability(file: ModularFile): { reliable: false; text: 
   return r ? { reliable: false, text: msg("turbine.unreliable") } : null;
 }
 
+// ---------------------------------------------------------------- Coal Power Plant (retour d'un joueur, 2026-12-09)
+
+/** Rapports HPT : LPT proposés pour la centrale : 0 : 5 (guide) et 1 : 5 (vapeur plus chaude, tableaux de sob_ad). */
+export const CPP_TURBINES = ["0:5", "1:5"] as const;
+export type CppTurbines = (typeof CPP_TURBINES)[number];
+export const cppRecipeId = (t: CppTurbines) => `centrale:cpp-${t.replace(":", "-")}`;
+
+export type CppSetup = {
+  id: string;
+  turbines: CppTurbines;
+  hpt: number;
+  lpt: number;
+  /** Turbines par centrale : chacune alimentée par la moitié d'un Heat Exchanger (montage efficace du guide). */
+  turbinesPerPlant: number;
+  powerPerTurbineMFps: number;
+  coalPerSec: number;
+  /** Le charbon vient du montage 0 : 5 du guide, pas d'une source pour ce rapport. */
+  coalAssumed: boolean;
+  /** Puissance de sob_ad « et plus » : borne basse retenue. */
+  powerOpenEnded: boolean;
+  selfLoadMFps: number | null;
+  parts: { machine: string; count: number }[];
+  sources: string[];
+};
+
+/**
+ * Montage d'une Coal Power Plant pour le solveur : la moitié du montage efficace du guide Miraheze (deux
+ * centrales, deux Heat Exchangers, quatre turbines 0 : 5, 340 MMF/s, 88 Coal/s). Pour 1 : 5, la puissance par
+ * turbine vient des tableaux de sob_ad (6 kL/s, vapeur au-dessus de 330 °C) ; le charbon n'est pas connu.
+ */
+export function cppSetups(file: ModularFile): CppSetup[] {
+  const a = assembly(file, "modular-turbine") as (ModAssembly & { measurements?: Measure[] }) | undefined;
+  const ms = a?.measurements ?? [];
+  const guide = ms.find((m) => m.id === "cpp-guide-builds");
+  const coal = ms.find((m) => m.id === "cpp-coal");
+  const table = ms.find((m) => m.id === "ratios-sob-ad");
+  if (!guide?.rows || !guide.columns || !coal?.value || !table?.rows || !table.columns) return [];
+  const g = (row: number[], n: string) => row[guide.columns!.indexOf(n)]!;
+  const tc = (row: number[], n: string) => row[table.columns!.indexOf(n)] ?? null;
+  const eff = guide.rows.find((r) => g(r, "turbines") > 1);
+  const coalPerSec = asNum(coal.value.coalPerSecPerPlant);
+  if (!eff || coalPerSec === null) return [];
+  const plants = 2; // le guide : deux centrales, un Heat Exchanger chacune
+  const turbinesPerPlant = g(eff, "turbines") / plants;
+  const selfLoad = asNum(coal.value.selfLoadMFps);
+  const out: CppSetup[] = [];
+  const make = (t: CppTurbines, hpt: number, lpt: number, power: number, coalAssumed: boolean, open: boolean) => {
+    out.push({
+      id: cppRecipeId(t),
+      turbines: t,
+      hpt,
+      lpt,
+      turbinesPerPlant,
+      powerPerTurbineMFps: power,
+      coalPerSec,
+      coalAssumed,
+      powerOpenEnded: open,
+      selfLoadMFps: selfLoad,
+      parts: [
+        { machine: "coal-power-plant", count: 1 },
+        { machine: "heat-exchanger", count: 1 },
+        { machine: "turbine-input", count: turbinesPerPlant },
+        ...(hpt ? [{ machine: "high-pressure-turbine", count: hpt * turbinesPerPlant }] : []),
+        { machine: "intermediate-pressure-turbine", count: turbinesPerPlant },
+        { machine: "low-pressure-turbine", count: lpt * turbinesPerPlant },
+        { machine: "turbine-generator", count: turbinesPerPlant },
+        { machine: "turbine-output", count: turbinesPerPlant },
+      ],
+      sources: [...new Set([...coal.sources, ...guide.sources, ...table.sources])],
+    });
+  };
+  make("0:5", g(eff, "hpt"), g(eff, "lpt"), g(eff, "powerPerTurbineMFps"), false, false);
+  // 1 : 5 au débit d'une moitié de Heat Exchanger (12 kL/s au plus d'après le guide : 6 kL/s), tableaux de sob_ad.
+  const half = 12000 / 2;
+  const row = table.rows.find((r) => tc(r, "flowLps") === half && tc(r, "hpt") === 1 && tc(r, "lpt") === 5);
+  if (row) make("1:5", 1, 5, tc(row, "powerMinMFps")!, true, tc(row, "powerMaxMFps") === null);
+  return out;
+}
+
 // ---------------------------------------------------------------- recettes du solveur
 
 /** Ferme d'une recette d'arbre : eau par seconde et par arbre, électricité par arbre coupé. */
@@ -462,6 +542,30 @@ export function applyModular(recipes: Map<string, Recipe>, machines: Map<string,
       parts: c.parts.map((p) => ({ ...p })),
       setupName: msg("diesel.setup", { label: c.label }),
       setupNote: c.note,
+      energyGuaranteed: true,
+      wholeUnits: true,
+      sources: modSources(file, c.sources),
+      verify,
+    });
+  }
+  for (const c of cppSetups(file)) {
+    if (!machines.has("coal-power-plant") || !c.parts.every((p) => machines.has(p.machine))) continue;
+    const power = c.powerPerTurbineMFps * c.turbinesPerPlant;
+    const verify: VerifyFlag[] = [{ field: "energyMFps", reason: "approximatif", detail: msg("cpp.unreliable") }];
+    if (c.powerOpenEnded) verify.push({ field: "energyMFps", reason: "approximatif", detail: msg("cpp.openEnded", { mf: c.powerPerTurbineMFps / 1e6 }) });
+    if (c.coalAssumed) verify.push({ field: "inputs.coal", reason: "approximatif", detail: msg("cpp.coal15", { coal: c.coalPerSec }) });
+    verify.push({ field: "selfLoad", reason: "manquant", detail: msg("cpp.selfLoad", { mf: (c.selfLoadMFps ?? 0) / 1e6 }) });
+    recipes.set(c.id, {
+      id: c.id,
+      machine: "coal-power-plant",
+      durationS: 1,
+      inputs: { coal: c.coalPerSec },
+      outputs: {},
+      energyMFps: -power,
+      research: "modular-turbines",
+      parts: c.parts.map((p) => ({ ...p })),
+      setupName: msg("cpp.setup", { t: c.turbines.replace(":", " : "), n: c.turbinesPerPlant }),
+      setupNote: msg("cpp.note", { n: c.turbinesPerPlant, hpt: c.hpt, lpt: c.lpt, coal: c.coalPerSec, mf: power / 1e6 }),
       energyGuaranteed: true,
       wholeUnits: true,
       sources: modSources(file, c.sources),

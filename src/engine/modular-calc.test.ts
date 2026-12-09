@@ -9,7 +9,7 @@ import overridesJson from "../../data/overrides.json";
 import recipesJson from "../../data/recipes.json";
 import researchJson from "../../data/research.json";
 import { buildGameData, type RawFiles } from "./data.ts";
-import { dieselConfigs, dieselLitersPerMMF, dieselLookup, dieselPick, farmBlocks, farmOutput, farmRates, turbineReliability } from "./modular-calc.ts";
+import { cppSetups, dieselConfigs, dieselLitersPerMMF, dieselLookup, dieselPick, farmBlocks, farmOutput, farmRates, turbineReliability } from "./modular-calc.ts";
 import type { ModularFile } from "./modular.ts";
 import { solve } from "./solve.ts";
 import type { OverridesFile } from "./types.ts";
@@ -125,7 +125,7 @@ describe("moteur diesel", () => {
     expect(r.energyMFps).toBe(-3000000);
     expect(r.inputs).toEqual({ "refined-diesel": 0.092 });
     expect(r.verify.map((f) => f.field)).toEqual(["pollutionPerHour", "parts"]);
-    const p = solve(data, all, { item: "", energyMFps: 6000000, criterion: "energy", tiers: false, machines: { mode: "exclure", ids: ["large-diesel-engine", "wind-turbine1", "wind-turbine2", "wind-turbine3", "solar-panel", "firebox", "gas-burner"] } });
+    const p = solve(data, all, { item: "", energyMFps: 6000000, criterion: "energy", tiers: false, machines: { mode: "exclure", ids: ["large-diesel-engine", "wind-turbine1", "wind-turbine2", "wind-turbine3", "solar-panel", "firebox", "gas-burner", "coal-power-plant"] } });
     const s = p.steps.find((x) => x.recipeId === "moteur:32cyl-af14-t59");
     expect(s).toBeDefined();
     if (s) {
@@ -177,7 +177,7 @@ describe("moteur diesel : relevés de configuration et choix (S18)", () => {
   it("le solveur ne garde que le moteur choisi", () => {
     const { data: d } = buildGameData({ ...base, modular: file, dieselReadings: [reading] }, [overridesJson as unknown as OverridesFile]);
     expect(d.recipes.get("moteur:releve:t1")?.inputs).toEqual({ diesel: 2 });
-    const ex = { mode: "exclure" as const, ids: ["large-diesel-engine", "wind-turbine1", "wind-turbine2", "wind-turbine3", "solar-panel", "firebox", "gas-burner"] };
+    const ex = { mode: "exclure" as const, ids: ["large-diesel-engine", "wind-turbine1", "wind-turbine2", "wind-turbine3", "solar-panel", "firebox", "gas-burner", "coal-power-plant"] };
     const p = solve(d, all, { item: "", energyMFps: 2000000, criterion: "energy", tiers: false, machines: ex, diesel: "moteur:6cyl-af13" });
     const diesel = p.steps.filter((s) => s.machine === "diesel-engine-controller");
     expect(diesel.map((s) => s.recipeId)).toEqual(["moteur:6cyl-af13"]);
@@ -185,8 +185,51 @@ describe("moteur diesel : relevés de configuration et choix (S18)", () => {
 });
 
 describe("turbine", () => {
-  it("non fiable, hors du calcul", () => {
+  it("non fiable, hors du calcul (sauf dans le montage de la Coal Power Plant, marqué non fiable)", () => {
     expect(turbineReliability(file)).toMatchObject({ reliable: false });
-    expect([...data.recipes.values()].some((r) => r.machine === "turbine-generator" || r.parts?.some((p) => p.machine === "turbine-generator"))).toBe(false);
+    const withTurbine = [...data.recipes.values()].filter((r) => r.machine === "turbine-generator" || r.parts?.some((p) => p.machine === "turbine-generator"));
+    expect(withTurbine.map((r) => r.id).sort()).toEqual(["centrale:cpp-0-5", "centrale:cpp-1-5"]);
+    for (const r of withTurbine) expect(r.verify[0]).toMatchObject({ field: "energyMFps", reason: "approximatif" });
+  });
+});
+
+describe("énergie : source du plan et Coal Power Plant (retour d'un joueur, ENR-01)", () => {
+  // Chaque nombre se refait avec data/modular.json : guide de la Coal Power Plant (340 MMF/s, 88 Coal/s pour deux
+  // centrales et quatre turbines 0 : 5) et tableaux de sob_ad (1 : 5 à 6 kL/s : 101 MMF/s et plus).
+  it("montages de la centrale : la moitié du montage du guide, 0 : 5 et 1 : 5", () => {
+    const [a, b] = cppSetups(file);
+    expect(a).toMatchObject({ id: "centrale:cpp-0-5", turbinesPerPlant: 2, powerPerTurbineMFps: 85000000, coalPerSec: 44, coalAssumed: false });
+    expect(a!.parts.find((p) => p.machine === "low-pressure-turbine")!.count).toBe(10);
+    expect(a!.parts.some((p) => p.machine === "high-pressure-turbine")).toBe(false);
+    expect(b).toMatchObject({ id: "centrale:cpp-1-5", powerPerTurbineMFps: 101000000, coalAssumed: true, powerOpenEnded: true });
+    expect(b!.parts.find((p) => p.machine === "high-pressure-turbine")!.count).toBe(2);
+    const r = data.recipes.get("centrale:cpp-0-5")!;
+    expect(r.energyMFps).toBe(-170000000);
+    expect(r.inputs).toEqual({ coal: 44 });
+    expect(r.verify.map((f) => f.field)).toEqual(["energyMFps", "selfLoad"]);
+    expect(data.recipes.get("centrale:cpp-1-5")!.verify.map((f) => f.field)).toEqual(["energyMFps", "energyMFps", "inputs.coal", "selfLoad"]);
+  });
+
+  // Sources d'énergie du plan ; pas les machines qui produisent aussi autre chose (Coal Generator pour sa vapeur).
+  const gens = (p: ReturnType<typeof solve>) => [...new Set(p.steps.filter((s) => { const r = data.recipes.get(s.recipeId); return (r?.energyMFps ?? 0) < 0 && !Object.keys(r!.outputs).length; }).map((s) => s.recipeId))];
+  const req = { item: "", tiers: false, diesel: "moteur:32cyl-af14-t59" } as const;
+
+  it("automatique : moteur 32 cylindres jusqu'à 100 MMF/s, Coal Power Plant au-delà", () => {
+    expect(gens(solve(data, all, { ...req, energyMFps: 10e6, energySource: "auto" }))).toEqual(["moteur:32cyl-af14-t59"]);
+    expect(gens(solve(data, all, { ...req, energyMFps: 100e6, energySource: "auto" }))).toEqual(["moteur:32cyl-af14-t59"]);
+    const big = solve(data, all, { ...req, energyMFps: 500e6, energySource: "auto" });
+    expect(gens(big)).toEqual(["centrale:cpp-0-5"]);
+    expect(big.steps.find((s) => s.recipeId === "centrale:cpp-0-5")!.machines).toBe(3);
+    expect(gens(solve(data, all, { ...req, energyMFps: 500e6, energySource: "auto", cppTurbines: "1:5" }))).toEqual(["centrale:cpp-1-5"]);
+  });
+
+  it("source choisie, « libre » comme avant, source verrouillée signalée", () => {
+    expect(gens(solve(data, all, { ...req, energyMFps: 10e6, energySource: "cpp" }))).toEqual(["centrale:cpp-0-5"]);
+    expect(gens(solve(data, all, { ...req, energyMFps: 500e6, energySource: "mde" }))).toEqual(["moteur:32cyl-af14-t59"]);
+    expect(gens(solve(data, all, { ...req, energyMFps: 10e6, energySource: "libre" }))).not.toContain("moteur:32cyl-af14-t59");
+    const none = { unlocked: new Set([...data.nodes.keys()].filter((n) => n !== "coal-power-plant" && n !== "modular-turbines")), pollutionPct: 0 };
+    const p = solve(data, none, { ...req, energyMFps: 500e6, energySource: "cpp" });
+    expect(p.warnings.some((w) => w.code === "source-énergie")).toBe(true);
+    expect(gens(solve(data, none, { ...req, energyMFps: 500e6, energySource: "auto" }))).toEqual(["moteur:32cyl-af14-t59"]);
   });
 });

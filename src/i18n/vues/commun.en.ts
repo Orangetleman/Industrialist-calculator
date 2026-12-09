@@ -26,6 +26,8 @@ export const communEn: { [K in keyof typeof communFr]: Msg } = {
   "field.machine": "machine",
   "field.sellValue": "sell price ($)",
   "field.researchValue": "RP factor",
+  "field.parts": "setup buildings",
+  "field.selfLoad": "own consumption",
 
   // ------------------------------------------------------------ saisie
   "parse.size": "expected format: 8x8",

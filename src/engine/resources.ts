@@ -72,6 +72,8 @@ export type ModelOptions = {
   noFuel?: boolean;
   /** Moteur diesel choisi pour le plan (S18) : seule cette configuration parmi les moteurs diesel. */
   diesel?: string | null;
+  /** Seules sources d'énergie permises (source choisie pour l'objectif énergie) ; null : toutes. */
+  onlyGenerators?: string[] | null;
   /** Scrubbers candidats (critère pollution, ou pollution maximale). */
   scrubbers?: boolean;
   /** Recettes imposées par item (critère « moins d'étapes » : choix de l'heuristique). */
@@ -154,6 +156,7 @@ export function buildFlowModel(data: GameData, player: Progress, chooser: Choose
       if (!(r.energyMFps !== null && r.energyMFps < 0) || !chooser.isUsable(r)) continue;
       if (opts.guaranteedOnly && r.energyGuaranteed === false) continue;
       if (opts.diesel && r.machine === "diesel-engine-controller" && r.id !== opts.diesel) continue;
+      if (opts.onlyGenerators && !opts.onlyGenerators.includes(r.id)) continue;
       if (opts.noFuel && Object.entries(r.inputs).some(([k, v]) => v && !isWater(k) && (r.outputs[k] ?? 0) < v)) continue;
       generators.push(r.id);
       addRecipe(chooser.eff(r));

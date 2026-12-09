@@ -684,5 +684,20 @@ n'est pas repris : une recette ajoutée doit avoir une sortie, ce que le moteur 
 - **POL-13** (S50, 2026-11-06) Tree Scrubber : retrait selon la pollution pris chez Industrialist Calculator, qui le dit supposé (« only assumptions ») ; le wiki donne seulement −3,88 %/h à 0 %, « plus efficace que le Scrubber au-dessus de 0 % » et moins en pollution négative. Choix de l'utilisateur : la courbe, marquée. À relever en jeu. Ports non relevés.
 - **POL-14** (S50, réglé en partie le 2026-11-06) Air Separation Unit : sortie de « valeurs à vérifier ». Le plan la garde si elle est seule source, ou si elle est strictement meilleure en machines entières et employée à 10 % au moins (seuil choisi par le site et validé par l'utilisateur le 2026-11-07, pas une valeur du jeu). Reste : ports de l'ASU non relevés (absente de `data/ports.json`) ; sur une très grosse usine avec ASU (8x Microchip 60/min forcé), le réseau électrique se coupe en 7 groupes de poteaux (charge de 15 MMF/s sur un poteau, au-delà du HMVT à 6 MMF/s) ; le plan par défaut l'évite grâce au seuil.
 - **POL-15** (S50, 2026-11-06) Igloo Farm Controller : l'interrupteur applique le +50 % de bûches, mais le plan dessine et compte un Tree Farm Controller (l'Igloo coûte 1 500 $, 4 × 4 ; absent de nos machines). Candy Cane Tree (sans bonus) non modélisé.
+- **ENR-01** (2026-12-09) Retour d'un joueur sur l'énergie (source « joueur ») : moteur diesel modulaire plutôt que
+  Large Diesel Engine ; Coal Power Plant par défaut, au-delà d'environ 100 MMF/s ; turbines 0 : 5 ou 1 : 5 ; moteur
+  32 cylindres, réglage 14 : 59. Confirmés par Miraheze : 32 cylindres, rapport 14, accélérateur 59 % (3 MMF/s,
+  0,092 L/s, `modular.json` « 32-cylinders ») ; 0 : 5 et 1 : 5 dans les tableaux de sob_ad (6 kL/s : 0 : 5 de 230 à
+  285 °C, 84-85 MMF/s ; 1 : 5 au-dessus de 330 °C, 101 MMF/s et plus) et 0 : 5 dans le guide de la Coal Power Plant.
+  Le seuil de 100 MMF/s n'est pas une valeur du jeu (choix de conception proposé par le joueur).
+- **ENR-02** (2026-12-09) Coal Power Plant, guide Miraheze rév. 45150 (2026-12-08) : deux centrales, un Heat Exchanger
+  chacune, 4 turbines 0 : 5 = 340 MMF/s ; « 88/s Coal » pour les deux (Coal Feeder 27,5 % = 44/s ; page principale
+  rév. 45055 : 2,5 % = 4 Coal/s, minimum 8/s). Une centrale seule = 170 MMF/s et 44 Coal/s : **déduction** (moitié du
+  montage). Température et débit de la vapeur du Heat Exchanger non donnés : 0 : 5 ou 1 : 5 ne se choisit pas sans
+  eux. Le guide ne parle pas de la 1.1 (« CPP revamp », NUC-10) : chiffres de la 1.0.
+- **ENR-03** (2026-12-09) Coal Power Plant, consommation propre : le guide donne « 10.95 MMF/s » au réglage de référence
+  (systèmes au repos compris), « ~33 MMF/s » pour tout le montage, 17,3 MMF/s pour la production de soude et d'HCl,
+  6,58 MMF/s pour les têtes de forage. Par centrale ou pour les deux ? À retirer de la puissance ou non ? Les 2 L/s de
+  Sodium Hydroxide Solution et d'HCl (polisseurs) sont-ils une consommation continue de la centrale ?
 - **DIF-01** (S51, 2026-11-11) Difficulté : liste des recherches bloquées prise chez Industrialist Calculator (`researchRules.ts`) ; le wiki (Game Difficulties) ne cite que des familles (renouvelables, batteries, poteaux…). En Impossible², le wiki ajoute le Power Rate Calculator, absent de la liste. Seules les recherches citées sont bloquées (décision du 2026-11-11), à confirmer en jeu.
 <!-- notes-manuelles:fin -->

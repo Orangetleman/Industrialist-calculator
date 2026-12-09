@@ -119,6 +119,10 @@ export const SETTINGS_V1: readonly (readonly [string, unknown])[] = [
   ["rpSatellites", true],
   ["rpLogic", false],
   ["rpCurrent", true],
+  // Ajouts du 2026-12-09 (retour d'un joueur sur l'énergie). Un lien plus ancien ne les porte pas : à la
+  // lecture ils restent absents, et le site prend son défaut.
+  ["energySource", "auto"],
+  ["cppTurbines", "0:5"],
 ];
 
 /** Égalité en profondeur (valeurs JSON, -0 ≠ 0, ordre des clés indifférent, clé à undefined ≠ clé absente). */
@@ -224,7 +228,10 @@ function rSettings(r: Reader, list: Fields = SETTINGS_V1): DesignSettings {
     for (let j = 0; j < 8 && i + j < n; j++) bits.push(!!(b & (1 << j)));
   }
   const out: Record<string, unknown> = {};
-  list.forEach(([k, d], i) => (out[k] = bits[i] ? rValue(r) : structuredClone(d)));
+  // Champs ajoutés après ce lien (i ≥ n) : absents, le site leur donne son défaut.
+  list.forEach(([k, d], i) => {
+    if (i < n) out[k] = bits[i] ? rValue(r) : structuredClone(d);
+  });
   for (let m = r.count(); m > 0; m--) delete out[r.str()];
   for (let m = r.count(); m > 0; m--) {
     const k = r.str();
@@ -446,8 +453,8 @@ function wLayout(w: Writer, l: Layout): void {
     const hasChoice = Object.hasOwn(b, "choice") && b.choice !== undefined, hasOpen = Object.hasOwn(b, "open") && b.open !== undefined, hasPair = Object.hasOwn(b, "pair") && b.pair !== undefined;
     w.u8((rawRot ? B_ROT_RAW : b.r) | (hasChoice ? (b.choice === null ? B_CHOICE_NULL : B_CHOICE) : 0) | (hasOpen ? B_OPEN : 0) | (hasPair ? B_PAIR : 0));
     if (rawRot) w.num(b.r);
-    // `u` en delta du précédent (le plus souvent +1) quand c'est un entier sûr, sinon brut.
-    if (Number.isSafeInteger(b.u) && !Object.is(b.u, -0) && Number.isSafeInteger(b.u - pu - 1)) {
+    // `u` en delta du précédent (le plus souvent +1) quand le delta zigzag reste un entier sûr, sinon brut.
+    if (Number.isSafeInteger(b.u) && !Object.is(b.u, -0) && Number.isSafeInteger(2 * Math.abs(b.u - pu - 1) + 1)) {
       w.uv(0);
       w.sv(b.u - pu - 1);
       pu = b.u;

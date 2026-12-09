@@ -147,7 +147,7 @@ export const reasonLabel = (reason: string): string => (REASONS.includes(reason)
 export function fieldLabel(field: string, name: (id: string) => string): string {
   const m = /^(inputs|outputs)\.(.+)$/.exec(field);
   if (m) return t(m[1] === "inputs" ? "field.input" : "field.output", { item: name(m[2]!) });
-  const FIELDS = ["durationS", "energyMFps", "outputs", "cost", "size", "pollutionPerHour", "unlockedBy", "page", "requires", "description", "machine", "sellValue", "researchValue"];
+  const FIELDS = ["durationS", "energyMFps", "outputs", "cost", "size", "pollutionPerHour", "unlockedBy", "page", "requires", "description", "machine", "sellValue", "researchValue", "parts", "selfLoad"];
   return FIELDS.includes(field) ? t(`field.${field}` as Key) : field;
 }
 

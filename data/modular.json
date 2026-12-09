@@ -78,6 +78,8 @@
   "mh-mt-generator": { "wiki": "miraheze", "url": "https://industrialist.miraheze.org/wiki/Turbine_Generator", "page": "Turbine Generator", "revisionId": 43598, "fetchedAt": "2026-10-16" },
   "mh-mt-output": { "wiki": "miraheze", "url": "https://industrialist.miraheze.org/wiki/Turbine_Output", "page": "Turbine Output", "revisionId": 43056, "fetchedAt": "2026-10-16" },
   "mh-cpp-guide": { "wiki": "miraheze", "url": "https://industrialist.miraheze.org/wiki/Coal_Power_Plant/Guide", "page": "Coal Power Plant/Guide", "revisionId": 43424, "fetchedAt": "2026-10-16", "note": "guide tiré du tutoriel du Discord : deux Coal Power Plants, deux Heat Exchangers" },
+  "mh-cpp-guide-2": { "wiki": "miraheze", "url": "https://industrialist.miraheze.org/wiki/Coal_Power_Plant/Guide", "page": "Coal Power Plant/Guide", "revisionId": 45150, "fetchedAt": "2026-12-09", "note": "relu pour les retours d'un joueur sur l'énergie : charbon, réglage de référence, consommation propre" },
+  "mh-cpp": { "wiki": "miraheze", "url": "https://industrialist.miraheze.org/wiki/Coal_Power_Plant", "page": "Coal Power Plant", "revisionId": 45055, "fetchedAt": "2026-12-09" },
   "mh-hps": { "wiki": "miraheze", "url": "https://industrialist.miraheze.org/wiki/High_Pressure_Steam", "page": "High Pressure Steam", "revisionId": 42379, "fetchedAt": "2026-10-16" },
   "fd-mt-output": { "wiki": "fandom", "url": "https://industrialist.fandom.com/wiki/Modular_Turbine/Turbine_Output", "page": "Modular Turbine/Turbine Output", "revisionId": 17826, "fetchedAt": "2026-10-16" }
  },
@@ -516,6 +518,14 @@
      "status": "sourcé",
      "sources": ["mh-cpp-guide"],
      "note": "Le guide écrit aussi « single 4:4 turbine » dans sa section d'optimisation : la liste de l'étape 5 (4 HPT, 3 LPT) est retenue. Les deux montages tombent dans les tableaux de sob_ad (24 kL/s, 4 : 3, 267 à 303 MMF/s ; 6 kL/s, 0 : 5, 84 à 85 MMF/s). Débit et température de la vapeur non donnés."
+    },
+    {
+     "id": "cpp-coal",
+     "text": "Charbon de la Coal Power Plant : le guide demande 88 Coal/s pour ses deux centrales (Coal Feeder à 27,5 %, soit 44 Coal/s chacune) ; la page de la centrale donne 4 Coal/s par tranche de 2,5 % du Coal Feeder et 8 Coal/s au minimum. Consommation propre au réglage de référence : 10,95 MMF/s (systèmes au repos compris), sans dire si c'est par centrale ou pour les deux.",
+     "value": { "coalPerSecPerPlant": 44, "feederPct": 27.5, "coalPerSecPer2_5Pct": 4, "coalPerSecMin": 8, "selfLoadMFps": 10950000 },
+     "status": "sourcé",
+     "sources": ["mh-cpp-guide-2", "mh-cpp"],
+     "note": "44 Coal/s par centrale = 88 / 2 (déduction : le guide compte deux centrales). Version 1.0 du jeu (la 1.1 refait la centrale, NUC-10). Consommation propre non retirée de la puissance : ENR-03."
     },
     {
      "id": "lps-temperature",

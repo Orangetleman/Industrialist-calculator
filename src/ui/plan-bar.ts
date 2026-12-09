@@ -24,7 +24,7 @@ const critWord = (c: Criterion): string => t(`pb.crit.${c}`);
 const critWords = (list: Criterion[]) => list.slice(0, 3).map(critWord).join(" › ");
 
 /** Champs qui ont un mot de joueur (les autres s'affichent tels quels). */
-const FIELD_WORDS = new Set(["durationS", "energyMFps", "cost", "size", "machine", "parts", "pollutionPerHour", "unlockedBy"]);
+const FIELD_WORDS = new Set(["durationS", "energyMFps", "cost", "size", "machine", "parts", "pollutionPerHour", "unlockedBy", "selfLoad"]);
 
 /** Une valeur d'un craft ou d'une machine, en mots de joueur (« durée », « sortie Gear »). */
 export function fieldWord(v: Pick<Ctx, "data">, field: string): string {

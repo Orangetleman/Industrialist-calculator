@@ -110,6 +110,20 @@
           <option value="garantie" data-i18n="form.energy.mode.guaranteed">garantie (nuit et vent faible compris)</option>
         </select>
       </label>
+      <label data-goals="énergie" for="energy-source"><span data-i18n="form.energy.source">Source</span>
+        <select id="energy-source">
+          <option value="auto" data-i18n="form.energy.source.auto">Automatique : moteur diesel modulaire, Coal Power Plant au-delà de 100 MMF/s</option>
+          <option value="mde" data-i18n="form.energy.source.mde">Moteur diesel modulaire</option>
+          <option value="cpp" data-i18n="form.energy.source.cpp">Coal Power Plant</option>
+          <option value="libre" data-i18n="form.energy.source.free">Laisser le calcul choisir</option>
+        </select>
+      </label>
+      <label data-goals="énergie" for="cpp-turbines" id="cpp-turbines-label"><span data-i18n="form.energy.turbines">Turbines de la centrale</span>
+        <select id="cpp-turbines">
+          <option value="0:5" data-i18n="form.energy.turbines.05">0 : 5 (vapeur de 230 à 285 °C)</option>
+          <option value="1:5" data-i18n="form.energy.turbines.15">1 : 5 (vapeur au-dessus de 330 °C)</option>
+        </select>
+      </label>
       <!-- recherche -->
       <label data-goals="recherche" for="rp-mode"><span data-i18n="form.rp.mode">But</span>
         <select id="rp-mode">

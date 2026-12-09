@@ -129,6 +129,12 @@ export const moteurFr = {
   "eng.diesel.pollution": "pollution de l'échappement selon la configuration inconnue",
   "eng.diesel.throttle": "accélérateur non écrit par le tableau du contrôleur : supposé à 100 %",
   "eng.diesel.parts": "blocs autres que contrôleur, cylindres et générateur à relever en jeu : liste et prix incomplets",
+  "eng.cpp.setup": "Coal Power Plant — {n} turbines {t}",
+  "eng.cpp.note": "Une centrale, un Heat Exchanger et {n} turbines modulaires ({hpt} HPT, 1 IPT, {lpt} LPT chacune, chacune alimentée par la moitié de l'échangeur) : {mf} MMF/s pour {coal} Coal/s (Coal Feeder à 27,5 %). C'est la moitié du montage efficace du guide Miraheze de la Coal Power Plant (deux centrales, 340 MMF/s, 88 Coal/s).",
+  "eng.cpp.unreliable": "Chiffres non fiables. Ce qu'on sait : le guide Miraheze de la Coal Power Plant (version 1.0 du jeu) donne 340 MMF/s pour deux centrales, deux Heat Exchangers et quatre turbines 0 : 5, avec 88 Coal/s ; les tableaux du développeur sob_ad donnent 84 à 85 MMF/s par turbine 0 : 5 à 6 kL/s et 230 à 285 °C. Ce qui manque : la version 1.1 refait la centrale et modifie les turbines, et le guide ne donne ni la température ni le débit de la vapeur. Pour régler : dans un monde en 1.1, poser une centrale, un Heat Exchanger et deux turbines 0 : 5, Coal Feeder à 27,5 %, puis relever la puissance de chaque Turbine Generator, la température et le débit de la vapeur à la sortie de l'échangeur, et envoyer le relevé (Contribuer).",
+  "eng.cpp.openEnded": "Les tableaux de sob_ad donnent « {mf} MMF/s et plus » par turbine 1 : 5 : la borne basse est retenue. Pour régler : relever la puissance d'une turbine 1 : 5 avec sa température de vapeur.",
+  "eng.cpp.coal15": "Charbon inconnu pour des turbines 1 : 5 : {coal} Coal/s est la valeur du montage 0 : 5 du guide. Une vapeur au-dessus de 330 °C demande sans doute plus de charbon. Pour régler : relever le réglage du Coal Feeder (4 Coal/s par tranche de 2,5 %, page Coal Power Plant) qui donne une vapeur au-dessus de 330 °C, et la puissance obtenue.",
+  "eng.cpp.selfLoad": "Consommation propre de la centrale non retirée de la puissance. Ce qu'on sait : le guide donne {mf} MMF/s au réglage de référence, systèmes au repos compris, sans dire si c'est pour une centrale ou pour les deux ; il cite aussi la production de soude et d'acide chlorhydrique (2 L/s chacun) pour les polisseurs, sans dire si c'est continu. Pour régler : relever en jeu ce que tire une centrale en marche (Power Rate Calculator ou panneau de la centrale) et dire si les polisseurs consomment en continu.",
   "eng.turbine.unreliable": "Turbine modulaire : chiffres de production non fiables (pas de formule connue, seulement les tableaux du développeur) ; elle n'entre pas dans le calcul.",
 
   // ------------------------------------------------------------ pousse des arbres (pollution.ts)
@@ -142,6 +148,10 @@ export const moteurFr = {
   "eng.plan.finalMachines": "Impossible de convertir {n} machines en débit : {item} n'a pas de recette utilisable.",
   "eng.plan.noDepot": "Aucun dépôt de vente utilisable (débloqué, avec un débit connu) : impossible de vendre.{how}",
   "eng.plan.noDepot.how": " Débloque : {list}.",
+  "eng.plan.source.mde.locked": "Moteur diesel modulaire indisponible (recherche Modular Diesel Engines non débloquée, ou aucune configuration avec ce carburant) : toutes les sources sont comparées.",
+  "eng.plan.source.cpp.locked": "Coal Power Plant indisponible (recherches Coal Power Plant et Modular Turbines à débloquer) : toutes les sources sont comparées.",
+  "eng.plan.source.mde.noFuel": "« Sans combustible » écarte le moteur diesel modulaire : toutes les sources sans combustible sont comparées.",
+  "eng.plan.source.cpp.noFuel": "« Sans combustible » écarte la Coal Power Plant : toutes les sources sans combustible sont comparées.",
   "eng.plan.noEnergy": "Le calcul n'a pas abouti : aucune source d'énergie utilisable avec ta progression et ces options.",
   "eng.plan.failed": "Le calcul de la chaîne n'a pas abouti.",
   "eng.plan.noSale": "Le calcul n'a pas abouti (aucune vente possible avec ta progression).",

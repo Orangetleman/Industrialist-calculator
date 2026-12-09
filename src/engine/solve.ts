@@ -17,6 +17,39 @@ import { roundTiers, type Tier } from "./tiers.ts";
 import type { VerifyFlag } from "./types.ts";
 import { machineAccess, orderByDepth, rpCost, type MachineAccess, type Progress, type ReqItem } from "./unlock.ts";
 import { msg, type Message } from "./message.ts";
+import { cppRecipeId, type CppTurbines } from "./modular-calc.ts";
+
+/** Source de l'objectif énergie : automatique, moteur diesel modulaire, Coal Power Plant, ou toutes comparées. */
+export type EnergySource = "auto" | "mde" | "cpp" | "libre";
+/** Seuil de la source automatique : au-delà, Coal Power Plant. Choix du site (retour d'un joueur), pas une valeur du jeu. */
+export const ENERGY_AUTO_CPP_MFPS = 100_000_000;
+
+/**
+ * Sources permises pour l'objectif énergie : null quand le calcul compare toutes les sources (source
+ * « libre », ou aucune des sources voulues n'est débloquée). Une source choisie à la main et
+ * indisponible donne un avertissement, et le calcul compare toutes les sources.
+ */
+export function energyGenerators(data: GameData, chooser: Chooser, req: Pick<SolveRequest, "energySource" | "cppTurbines" | "diesel" | "noFuel">, mfps: number): { ids: string[] | null; warning?: Warning } {
+  const source = req.energySource ?? "libre";
+  if (source === "libre") return { ids: null };
+  const usable = (id: string) => {
+    const r = data.recipes.get(id);
+    return !!r && chooser.isUsable(r);
+  };
+  const mde = [...data.recipes.values()]
+    .filter((r) => r.machine === "diesel-engine-controller" && (r.energyMFps ?? 0) < 0 && (!req.diesel || r.id === req.diesel) && chooser.isUsable(r))
+    .map((r) => r.id);
+  const cppId = cppRecipeId(req.cppTurbines ?? "0:5");
+  const cpp = usable(cppId) ? [cppId] : [];
+  if (req.noFuel) return source === "auto" ? { ids: null } : { ids: null, warning: { code: "source-énergie", message: msg(source === "mde" ? "plan.source.mde.noFuel" : "plan.source.cpp.noFuel") } };
+  if (source === "auto") {
+    const order = mfps > ENERGY_AUTO_CPP_MFPS ? [cpp, mde] : [mde, cpp];
+    const ids = order.find((x) => x.length);
+    return { ids: ids ?? null };
+  }
+  const ids = source === "mde" ? mde : cpp;
+  return ids.length ? { ids } : { ids: null, warning: { code: "source-énergie", message: msg(source === "mde" ? "plan.source.mde.locked" : "plan.source.cpp.locked") } };
+}
 
 export type PlayerState = Progress & {
   pollutionPct?: number | null;
@@ -47,6 +80,10 @@ export type SolveRequest = {
   noFuel?: boolean;
   /** Moteur diesel du plan (S18) : id de la configuration choisie ; les autres moteurs diesel sont écartés. */
   diesel?: string | null;
+  /** Objectif énergie : source (retour d'un joueur, ENR-01) ; « libre » ou absent : le calcul compare toutes les sources. */
+  energySource?: EnergySource;
+  /** Turbines de la Coal Power Plant (HPT : LPT). */
+  cppTurbines?: CppTurbines;
   /** Poteaux de transport (power.json) et distance à couvrir, en cases, pour le réseau. */
   poles?: PoleSpec[];
   distanceTiles?: number | null;
@@ -443,6 +480,8 @@ function solveInner(data: GameData, player: PlayerState, req: SolveRequest, nest
       : onlySet
         ? onlyFor
         : undefined;
+  const energySrc = energyMode ? energyGenerators(data, chooser, req, req.energyMFps! + extraLoad) : { ids: null };
+  if (energySrc.warning) warnings.push(energySrc.warning);
   const model = buildFlowModel(data, player, chooser, {
     targets: multi ? [...demands.keys()] : noItem ? [] : [req.item],
     money: moneyMode,
@@ -450,6 +489,7 @@ function solveInner(data: GameData, player: PlayerState, req: SolveRequest, nest
     guaranteedOnly: energyMode && !!req.guaranteedEnergy,
     noFuel: energyMode && !!req.noFuel,
     diesel: req.diesel ?? null,
+    onlyGenerators: energySrc.ids,
     scrubbers: criterion === "pollution" || req.maxPollution != null,
     restrictTo,
     excludeRecipe,
