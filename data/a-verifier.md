@@ -758,10 +758,12 @@ n'est pas repris : une recette ajoutée doit avoir une sortie, ce que le moteur 
   son Residue est plein et continue gaz pleins (le joueur a corrigé son premier message, d'accord avec le wiki) ; c'est
   ce que fait le bac à sable. Reste : l'Electrolysis Plant et le Mineshaft Drill s'arrêtent-ils toutes sorties pleines ?
   Le bac à sable suppose que non ; sans effet sur les plans. À relever en jeu : remplir toutes leurs sorties.
-- **VID-04** (2026-12-10) **Air Separation Unit, énergie réelle** : gaz pleins, elle consomme sans arrêt (le joueur dit
-  25 MMF/s, le wiki et un guide Discord de joueur du 2026-04-29 disent 20). Le plan affiche une consommation moyenne au
-  prorata du besoin (60 Liquid Argon/min : 6,67 MMF/s), et un Residue au même prorata : vrai seulement si le joueur
-  bride la sortie Residue. Montage du guide : marche = besoin ÷ production du gaz le plus demandé ; Residue à retirer =
-  débit × marche ; horloge logique = 40 ÷ ce débit × 6 ticks (40 L par impulsion, 6 ticks/s, 1 000 ticks au plus par
-  horloge ; valeurs du guide, non vérifiées). Sans lui : 20 MMF/s et tout le Residue en continu.
+- **VID-04** (2026-12-10) **Air Separation Unit, énergie en continu** : gaz pleins, elle consomme sans arrêt (joueur :
+  25 MMF/s ; wiki et guide Discord d'un joueur du 2026-04-29 : 20, retenu). Décision de l'utilisateur : le plan, le
+  graphe et l'énergie autonome comptent chaque machine posée à 20 MMF/s, et tout son Residue en sortie ; une remarque
+  explique comment la brider (guide, **non vérifié** : 40 L de Residue par impulsion, 6 ticks/s, 1 000 ticks au plus
+  par horloge ; intervalle = 40 ÷ Residue à retirer par seconde × 6).
+- **VID-05** (2026-12-11) **Air Separation Unit, câblage** : elle demande du HV (Miraheze), or le plan ne pose que des
+  poteaux jusqu'au HMVT (6 MMF/s). À 20 MMF/s, il la laisse sans poteau et le signale ; avant, sous-utilisée, elle
+  recevait un HMVT trop faible. Reste à faire : HV Pole et HV Transformer dans le plan de pose.
 <!-- notes-manuelles:fin -->

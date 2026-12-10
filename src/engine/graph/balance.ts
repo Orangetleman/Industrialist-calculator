@@ -5,6 +5,7 @@
 // est l'objectif). Totaux comme ceux du plan : machines entières, énergie, prix, cases, pollution.
 
 import type { GameData } from "../data.ts";
+import { alwaysOn } from "../voids.ts";
 import { recipeProc } from "../resources.ts";
 import type { Graph, NodeId } from "./model.ts";
 import { recipePorts, type GraphWorld } from "./ports.ts";
@@ -104,7 +105,7 @@ export function balanceGraph(g: Graph, data: GameData, world: GraphWorld = {}): 
       const once = onceCost(k);
       return unit === null || once === null ? null : unit * whole + (whole > 0 ? once : 0);
     };
-    nb.energyMFps = proc.energy === null ? null : proc.energy * n.machines;
+    nb.energyMFps = proc.energy === null ? null : proc.energy * (alwaysOn(p.eff.recipe.machine) ? whole : n.machines);
     nb.cost = total(proc.cost, "cost");
     nb.area = total(proc.area, "area");
     nb.pollutionPerHour = total(proc.pollution, "pollution");

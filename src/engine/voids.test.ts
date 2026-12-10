@@ -46,6 +46,24 @@ describe("machines qui détruisent leur surplus", () => {
     expect(input.evac!.map((e) => e.item)).toEqual(["residue"]);
   });
 
+  it("Air Separation Unit : toutes les machines posées consomment en continu et sortent tout leur Residue", () => {
+    const p = solve(data, player, { item: "liquid-argon", ratePerMin: 60, criterion: "machines", tiers: false });
+    const st = p.steps.find((s) => s.machine === "air-separation-unit")!;
+    expect(st.machines).toBe(1);
+    expect(st.energyAvg).toBe(20e6);
+    expect(p.totals.energyAvg).toBe(p.totals.energyPeak);
+    expect(p.surplus.find((x) => x.item === "residue")!.perMin).toBeCloseTo(60, 6);
+    // Guide : besoin 1/3, Residue 1/s → 0,333/s, 40 ÷ 0,333 × 6 = 720 ticks.
+    expect(JSON.stringify(p.warnings.find((w) => w.code === "marche-continue")!.message)).toContain("720");
+    const full = solve(data, player, { item: "liquid-argon", ratePerMin: 180, criterion: "machines", tiers: false });
+    expect(full.warnings.some((w) => w.code === "marche-continue")).toBe(false);
+  });
+
+  it("Air Separation Unit : un plan autonome produit le courant de la machine entière", () => {
+    const p = solve(data, player, { item: "liquid-argon", ratePerMin: 60, criterion: "machines", tiers: false, selfPowered: true });
+    expect(p.totals.energyProduced).toBeGreaterThanOrEqual(p.totals.energyAvg - 10);
+  });
+
   it("le surplus d'une autre machine reste à évacuer ; un objet aussi demandé n'est pas « détruit »", () => {
     const steps = [
       { key: "a", machine: "electrolysis-plant", item: "hydrogen", demandPerMin: 60, byproducts: [{ item: "oxygen", perMin: 30 }] },

@@ -5,6 +5,7 @@
 // sert au critère « moins d'étapes » (non linéaire) et de repli si le simplexe échoue.
 // Pur : aucune dépendance au DOM. Le résultat (Plan) est sérialisable.
 
+import { alwaysOn } from "./voids.ts";
 import { farmCounts } from "./build/assembly.ts";
 import { Chooser, ratePerMachine, type Candidate, type Criterion, type LeafReason } from "./choose.ts";
 import { itemName, type GameData } from "./data.ts";
@@ -297,6 +298,9 @@ export function solve(data: GameData, player: PlayerState, req: SolveRequest): P
   return solveAsuAware(data, player, req);
 }
 
+/** Montage qui bride l'Air Separation Unit, d'après un guide de joueur (VID-04) : 40 L par impulsion, 6 ticks/s. */
+const RESIDUE_PER_TICK = 40;
+const TICKS_PER_SEC = 6;
 const ASU = "air-separation-unit";
 /** Choix du site, pas une valeur du jeu : sous ce taux d'emploi, l'ASU n'est gardée que si rien ne la remplace. */
 const ASU_MIN_USE = 0.1;
@@ -504,6 +508,7 @@ function solveInner(data: GameData, player: PlayerState, req: SolveRequest, nest
     !energyMode && (criterion === "machines" || criterion === "cost" || criterion === "pollution")
       ? new Set([...model.items].flatMap((i) => (model.usable.get(i)?.length ? [chooser.choose(i).eff?.recipe.id ?? ""] : [])))
       : undefined;
+  let idleLoad = 0;
   const run = (rate: number) =>
     optimize(model, {
       criterion,
@@ -511,7 +516,7 @@ function solveInner(data: GameData, player: PlayerState, req: SolveRequest, nest
       demand: multi ? demands : noItem ? new Map() : new Map([[req.item, rate]]),
       moneyPerMin: moneyMode ? rate : null,
       selfPowered: energyMode || !!req.selfPowered,
-      ...(energyMode ? { energyTarget: rate + extraLoad } : req.selfPowered && extraLoad ? { energyTarget: extraLoad } : {}),
+      ...(energyMode ? { energyTarget: rate + extraLoad + idleLoad } : req.selfPowered && extraLoad + idleLoad ? { energyTarget: extraLoad + idleLoad } : {}),
       maxPollution: req.maxPollution ?? null,
       budget: req.budget ?? null,
       preferred,
@@ -534,7 +539,21 @@ function solveInner(data: GameData, player: PlayerState, req: SolveRequest, nest
     const how = depotUnlock ? msg("plan.noDepot.how", { list: { join: depotUnlock.missingNodes.map((n) => data.nodes.get(n)?.name ?? n), by: "flèche" } }) : undefined;
     warnings.push({ code: "dépôt", message: msg("plan.noDepot", { how }) });
   }
-  const res = run(ratePerMin);
+  let res = run(ratePerMin);
+  // Une machine qui tourne sans arrêt (VID-04) consomme aussi pendant sa part inutile : le plan doit produire ce courant.
+  if (energyMode || req.selfPowered) {
+    for (let i = 0; i < 6 && res.status === "ok"; i++) {
+      const idle = [...res.machines].reduce((t, [id, x]) => {
+        const p = model.recipes.find((q) => q.id === id)!;
+        return alwaysOn(p.eff.recipe.machine) ? t + (Math.max(ceilTol(x), floor?.get(id) ?? 0) - x) * (p.energy ?? 0) : t;
+      }, 0);
+      if (Math.abs(idle - idleLoad) < 1) break;
+      idleLoad = idle;
+      const next = run(ratePerMin);
+      if (next.status !== "ok") break;
+      res = next;
+    }
+  }
   if (res.status !== "ok") {
     if (energyMode) return emptyPlan(req, criterion, ratePerMin, [...warnings, { code: "simplexe", message: msg("plan.noEnergy") }], player, data);
     if (multi) return emptyPlan(req, criterion, ratePerMin, [...warnings, { code: "simplexe", message: msg("plan.failed") }], player, data);
@@ -652,6 +671,8 @@ function solveInner(data: GameData, player: PlayerState, req: SolveRequest, nest
     const m = p.machine;
     // Machines fixées dans le schéma (S8) : ce nombre, même si moins suffiraient.
     const machines = Math.max(ceilTol(x), floor?.get(p.id) ?? 0);
+    // Machines en marche : toutes celles posées si elles ne s'arrêtent jamais (VID-04).
+    const on = alwaysOn(r.machine) ? machines : x;
     const choice = main === ENERGY || main === POLLUTION ? null : chooser.choose(main);
     const access = machineAccess(data, player, r.machine);
     // Pollution par machine : celle de la recette (Scrubber), sinon de la machine ; installation : par unité.
@@ -690,9 +711,9 @@ function solveInner(data: GameData, player: PlayerState, req: SolveRequest, nest
       consumers: aggregate(edges.filter((e) => e.from === key && e.item === main).map((e) => ({ item: e.to.split("@")[0]!, perMin: e.perMin }))),
       byproducts: Object.entries(p.perMin)
         .filter(([k, v]) => v > 0 && k !== main)
-        .map(([k, v]) => ({ item: k, perMin: v * x })),
+        .map(([k, v]) => ({ item: k, perMin: v * (k === "residue" ? on : x) })),
       energyMFps: r.energyMFps,
-      energyAvg: r.energyMFps === null ? null : x * r.energyMFps,
+      energyAvg: r.energyMFps === null ? null : on * r.energyMFps,
       energyPeak: r.energyMFps === null ? null : machines * r.energyMFps,
       area: p.area,
       footprint: parts ? partSum("area") : p.area === null ? null : machines * p.area,
@@ -728,6 +749,11 @@ function solveInner(data: GameData, player: PlayerState, req: SolveRequest, nest
     }
     if (step.usesUnverified) {
       warnings.push({ code: "à-vérifier", message: msg("plan.unverified", { item: name(main), r: r.id, list: { join: eff.blocking.map((f) => ({ note: f.detail })), by: "point-virgule" } }), items: [main] });
+    }
+    if (on - x > 1e-3 * on && main !== "residue") {
+      const use = x / on;
+      const residue = ((p.perMin.residue ?? 0) * use) / 60;
+      if (residue > 0) warnings.push({ code: "marche-continue", message: msg("plan.alwaysOn", { m: m?.name ?? r.machine, p: { mf: on * (r.energyMFps ?? 0) }, use: Math.ceil(use * 1000 - 1e-6) / 10, low: { mf: x * (r.energyMFps ?? 0) }, residue: fmtNum(residue), ticks: Math.ceil((RESIDUE_PER_TICK / residue) * TICKS_PER_SEC - 1e-6) }), items: [main] });
     }
     if (eff.growth) {
       warnings.push({ code: "arbres", message: msg("plan.trees", { detail: eff.growth.detail, s: Math.round(eff.growth.seconds * 10) / 10 }), items: [main] });
@@ -793,6 +819,15 @@ function solveInner(data: GameData, player: PlayerState, req: SolveRequest, nest
     if (extra > 1e-7 * Math.max(1, totalProd(k))) {
       surplus.push({ item: k, perMin: extra, from: producers.map((x) => x.id), alsoDemanded: totalCons(k) > 1e-9 });
     }
+  }
+  // Le Residue d'une machine qui ne s'arrête jamais sort en entier, pas au prorata (VID-04).
+  for (const s of steps) {
+    const p = alwaysOn(s.machine) && s.item !== "residue" ? procOf.get(s.recipeId) : undefined;
+    const more = (p?.perMin.residue ?? 0) * (s.machines - s.machinesExact);
+    if (!(more > 1e-7)) continue;
+    const known = surplus.find((z) => z.item === "residue");
+    if (known) known.perMin += more;
+    else surplus.push({ item: "residue", perMin: more, from: [s.recipeId], alsoDemanded: totalCons("residue") > 1e-9 });
   }
   surplus.sort((a, b) => b.perMin - a.perMin);
 
@@ -1090,6 +1125,10 @@ export function addMachines(plan: Plan, name: (id: string) => string, extras: { 
     const pollution = typeof s.pollutionPerHour === "number" ? up(s.pollutionPerHour) : s.pollutionPerHour === null ? null : ([up(s.pollutionPerHour[0]), up(s.pollutionPerHour[1])] as [number, number]);
     const next: Step = { ...s, machines: s.machines + n, utilization: s.machinesExact / (s.machines + n), energyPeak: up(s.energyPeak), footprint: up(s.footprint), buildCost: up(s.buildCost), pollutionPerHour: pollution };
     totals.machines += n;
+    if (alwaysOn(s.machine) && s.energyAvg !== null) {
+      next.energyAvg = up(s.energyAvg);
+      totals.energyAvg += next.energyAvg! - s.energyAvg;
+    }
     if (s.energyAvg !== null && s.energyAvg >= 0) totals.energyPeak += next.energyPeak! - s.energyPeak!;
     if (s.footprint !== null) totals.footprint += next.footprint! - s.footprint;
     if (s.buildCost !== null) totals.buildCost += next.buildCost! - s.buildCost;

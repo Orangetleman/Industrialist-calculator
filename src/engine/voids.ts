@@ -12,6 +12,12 @@ const VOIDING = new Map<string, readonly string[]>([
 ]);
 export const voidsOutput = (machine: string, item: string): boolean => VOIDING.get(machine)?.includes(item) === false;
 
+/**
+ * Ne s'arrête pas quand ses gaz sont pleins (VID-04) : chaque machine posée consomme en continu, et sort tout son
+ * Residue, sauf si le joueur bride la sortie Residue.
+ */
+export const alwaysOn = (machine: string): boolean => machine === "air-separation-unit";
+
 type VoidStep = { key: string; machine: string; item: string; demandPerMin: number; byproducts: { item: string; perMin: number }[] };
 export type VoidPlan = { steps: VoidStep[]; edges: { from: string; item: string; perMin: number }[]; surplus?: { item: string; perMin: number }[] };
 

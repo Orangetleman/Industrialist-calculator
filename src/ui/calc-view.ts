@@ -10,7 +10,7 @@
 //   entrée = demande × quantité ÷ sortie (quantités nettes par cycle) ;
 //   flèche = besoin de l'arrivée × part du départ dans la production de l'objet.
 
-import { voidsOutput } from "../engine/voids.ts";
+import { alwaysOn, voidsOutput } from "../engine/voids.ts";
 import { ENERGY, POLLUTION } from "../engine/resources.ts";
 import { gameChips } from "./game-settings-view.ts";
 import type { Step } from "../engine/solve.ts";
@@ -197,7 +197,7 @@ function countRows(v: ViewCtx, s: Step, r: Recipe, formula: string): Row[] {
           ? { label: t("common.energy"), formula: t("cv.energy.none"), result: "0", src: sourceTag(r, "energyMFps") }
           : {
               label: t("common.energy"),
-              formula: `${num(s.machinesExact)} × ${esc(mf(e))}${!isWhole(s.machinesExact) ? t("cv.peak", { n: fmt(s.machines, 0), e: mf(e), p: mf(s.energyPeak) }) : ""}`,
+              formula: alwaysOn(s.machine) ? `${fmt(s.machines, 0)} × ${esc(mf(e))}${t("cv.alwaysOn")}` : `${num(s.machinesExact)} × ${esc(mf(e))}${!isWhole(s.machinesExact) ? t("cv.peak", { n: fmt(s.machines, 0), e: mf(e), p: mf(s.energyPeak) }) : ""}`,
               result: mf(s.energyAvg),
               src: sourceTag(r, "energyMFps"),
             },

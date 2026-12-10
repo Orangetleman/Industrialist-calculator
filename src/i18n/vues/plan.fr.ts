@@ -220,6 +220,7 @@ export const planFr = {
   "cv.use": "Utilisation",
   "cv.energy.unknown": "inconnue pour ce craft",
   "cv.energy.none": "sans énergie",
+  "cv.alwaysOn": " (tourne sans arrêt)",
   "cv.peak": " (en pointe : {n} × {e} = {p})",
   "cv.sprinklers": "Arroseurs",
   "cv.sprinklers.f": "{n} arbres ÷ {per} par arroseur → arrondi au-dessus",

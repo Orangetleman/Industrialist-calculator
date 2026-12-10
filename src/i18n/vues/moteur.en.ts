@@ -155,6 +155,7 @@ export const moteurEn: { [K in keyof typeof moteurFr]: Msg } = {
   "eng.plan.noSale": "The calculation failed (nothing can be sold with your progress).",
   "eng.plan.forcedLocked": "Forced recipe for {item}: the machine {m} isn't unlocked.",
   "eng.plan.unverified": "{item} uses a recipe to check ({r}): {list}.",
+  "eng.plan.alwaysOn": "{m}: it doesn't stop when its gases are full, so it draws {p} nonstop. It's only needed {use}% of the time: limit its Residue output to {residue}/s per machine and it drops to {low} (player guide, not verified: drain the Residue with one logic clock pulse every {ticks} ticks, 1,000 at most per clock).",
   "eng.plan.trees": "Tree growth: {detail} ({s} s). The number of trees is a guide.",
   "eng.plan.reused": "{item}, a by-product of {r}, is reused in the chain.",
   "eng.plan.loop": "Dependency loop{cycle}. An outside source is missing: {r}/min of {item} aren't produced.",

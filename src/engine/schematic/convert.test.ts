@@ -140,6 +140,11 @@ describe("plan du site → schéma", () => {
       for (const g of hit) groups.splice(groups.indexOf(g), 1);
       groups.push(merged);
     }
-    expect(groups.length).toBe(1);
+    // VID-04 : l'ASU tourne sans arrêt (20 MMF/s) : aucun poteau du plan ne suffit (HMVT : 6), elle est signalée
+    // sans poteau au lieu d'en recevoir un trop faible ; les autres poteaux restent sur un seul réseau.
+    expect(groups.length).toBeLessThanOrEqual(1);
+    const asu = f.boxes.find((b) => b.machine === "air-separation-unit")!;
+    expect(asu.mod!.poles).toEqual([]);
+    expect(JSON.stringify(asu.mod!.problems)).toContain("mod.noPole");
   }, 120000);
 });

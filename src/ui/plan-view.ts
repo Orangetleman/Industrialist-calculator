@@ -301,6 +301,7 @@ export function renderAnswer(v: ViewCtx): string {
   const notes = [
     v.fresh ? `<li>${t("ans.fresh.html")}</li>` : "",
     ...p.warnings.filter(isBlocking).map((w) => `<li class="bad">${txtHtml(w.message)}</li>`),
+    ...p.warnings.filter((w) => w.code === "marche-continue").map((w) => `<li>${txtHtml(w.message)}</li>`),
     ...missingNotes(v),
     ...[...new Set(p.steps.map((s) => v.data.recipes.get(s.recipeId)?.setupObserved).filter((x): x is string => !!x))].map((x) => `<li class="bad">${txtHtml(x)}</li>`),
     tierSuggestion(v),

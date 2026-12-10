@@ -221,6 +221,7 @@ export const planEn: { [K in keyof typeof planFr]: Msg } = {
   "cv.use": "Use",
   "cv.energy.unknown": "unknown for this recipe",
   "cv.energy.none": "no power",
+  "cv.alwaysOn": " (runs nonstop)",
   "cv.peak": " (at peak: {n} × {e} = {p})",
   "cv.sprinklers": "Sprinklers",
   "cv.sprinklers.f": "{n} trees ÷ {per} per sprinkler → rounded up",

@@ -158,6 +158,7 @@ export const moteurFr = {
   "eng.plan.noSale": "Le calcul n'a pas abouti (aucune vente possible avec ta progression).",
   "eng.plan.forcedLocked": "Recette forcée pour {item} : la machine {m} n'est pas débloquée.",
   "eng.plan.unverified": "{item} utilise une recette à vérifier ({r}) : {list}.",
+  "eng.plan.alwaysOn": "{m} : ne s'arrête pas quand ses gaz sont pleins, donc {p} en continu. Elle ne sert que {use} % du temps : limite sa sortie Residue à {residue}/s par machine et elle descend à {low} (guide d'un joueur, non vérifié : vide le Residue par une impulsion d'horloge logique tous les {ticks} ticks, 1 000 au plus par horloge).",
   "eng.plan.trees": "Pousse des arbres : {detail} ({s} s). Le nombre d'arbres est indicatif.",
   "eng.plan.reused": "{item}, sous-produit de {r}, est réutilisé dans la chaîne.",
   "eng.plan.loop": "Boucle de dépendance{cycle}. Il manque une source extérieure : {r}/min de {item} ne sont pas produits.",
