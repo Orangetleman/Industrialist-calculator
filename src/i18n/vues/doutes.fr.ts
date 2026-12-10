@@ -82,6 +82,15 @@ export const doutesFr = {
   "eng.doubt.treeScrubber.fix": "En jeu, noter de combien la pollution du monde change par heure avec un Tree Scrubber en marche, puis à l'arrêt, à deux ou trois niveaux de pollution du monde. {send}",
 
   // ------------------------------------------------------------ Coal Power Plant (ENR-02, ENR-03, NUC-10)
+  "eng.doubt.coolant.known": "Version 1.1 : le wiki donne les quantités du Gas Cryogenic Plant quand il est froid, avec une recette par température. Son refroidisseur intégré ne dépasse guère −45 °C ; plus froid, il faut un réfrigérant (azote, hydrogène ou hélium passés par Gas Compressor puis Turbo Expander).",
+  "eng.doubt.coolant.missing": "Le débit de réfrigérant et l'électricité qu'il coûte : le plan ne les compte pas.",
+  "eng.doubt.coolant.fix": "En jeu, relever pour un Gas Cryogenic Plant le réfrigérant utilisé, son débit et sa température à l'entrée, puis ce qui sort (L/s) et la consommation. {send}",
+  "eng.doubt.gasTemp.known": "Version 1.1 : le wiki donne une seule consommation ou production pour chaque recette du {m}, en précisant qu'elle dépend de la température du gaz.",
+  "eng.doubt.gasTemp.missing": "La puissance selon la température.",
+  "eng.doubt.gasTemp.fix": "En jeu, relever la puissance du {m} et la température du gaz à l'entrée, à deux températures si possible. {send}",
+  "eng.doubt.steamTime.known": "Le module de recettes du wiki donne {s} s au {m} et précise que la durée change avec la température de la vapeur : le plan compte {s} s.",
+  "eng.doubt.steamTime.missing": "La durée selon la température de la vapeur.",
+  "eng.doubt.steamTime.fix": "En jeu, relever la durée d'un craft du {m} (compteur du jeu) et la température de la vapeur à l'entrée, à deux températures si possible. {send}",
   "eng.doubt.cppUnreliable.known": "Le guide Miraheze de la Coal Power Plant (version 1.0 du jeu) donne 340 MMF/s pour deux centrales, deux Heat Exchangers et quatre turbines 0 : 5, avec 88 Coal/s ; les tableaux du développeur sob_ad donnent 84 à 85 MMF/s par turbine 0 : 5 à 6 kL/s et 230 à 285 °C.",
   "eng.doubt.cppUnreliable.missing": "La version 1.1 refait la centrale et modifie les turbines, et le guide ne donne ni la température ni le débit de la vapeur.",
   "eng.doubt.cppUnreliable.fix": "Dans un monde en 1.1, poser une centrale, un Heat Exchanger et deux turbines 0 : 5, Coal Feeder à 27,5 %, puis relever la puissance de chaque Turbine Generator, la température et le débit de la vapeur à la sortie de l'échangeur. {send}",

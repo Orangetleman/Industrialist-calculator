@@ -1,10 +1,10 @@
 {
  "meta": {
-  "generatedAt": "2026-10-12T07:24:21.774Z",
+  "generatedAt": "2026-12-10T20:35:59.942Z",
   "primary": "miraheze",
   "counts": {
-   "recipes": 447,
-   "aVerifier": 22
+   "recipes": 472,
+   "aVerifier": 38
   }
  },
  "recipes": [
@@ -27,7 +27,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Advanced_Assembler",
      "page": "Module:Recipes/Advanced Assembler",
      "revisionId": 33719,
-     "fetchedAt": "2026-10-11T01:03:14.451Z"
+     "fetchedAt": "2026-12-10T19:48:01.367Z"
     }
    ],
    "verify": []
@@ -51,7 +51,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Advanced_Assembler",
      "page": "Module:Recipes/Advanced Assembler",
      "revisionId": 33719,
-     "fetchedAt": "2026-10-11T01:03:14.451Z"
+     "fetchedAt": "2026-12-10T19:48:01.367Z"
     }
    ],
    "verify": []
@@ -75,7 +75,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Advanced_Assembler",
      "page": "Module:Recipes/Advanced Assembler",
      "revisionId": 33719,
-     "fetchedAt": "2026-10-11T01:03:14.451Z"
+     "fetchedAt": "2026-12-10T19:48:01.367Z"
     }
    ],
    "verify": []
@@ -99,7 +99,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Advanced_Assembler",
      "page": "Module:Recipes/Advanced Assembler",
      "revisionId": 33719,
-     "fetchedAt": "2026-10-11T01:03:14.451Z"
+     "fetchedAt": "2026-12-10T19:48:01.367Z"
     }
    ],
    "verify": []
@@ -123,7 +123,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Advanced_Assembler",
      "page": "Module:Recipes/Advanced Assembler",
      "revisionId": 33719,
-     "fetchedAt": "2026-10-11T01:03:14.451Z"
+     "fetchedAt": "2026-12-10T19:48:01.367Z"
     }
    ],
    "verify": []
@@ -147,7 +147,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Advanced_Assembler",
      "page": "Module:Recipes/Advanced Assembler",
      "revisionId": 33719,
-     "fetchedAt": "2026-10-11T01:03:14.451Z"
+     "fetchedAt": "2026-12-10T19:48:01.367Z"
     }
    ],
    "verify": []
@@ -172,7 +172,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Advanced_Assembler",
      "page": "Module:Recipes/Advanced Assembler",
      "revisionId": 33719,
-     "fetchedAt": "2026-10-11T01:03:14.451Z"
+     "fetchedAt": "2026-12-10T19:48:01.367Z"
     }
    ],
    "verify": []
@@ -197,7 +197,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Advanced_Assembler",
      "page": "Module:Recipes/Advanced Assembler",
      "revisionId": 33719,
-     "fetchedAt": "2026-10-11T01:03:14.451Z"
+     "fetchedAt": "2026-12-10T19:48:01.367Z"
     }
    ],
    "verify": []
@@ -221,7 +221,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Advanced_Assembler",
      "page": "Module:Recipes/Advanced Assembler",
      "revisionId": 33719,
-     "fetchedAt": "2026-10-11T01:03:14.451Z"
+     "fetchedAt": "2026-12-10T19:48:01.367Z"
     }
    ],
    "verify": []
@@ -246,7 +246,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Advanced_Assembler",
      "page": "Module:Recipes/Advanced Assembler",
      "revisionId": 33719,
-     "fetchedAt": "2026-10-11T01:03:14.451Z"
+     "fetchedAt": "2026-12-10T19:48:01.367Z"
     }
    ],
    "verify": []
@@ -271,7 +271,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Advanced_Assembler",
      "page": "Module:Recipes/Advanced Assembler",
      "revisionId": 33719,
-     "fetchedAt": "2026-10-11T01:03:14.451Z"
+     "fetchedAt": "2026-12-10T19:48:01.367Z"
     }
    ],
    "verify": []
@@ -296,7 +296,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Advanced_Assembler",
      "page": "Module:Recipes/Advanced Assembler",
      "revisionId": 33719,
-     "fetchedAt": "2026-10-11T01:03:14.451Z"
+     "fetchedAt": "2026-12-10T19:48:01.367Z"
     }
    ],
    "verify": []
@@ -322,7 +322,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Advanced_Assembler",
      "page": "Module:Recipes/Advanced Assembler",
      "revisionId": 33719,
-     "fetchedAt": "2026-10-11T01:03:14.451Z"
+     "fetchedAt": "2026-12-10T19:48:01.367Z"
     }
    ],
    "verify": []
@@ -348,7 +348,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Advanced_Assembler",
      "page": "Module:Recipes/Advanced Assembler",
      "revisionId": 33719,
-     "fetchedAt": "2026-10-11T01:03:14.451Z"
+     "fetchedAt": "2026-12-10T19:48:01.367Z"
     }
    ],
    "verify": []
@@ -372,7 +372,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Advanced_Assembler",
      "page": "Module:Recipes/Advanced Assembler",
      "revisionId": 33719,
-     "fetchedAt": "2026-10-11T01:03:14.451Z"
+     "fetchedAt": "2026-12-10T19:48:01.367Z"
     }
    ],
    "verify": []
@@ -396,7 +396,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Advanced_Assembler",
      "page": "Module:Recipes/Advanced Assembler",
      "revisionId": 33719,
-     "fetchedAt": "2026-10-11T01:03:14.451Z"
+     "fetchedAt": "2026-12-10T19:48:01.367Z"
     }
    ],
    "verify": []
@@ -423,7 +423,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Advanced_Assembler",
      "page": "Module:Recipes/Advanced Assembler",
      "revisionId": 33719,
-     "fetchedAt": "2026-10-11T01:03:14.451Z"
+     "fetchedAt": "2026-12-10T19:48:01.367Z"
     }
    ],
    "verify": []
@@ -449,7 +449,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Advanced_Assembler",
      "page": "Module:Recipes/Advanced Assembler",
      "revisionId": 33719,
-     "fetchedAt": "2026-10-11T01:03:14.451Z"
+     "fetchedAt": "2026-12-10T19:48:01.367Z"
     }
    ],
    "verify": []
@@ -473,7 +473,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Advanced_Assembler",
      "page": "Module:Recipes/Advanced Assembler",
      "revisionId": 33719,
-     "fetchedAt": "2026-10-11T01:03:14.451Z"
+     "fetchedAt": "2026-12-10T19:48:01.367Z"
     }
    ],
    "verify": []
@@ -494,7 +494,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Advanced_Coal_Drill",
      "page": "Module:Recipes/Advanced Coal Drill",
      "revisionId": 31557,
-     "fetchedAt": "2026-10-11T01:03:14.455Z"
+     "fetchedAt": "2026-12-10T19:48:01.378Z"
     }
    ],
    "verify": []
@@ -515,7 +515,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Advanced_Copper_Drill",
      "page": "Module:Recipes/Advanced Copper Drill",
      "revisionId": 33211,
-     "fetchedAt": "2026-10-11T01:03:14.456Z"
+     "fetchedAt": "2026-12-10T19:48:01.379Z"
     }
    ],
    "verify": []
@@ -540,7 +540,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Advanced_Diesel_Refinery",
      "page": "Module:Recipes/Advanced Diesel Refinery",
      "revisionId": 38666,
-     "fetchedAt": "2026-10-11T01:03:14.457Z"
+     "fetchedAt": "2026-12-10T19:48:01.380Z"
     }
    ],
    "verify": []
@@ -565,7 +565,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Advanced_Diesel_Refinery",
      "page": "Module:Recipes/Advanced Diesel Refinery",
      "revisionId": 38666,
-     "fetchedAt": "2026-10-11T01:03:14.457Z"
+     "fetchedAt": "2026-12-10T19:48:01.380Z"
     }
    ],
    "verify": []
@@ -590,7 +590,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Advanced_Diesel_Refinery",
      "page": "Module:Recipes/Advanced Diesel Refinery",
      "revisionId": 38666,
-     "fetchedAt": "2026-10-11T01:03:14.457Z"
+     "fetchedAt": "2026-12-10T19:48:01.380Z"
     }
    ],
    "verify": []
@@ -615,7 +615,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Advanced_Diesel_Refinery",
      "page": "Module:Recipes/Advanced Diesel Refinery",
      "revisionId": 38666,
-     "fetchedAt": "2026-10-11T01:03:14.457Z"
+     "fetchedAt": "2026-12-10T19:48:01.380Z"
     }
    ],
    "verify": []
@@ -638,7 +638,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Advanced_Electric_Furnace",
      "page": "Module:Recipes/Advanced Electric Furnace",
      "revisionId": 38667,
-     "fetchedAt": "2026-10-11T01:03:14.458Z"
+     "fetchedAt": "2026-12-10T19:48:01.382Z"
     }
    ],
    "verify": []
@@ -661,7 +661,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Advanced_Electric_Furnace",
      "page": "Module:Recipes/Advanced Electric Furnace",
      "revisionId": 38667,
-     "fetchedAt": "2026-10-11T01:03:14.458Z"
+     "fetchedAt": "2026-12-10T19:48:01.382Z"
     }
    ],
    "verify": []
@@ -684,7 +684,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Advanced_Electric_Furnace",
      "page": "Module:Recipes/Advanced Electric Furnace",
      "revisionId": 38667,
-     "fetchedAt": "2026-10-11T01:03:14.458Z"
+     "fetchedAt": "2026-12-10T19:48:01.382Z"
     }
    ],
    "verify": []
@@ -707,7 +707,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Advanced_Electric_Furnace",
      "page": "Module:Recipes/Advanced Electric Furnace",
      "revisionId": 38667,
-     "fetchedAt": "2026-10-11T01:03:14.458Z"
+     "fetchedAt": "2026-12-10T19:48:01.382Z"
     }
    ],
    "verify": []
@@ -730,7 +730,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Advanced_Electric_Furnace",
      "page": "Module:Recipes/Advanced Electric Furnace",
      "revisionId": 38667,
-     "fetchedAt": "2026-10-11T01:03:14.458Z"
+     "fetchedAt": "2026-12-10T19:48:01.382Z"
     }
    ],
    "verify": []
@@ -753,7 +753,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Advanced_Electric_Furnace",
      "page": "Module:Recipes/Advanced Electric Furnace",
      "revisionId": 38667,
-     "fetchedAt": "2026-10-11T01:03:14.458Z"
+     "fetchedAt": "2026-12-10T19:48:01.382Z"
     }
    ],
    "verify": []
@@ -776,7 +776,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Advanced_Electric_Furnace",
      "page": "Module:Recipes/Advanced Electric Furnace",
      "revisionId": 38667,
-     "fetchedAt": "2026-10-11T01:03:14.458Z"
+     "fetchedAt": "2026-12-10T19:48:01.382Z"
     }
    ],
    "verify": []
@@ -803,7 +803,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Advanced_Oil_Separator",
      "page": "Module:Recipes/Advanced Oil Separator",
      "revisionId": 34002,
-     "fetchedAt": "2026-10-11T01:03:14.460Z"
+     "fetchedAt": "2026-12-10T19:48:01.383Z"
     }
    ],
    "verify": []
@@ -828,7 +828,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Advanced_Oil_Separator",
      "page": "Module:Recipes/Advanced Oil Separator",
      "revisionId": 34002,
-     "fetchedAt": "2026-10-11T01:03:14.460Z"
+     "fetchedAt": "2026-12-10T19:48:01.383Z"
     }
    ],
    "verify": []
@@ -853,7 +853,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Advanced_Oil_Separator",
      "page": "Module:Recipes/Advanced Oil Separator",
      "revisionId": 34002,
-     "fetchedAt": "2026-10-11T01:03:14.460Z"
+     "fetchedAt": "2026-12-10T19:48:01.383Z"
     }
    ],
    "verify": []
@@ -879,7 +879,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Advanced_Oil_Separator",
      "page": "Module:Recipes/Advanced Oil Separator",
      "revisionId": 34002,
-     "fetchedAt": "2026-10-11T01:03:14.460Z"
+     "fetchedAt": "2026-12-10T19:48:01.383Z"
     }
    ],
    "verify": []
@@ -903,8 +903,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Advanced_Oxidation_Plant",
      "page": "Module:Recipes/Advanced Oxidation Plant",
-     "revisionId": 42870,
-     "fetchedAt": "2026-10-11T01:03:14.461Z"
+     "revisionId": 45393,
+     "fetchedAt": "2026-12-10T19:48:01.384Z"
     }
    ],
    "verify": []
@@ -928,8 +928,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Advanced_Oxidation_Plant",
      "page": "Module:Recipes/Advanced Oxidation Plant",
-     "revisionId": 42870,
-     "fetchedAt": "2026-10-11T01:03:14.461Z"
+     "revisionId": 45393,
+     "fetchedAt": "2026-12-10T19:48:01.384Z"
     }
    ],
    "verify": []
@@ -956,8 +956,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Advanced_Oxidation_Plant",
      "page": "Module:Recipes/Advanced Oxidation Plant",
-     "revisionId": 42870,
-     "fetchedAt": "2026-10-11T01:03:14.461Z"
+     "revisionId": 45393,
+     "fetchedAt": "2026-12-10T19:48:01.384Z"
     }
    ],
    "verify": []
@@ -984,8 +984,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Advanced_Oxidation_Plant",
      "page": "Module:Recipes/Advanced Oxidation Plant",
-     "revisionId": 42870,
-     "fetchedAt": "2026-10-11T01:03:14.461Z"
+     "revisionId": 45393,
+     "fetchedAt": "2026-12-10T19:48:01.384Z"
     }
    ],
    "verify": []
@@ -995,7 +995,7 @@
    "machine": "advanced-oxidation-plant",
    "durationS": 6,
    "inputs": {
-    "refined-gas": 120,
+    "methane": 120,
     "oxygen": 60
    },
    "outputs": {
@@ -1009,8 +1009,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Advanced_Oxidation_Plant",
      "page": "Module:Recipes/Advanced Oxidation Plant",
-     "revisionId": 42870,
-     "fetchedAt": "2026-10-11T01:03:14.461Z"
+     "revisionId": 45393,
+     "fetchedAt": "2026-12-10T19:48:01.384Z"
     }
    ],
    "verify": []
@@ -1033,8 +1033,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Advanced_Oxidation_Plant",
      "page": "Module:Recipes/Advanced Oxidation Plant",
-     "revisionId": 42870,
-     "fetchedAt": "2026-10-11T01:03:14.461Z"
+     "revisionId": 45393,
+     "fetchedAt": "2026-12-10T19:48:01.384Z"
     }
    ],
    "verify": []
@@ -1057,8 +1057,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Advanced_Oxidation_Plant",
      "page": "Module:Recipes/Advanced Oxidation Plant",
-     "revisionId": 42870,
-     "fetchedAt": "2026-10-11T01:03:14.461Z"
+     "revisionId": 45393,
+     "fetchedAt": "2026-12-10T19:48:01.384Z"
     }
    ],
    "verify": []
@@ -1081,8 +1081,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Advanced_Oxidation_Plant",
      "page": "Module:Recipes/Advanced Oxidation Plant",
-     "revisionId": 42870,
-     "fetchedAt": "2026-10-11T01:03:14.461Z"
+     "revisionId": 45393,
+     "fetchedAt": "2026-12-10T19:48:01.384Z"
     }
    ],
    "verify": []
@@ -1105,8 +1105,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Advanced_Oxidation_Plant",
      "page": "Module:Recipes/Advanced Oxidation Plant",
-     "revisionId": 42870,
-     "fetchedAt": "2026-10-11T01:03:14.461Z"
+     "revisionId": 45393,
+     "fetchedAt": "2026-12-10T19:48:01.384Z"
     }
    ],
    "verify": []
@@ -1130,7 +1130,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Air_Separation_Unit",
      "page": "Module:Recipes/Air Separation Unit",
      "revisionId": 31570,
-     "fetchedAt": "2026-10-11T01:03:14.462Z"
+     "fetchedAt": "2026-12-10T19:48:01.386Z"
     }
    ],
    "verify": [
@@ -1161,11 +1161,18 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Alloyer",
      "page": "Module:Recipes/Alloyer",
-     "revisionId": 34127,
-     "fetchedAt": "2026-10-11T01:03:14.463Z"
+     "revisionId": 45599,
+     "fetchedAt": "2026-12-10T19:48:01.388Z"
     }
    ],
-   "verify": []
+   "verify": [
+    {
+     "field": "durationS",
+     "reason": "approximatif",
+     "mode": "steam_temperature",
+     "detail": "durée variable (mode « steam_temperature »), valeur de base 10 s"
+    }
+   ]
   },
   {
    "id": "alloyer_02",
@@ -1186,11 +1193,18 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Alloyer",
      "page": "Module:Recipes/Alloyer",
-     "revisionId": 34127,
-     "fetchedAt": "2026-10-11T01:03:14.463Z"
+     "revisionId": 45599,
+     "fetchedAt": "2026-12-10T19:48:01.388Z"
     }
    ],
-   "verify": []
+   "verify": [
+    {
+     "field": "durationS",
+     "reason": "approximatif",
+     "mode": "steam_temperature",
+     "detail": "durée variable (mode « steam_temperature »), valeur de base 10 s"
+    }
+   ]
   },
   {
    "id": "alloyer_03",
@@ -1211,11 +1225,18 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Alloyer",
      "page": "Module:Recipes/Alloyer",
-     "revisionId": 34127,
-     "fetchedAt": "2026-10-11T01:03:14.463Z"
+     "revisionId": 45599,
+     "fetchedAt": "2026-12-10T19:48:01.388Z"
     }
    ],
-   "verify": []
+   "verify": [
+    {
+     "field": "durationS",
+     "reason": "approximatif",
+     "mode": "steam_temperature",
+     "detail": "durée variable (mode « steam_temperature »), valeur de base 10 s"
+    }
+   ]
   },
   {
    "id": "american_oil_rig_01",
@@ -1233,7 +1254,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/American_Oil_Rig",
      "page": "Module:Recipes/American Oil Rig",
      "revisionId": 31751,
-     "fetchedAt": "2026-10-11T01:03:14.464Z"
+     "fetchedAt": "2026-12-10T19:48:01.389Z"
     }
    ],
    "verify": []
@@ -1248,7 +1269,7 @@
    "outputs": {
     "residue": 10,
     "heavy-oil": 40,
-    "light-oil": 80,
+    "light-oil": 40,
     "naphtha": 10,
     "gasoline": 20,
     "water-free-gas": 720,
@@ -1261,8 +1282,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Atmospheric_Distillation_Plant",
      "page": "Module:Recipes/Atmospheric Distillation Plant",
-     "revisionId": 34065,
-     "fetchedAt": "2026-10-11T01:03:14.465Z"
+     "revisionId": 45397,
+     "fetchedAt": "2026-12-10T19:48:01.391Z"
     }
    ],
    "verify": []
@@ -1285,8 +1306,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Atmospheric_Distillation_Plant",
      "page": "Module:Recipes/Atmospheric Distillation Plant",
-     "revisionId": 34065,
-     "fetchedAt": "2026-10-11T01:03:14.465Z"
+     "revisionId": 45397,
+     "fetchedAt": "2026-12-10T19:48:01.391Z"
     }
    ],
    "verify": []
@@ -1309,7 +1330,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Battery_Charger",
      "page": "Module:Recipes/Battery Charger",
      "revisionId": 31573,
-     "fetchedAt": "2026-10-11T01:03:14.466Z"
+     "fetchedAt": "2026-12-10T19:48:01.392Z"
     }
    ],
    "verify": []
@@ -1333,7 +1354,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Blast_Furnace",
      "page": "Module:Recipes/Blast Furnace",
      "revisionId": 31574,
-     "fetchedAt": "2026-10-11T01:03:14.467Z"
+     "fetchedAt": "2026-12-10T19:48:01.393Z"
     }
    ],
    "verify": []
@@ -1357,7 +1378,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Blast_Furnace",
      "page": "Module:Recipes/Blast Furnace",
      "revisionId": 31574,
-     "fetchedAt": "2026-10-11T01:03:14.467Z"
+     "fetchedAt": "2026-12-10T19:48:01.393Z"
     }
    ],
    "verify": []
@@ -1381,7 +1402,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Blast_Furnace",
      "page": "Module:Recipes/Blast Furnace",
      "revisionId": 31574,
-     "fetchedAt": "2026-10-11T01:03:14.467Z"
+     "fetchedAt": "2026-12-10T19:48:01.393Z"
     }
    ],
    "verify": []
@@ -1405,7 +1426,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Blast_Furnace",
      "page": "Module:Recipes/Blast Furnace",
      "revisionId": 31574,
-     "fetchedAt": "2026-10-11T01:03:14.467Z"
+     "fetchedAt": "2026-12-10T19:48:01.393Z"
     }
    ],
    "verify": []
@@ -1429,7 +1450,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Blast_Furnace",
      "page": "Module:Recipes/Blast Furnace",
      "revisionId": 31574,
-     "fetchedAt": "2026-10-11T01:03:14.467Z"
+     "fetchedAt": "2026-12-10T19:48:01.393Z"
     }
    ],
    "verify": []
@@ -1453,7 +1474,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Blast_Furnace",
      "page": "Module:Recipes/Blast Furnace",
      "revisionId": 31574,
-     "fetchedAt": "2026-10-11T01:03:14.467Z"
+     "fetchedAt": "2026-12-10T19:48:01.393Z"
     }
    ],
    "verify": []
@@ -1477,7 +1498,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Blast_Furnace",
      "page": "Module:Recipes/Blast Furnace",
      "revisionId": 31574,
-     "fetchedAt": "2026-10-11T01:03:14.467Z"
+     "fetchedAt": "2026-12-10T19:48:01.393Z"
     }
    ],
    "verify": []
@@ -1501,7 +1522,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Blast_Furnace",
      "page": "Module:Recipes/Blast Furnace",
      "revisionId": 31574,
-     "fetchedAt": "2026-10-11T01:03:14.467Z"
+     "fetchedAt": "2026-12-10T19:48:01.393Z"
     }
    ],
    "verify": []
@@ -1525,7 +1546,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Blast_Furnace",
      "page": "Module:Recipes/Blast Furnace",
      "revisionId": 31574,
-     "fetchedAt": "2026-10-11T01:03:14.467Z"
+     "fetchedAt": "2026-12-10T19:48:01.393Z"
     }
    ],
    "verify": []
@@ -1549,7 +1570,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Blast_Furnace",
      "page": "Module:Recipes/Blast Furnace",
      "revisionId": 31574,
-     "fetchedAt": "2026-10-11T01:03:14.467Z"
+     "fetchedAt": "2026-12-10T19:48:01.393Z"
     }
    ],
    "verify": []
@@ -1573,7 +1594,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Blast_Furnace",
      "page": "Module:Recipes/Blast Furnace",
      "revisionId": 31574,
-     "fetchedAt": "2026-10-11T01:03:14.467Z"
+     "fetchedAt": "2026-12-10T19:48:01.393Z"
     }
    ],
    "verify": []
@@ -1597,7 +1618,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Blast_Furnace",
      "page": "Module:Recipes/Blast Furnace",
      "revisionId": 31574,
-     "fetchedAt": "2026-10-11T01:03:14.467Z"
+     "fetchedAt": "2026-12-10T19:48:01.393Z"
     }
    ],
    "verify": []
@@ -1621,7 +1642,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Blast_Furnace",
      "page": "Module:Recipes/Blast Furnace",
      "revisionId": 31574,
-     "fetchedAt": "2026-10-11T01:03:14.467Z"
+     "fetchedAt": "2026-12-10T19:48:01.393Z"
     }
    ],
    "verify": []
@@ -1645,7 +1666,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Blast_Furnace",
      "page": "Module:Recipes/Blast Furnace",
      "revisionId": 31574,
-     "fetchedAt": "2026-10-11T01:03:14.467Z"
+     "fetchedAt": "2026-12-10T19:48:01.393Z"
     }
    ],
    "verify": []
@@ -1669,7 +1690,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Blast_Furnace_MK2",
      "page": "Module:Recipes/Blast Furnace MK2",
      "revisionId": 40502,
-     "fetchedAt": "2026-10-11T01:03:14.468Z"
+     "fetchedAt": "2026-12-10T19:48:01.395Z"
     }
    ],
    "verify": []
@@ -1693,7 +1714,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Blast_Furnace_MK2",
      "page": "Module:Recipes/Blast Furnace MK2",
      "revisionId": 40502,
-     "fetchedAt": "2026-10-11T01:03:14.468Z"
+     "fetchedAt": "2026-12-10T19:48:01.395Z"
     }
    ],
    "verify": []
@@ -1717,7 +1738,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Blast_Furnace_MK2",
      "page": "Module:Recipes/Blast Furnace MK2",
      "revisionId": 40502,
-     "fetchedAt": "2026-10-11T01:03:14.468Z"
+     "fetchedAt": "2026-12-10T19:48:01.395Z"
     }
    ],
    "verify": []
@@ -1741,7 +1762,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Blast_Furnace_MK2",
      "page": "Module:Recipes/Blast Furnace MK2",
      "revisionId": 40502,
-     "fetchedAt": "2026-10-11T01:03:14.468Z"
+     "fetchedAt": "2026-12-10T19:48:01.395Z"
     }
    ],
    "verify": []
@@ -1766,7 +1787,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Boiler",
      "page": "Module:Recipes/Boiler",
      "revisionId": 31542,
-     "fetchedAt": "2026-10-11T01:03:14.469Z"
+     "fetchedAt": "2026-12-10T19:48:01.396Z"
     },
     {
      "wiki": "jeu",
@@ -1795,7 +1816,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Bottling_Plant",
      "page": "Module:Recipes/Bottling Plant",
      "revisionId": 31578,
-     "fetchedAt": "2026-10-11T01:03:14.470Z"
+     "fetchedAt": "2026-12-10T19:48:01.397Z"
     }
    ],
    "verify": []
@@ -1819,7 +1840,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Bottling_Plant",
      "page": "Module:Recipes/Bottling Plant",
      "revisionId": 31578,
-     "fetchedAt": "2026-10-11T01:03:14.470Z"
+     "fetchedAt": "2026-12-10T19:48:01.397Z"
     }
    ],
    "verify": []
@@ -1843,7 +1864,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Bottling_Plant",
      "page": "Module:Recipes/Bottling Plant",
      "revisionId": 31578,
-     "fetchedAt": "2026-10-11T01:03:14.470Z"
+     "fetchedAt": "2026-12-10T19:48:01.397Z"
     }
    ],
    "verify": []
@@ -1867,7 +1888,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Bottling_Plant",
      "page": "Module:Recipes/Bottling Plant",
      "revisionId": 31578,
-     "fetchedAt": "2026-10-11T01:03:14.470Z"
+     "fetchedAt": "2026-12-10T19:48:01.397Z"
     }
    ],
    "verify": []
@@ -1891,7 +1912,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Bottling_Plant",
      "page": "Module:Recipes/Bottling Plant",
      "revisionId": 31578,
-     "fetchedAt": "2026-10-11T01:03:14.470Z"
+     "fetchedAt": "2026-12-10T19:48:01.397Z"
     }
    ],
    "verify": []
@@ -1916,7 +1937,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Cat_Assembler",
      "page": "Module:Recipes/Cat Assembler",
      "revisionId": 31679,
-     "fetchedAt": "2026-10-11T01:03:14.471Z"
+     "fetchedAt": "2026-12-10T19:48:01.399Z"
     }
    ],
    "verify": [
@@ -1946,8 +1967,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Chemical_Plant",
      "page": "Module:Recipes/Chemical Plant",
-     "revisionId": 33782,
-     "fetchedAt": "2026-10-11T01:03:14.472Z"
+     "revisionId": 45392,
+     "fetchedAt": "2026-12-10T19:48:01.401Z"
     }
    ],
    "verify": [
@@ -1989,8 +2010,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Chemical_Plant",
      "page": "Module:Recipes/Chemical Plant",
-     "revisionId": 33782,
-     "fetchedAt": "2026-10-11T01:03:14.472Z"
+     "revisionId": 45392,
+     "fetchedAt": "2026-12-10T19:48:01.401Z"
     }
    ],
    "verify": [
@@ -2026,10 +2047,10 @@
    "durationS": 1,
    "inputs": {
     "steam": 90,
-    "refined-gas": 60
+    "methane": 45
    },
    "outputs": {
-    "hydrogen": 15
+    "hydrogen": 90
    },
    "energyMFps": 500000,
    "research": "advanced-chemical-plant",
@@ -2038,8 +2059,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Chemical_Plant",
      "page": "Module:Recipes/Chemical Plant",
-     "revisionId": 33782,
-     "fetchedAt": "2026-10-11T01:03:14.472Z"
+     "revisionId": 45392,
+     "fetchedAt": "2026-12-10T19:48:01.401Z"
     }
    ],
    "verify": [
@@ -2056,16 +2077,16 @@
      "detail": "quantité de Steam variable (mode « plant_speed_efficency »), valeur de base 90"
     },
     {
-     "field": "inputs.refined-gas",
+     "field": "inputs.methane",
      "reason": "variable",
      "mode": "plant_speed_efficency",
-     "detail": "quantité de Refined Gas variable (mode « plant_speed_efficency »), valeur de base 60"
+     "detail": "quantité de Methane variable (mode « plant_speed_efficency »), valeur de base 45"
     },
     {
      "field": "outputs.hydrogen",
      "reason": "variable",
      "mode": "plant_speed",
-     "detail": "quantité de Hydrogen variable (mode « plant_speed »), valeur de base 15"
+     "detail": "quantité de Hydrogen variable (mode « plant_speed »), valeur de base 90"
     }
    ]
   },
@@ -2087,8 +2108,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Chemical_Plant",
      "page": "Module:Recipes/Chemical Plant",
-     "revisionId": 33782,
-     "fetchedAt": "2026-10-11T01:03:14.472Z"
+     "revisionId": 45392,
+     "fetchedAt": "2026-12-10T19:48:01.401Z"
     }
    ],
    "verify": [
@@ -2140,8 +2161,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Chemical_Plant",
      "page": "Module:Recipes/Chemical Plant",
-     "revisionId": 33782,
-     "fetchedAt": "2026-10-11T01:03:14.472Z"
+     "revisionId": 45392,
+     "fetchedAt": "2026-12-10T19:48:01.401Z"
     }
    ],
    "verify": [
@@ -2214,8 +2235,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Chemical_Plant",
      "page": "Module:Recipes/Chemical Plant",
-     "revisionId": 33782,
-     "fetchedAt": "2026-10-11T01:03:14.472Z"
+     "revisionId": 45392,
+     "fetchedAt": "2026-12-10T19:48:01.401Z"
     }
    ],
    "verify": [
@@ -2269,8 +2290,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Chemical_Plant",
      "page": "Module:Recipes/Chemical Plant",
-     "revisionId": 33782,
-     "fetchedAt": "2026-10-11T01:03:14.472Z"
+     "revisionId": 45392,
+     "fetchedAt": "2026-12-10T19:48:01.401Z"
     }
    ],
    "verify": [
@@ -2319,8 +2340,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Chemical_Plant",
      "page": "Module:Recipes/Chemical Plant",
-     "revisionId": 33782,
-     "fetchedAt": "2026-10-11T01:03:14.472Z"
+     "revisionId": 45392,
+     "fetchedAt": "2026-12-10T19:48:01.401Z"
     }
    ],
    "verify": [
@@ -2375,8 +2396,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Chemical_Plant",
      "page": "Module:Recipes/Chemical Plant",
-     "revisionId": 33782,
-     "fetchedAt": "2026-10-11T01:03:14.472Z"
+     "revisionId": 45392,
+     "fetchedAt": "2026-12-10T19:48:01.401Z"
     }
    ],
    "verify": [
@@ -2431,8 +2452,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Chemical_Plant",
      "page": "Module:Recipes/Chemical Plant",
-     "revisionId": 33782,
-     "fetchedAt": "2026-10-11T01:03:14.472Z"
+     "revisionId": 45392,
+     "fetchedAt": "2026-12-10T19:48:01.401Z"
     }
    ],
    "verify": [
@@ -2488,8 +2509,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Chemical_Plant",
      "page": "Module:Recipes/Chemical Plant",
-     "revisionId": 33782,
-     "fetchedAt": "2026-10-11T01:03:14.472Z"
+     "revisionId": 45392,
+     "fetchedAt": "2026-12-10T19:48:01.401Z"
     }
    ],
    "verify": [
@@ -2551,8 +2572,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Chemical_Plant",
      "page": "Module:Recipes/Chemical Plant",
-     "revisionId": 33782,
-     "fetchedAt": "2026-10-11T01:03:14.472Z"
+     "revisionId": 45392,
+     "fetchedAt": "2026-12-10T19:48:01.401Z"
     }
    ],
    "verify": [
@@ -2614,8 +2635,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Chemical_Plant",
      "page": "Module:Recipes/Chemical Plant",
-     "revisionId": 33782,
-     "fetchedAt": "2026-10-11T01:03:14.472Z"
+     "revisionId": 45392,
+     "fetchedAt": "2026-12-10T19:48:01.401Z"
     }
    ],
    "verify": [
@@ -2677,8 +2698,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Chemical_Plant",
      "page": "Module:Recipes/Chemical Plant",
-     "revisionId": 33782,
-     "fetchedAt": "2026-10-11T01:03:14.472Z"
+     "revisionId": 45392,
+     "fetchedAt": "2026-12-10T19:48:01.401Z"
     }
    ],
    "verify": [
@@ -2740,8 +2761,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Chemical_Plant",
      "page": "Module:Recipes/Chemical Plant",
-     "revisionId": 33782,
-     "fetchedAt": "2026-10-11T01:03:14.472Z"
+     "revisionId": 45392,
+     "fetchedAt": "2026-12-10T19:48:01.401Z"
     }
    ],
    "verify": [
@@ -2802,8 +2823,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Chemical_Reactor",
      "page": "Module:Recipes/Chemical Reactor",
-     "revisionId": 39679,
-     "fetchedAt": "2026-10-11T01:03:14.473Z"
+     "revisionId": 45528,
+     "fetchedAt": "2026-12-10T19:48:01.403Z"
     }
    ],
    "verify": []
@@ -2826,8 +2847,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Chemical_Reactor",
      "page": "Module:Recipes/Chemical Reactor",
-     "revisionId": 39679,
-     "fetchedAt": "2026-10-11T01:03:14.473Z"
+     "revisionId": 45528,
+     "fetchedAt": "2026-12-10T19:48:01.403Z"
     }
    ],
    "verify": []
@@ -2851,8 +2872,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Chemical_Reactor",
      "page": "Module:Recipes/Chemical Reactor",
-     "revisionId": 39679,
-     "fetchedAt": "2026-10-11T01:03:14.473Z"
+     "revisionId": 45528,
+     "fetchedAt": "2026-12-10T19:48:01.403Z"
     }
    ],
    "verify": []
@@ -2876,8 +2897,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Chemical_Reactor",
      "page": "Module:Recipes/Chemical Reactor",
-     "revisionId": 39679,
-     "fetchedAt": "2026-10-11T01:03:14.473Z"
+     "revisionId": 45528,
+     "fetchedAt": "2026-12-10T19:48:01.403Z"
     }
    ],
    "verify": []
@@ -2885,7 +2906,7 @@
   {
    "id": "chemical_reactor_05",
    "machine": "chemical-reactor",
-   "durationS": 6,
+   "durationS": 1,
    "inputs": {
     "gasoline": 9,
     "ethanol": 1
@@ -2900,8 +2921,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Chemical_Reactor",
      "page": "Module:Recipes/Chemical Reactor",
-     "revisionId": 39679,
-     "fetchedAt": "2026-10-11T01:03:14.473Z"
+     "revisionId": 45528,
+     "fetchedAt": "2026-12-10T19:48:01.403Z"
     }
    ],
    "verify": []
@@ -2909,7 +2930,7 @@
   {
    "id": "chemical_reactor_06",
    "machine": "chemical-reactor",
-   "durationS": 6,
+   "durationS": 3,
    "inputs": {
     "gasoline": 9,
     "tetraethyllead": 1
@@ -2924,8 +2945,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Chemical_Reactor",
      "page": "Module:Recipes/Chemical Reactor",
-     "revisionId": 39679,
-     "fetchedAt": "2026-10-11T01:03:14.473Z"
+     "revisionId": 45528,
+     "fetchedAt": "2026-12-10T19:48:01.403Z"
     }
    ],
    "verify": []
@@ -2949,8 +2970,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Chemical_Reactor",
      "page": "Module:Recipes/Chemical Reactor",
-     "revisionId": 39679,
-     "fetchedAt": "2026-10-11T01:03:14.473Z"
+     "revisionId": 45528,
+     "fetchedAt": "2026-12-10T19:48:01.403Z"
     }
    ],
    "verify": [
@@ -2979,8 +3000,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Chemical_Reactor",
      "page": "Module:Recipes/Chemical Reactor",
-     "revisionId": 39679,
-     "fetchedAt": "2026-10-11T01:03:14.473Z"
+     "revisionId": 45528,
+     "fetchedAt": "2026-12-10T19:48:01.403Z"
     }
    ],
    "verify": []
@@ -3004,8 +3025,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Chemical_Reactor",
      "page": "Module:Recipes/Chemical Reactor",
-     "revisionId": 39679,
-     "fetchedAt": "2026-10-11T01:03:14.473Z"
+     "revisionId": 45528,
+     "fetchedAt": "2026-12-10T19:48:01.403Z"
     }
    ],
    "verify": []
@@ -3029,8 +3050,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Chemical_Reactor",
      "page": "Module:Recipes/Chemical Reactor",
-     "revisionId": 39679,
-     "fetchedAt": "2026-10-11T01:03:14.473Z"
+     "revisionId": 45528,
+     "fetchedAt": "2026-12-10T19:48:01.403Z"
     }
    ],
    "verify": []
@@ -3054,8 +3075,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Chemical_Reactor",
      "page": "Module:Recipes/Chemical Reactor",
-     "revisionId": 39679,
-     "fetchedAt": "2026-10-11T01:03:14.473Z"
+     "revisionId": 45528,
+     "fetchedAt": "2026-12-10T19:48:01.403Z"
     }
    ],
    "verify": []
@@ -3079,8 +3100,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Chemical_Reactor",
      "page": "Module:Recipes/Chemical Reactor",
-     "revisionId": 39679,
-     "fetchedAt": "2026-10-11T01:03:14.473Z"
+     "revisionId": 45528,
+     "fetchedAt": "2026-12-10T19:48:01.403Z"
     }
    ],
    "verify": []
@@ -3104,8 +3125,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Chemical_Reactor",
      "page": "Module:Recipes/Chemical Reactor",
-     "revisionId": 39679,
-     "fetchedAt": "2026-10-11T01:03:14.473Z"
+     "revisionId": 45528,
+     "fetchedAt": "2026-12-10T19:48:01.403Z"
     }
    ],
    "verify": []
@@ -3129,8 +3150,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Chemical_Reactor",
      "page": "Module:Recipes/Chemical Reactor",
-     "revisionId": 39679,
-     "fetchedAt": "2026-10-11T01:03:14.473Z"
+     "revisionId": 45528,
+     "fetchedAt": "2026-12-10T19:48:01.403Z"
     }
    ],
    "verify": []
@@ -3154,8 +3175,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Chemical_Reactor",
      "page": "Module:Recipes/Chemical Reactor",
-     "revisionId": 39679,
-     "fetchedAt": "2026-10-11T01:03:14.473Z"
+     "revisionId": 45528,
+     "fetchedAt": "2026-12-10T19:48:01.403Z"
     }
    ],
    "verify": []
@@ -3178,8 +3199,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Chemical_Reactor",
      "page": "Module:Recipes/Chemical Reactor",
-     "revisionId": 39679,
-     "fetchedAt": "2026-10-11T01:03:14.473Z"
+     "revisionId": 45528,
+     "fetchedAt": "2026-12-10T19:48:01.403Z"
     }
    ],
    "verify": []
@@ -3202,8 +3223,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Chemical_Reactor",
      "page": "Module:Recipes/Chemical Reactor",
-     "revisionId": 39679,
-     "fetchedAt": "2026-10-11T01:03:14.473Z"
+     "revisionId": 45528,
+     "fetchedAt": "2026-12-10T19:48:01.403Z"
     }
    ],
    "verify": []
@@ -3227,8 +3248,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Chemical_Reactor",
      "page": "Module:Recipes/Chemical Reactor",
-     "revisionId": 39679,
-     "fetchedAt": "2026-10-11T01:03:14.473Z"
+     "revisionId": 45528,
+     "fetchedAt": "2026-12-10T19:48:01.403Z"
     }
    ],
    "verify": []
@@ -3252,8 +3273,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Chemical_Reactor",
      "page": "Module:Recipes/Chemical Reactor",
-     "revisionId": 39679,
-     "fetchedAt": "2026-10-11T01:03:14.473Z"
+     "revisionId": 45528,
+     "fetchedAt": "2026-12-10T19:48:01.403Z"
     }
    ],
    "verify": []
@@ -3276,8 +3297,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Chemical_Reactor",
      "page": "Module:Recipes/Chemical Reactor",
-     "revisionId": 39679,
-     "fetchedAt": "2026-10-11T01:03:14.473Z"
+     "revisionId": 45528,
+     "fetchedAt": "2026-12-10T19:48:01.403Z"
     }
    ],
    "verify": []
@@ -3301,8 +3322,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Chemical_Reactor",
      "page": "Module:Recipes/Chemical Reactor",
-     "revisionId": 39679,
-     "fetchedAt": "2026-10-11T01:03:14.473Z"
+     "revisionId": 45528,
+     "fetchedAt": "2026-12-10T19:48:01.403Z"
     }
    ],
    "verify": []
@@ -3326,8 +3347,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Chemical_Reactor",
      "page": "Module:Recipes/Chemical Reactor",
-     "revisionId": 39679,
-     "fetchedAt": "2026-10-11T01:03:14.473Z"
+     "revisionId": 45528,
+     "fetchedAt": "2026-12-10T19:48:01.403Z"
     }
    ],
    "verify": []
@@ -3337,12 +3358,12 @@
    "machine": "chemical-reactor",
    "durationS": 4,
    "inputs": {
-    "sulfuric-acid": 0.8,
-    "deep-earth-fragment": 1
+    "sulfuric-acid": 1.6,
+    "deep-earth-fragment": 2
    },
    "outputs": {
-    "residue": 2,
-    "hydrofluoric-acid": 1.8
+    "residue": 4,
+    "hydrofluoric-acid": 3.6
    },
    "energyMFps": 750000,
    "research": "chemical-reactor",
@@ -3351,8 +3372,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Chemical_Reactor",
      "page": "Module:Recipes/Chemical Reactor",
-     "revisionId": 39679,
-     "fetchedAt": "2026-10-11T01:03:14.473Z"
+     "revisionId": 45528,
+     "fetchedAt": "2026-12-10T19:48:01.403Z"
     }
    ],
    "verify": []
@@ -3373,7 +3394,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Coal_Drill",
      "page": "Module:Recipes/Coal Drill",
      "revisionId": 31539,
-     "fetchedAt": "2026-10-11T01:03:14.474Z"
+     "fetchedAt": "2026-12-10T19:48:01.404Z"
     }
    ],
    "verify": []
@@ -3397,7 +3418,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Coal_Generator",
      "page": "Module:Recipes/Coal Generator",
      "revisionId": 33234,
-     "fetchedAt": "2026-10-11T01:03:15.922Z"
+     "fetchedAt": "2026-12-10T19:48:02.906Z"
     }
    ],
    "verify": []
@@ -3424,7 +3445,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Coal_Liquefaction_Plant",
      "page": "Module:Recipes/Coal Liquefaction Plant",
      "revisionId": 35416,
-     "fetchedAt": "2026-10-11T01:03:15.923Z"
+     "fetchedAt": "2026-12-10T19:48:02.908Z"
     }
    ],
    "verify": []
@@ -3445,7 +3466,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Compact_Coal_Power_Plant",
      "page": "Module:Recipes/Compact Coal Power Plant",
      "revisionId": 31526,
-     "fetchedAt": "2026-10-11T01:03:15.924Z"
+     "fetchedAt": "2026-12-10T19:48:02.909Z"
     }
    ],
    "verify": []
@@ -3469,7 +3490,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Concrete_Plant",
      "page": "Module:Recipes/Concrete Plant",
      "revisionId": 32552,
-     "fetchedAt": "2026-10-11T01:03:15.925Z"
+     "fetchedAt": "2026-12-10T19:48:02.910Z"
     }
    ],
    "verify": []
@@ -3494,7 +3515,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Concrete_Plant",
      "page": "Module:Recipes/Concrete Plant",
      "revisionId": 32552,
-     "fetchedAt": "2026-10-11T01:03:15.925Z"
+     "fetchedAt": "2026-12-10T19:48:02.910Z"
     }
    ],
    "verify": []
@@ -3519,7 +3540,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Concrete_Plant",
      "page": "Module:Recipes/Concrete Plant",
      "revisionId": 32552,
-     "fetchedAt": "2026-10-11T01:03:15.925Z"
+     "fetchedAt": "2026-12-10T19:48:02.910Z"
     }
    ],
    "verify": []
@@ -3544,7 +3565,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Concrete_Plant",
      "page": "Module:Recipes/Concrete Plant",
      "revisionId": 32552,
-     "fetchedAt": "2026-10-11T01:03:15.925Z"
+     "fetchedAt": "2026-12-10T19:48:02.910Z"
     }
    ],
    "verify": []
@@ -3568,7 +3589,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Concrete_Plant",
      "page": "Module:Recipes/Concrete Plant",
      "revisionId": 32552,
-     "fetchedAt": "2026-10-11T01:03:15.925Z"
+     "fetchedAt": "2026-12-10T19:48:02.910Z"
     }
    ],
    "verify": []
@@ -3592,32 +3613,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Concrete_Plant",
      "page": "Module:Recipes/Concrete Plant",
      "revisionId": 32552,
-     "fetchedAt": "2026-10-11T01:03:15.925Z"
-    }
-   ],
-   "verify": []
-  },
-  {
-   "id": "condenser_01",
-   "machine": "condenser",
-   "durationS": 1,
-   "inputs": {
-    "raw-gas": 60
-   },
-   "outputs": {
-    "crude-oil": 0.3,
-    "water": 1.5,
-    "water-free-gas": 30
-   },
-   "energyMFps": 21000,
-   "research": "gas-refining",
-   "sources": [
-    {
-     "wiki": "miraheze",
-     "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Condenser",
-     "page": "Module:Recipes/Condenser",
-     "revisionId": 31583,
-     "fetchedAt": "2026-10-11T01:03:15.926Z"
+     "fetchedAt": "2026-12-10T19:48:02.910Z"
     }
    ],
    "verify": []
@@ -3638,7 +3634,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Copper_Drill",
      "page": "Module:Recipes/Copper Drill",
      "revisionId": 33212,
-     "fetchedAt": "2026-10-11T01:03:15.927Z"
+     "fetchedAt": "2026-12-10T19:48:02.912Z"
     }
    ],
    "verify": []
@@ -3662,7 +3658,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Craft_Assembler",
      "page": "Module:Recipes/Craft Assembler",
      "revisionId": 31529,
-     "fetchedAt": "2026-10-11T01:03:15.928Z"
+     "fetchedAt": "2026-12-10T19:48:02.913Z"
     }
    ],
    "verify": []
@@ -3686,7 +3682,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Craft_Assembler",
      "page": "Module:Recipes/Craft Assembler",
      "revisionId": 31529,
-     "fetchedAt": "2026-10-11T01:03:15.928Z"
+     "fetchedAt": "2026-12-10T19:48:02.913Z"
     }
    ],
    "verify": []
@@ -3710,7 +3706,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Craft_Assembler",
      "page": "Module:Recipes/Craft Assembler",
      "revisionId": 31529,
-     "fetchedAt": "2026-10-11T01:03:15.928Z"
+     "fetchedAt": "2026-12-10T19:48:02.913Z"
     }
    ],
    "verify": []
@@ -3734,7 +3730,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Craft_Assembler",
      "page": "Module:Recipes/Craft Assembler",
      "revisionId": 31529,
-     "fetchedAt": "2026-10-11T01:03:15.928Z"
+     "fetchedAt": "2026-12-10T19:48:02.913Z"
     }
    ],
    "verify": []
@@ -3758,7 +3754,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Craft_Assembler",
      "page": "Module:Recipes/Craft Assembler",
      "revisionId": 31529,
-     "fetchedAt": "2026-10-11T01:03:15.928Z"
+     "fetchedAt": "2026-12-10T19:48:02.913Z"
     }
    ],
    "verify": []
@@ -3782,7 +3778,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Craft_Assembler",
      "page": "Module:Recipes/Craft Assembler",
      "revisionId": 31529,
-     "fetchedAt": "2026-10-11T01:03:15.928Z"
+     "fetchedAt": "2026-12-10T19:48:02.913Z"
     }
    ],
    "verify": []
@@ -3806,7 +3802,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Craft_Assembler",
      "page": "Module:Recipes/Craft Assembler",
      "revisionId": 31529,
-     "fetchedAt": "2026-10-11T01:03:15.928Z"
+     "fetchedAt": "2026-12-10T19:48:02.913Z"
     }
    ],
    "verify": []
@@ -3830,7 +3826,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Craft_Assembler",
      "page": "Module:Recipes/Craft Assembler",
      "revisionId": 31529,
-     "fetchedAt": "2026-10-11T01:03:15.928Z"
+     "fetchedAt": "2026-12-10T19:48:02.913Z"
     }
    ],
    "verify": []
@@ -3840,7 +3836,7 @@
    "machine": "crude-oil-separator",
    "durationS": 1,
    "inputs": {
-    "hot-crude-oil": 1.5
+    "crude-oil": 1.5
    },
    "outputs": {
     "crude-diesel": 0.675,
@@ -3854,8 +3850,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Crude_Oil_Separator",
      "page": "Module:Recipes/Crude Oil Separator",
-     "revisionId": 31547,
-     "fetchedAt": "2026-10-11T01:03:15.929Z"
+     "revisionId": 45734,
+     "fetchedAt": "2026-12-10T19:48:02.914Z"
     }
    ],
    "verify": []
@@ -3876,7 +3872,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Diesel_Generator",
      "page": "Module:Recipes/Diesel Generator",
      "revisionId": 31543,
-     "fetchedAt": "2026-10-11T01:03:15.930Z"
+     "fetchedAt": "2026-12-10T19:48:02.915Z"
     }
    ],
    "verify": []
@@ -3897,7 +3893,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Diesel_Generator",
      "page": "Module:Recipes/Diesel Generator",
      "revisionId": 31543,
-     "fetchedAt": "2026-10-11T01:03:15.930Z"
+     "fetchedAt": "2026-12-10T19:48:02.915Z"
     }
    ],
    "verify": []
@@ -3918,7 +3914,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Diesel_Generator",
      "page": "Module:Recipes/Diesel Generator",
      "revisionId": 31543,
-     "fetchedAt": "2026-10-11T01:03:15.930Z"
+     "fetchedAt": "2026-12-10T19:48:02.915Z"
     }
    ],
    "verify": []
@@ -3939,7 +3935,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Diesel_Generator",
      "page": "Module:Recipes/Diesel Generator",
      "revisionId": 31543,
-     "fetchedAt": "2026-10-11T01:03:15.930Z"
+     "fetchedAt": "2026-12-10T19:48:02.915Z"
     }
    ],
    "verify": []
@@ -3963,7 +3959,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Diesel_Refinery",
      "page": "Module:Recipes/Diesel Refinery",
      "revisionId": 31549,
-     "fetchedAt": "2026-10-11T01:03:15.931Z"
+     "fetchedAt": "2026-12-10T19:48:02.916Z"
     }
    ],
    "verify": []
@@ -3987,7 +3983,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Diesel_Refinery",
      "page": "Module:Recipes/Diesel Refinery",
      "revisionId": 31549,
-     "fetchedAt": "2026-10-11T01:03:15.931Z"
+     "fetchedAt": "2026-12-10T19:48:02.916Z"
     }
    ],
    "verify": []
@@ -4011,7 +4007,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Diesel_Refinery",
      "page": "Module:Recipes/Diesel Refinery",
      "revisionId": 31549,
-     "fetchedAt": "2026-10-11T01:03:15.931Z"
+     "fetchedAt": "2026-12-10T19:48:02.916Z"
     }
    ],
    "verify": []
@@ -4035,7 +4031,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Diesel_Refinery",
      "page": "Module:Recipes/Diesel Refinery",
      "revisionId": 31549,
-     "fetchedAt": "2026-10-11T01:03:15.931Z"
+     "fetchedAt": "2026-12-10T19:48:02.916Z"
     }
    ],
    "verify": []
@@ -4058,7 +4054,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Electric_Furnace",
      "page": "Module:Recipes/Electric Furnace",
      "revisionId": 31532,
-     "fetchedAt": "2026-10-11T01:03:15.932Z"
+     "fetchedAt": "2026-12-10T19:48:02.917Z"
     }
    ],
    "verify": []
@@ -4081,7 +4077,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Electric_Furnace",
      "page": "Module:Recipes/Electric Furnace",
      "revisionId": 31532,
-     "fetchedAt": "2026-10-11T01:03:15.932Z"
+     "fetchedAt": "2026-12-10T19:48:02.917Z"
     }
    ],
    "verify": []
@@ -4104,7 +4100,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Electric_Furnace",
      "page": "Module:Recipes/Electric Furnace",
      "revisionId": 31532,
-     "fetchedAt": "2026-10-11T01:03:15.932Z"
+     "fetchedAt": "2026-12-10T19:48:02.917Z"
     }
    ],
    "verify": []
@@ -4127,7 +4123,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Electric_Furnace",
      "page": "Module:Recipes/Electric Furnace",
      "revisionId": 31532,
-     "fetchedAt": "2026-10-11T01:03:15.932Z"
+     "fetchedAt": "2026-12-10T19:48:02.917Z"
     }
    ],
    "verify": []
@@ -4150,7 +4146,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Electric_Furnace",
      "page": "Module:Recipes/Electric Furnace",
      "revisionId": 31532,
-     "fetchedAt": "2026-10-11T01:03:15.932Z"
+     "fetchedAt": "2026-12-10T19:48:02.917Z"
     }
    ],
    "verify": []
@@ -4173,7 +4169,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Electric_Furnace",
      "page": "Module:Recipes/Electric Furnace",
      "revisionId": 31532,
-     "fetchedAt": "2026-10-11T01:03:15.932Z"
+     "fetchedAt": "2026-12-10T19:48:02.917Z"
     }
    ],
    "verify": []
@@ -4196,7 +4192,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Electric_Furnace",
      "page": "Module:Recipes/Electric Furnace",
      "revisionId": 31532,
-     "fetchedAt": "2026-10-11T01:03:15.932Z"
+     "fetchedAt": "2026-12-10T19:48:02.917Z"
     }
    ],
    "verify": []
@@ -4220,7 +4216,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Electrolysis_Plant",
      "page": "Module:Recipes/Electrolysis Plant",
      "revisionId": 33975,
-     "fetchedAt": "2026-10-11T01:03:15.933Z"
+     "fetchedAt": "2026-12-10T19:48:02.919Z"
     }
    ],
    "verify": []
@@ -4244,7 +4240,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Electrolysis_Plant",
      "page": "Module:Recipes/Electrolysis Plant",
      "revisionId": 33975,
-     "fetchedAt": "2026-10-11T01:03:15.933Z"
+     "fetchedAt": "2026-12-10T19:48:02.919Z"
     }
    ],
    "verify": []
@@ -4268,7 +4264,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Electrolysis_Plant",
      "page": "Module:Recipes/Electrolysis Plant",
      "revisionId": 33975,
-     "fetchedAt": "2026-10-11T01:03:15.933Z"
+     "fetchedAt": "2026-12-10T19:48:02.919Z"
     }
    ],
    "verify": []
@@ -4289,7 +4285,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Fancy_Coal_Drill",
      "page": "Module:Recipes/Fancy Coal Drill",
      "revisionId": 31750,
-     "fetchedAt": "2026-10-11T01:03:15.934Z"
+     "fetchedAt": "2026-12-10T19:48:02.921Z"
     }
    ],
    "verify": []
@@ -4311,8 +4307,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Filtration_Plant",
      "page": "Module:Recipes/Filtration Plant",
-     "revisionId": 33718,
-     "fetchedAt": "2026-10-11T01:03:15.935Z"
+     "revisionId": 45505,
+     "fetchedAt": "2026-12-10T19:48:02.922Z"
     }
    ],
    "verify": []
@@ -4334,8 +4330,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Filtration_Plant",
      "page": "Module:Recipes/Filtration Plant",
-     "revisionId": 33718,
-     "fetchedAt": "2026-10-11T01:03:15.935Z"
+     "revisionId": 45505,
+     "fetchedAt": "2026-12-10T19:48:02.922Z"
     }
    ],
    "verify": []
@@ -4348,7 +4344,7 @@
     "gasoline": 4
    },
    "outputs": {
-    "crude-diesel": 2.4
+    "crude-diesel": 2
    },
    "energyMFps": 7500,
    "research": "water-filtering",
@@ -4357,8 +4353,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Filtration_Plant",
      "page": "Module:Recipes/Filtration Plant",
-     "revisionId": 33718,
-     "fetchedAt": "2026-10-11T01:03:15.935Z"
+     "revisionId": 45505,
+     "fetchedAt": "2026-12-10T19:48:02.922Z"
     }
    ],
    "verify": []
@@ -4380,8 +4376,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Filtration_Plant",
      "page": "Module:Recipes/Filtration Plant",
-     "revisionId": 33718,
-     "fetchedAt": "2026-10-11T01:03:15.935Z"
+     "revisionId": 45505,
+     "fetchedAt": "2026-12-10T19:48:02.922Z"
     }
    ],
    "verify": []
@@ -4403,8 +4399,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Filtration_Plant",
      "page": "Module:Recipes/Filtration Plant",
-     "revisionId": 33718,
-     "fetchedAt": "2026-10-11T01:03:15.935Z"
+     "revisionId": 45505,
+     "fetchedAt": "2026-12-10T19:48:02.922Z"
     }
    ],
    "verify": []
@@ -4426,8 +4422,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Filtration_Plant",
      "page": "Module:Recipes/Filtration Plant",
-     "revisionId": 33718,
-     "fetchedAt": "2026-10-11T01:03:15.935Z"
+     "revisionId": 45505,
+     "fetchedAt": "2026-12-10T19:48:02.922Z"
     }
    ],
    "verify": []
@@ -4451,7 +4447,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Firebox",
      "page": "Module:Recipes/Firebox",
      "revisionId": 31544,
-     "fetchedAt": "2026-10-11T01:03:15.936Z"
+     "fetchedAt": "2026-12-10T19:48:02.923Z"
     },
     {
      "wiki": "jeu",
@@ -4480,7 +4476,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Firebox",
      "page": "Module:Recipes/Firebox",
      "revisionId": 31544,
-     "fetchedAt": "2026-10-11T01:03:15.936Z"
+     "fetchedAt": "2026-12-10T19:48:02.923Z"
     }
    ],
    "verify": []
@@ -4504,7 +4500,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Firebox",
      "page": "Module:Recipes/Firebox",
      "revisionId": 31544,
-     "fetchedAt": "2026-10-11T01:03:15.936Z"
+     "fetchedAt": "2026-12-10T19:48:02.923Z"
     }
    ],
    "verify": []
@@ -4529,7 +4525,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Foundry",
      "page": "Module:Recipes/Foundry",
      "revisionId": 34129,
-     "fetchedAt": "2026-10-11T01:03:15.937Z"
+     "fetchedAt": "2026-12-10T19:48:02.924Z"
     }
    ],
    "verify": []
@@ -4554,7 +4550,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Foundry",
      "page": "Module:Recipes/Foundry",
      "revisionId": 34129,
-     "fetchedAt": "2026-10-11T01:03:15.937Z"
+     "fetchedAt": "2026-12-10T19:48:02.924Z"
     }
    ],
    "verify": []
@@ -4579,7 +4575,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Foundry",
      "page": "Module:Recipes/Foundry",
      "revisionId": 34129,
-     "fetchedAt": "2026-10-11T01:03:15.937Z"
+     "fetchedAt": "2026-12-10T19:48:02.924Z"
     }
    ],
    "verify": []
@@ -4604,7 +4600,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Foundry",
      "page": "Module:Recipes/Foundry",
      "revisionId": 34129,
-     "fetchedAt": "2026-10-11T01:03:15.937Z"
+     "fetchedAt": "2026-12-10T19:48:02.924Z"
     }
    ],
    "verify": []
@@ -4629,7 +4625,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Foundry",
      "page": "Module:Recipes/Foundry",
      "revisionId": 34129,
-     "fetchedAt": "2026-10-11T01:03:15.937Z"
+     "fetchedAt": "2026-12-10T19:48:02.924Z"
     }
    ],
    "verify": []
@@ -4654,7 +4650,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Foundry",
      "page": "Module:Recipes/Foundry",
      "revisionId": 34129,
-     "fetchedAt": "2026-10-11T01:03:15.937Z"
+     "fetchedAt": "2026-12-10T19:48:02.924Z"
     }
    ],
    "verify": []
@@ -4679,7 +4675,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Foundry",
      "page": "Module:Recipes/Foundry",
      "revisionId": 34129,
-     "fetchedAt": "2026-10-11T01:03:15.937Z"
+     "fetchedAt": "2026-12-10T19:48:02.924Z"
     }
    ],
    "verify": []
@@ -4704,7 +4700,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Foundry",
      "page": "Module:Recipes/Foundry",
      "revisionId": 34129,
-     "fetchedAt": "2026-10-11T01:03:15.937Z"
+     "fetchedAt": "2026-12-10T19:48:02.924Z"
     }
    ],
    "verify": []
@@ -4729,7 +4725,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Foundry",
      "page": "Module:Recipes/Foundry",
      "revisionId": 34129,
-     "fetchedAt": "2026-10-11T01:03:15.937Z"
+     "fetchedAt": "2026-12-10T19:48:02.924Z"
     }
    ],
    "verify": []
@@ -4754,7 +4750,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Foundry",
      "page": "Module:Recipes/Foundry",
      "revisionId": 34129,
-     "fetchedAt": "2026-10-11T01:03:15.937Z"
+     "fetchedAt": "2026-12-10T19:48:02.924Z"
     }
    ],
    "verify": []
@@ -4764,7 +4760,7 @@
    "machine": "gas-burner",
    "durationS": 1,
    "inputs": {
-    "refined-gas": 30,
+    "methane": 30,
     "water": 30
    },
    "outputs": {
@@ -4777,8 +4773,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Gas_Burner",
      "page": "Module:Recipes/Gas Burner",
-     "revisionId": 31608,
-     "fetchedAt": "2026-10-11T01:03:15.937Z"
+     "revisionId": 45224,
+     "fetchedAt": "2026-12-10T19:48:02.925Z"
     },
     {
      "wiki": "jeu",
@@ -4793,7 +4789,7 @@
    "machine": "gas-burner",
    "durationS": 1,
    "inputs": {
-    "hydrogen": 20,
+    "tail-gas": 75,
     "water": 30
    },
    "outputs": {
@@ -4806,8 +4802,37 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Gas_Burner",
      "page": "Module:Recipes/Gas Burner",
-     "revisionId": 31608,
-     "fetchedAt": "2026-10-11T01:03:15.937Z"
+     "revisionId": 45224,
+     "fetchedAt": "2026-12-10T19:48:02.925Z"
+    },
+    {
+     "wiki": "jeu",
+     "fetchedAt": "2026-10-12T10:00:00Z",
+     "note": "Le Boiler a deux entrées d'eau (ports relevés en jeu) : « Water in (to convert to steam) » et « Hot water in », plus « Used water out ». Miraheze compte les deux entrées (6 en tout). L'eau chaude vient d'un chauffe-eau (« Coolant out (put into boiler coolant in) ») : sans chauffe-eau, pas de vapeur."
+    }
+   ],
+   "verify": []
+  },
+  {
+   "id": "gas_burner_03",
+   "machine": "gas-burner",
+   "durationS": 1,
+   "inputs": {
+    "hydrogen": 120,
+    "water": 30
+   },
+   "outputs": {
+    "hot-water": 30
+   },
+   "energyMFps": 0,
+   "research": "gas-burner",
+   "sources": [
+    {
+     "wiki": "miraheze",
+     "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Gas_Burner",
+     "page": "Module:Recipes/Gas Burner",
+     "revisionId": 45224,
+     "fetchedAt": "2026-12-10T19:48:02.925Z"
     },
     {
      "wiki": "jeu",
@@ -4837,7 +4862,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Gas_Centrifuge",
      "page": "Module:Recipes/Gas Centrifuge",
      "revisionId": 31689,
-     "fetchedAt": "2026-10-11T01:03:15.938Z"
+     "fetchedAt": "2026-12-10T19:48:02.926Z"
     }
    ],
    "verify": []
@@ -4862,34 +4887,339 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Gas_Centrifuge",
      "page": "Module:Recipes/Gas Centrifuge",
      "revisionId": 31689,
-     "fetchedAt": "2026-10-11T01:03:15.938Z"
+     "fetchedAt": "2026-12-10T19:48:02.926Z"
     }
    ],
    "verify": []
   },
   {
-   "id": "gas_refinery_01",
-   "machine": "gas-refinery",
+   "id": "gas_compressor_01",
+   "machine": "gas-compressor",
    "durationS": 1,
    "inputs": {
-    "water-free-gas": 90
+    "nitrogen": 30
    },
    "outputs": {
-    "refined-gas": 60,
-    "residue": 3
+    "pressurized-nitrogen": 3
    },
-   "energyMFps": 60000,
+   "energyMFps": 940000,
+   "research": "advanced-cryogenics",
+   "sources": [
+    {
+     "wiki": "miraheze",
+     "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Gas_Compressor",
+     "page": "Module:Recipes/Gas Compressor",
+     "revisionId": 45646,
+     "fetchedAt": "2026-12-10T19:48:02.927Z"
+    }
+   ],
+   "verify": [
+    {
+     "field": "energyMFps",
+     "reason": "variable",
+     "detail": "énergie variable selon la température du gaz"
+    }
+   ]
+  },
+  {
+   "id": "gas_compressor_02",
+   "machine": "gas-compressor",
+   "durationS": 1,
+   "inputs": {
+    "hydrogen": 30
+   },
+   "outputs": {
+    "pressurized-hydrogen": 3
+   },
+   "energyMFps": 980000,
+   "research": "advanced-cryogenics",
+   "sources": [
+    {
+     "wiki": "miraheze",
+     "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Gas_Compressor",
+     "page": "Module:Recipes/Gas Compressor",
+     "revisionId": 45646,
+     "fetchedAt": "2026-12-10T19:48:02.927Z"
+    }
+   ],
+   "verify": [
+    {
+     "field": "energyMFps",
+     "reason": "variable",
+     "detail": "énergie variable selon la température du gaz"
+    }
+   ]
+  },
+  {
+   "id": "gas_compressor_03",
+   "machine": "gas-compressor",
+   "durationS": 1,
+   "inputs": {
+    "helium": 30
+   },
+   "outputs": {
+    "pressurized-helium": 3
+   },
+   "energyMFps": 1100000,
+   "research": "advanced-cryogenics",
+   "sources": [
+    {
+     "wiki": "miraheze",
+     "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Gas_Compressor",
+     "page": "Module:Recipes/Gas Compressor",
+     "revisionId": 45646,
+     "fetchedAt": "2026-12-10T19:48:02.927Z"
+    }
+   ],
+   "verify": [
+    {
+     "field": "energyMFps",
+     "reason": "variable",
+     "detail": "énergie variable selon la température du gaz"
+    }
+   ]
+  },
+  {
+   "id": "gas_condenser_01",
+   "machine": "gas-condenser",
+   "durationS": 1,
+   "inputs": {
+    "raw-gas": 120
+   },
+   "outputs": {
+    "crude-oil": 0.8,
+    "water": 9,
+    "water-free-gas": 60,
+    "hydrogen-sulfide": 0.1
+   },
+   "energyMFps": 50000,
    "research": "gas-refining",
    "sources": [
     {
      "wiki": "miraheze",
-     "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Gas_Refinery",
-     "page": "Module:Recipes/Gas Refinery",
-     "revisionId": 31584,
-     "fetchedAt": "2026-10-11T01:03:15.939Z"
+     "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Gas_Condenser",
+     "page": "Module:Recipes/Gas Condenser",
+     "revisionId": 45662,
+     "fetchedAt": "2026-12-10T19:48:02.929Z"
     }
    ],
    "verify": []
+  },
+  {
+   "id": "gas_cryogenic-plant_01",
+   "machine": "gas-cryogenic-plant",
+   "durationS": 1,
+   "inputs": {
+    "water-free-gas": 100
+   },
+   "outputs": {
+    "methane": 15,
+    "nitrogen": 1,
+    "tail-gas": 44
+   },
+   "energyMFps": 55000,
+   "research": "gas-refining",
+   "sources": [
+    {
+     "wiki": "miraheze",
+     "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Gas_Cryogenic_Plant",
+     "page": "Module:Recipes/Gas Cryogenic Plant",
+     "revisionId": 45686,
+     "fetchedAt": "2026-12-10T19:48:04.392Z"
+    }
+   ],
+   "verify": [
+    {
+     "field": "coolant",
+     "reason": "manquant",
+     "detail": "réfrigérant (-45 °C) non compté"
+    }
+   ]
+  },
+  {
+   "id": "gas_cryogenic-plant_02",
+   "machine": "gas-cryogenic-plant",
+   "durationS": 1,
+   "inputs": {
+    "water-free-gas": 100
+   },
+   "outputs": {
+    "methane": 55,
+    "ngl": 12,
+    "tail-gas": 20
+   },
+   "energyMFps": 55000,
+   "research": "gas-refining",
+   "sources": [
+    {
+     "wiki": "miraheze",
+     "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Gas_Cryogenic_Plant",
+     "page": "Module:Recipes/Gas Cryogenic Plant",
+     "revisionId": 45686,
+     "fetchedAt": "2026-12-10T19:48:04.392Z"
+    }
+   ],
+   "verify": [
+    {
+     "field": "coolant",
+     "reason": "manquant",
+     "detail": "réfrigérant (-95 °C) non compté"
+    }
+   ]
+  },
+  {
+   "id": "gas_cryogenic-plant_03",
+   "machine": "gas-cryogenic-plant",
+   "durationS": 1,
+   "inputs": {
+    "water-free-gas": 100
+   },
+   "outputs": {
+    "lng": 3,
+    "residue": 10,
+    "tail-gas": 35
+   },
+   "energyMFps": 55000,
+   "research": "gas-refining",
+   "sources": [
+    {
+     "wiki": "miraheze",
+     "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Gas_Cryogenic_Plant",
+     "page": "Module:Recipes/Gas Cryogenic Plant",
+     "revisionId": 45686,
+     "fetchedAt": "2026-12-10T19:48:04.392Z"
+    }
+   ],
+   "verify": [
+    {
+     "field": "coolant",
+     "reason": "manquant",
+     "detail": "réfrigérant (-160 °C) non compté"
+    }
+   ]
+  },
+  {
+   "id": "gas_cryogenic-plant_04",
+   "machine": "gas-cryogenic-plant",
+   "durationS": 1,
+   "inputs": {
+    "tail-gas": 100
+   },
+   "outputs": {
+    "methane": 50,
+    "ngl": 10,
+    "residue": 5
+   },
+   "energyMFps": 65000,
+   "research": "gas-refining",
+   "sources": [
+    {
+     "wiki": "miraheze",
+     "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Gas_Cryogenic_Plant",
+     "page": "Module:Recipes/Gas Cryogenic Plant",
+     "revisionId": 45686,
+     "fetchedAt": "2026-12-10T19:48:04.392Z"
+    }
+   ],
+   "verify": [
+    {
+     "field": "coolant",
+     "reason": "manquant",
+     "detail": "réfrigérant (-115 °C) non compté"
+    }
+   ]
+  },
+  {
+   "id": "gas_cryogenic-plant_05",
+   "machine": "gas-cryogenic-plant",
+   "durationS": 1,
+   "inputs": {
+    "tail-gas": 100
+   },
+   "outputs": {
+    "methane": 50,
+    "ngl": 10,
+    "nitrogen": 5
+   },
+   "energyMFps": 65000,
+   "research": "gas-refining",
+   "sources": [
+    {
+     "wiki": "miraheze",
+     "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Gas_Cryogenic_Plant",
+     "page": "Module:Recipes/Gas Cryogenic Plant",
+     "revisionId": 45686,
+     "fetchedAt": "2026-12-10T19:48:04.392Z"
+    }
+   ],
+   "verify": [
+    {
+     "field": "coolant",
+     "reason": "manquant",
+     "detail": "réfrigérant (-145 °C) non compté"
+    }
+   ]
+  },
+  {
+   "id": "gas_cryogenic-plant_06",
+   "machine": "gas-cryogenic-plant",
+   "durationS": 1,
+   "inputs": {
+    "methane": 100
+   },
+   "outputs": {
+    "lng": 7,
+    "nitrogen": 1,
+    "helium": 0.2
+   },
+   "energyMFps": 75000,
+   "research": "gas-refining",
+   "sources": [
+    {
+     "wiki": "miraheze",
+     "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Gas_Cryogenic_Plant",
+     "page": "Module:Recipes/Gas Cryogenic Plant",
+     "revisionId": 45686,
+     "fetchedAt": "2026-12-10T19:48:04.392Z"
+    }
+   ],
+   "verify": [
+    {
+     "field": "coolant",
+     "reason": "manquant",
+     "detail": "réfrigérant (-162 °C) non compté"
+    }
+   ]
+  },
+  {
+   "id": "gas_cryogenic-plant_07",
+   "machine": "gas-cryogenic-plant",
+   "durationS": 1,
+   "inputs": {
+    "methane": 100
+   },
+   "outputs": {
+    "lng": 7.5,
+    "helium": 0.4
+   },
+   "energyMFps": 75000,
+   "research": "gas-refining",
+   "sources": [
+    {
+     "wiki": "miraheze",
+     "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Gas_Cryogenic_Plant",
+     "page": "Module:Recipes/Gas Cryogenic Plant",
+     "revisionId": 45686,
+     "fetchedAt": "2026-12-10T19:48:04.392Z"
+    }
+   ],
+   "verify": [
+    {
+     "field": "coolant",
+     "reason": "manquant",
+     "detail": "réfrigérant (-185 °C) non compté"
+    }
+   ]
   },
   {
    "id": "gasoline_generator_01",
@@ -4907,7 +5237,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Gasoline_Generator",
      "page": "Module:Recipes/Gasoline Generator",
      "revisionId": 31545,
-     "fetchedAt": "2026-10-11T01:03:15.940Z"
+     "fetchedAt": "2026-12-10T19:48:04.395Z"
     }
    ],
    "verify": []
@@ -4928,7 +5258,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Gasoline_Generator",
      "page": "Module:Recipes/Gasoline Generator",
      "revisionId": 31545,
-     "fetchedAt": "2026-10-11T01:03:15.940Z"
+     "fetchedAt": "2026-12-10T19:48:04.395Z"
     }
    ],
    "verify": []
@@ -4949,7 +5279,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Gasoline_Generator",
      "page": "Module:Recipes/Gasoline Generator",
      "revisionId": 31545,
-     "fetchedAt": "2026-10-11T01:03:15.940Z"
+     "fetchedAt": "2026-12-10T19:48:04.395Z"
     }
    ],
    "verify": []
@@ -4972,7 +5302,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Geothermal_Well",
      "page": "Module:Recipes/Geothermal Well",
      "revisionId": 31559,
-     "fetchedAt": "2026-10-11T01:03:17.445Z"
+     "fetchedAt": "2026-12-10T19:48:04.396Z"
     },
     {
      "wiki": "jeu",
@@ -5000,7 +5330,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Geothermal_Well",
      "page": "Module:Recipes/Geothermal Well",
      "revisionId": 31559,
-     "fetchedAt": "2026-10-11T01:03:17.445Z"
+     "fetchedAt": "2026-12-10T19:48:04.396Z"
     }
    ],
    "verify": []
@@ -5023,7 +5353,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Geothermal_Well",
      "page": "Module:Recipes/Geothermal Well",
      "revisionId": 31559,
-     "fetchedAt": "2026-10-11T01:03:17.445Z"
+     "fetchedAt": "2026-12-10T19:48:04.396Z"
     }
    ],
    "verify": []
@@ -5049,7 +5379,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Gold_Acid_Refinery",
      "page": "Module:Recipes/Gold Acid Refinery",
      "revisionId": 31585,
-     "fetchedAt": "2026-10-11T01:03:17.447Z"
+     "fetchedAt": "2026-12-10T19:48:04.397Z"
     }
    ],
    "verify": []
@@ -5075,7 +5405,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Gold_Acid_Refinery",
      "page": "Module:Recipes/Gold Acid Refinery",
      "revisionId": 31585,
-     "fetchedAt": "2026-10-11T01:03:17.447Z"
+     "fetchedAt": "2026-12-10T19:48:04.397Z"
     }
    ],
    "verify": []
@@ -5101,7 +5431,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Gold_Acid_Refinery",
      "page": "Module:Recipes/Gold Acid Refinery",
      "revisionId": 31585,
-     "fetchedAt": "2026-10-11T01:03:17.447Z"
+     "fetchedAt": "2026-12-10T19:48:04.397Z"
     }
    ],
    "verify": []
@@ -5127,7 +5457,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Gold_Acid_Refinery",
      "page": "Module:Recipes/Gold Acid Refinery",
      "revisionId": 31585,
-     "fetchedAt": "2026-10-11T01:03:17.447Z"
+     "fetchedAt": "2026-12-10T19:48:04.397Z"
     }
    ],
    "verify": []
@@ -5153,7 +5483,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Gold_Acid_Refinery",
      "page": "Module:Recipes/Gold Acid Refinery",
      "revisionId": 31585,
-     "fetchedAt": "2026-10-11T01:03:17.447Z"
+     "fetchedAt": "2026-12-10T19:48:04.397Z"
     }
    ],
    "verify": []
@@ -5179,7 +5509,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Gold_Acid_Refinery",
      "page": "Module:Recipes/Gold Acid Refinery",
      "revisionId": 31585,
-     "fetchedAt": "2026-10-11T01:03:17.447Z"
+     "fetchedAt": "2026-12-10T19:48:04.397Z"
     }
    ],
    "verify": []
@@ -5205,7 +5535,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Gold_Acid_Refinery",
      "page": "Module:Recipes/Gold Acid Refinery",
      "revisionId": 31585,
-     "fetchedAt": "2026-10-11T01:03:17.447Z"
+     "fetchedAt": "2026-12-10T19:48:04.397Z"
     }
    ],
    "verify": []
@@ -5231,7 +5561,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Gold_Acid_Refinery",
      "page": "Module:Recipes/Gold Acid Refinery",
      "revisionId": 31585,
-     "fetchedAt": "2026-10-11T01:03:17.447Z"
+     "fetchedAt": "2026-12-10T19:48:04.397Z"
     }
    ],
    "verify": []
@@ -5257,7 +5587,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Gold_Acid_Refinery",
      "page": "Module:Recipes/Gold Acid Refinery",
      "revisionId": 31585,
-     "fetchedAt": "2026-10-11T01:03:17.447Z"
+     "fetchedAt": "2026-12-10T19:48:04.397Z"
     }
    ],
    "verify": []
@@ -5283,7 +5613,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Gold_Acid_Refinery",
      "page": "Module:Recipes/Gold Acid Refinery",
      "revisionId": 31585,
-     "fetchedAt": "2026-10-11T01:03:17.447Z"
+     "fetchedAt": "2026-12-10T19:48:04.397Z"
     }
    ],
    "verify": []
@@ -5309,7 +5639,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Gold_Acid_Refinery",
      "page": "Module:Recipes/Gold Acid Refinery",
      "revisionId": 31585,
-     "fetchedAt": "2026-10-11T01:03:17.447Z"
+     "fetchedAt": "2026-12-10T19:48:04.397Z"
     }
    ],
    "verify": []
@@ -5332,7 +5662,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Grinder",
      "page": "Module:Recipes/Grinder",
      "revisionId": 31551,
-     "fetchedAt": "2026-10-11T01:03:17.448Z"
+     "fetchedAt": "2026-12-10T19:48:04.398Z"
     }
    ],
    "verify": []
@@ -5356,7 +5686,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Grinder",
      "page": "Module:Recipes/Grinder",
      "revisionId": 31551,
-     "fetchedAt": "2026-10-11T01:03:17.448Z"
+     "fetchedAt": "2026-12-10T19:48:04.398Z"
     }
    ],
    "verify": []
@@ -5379,7 +5709,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Grinder",
      "page": "Module:Recipes/Grinder",
      "revisionId": 31551,
-     "fetchedAt": "2026-10-11T01:03:17.448Z"
+     "fetchedAt": "2026-12-10T19:48:04.398Z"
     }
    ],
    "verify": []
@@ -5402,7 +5732,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Grinder",
      "page": "Module:Recipes/Grinder",
      "revisionId": 31551,
-     "fetchedAt": "2026-10-11T01:03:17.448Z"
+     "fetchedAt": "2026-12-10T19:48:04.398Z"
     }
    ],
    "verify": []
@@ -5425,7 +5755,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Grinder",
      "page": "Module:Recipes/Grinder",
      "revisionId": 31551,
-     "fetchedAt": "2026-10-11T01:03:17.448Z"
+     "fetchedAt": "2026-12-10T19:48:04.398Z"
     }
    ],
    "verify": []
@@ -5448,7 +5778,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Grinder",
      "page": "Module:Recipes/Grinder",
      "revisionId": 31551,
-     "fetchedAt": "2026-10-11T01:03:17.448Z"
+     "fetchedAt": "2026-12-10T19:48:04.398Z"
     }
    ],
    "verify": []
@@ -5471,7 +5801,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Grinder",
      "page": "Module:Recipes/Grinder",
      "revisionId": 31551,
-     "fetchedAt": "2026-10-11T01:03:17.448Z"
+     "fetchedAt": "2026-12-10T19:48:04.398Z"
     }
    ],
    "verify": []
@@ -5494,7 +5824,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Grinder",
      "page": "Module:Recipes/Grinder",
      "revisionId": 31551,
-     "fetchedAt": "2026-10-11T01:03:17.448Z"
+     "fetchedAt": "2026-12-10T19:48:04.398Z"
     }
    ],
    "verify": []
@@ -5517,7 +5847,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Grinder",
      "page": "Module:Recipes/Grinder",
      "revisionId": 31551,
-     "fetchedAt": "2026-10-11T01:03:17.448Z"
+     "fetchedAt": "2026-12-10T19:48:04.398Z"
     }
    ],
    "verify": []
@@ -5541,7 +5871,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Grinder",
      "page": "Module:Recipes/Grinder",
      "revisionId": 31551,
-     "fetchedAt": "2026-10-11T01:03:17.448Z"
+     "fetchedAt": "2026-12-10T19:48:04.398Z"
     }
    ],
    "verify": []
@@ -5564,7 +5894,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Grinder",
      "page": "Module:Recipes/Grinder",
      "revisionId": 31551,
-     "fetchedAt": "2026-10-11T01:03:17.448Z"
+     "fetchedAt": "2026-12-10T19:48:04.398Z"
     }
    ],
    "verify": []
@@ -5587,7 +5917,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Grinder",
      "page": "Module:Recipes/Grinder",
      "revisionId": 31551,
-     "fetchedAt": "2026-10-11T01:03:17.448Z"
+     "fetchedAt": "2026-12-10T19:48:04.398Z"
     }
    ],
    "verify": []
@@ -5611,7 +5941,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Grinder",
      "page": "Module:Recipes/Grinder",
      "revisionId": 31551,
-     "fetchedAt": "2026-10-11T01:03:17.448Z"
+     "fetchedAt": "2026-12-10T19:48:04.398Z"
     }
    ],
    "verify": []
@@ -5634,7 +5964,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Grinder",
      "page": "Module:Recipes/Grinder",
      "revisionId": 31551,
-     "fetchedAt": "2026-10-11T01:03:17.448Z"
+     "fetchedAt": "2026-12-10T19:48:04.398Z"
     }
    ],
    "verify": []
@@ -5658,7 +5988,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Grinder",
      "page": "Module:Recipes/Grinder",
      "revisionId": 31551,
-     "fetchedAt": "2026-10-11T01:03:17.448Z"
+     "fetchedAt": "2026-12-10T19:48:04.398Z"
     }
    ],
    "verify": []
@@ -5681,7 +6011,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Grinder",
      "page": "Module:Recipes/Grinder",
      "revisionId": 31551,
-     "fetchedAt": "2026-10-11T01:03:17.448Z"
+     "fetchedAt": "2026-12-10T19:48:04.398Z"
     }
    ],
    "verify": []
@@ -5704,7 +6034,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Grinder",
      "page": "Module:Recipes/Grinder",
      "revisionId": 31551,
-     "fetchedAt": "2026-10-11T01:03:17.448Z"
+     "fetchedAt": "2026-12-10T19:48:04.398Z"
     }
    ],
    "verify": []
@@ -5728,7 +6058,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Grinder_MK2",
      "page": "Module:Recipes/Grinder MK2",
      "revisionId": 31586,
-     "fetchedAt": "2026-10-11T01:03:17.448Z"
+     "fetchedAt": "2026-12-10T19:48:04.399Z"
     }
    ],
    "verify": []
@@ -5751,7 +6081,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Grinder_MK2",
      "page": "Module:Recipes/Grinder MK2",
      "revisionId": 31586,
-     "fetchedAt": "2026-10-11T01:03:17.448Z"
+     "fetchedAt": "2026-12-10T19:48:04.399Z"
     }
    ],
    "verify": []
@@ -5774,7 +6104,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Grinder_MK2",
      "page": "Module:Recipes/Grinder MK2",
      "revisionId": 31586,
-     "fetchedAt": "2026-10-11T01:03:17.448Z"
+     "fetchedAt": "2026-12-10T19:48:04.399Z"
     }
    ],
    "verify": []
@@ -5797,7 +6127,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Grinder_MK2",
      "page": "Module:Recipes/Grinder MK2",
      "revisionId": 31586,
-     "fetchedAt": "2026-10-11T01:03:17.448Z"
+     "fetchedAt": "2026-12-10T19:48:04.399Z"
     }
    ],
    "verify": []
@@ -5820,7 +6150,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Grinder_MK2",
      "page": "Module:Recipes/Grinder MK2",
      "revisionId": 31586,
-     "fetchedAt": "2026-10-11T01:03:17.448Z"
+     "fetchedAt": "2026-12-10T19:48:04.399Z"
     }
    ],
    "verify": []
@@ -5843,7 +6173,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Grinder_MK2",
      "page": "Module:Recipes/Grinder MK2",
      "revisionId": 31586,
-     "fetchedAt": "2026-10-11T01:03:17.448Z"
+     "fetchedAt": "2026-12-10T19:48:04.399Z"
     }
    ],
    "verify": []
@@ -5866,7 +6196,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Grinder_MK2",
      "page": "Module:Recipes/Grinder MK2",
      "revisionId": 31586,
-     "fetchedAt": "2026-10-11T01:03:17.448Z"
+     "fetchedAt": "2026-12-10T19:48:04.399Z"
     }
    ],
    "verify": []
@@ -5889,7 +6219,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Grinder_MK2",
      "page": "Module:Recipes/Grinder MK2",
      "revisionId": 31586,
-     "fetchedAt": "2026-10-11T01:03:17.448Z"
+     "fetchedAt": "2026-12-10T19:48:04.399Z"
     }
    ],
    "verify": []
@@ -5913,7 +6243,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Grinder_MK2",
      "page": "Module:Recipes/Grinder MK2",
      "revisionId": 31586,
-     "fetchedAt": "2026-10-11T01:03:17.448Z"
+     "fetchedAt": "2026-12-10T19:48:04.399Z"
     }
    ],
    "verify": []
@@ -5936,7 +6266,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Grinder_MK2",
      "page": "Module:Recipes/Grinder MK2",
      "revisionId": 31586,
-     "fetchedAt": "2026-10-11T01:03:17.448Z"
+     "fetchedAt": "2026-12-10T19:48:04.399Z"
     }
    ],
    "verify": []
@@ -5960,7 +6290,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Grinder_MK2",
      "page": "Module:Recipes/Grinder MK2",
      "revisionId": 31586,
-     "fetchedAt": "2026-10-11T01:03:17.448Z"
+     "fetchedAt": "2026-12-10T19:48:04.399Z"
     }
    ],
    "verify": []
@@ -5983,7 +6313,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Grinder_MK2",
      "page": "Module:Recipes/Grinder MK2",
      "revisionId": 31586,
-     "fetchedAt": "2026-10-11T01:03:17.448Z"
+     "fetchedAt": "2026-12-10T19:48:04.399Z"
     }
    ],
    "verify": []
@@ -6006,7 +6336,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Grinder_MK2",
      "page": "Module:Recipes/Grinder MK2",
      "revisionId": 31586,
-     "fetchedAt": "2026-10-11T01:03:17.448Z"
+     "fetchedAt": "2026-12-10T19:48:04.399Z"
     }
    ],
    "verify": []
@@ -6030,7 +6360,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Heat_Exchanger",
      "page": "Module:Recipes/Heat Exchanger",
      "revisionId": 34066,
-     "fetchedAt": "2026-10-11T01:03:17.449Z"
+     "fetchedAt": "2026-12-10T19:48:04.400Z"
     }
    ],
    "verify": [
@@ -6061,7 +6391,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Heat_Exchanger",
      "page": "Module:Recipes/Heat Exchanger",
      "revisionId": 34066,
-     "fetchedAt": "2026-10-11T01:03:17.449Z"
+     "fetchedAt": "2026-12-10T19:48:04.400Z"
     }
    ],
    "verify": []
@@ -6072,21 +6402,21 @@
    "durationS": 1,
    "inputs": {
     "crude-diesel": 2,
-    "machine-oil": 0.2
+    "machine-oil": 0.1
    },
    "outputs": {
-    "poor-quality-diesel": 1.8,
+    "poor-quality-diesel": 1.85,
     "residue": 0.2
    },
-   "energyMFps": 750000,
+   "energyMFps": 130000,
    "research": "industrial-diesel-refining",
    "sources": [
     {
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Industrial_Diesel_Refinery",
      "page": "Module:Recipes/Industrial Diesel Refinery",
-     "revisionId": 31587,
-     "fetchedAt": "2026-10-11T01:03:17.449Z"
+     "revisionId": 45479,
+     "fetchedAt": "2026-12-10T19:48:04.402Z"
     }
    ],
    "verify": []
@@ -6096,22 +6426,22 @@
    "machine": "industrial-diesel-refinery",
    "durationS": 1,
    "inputs": {
-    "poor-quality-diesel": 2,
-    "machine-oil": 0.2
+    "poor-quality-diesel": 1.85,
+    "machine-oil": 0.1
    },
    "outputs": {
-    "diesel": 1.8,
+    "diesel": 1.71,
     "residue": 0.2
    },
-   "energyMFps": 750000,
+   "energyMFps": 130000,
    "research": "industrial-diesel-refining",
    "sources": [
     {
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Industrial_Diesel_Refinery",
      "page": "Module:Recipes/Industrial Diesel Refinery",
-     "revisionId": 31587,
-     "fetchedAt": "2026-10-11T01:03:17.449Z"
+     "revisionId": 45479,
+     "fetchedAt": "2026-12-10T19:48:04.402Z"
     }
    ],
    "verify": []
@@ -6121,22 +6451,22 @@
    "machine": "industrial-diesel-refinery",
    "durationS": 1,
    "inputs": {
-    "diesel": 2,
-    "machine-oil": 0.2
+    "diesel": 1.71,
+    "machine-oil": 0.1
    },
    "outputs": {
-    "refined-diesel": 1.8,
+    "refined-diesel": 1.58,
     "residue": 0.2
    },
-   "energyMFps": 750000,
+   "energyMFps": 130000,
    "research": "industrial-diesel-refining",
    "sources": [
     {
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Industrial_Diesel_Refinery",
      "page": "Module:Recipes/Industrial Diesel Refinery",
-     "revisionId": 31587,
-     "fetchedAt": "2026-10-11T01:03:17.449Z"
+     "revisionId": 45479,
+     "fetchedAt": "2026-12-10T19:48:04.402Z"
     }
    ],
    "verify": []
@@ -6146,22 +6476,22 @@
    "machine": "industrial-diesel-refinery",
    "durationS": 1,
    "inputs": {
-    "refined-diesel": 2,
-    "machine-oil": 0.2
+    "refined-diesel": 1.58,
+    "machine-oil": 0.1
    },
    "outputs": {
-    "gasoline": 1.8,
+    "gasoline": 1.46,
     "residue": 0.2
    },
-   "energyMFps": 750000,
+   "energyMFps": 130000,
    "research": "industrial-diesel-refining",
    "sources": [
     {
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Industrial_Diesel_Refinery",
      "page": "Module:Recipes/Industrial Diesel Refinery",
-     "revisionId": 31587,
-     "fetchedAt": "2026-10-11T01:03:17.449Z"
+     "revisionId": 45479,
+     "fetchedAt": "2026-12-10T19:48:04.402Z"
     }
    ],
    "verify": []
@@ -6184,7 +6514,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Industrial_Drill",
      "page": "Module:Recipes/Industrial Drill",
      "revisionId": 34120,
-     "fetchedAt": "2026-10-11T01:03:17.450Z"
+     "fetchedAt": "2026-12-10T19:48:04.403Z"
     }
    ],
    "verify": []
@@ -6207,7 +6537,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Industrial_Drill",
      "page": "Module:Recipes/Industrial Drill",
      "revisionId": 34120,
-     "fetchedAt": "2026-10-11T01:03:17.450Z"
+     "fetchedAt": "2026-12-10T19:48:04.403Z"
     }
    ],
    "verify": []
@@ -6230,7 +6560,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Industrial_Drill",
      "page": "Module:Recipes/Industrial Drill",
      "revisionId": 34120,
-     "fetchedAt": "2026-10-11T01:03:17.450Z"
+     "fetchedAt": "2026-12-10T19:48:04.403Z"
     }
    ],
    "verify": []
@@ -6253,7 +6583,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Industrial_Electric_Furnace",
      "page": "Module:Recipes/Industrial Electric Furnace",
      "revisionId": 33722,
-     "fetchedAt": "2026-10-11T01:03:17.451Z"
+     "fetchedAt": "2026-12-10T19:48:04.412Z"
     }
    ],
    "verify": []
@@ -6276,7 +6606,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Industrial_Electric_Furnace",
      "page": "Module:Recipes/Industrial Electric Furnace",
      "revisionId": 33722,
-     "fetchedAt": "2026-10-11T01:03:17.451Z"
+     "fetchedAt": "2026-12-10T19:48:04.412Z"
     }
    ],
    "verify": []
@@ -6299,7 +6629,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Industrial_Electric_Furnace",
      "page": "Module:Recipes/Industrial Electric Furnace",
      "revisionId": 33722,
-     "fetchedAt": "2026-10-11T01:03:17.451Z"
+     "fetchedAt": "2026-12-10T19:48:04.412Z"
     }
    ],
    "verify": []
@@ -6322,7 +6652,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Industrial_Electric_Furnace",
      "page": "Module:Recipes/Industrial Electric Furnace",
      "revisionId": 33722,
-     "fetchedAt": "2026-10-11T01:03:17.451Z"
+     "fetchedAt": "2026-12-10T19:48:04.412Z"
     }
    ],
    "verify": []
@@ -6345,7 +6675,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Industrial_Electric_Furnace",
      "page": "Module:Recipes/Industrial Electric Furnace",
      "revisionId": 33722,
-     "fetchedAt": "2026-10-11T01:03:17.451Z"
+     "fetchedAt": "2026-12-10T19:48:04.412Z"
     }
    ],
    "verify": []
@@ -6368,7 +6698,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Industrial_Electric_Furnace",
      "page": "Module:Recipes/Industrial Electric Furnace",
      "revisionId": 33722,
-     "fetchedAt": "2026-10-11T01:03:17.451Z"
+     "fetchedAt": "2026-12-10T19:48:04.412Z"
     }
    ],
    "verify": []
@@ -6391,7 +6721,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Industrial_Electric_Furnace",
      "page": "Module:Recipes/Industrial Electric Furnace",
      "revisionId": 33722,
-     "fetchedAt": "2026-10-11T01:03:17.451Z"
+     "fetchedAt": "2026-12-10T19:48:04.412Z"
     }
    ],
    "verify": []
@@ -6414,7 +6744,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Industrial_Electric_Furnace",
      "page": "Module:Recipes/Industrial Electric Furnace",
      "revisionId": 33722,
-     "fetchedAt": "2026-10-11T01:03:17.451Z"
+     "fetchedAt": "2026-12-10T19:48:04.412Z"
     }
    ],
    "verify": []
@@ -6437,7 +6767,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Industrial_Electric_Furnace",
      "page": "Module:Recipes/Industrial Electric Furnace",
      "revisionId": 33722,
-     "fetchedAt": "2026-10-11T01:03:17.451Z"
+     "fetchedAt": "2026-12-10T19:48:04.412Z"
     }
    ],
    "verify": []
@@ -6460,7 +6790,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Industrial_Electric_Furnace",
      "page": "Module:Recipes/Industrial Electric Furnace",
      "revisionId": 33722,
-     "fetchedAt": "2026-10-11T01:03:17.451Z"
+     "fetchedAt": "2026-12-10T19:48:04.412Z"
     }
    ],
    "verify": []
@@ -6483,7 +6813,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Industrial_Electric_Furnace",
      "page": "Module:Recipes/Industrial Electric Furnace",
      "revisionId": 33722,
-     "fetchedAt": "2026-10-11T01:03:17.451Z"
+     "fetchedAt": "2026-12-10T19:48:04.412Z"
     }
    ],
    "verify": []
@@ -6507,7 +6837,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Industrial_Firebox",
      "page": "Module:Recipes/Industrial Firebox",
      "revisionId": 42080,
-     "fetchedAt": "2026-10-11T01:03:17.452Z"
+     "fetchedAt": "2026-12-10T19:48:04.413Z"
     }
    ],
    "verify": []
@@ -6531,7 +6861,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Industrial_Firebox",
      "page": "Module:Recipes/Industrial Firebox",
      "revisionId": 42080,
-     "fetchedAt": "2026-10-11T01:03:17.452Z"
+     "fetchedAt": "2026-12-10T19:48:04.413Z"
     }
    ],
    "verify": []
@@ -6555,7 +6885,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Industrial_Firebox",
      "page": "Module:Recipes/Industrial Firebox",
      "revisionId": 42080,
-     "fetchedAt": "2026-10-11T01:03:17.452Z"
+     "fetchedAt": "2026-12-10T19:48:04.413Z"
     }
    ],
    "verify": []
@@ -6579,7 +6909,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Industrial_Firebox",
      "page": "Module:Recipes/Industrial Firebox",
      "revisionId": 42080,
-     "fetchedAt": "2026-10-11T01:03:17.452Z"
+     "fetchedAt": "2026-12-10T19:48:04.413Z"
     }
    ],
    "verify": []
@@ -6603,7 +6933,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Industrial_Firebox",
      "page": "Module:Recipes/Industrial Firebox",
      "revisionId": 42080,
-     "fetchedAt": "2026-10-11T01:03:17.452Z"
+     "fetchedAt": "2026-12-10T19:48:04.413Z"
     }
    ],
    "verify": []
@@ -6627,7 +6957,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Industrial_Firebox",
      "page": "Module:Recipes/Industrial Firebox",
      "revisionId": 42080,
-     "fetchedAt": "2026-10-11T01:03:17.452Z"
+     "fetchedAt": "2026-12-10T19:48:04.413Z"
     }
    ],
    "verify": []
@@ -6651,7 +6981,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Industrial_Firebox",
      "page": "Module:Recipes/Industrial Firebox",
      "revisionId": 42080,
-     "fetchedAt": "2026-10-11T01:03:17.452Z"
+     "fetchedAt": "2026-12-10T19:48:04.413Z"
     }
    ],
    "verify": []
@@ -6675,7 +7005,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Industrial_Firebox",
      "page": "Module:Recipes/Industrial Firebox",
      "revisionId": 42080,
-     "fetchedAt": "2026-10-11T01:03:17.452Z"
+     "fetchedAt": "2026-12-10T19:48:04.413Z"
     }
    ],
    "verify": []
@@ -6699,7 +7029,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Industrial_Firebox",
      "page": "Module:Recipes/Industrial Firebox",
      "revisionId": 42080,
-     "fetchedAt": "2026-10-11T01:03:17.452Z"
+     "fetchedAt": "2026-12-10T19:48:04.413Z"
     },
     {
      "wiki": "jeu",
@@ -6728,7 +7058,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Industrial_Firebox",
      "page": "Module:Recipes/Industrial Firebox",
      "revisionId": 42080,
-     "fetchedAt": "2026-10-11T01:03:17.452Z"
+     "fetchedAt": "2026-12-10T19:48:04.413Z"
     },
     {
      "wiki": "jeu",
@@ -6757,7 +7087,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Industrial_Firebox",
      "page": "Module:Recipes/Industrial Firebox",
      "revisionId": 42080,
-     "fetchedAt": "2026-10-11T01:03:17.452Z"
+     "fetchedAt": "2026-12-10T19:48:04.413Z"
     },
     {
      "wiki": "jeu",
@@ -6786,7 +7116,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Industrial_Firebox",
      "page": "Module:Recipes/Industrial Firebox",
      "revisionId": 42080,
-     "fetchedAt": "2026-10-11T01:03:17.452Z"
+     "fetchedAt": "2026-12-10T19:48:04.413Z"
     },
     {
      "wiki": "jeu",
@@ -6815,7 +7145,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Industrial_Firebox",
      "page": "Module:Recipes/Industrial Firebox",
      "revisionId": 42080,
-     "fetchedAt": "2026-10-11T01:03:17.452Z"
+     "fetchedAt": "2026-12-10T19:48:04.413Z"
     }
    ],
    "verify": []
@@ -6839,7 +7169,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Industrial_Firebox",
      "page": "Module:Recipes/Industrial Firebox",
      "revisionId": 42080,
-     "fetchedAt": "2026-10-11T01:03:17.452Z"
+     "fetchedAt": "2026-12-10T19:48:04.413Z"
     }
    ],
    "verify": []
@@ -6863,7 +7193,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Industrial_Firebox",
      "page": "Module:Recipes/Industrial Firebox",
      "revisionId": 42080,
-     "fetchedAt": "2026-10-11T01:03:17.452Z"
+     "fetchedAt": "2026-12-10T19:48:04.413Z"
     }
    ],
    "verify": []
@@ -6887,7 +7217,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Industrial_Firebox",
      "page": "Module:Recipes/Industrial Firebox",
      "revisionId": 42080,
-     "fetchedAt": "2026-10-11T01:03:17.452Z"
+     "fetchedAt": "2026-12-10T19:48:04.413Z"
     }
    ],
    "verify": []
@@ -6911,7 +7241,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Industrial_Firebox",
      "page": "Module:Recipes/Industrial Firebox",
      "revisionId": 42080,
-     "fetchedAt": "2026-10-11T01:03:17.452Z"
+     "fetchedAt": "2026-12-10T19:48:04.413Z"
     }
    ],
    "verify": []
@@ -6935,7 +7265,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Industrial_Firebox",
      "page": "Module:Recipes/Industrial Firebox",
      "revisionId": 42080,
-     "fetchedAt": "2026-10-11T01:03:17.452Z"
+     "fetchedAt": "2026-12-10T19:48:04.413Z"
     }
    ],
    "verify": []
@@ -6959,7 +7289,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Industrial_Firebox",
      "page": "Module:Recipes/Industrial Firebox",
      "revisionId": 42080,
-     "fetchedAt": "2026-10-11T01:03:17.452Z"
+     "fetchedAt": "2026-12-10T19:48:04.413Z"
     }
    ],
    "verify": []
@@ -6983,7 +7313,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Industrial_Firebox",
      "page": "Module:Recipes/Industrial Firebox",
      "revisionId": 42080,
-     "fetchedAt": "2026-10-11T01:03:17.452Z"
+     "fetchedAt": "2026-12-10T19:48:04.413Z"
     }
    ],
    "verify": []
@@ -7008,7 +7338,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Industrial_Firebox",
      "page": "Module:Recipes/Industrial Firebox",
      "revisionId": 42080,
-     "fetchedAt": "2026-10-11T01:03:17.452Z"
+     "fetchedAt": "2026-12-10T19:48:04.413Z"
     }
    ],
    "verify": []
@@ -7033,7 +7363,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Industrial_Firebox",
      "page": "Module:Recipes/Industrial Firebox",
      "revisionId": 42080,
-     "fetchedAt": "2026-10-11T01:03:17.452Z"
+     "fetchedAt": "2026-12-10T19:48:04.413Z"
     }
    ],
    "verify": []
@@ -7058,7 +7388,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Industrial_Firebox",
      "page": "Module:Recipes/Industrial Firebox",
      "revisionId": 42080,
-     "fetchedAt": "2026-10-11T01:03:17.452Z"
+     "fetchedAt": "2026-12-10T19:48:04.413Z"
     }
    ],
    "verify": []
@@ -7083,7 +7413,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Industrial_Firebox",
      "page": "Module:Recipes/Industrial Firebox",
      "revisionId": 42080,
-     "fetchedAt": "2026-10-11T01:03:17.452Z"
+     "fetchedAt": "2026-12-10T19:48:04.413Z"
     }
    ],
    "verify": []
@@ -7108,7 +7438,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Industrial_Firebox",
      "page": "Module:Recipes/Industrial Firebox",
      "revisionId": 42080,
-     "fetchedAt": "2026-10-11T01:03:17.452Z"
+     "fetchedAt": "2026-12-10T19:48:04.413Z"
     }
    ],
    "verify": []
@@ -7132,7 +7462,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Industrial_Kiln",
      "page": "Module:Recipes/Industrial Kiln",
      "revisionId": 33529,
-     "fetchedAt": "2026-10-11T01:03:17.452Z"
+     "fetchedAt": "2026-12-10T19:48:04.415Z"
     }
    ],
    "verify": []
@@ -7156,7 +7486,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Industrial_Kiln",
      "page": "Module:Recipes/Industrial Kiln",
      "revisionId": 33529,
-     "fetchedAt": "2026-10-11T01:03:17.452Z"
+     "fetchedAt": "2026-12-10T19:48:04.415Z"
     }
    ],
    "verify": []
@@ -7180,7 +7510,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Industrial_Kiln",
      "page": "Module:Recipes/Industrial Kiln",
      "revisionId": 33529,
-     "fetchedAt": "2026-10-11T01:03:17.452Z"
+     "fetchedAt": "2026-12-10T19:48:04.415Z"
     }
    ],
    "verify": []
@@ -7204,7 +7534,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Industrial_Kiln",
      "page": "Module:Recipes/Industrial Kiln",
      "revisionId": 33529,
-     "fetchedAt": "2026-10-11T01:03:17.452Z"
+     "fetchedAt": "2026-12-10T19:48:04.415Z"
     }
    ],
    "verify": []
@@ -7228,7 +7558,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Industrial_Kiln",
      "page": "Module:Recipes/Industrial Kiln",
      "revisionId": 33529,
-     "fetchedAt": "2026-10-11T01:03:17.452Z"
+     "fetchedAt": "2026-12-10T19:48:04.415Z"
     }
    ],
    "verify": []
@@ -7252,7 +7582,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Industrial_Kiln",
      "page": "Module:Recipes/Industrial Kiln",
      "revisionId": 33529,
-     "fetchedAt": "2026-10-11T01:03:17.452Z"
+     "fetchedAt": "2026-12-10T19:48:04.415Z"
     }
    ],
    "verify": []
@@ -7276,7 +7606,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Industrial_Kiln",
      "page": "Module:Recipes/Industrial Kiln",
      "revisionId": 33529,
-     "fetchedAt": "2026-10-11T01:03:17.452Z"
+     "fetchedAt": "2026-12-10T19:48:04.415Z"
     }
    ],
    "verify": []
@@ -7300,7 +7630,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Industrial_Kiln",
      "page": "Module:Recipes/Industrial Kiln",
      "revisionId": 33529,
-     "fetchedAt": "2026-10-11T01:03:17.452Z"
+     "fetchedAt": "2026-12-10T19:48:04.415Z"
     }
    ],
    "verify": []
@@ -7324,7 +7654,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Industrial_Kiln",
      "page": "Module:Recipes/Industrial Kiln",
      "revisionId": 33529,
-     "fetchedAt": "2026-10-11T01:03:17.452Z"
+     "fetchedAt": "2026-12-10T19:48:04.415Z"
     }
    ],
    "verify": []
@@ -7349,8 +7679,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Industrial_Oil_Separator",
      "page": "Module:Recipes/Industrial Oil Separator",
-     "revisionId": 31589,
-     "fetchedAt": "2026-10-11T01:03:17.454Z"
+     "revisionId": 45399,
+     "fetchedAt": "2026-12-10T19:48:04.416Z"
     }
    ],
    "verify": []
@@ -7360,13 +7690,13 @@
    "machine": "industrial-oil-separator",
    "durationS": 5,
    "inputs": {
-    "light-oil": 4,
+    "light-oil": 12,
     "steam": 20
    },
    "outputs": {
-    "residue": 1.5,
-    "diesel": 2,
-    "crude-oil": 0.5
+    "residue": 4.5,
+    "diesel": 6,
+    "crude-oil": 1.5
    },
    "energyMFps": 100000,
    "research": "advanced-oil-refining",
@@ -7375,8 +7705,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Industrial_Oil_Separator",
      "page": "Module:Recipes/Industrial Oil Separator",
-     "revisionId": 31589,
-     "fetchedAt": "2026-10-11T01:03:17.454Z"
+     "revisionId": 45399,
+     "fetchedAt": "2026-12-10T19:48:04.416Z"
     }
    ],
    "verify": []
@@ -7400,8 +7730,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Industrial_Oil_Separator",
      "page": "Module:Recipes/Industrial Oil Separator",
-     "revisionId": 31589,
-     "fetchedAt": "2026-10-11T01:03:17.454Z"
+     "revisionId": 45399,
+     "fetchedAt": "2026-12-10T19:48:04.416Z"
     }
    ],
    "verify": []
@@ -7424,7 +7754,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Industrial_Plastic_Molder",
      "page": "Module:Recipes/Industrial Plastic Molder",
      "revisionId": 31594,
-     "fetchedAt": "2026-10-11T01:03:17.455Z"
+     "fetchedAt": "2026-12-10T19:48:04.417Z"
     }
    ],
    "verify": []
@@ -7447,7 +7777,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Industrial_Plastic_Molder",
      "page": "Module:Recipes/Industrial Plastic Molder",
      "revisionId": 31594,
-     "fetchedAt": "2026-10-11T01:03:17.455Z"
+     "fetchedAt": "2026-12-10T19:48:04.417Z"
     }
    ],
    "verify": []
@@ -7470,7 +7800,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Industrial_Plastic_Molder",
      "page": "Module:Recipes/Industrial Plastic Molder",
      "revisionId": 31594,
-     "fetchedAt": "2026-10-11T01:03:17.455Z"
+     "fetchedAt": "2026-12-10T19:48:04.417Z"
     }
    ],
    "verify": []
@@ -7493,7 +7823,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Industrial_Press",
      "page": "Module:Recipes/Industrial Press",
      "revisionId": 38668,
-     "fetchedAt": "2026-10-11T01:03:17.455Z"
+     "fetchedAt": "2026-12-10T19:48:04.418Z"
     }
    ],
    "verify": []
@@ -7516,7 +7846,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Industrial_Press",
      "page": "Module:Recipes/Industrial Press",
      "revisionId": 38668,
-     "fetchedAt": "2026-10-11T01:03:17.455Z"
+     "fetchedAt": "2026-12-10T19:48:04.418Z"
     }
    ],
    "verify": []
@@ -7539,7 +7869,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Industrial_Press",
      "page": "Module:Recipes/Industrial Press",
      "revisionId": 38668,
-     "fetchedAt": "2026-10-11T01:03:17.455Z"
+     "fetchedAt": "2026-12-10T19:48:04.418Z"
     }
    ],
    "verify": []
@@ -7562,7 +7892,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Industrial_Press",
      "page": "Module:Recipes/Industrial Press",
      "revisionId": 38668,
-     "fetchedAt": "2026-10-11T01:03:17.455Z"
+     "fetchedAt": "2026-12-10T19:48:04.418Z"
     }
    ],
    "verify": []
@@ -7585,7 +7915,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Industrial_Press",
      "page": "Module:Recipes/Industrial Press",
      "revisionId": 38668,
-     "fetchedAt": "2026-10-11T01:03:17.455Z"
+     "fetchedAt": "2026-12-10T19:48:04.418Z"
     }
    ],
    "verify": []
@@ -7608,7 +7938,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Industrial_Roller",
      "page": "Module:Recipes/Industrial Roller",
      "revisionId": 33246,
-     "fetchedAt": "2026-10-11T01:03:17.456Z"
+     "fetchedAt": "2026-12-10T19:48:04.420Z"
     }
    ],
    "verify": []
@@ -7631,7 +7961,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Industrial_Roller",
      "page": "Module:Recipes/Industrial Roller",
      "revisionId": 33246,
-     "fetchedAt": "2026-10-11T01:03:17.456Z"
+     "fetchedAt": "2026-12-10T19:48:04.420Z"
     }
    ],
    "verify": []
@@ -7654,7 +7984,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Industrial_Roller",
      "page": "Module:Recipes/Industrial Roller",
      "revisionId": 33246,
-     "fetchedAt": "2026-10-11T01:03:17.456Z"
+     "fetchedAt": "2026-12-10T19:48:04.420Z"
     }
    ],
    "verify": []
@@ -7677,7 +8007,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Industrial_Roller",
      "page": "Module:Recipes/Industrial Roller",
      "revisionId": 33246,
-     "fetchedAt": "2026-10-11T01:03:17.456Z"
+     "fetchedAt": "2026-12-10T19:48:04.420Z"
     }
    ],
    "verify": []
@@ -7700,7 +8030,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Industrial_Roller",
      "page": "Module:Recipes/Industrial Roller",
      "revisionId": 33246,
-     "fetchedAt": "2026-10-11T01:03:17.456Z"
+     "fetchedAt": "2026-12-10T19:48:04.420Z"
     }
    ],
    "verify": []
@@ -7723,7 +8053,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Industrial_Roller",
      "page": "Module:Recipes/Industrial Roller",
      "revisionId": 33246,
-     "fetchedAt": "2026-10-11T01:03:17.456Z"
+     "fetchedAt": "2026-12-10T19:48:04.420Z"
     }
    ],
    "verify": []
@@ -7746,7 +8076,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Industrial_Roller",
      "page": "Module:Recipes/Industrial Roller",
      "revisionId": 33246,
-     "fetchedAt": "2026-10-11T01:03:17.456Z"
+     "fetchedAt": "2026-12-10T19:48:04.420Z"
     }
    ],
    "verify": []
@@ -7769,7 +8099,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Industrial_Roller",
      "page": "Module:Recipes/Industrial Roller",
      "revisionId": 33246,
-     "fetchedAt": "2026-10-11T01:03:17.456Z"
+     "fetchedAt": "2026-12-10T19:48:04.420Z"
     }
    ],
    "verify": []
@@ -7792,7 +8122,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Industrial_Sawmill",
      "page": "Module:Recipes/Industrial Sawmill",
      "revisionId": 31596,
-     "fetchedAt": "2026-10-11T01:03:17.459Z"
+     "fetchedAt": "2026-12-10T19:48:04.422Z"
     }
    ],
    "verify": []
@@ -7815,7 +8145,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Industrial_Sawmill",
      "page": "Module:Recipes/Industrial Sawmill",
      "revisionId": 31596,
-     "fetchedAt": "2026-10-11T01:03:17.459Z"
+     "fetchedAt": "2026-12-10T19:48:04.422Z"
     }
    ],
    "verify": []
@@ -7838,7 +8168,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Industrial_Sawmill",
      "page": "Module:Recipes/Industrial Sawmill",
      "revisionId": 31596,
-     "fetchedAt": "2026-10-11T01:03:17.459Z"
+     "fetchedAt": "2026-12-10T19:48:04.422Z"
     }
    ],
    "verify": []
@@ -7861,7 +8191,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Industrial_Sawmill",
      "page": "Module:Recipes/Industrial Sawmill",
      "revisionId": 31596,
-     "fetchedAt": "2026-10-11T01:03:17.459Z"
+     "fetchedAt": "2026-12-10T19:48:04.422Z"
     }
    ],
    "verify": []
@@ -7884,7 +8214,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Ingot_Molder",
      "page": "Module:Recipes/Ingot Molder",
      "revisionId": 33216,
-     "fetchedAt": "2026-10-11T01:03:17.460Z"
+     "fetchedAt": "2026-12-10T19:48:04.423Z"
     }
    ],
    "verify": []
@@ -7907,7 +8237,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Ingot_Molder",
      "page": "Module:Recipes/Ingot Molder",
      "revisionId": 33216,
-     "fetchedAt": "2026-10-11T01:03:17.460Z"
+     "fetchedAt": "2026-12-10T19:48:04.423Z"
     }
    ],
    "verify": []
@@ -7930,7 +8260,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Ingot_Molder",
      "page": "Module:Recipes/Ingot Molder",
      "revisionId": 33216,
-     "fetchedAt": "2026-10-11T01:03:17.460Z"
+     "fetchedAt": "2026-12-10T19:48:04.423Z"
     }
    ],
    "verify": []
@@ -7953,7 +8283,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Ingot_Molder",
      "page": "Module:Recipes/Ingot Molder",
      "revisionId": 33216,
-     "fetchedAt": "2026-10-11T01:03:17.460Z"
+     "fetchedAt": "2026-12-10T19:48:04.423Z"
     }
    ],
    "verify": []
@@ -7976,7 +8306,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Ingot_Molder",
      "page": "Module:Recipes/Ingot Molder",
      "revisionId": 33216,
-     "fetchedAt": "2026-10-11T01:03:17.460Z"
+     "fetchedAt": "2026-12-10T19:48:04.423Z"
     }
    ],
    "verify": []
@@ -7999,7 +8329,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Ingot_Molder",
      "page": "Module:Recipes/Ingot Molder",
      "revisionId": 33216,
-     "fetchedAt": "2026-10-11T01:03:17.460Z"
+     "fetchedAt": "2026-12-10T19:48:04.423Z"
     }
    ],
    "verify": []
@@ -8022,7 +8352,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Ingot_Molder",
      "page": "Module:Recipes/Ingot Molder",
      "revisionId": 33216,
-     "fetchedAt": "2026-10-11T01:03:17.460Z"
+     "fetchedAt": "2026-12-10T19:48:04.423Z"
     }
    ],
    "verify": []
@@ -8045,7 +8375,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Ingot_Molder",
      "page": "Module:Recipes/Ingot Molder",
      "revisionId": 33216,
-     "fetchedAt": "2026-10-11T01:03:17.460Z"
+     "fetchedAt": "2026-12-10T19:48:04.423Z"
     }
    ],
    "verify": []
@@ -8068,7 +8398,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Ingot_Molder",
      "page": "Module:Recipes/Ingot Molder",
      "revisionId": 33216,
-     "fetchedAt": "2026-10-11T01:03:17.460Z"
+     "fetchedAt": "2026-12-10T19:48:04.423Z"
     }
    ],
    "verify": []
@@ -8091,7 +8421,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Ingot_Molder",
      "page": "Module:Recipes/Ingot Molder",
      "revisionId": 33216,
-     "fetchedAt": "2026-10-11T01:03:17.460Z"
+     "fetchedAt": "2026-12-10T19:48:04.423Z"
     }
    ],
    "verify": []
@@ -8112,7 +8442,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Iron_Drill",
      "page": "Module:Recipes/Iron Drill",
      "revisionId": 31560,
-     "fetchedAt": "2026-10-11T01:03:17.460Z"
+     "fetchedAt": "2026-12-10T19:48:04.424Z"
     }
    ],
    "verify": []
@@ -8135,7 +8465,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Kiln",
      "page": "Module:Recipes/Kiln",
      "revisionId": 31553,
-     "fetchedAt": "2026-10-11T01:03:17.461Z"
+     "fetchedAt": "2026-12-10T19:48:05.884Z"
     }
    ],
    "verify": []
@@ -8157,7 +8487,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Large_Diesel_Engine",
      "page": "Module:Recipes/Large Diesel Engine",
      "revisionId": 31610,
-     "fetchedAt": "2026-10-11T01:03:17.463Z"
+     "fetchedAt": "2026-12-10T19:48:05.887Z"
     }
    ],
    "verify": []
@@ -8179,7 +8509,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Large_Diesel_Engine",
      "page": "Module:Recipes/Large Diesel Engine",
      "revisionId": 31610,
-     "fetchedAt": "2026-10-11T01:03:17.463Z"
+     "fetchedAt": "2026-12-10T19:48:05.887Z"
     }
    ],
    "verify": []
@@ -8201,7 +8531,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Large_Diesel_Engine",
      "page": "Module:Recipes/Large Diesel Engine",
      "revisionId": 31610,
-     "fetchedAt": "2026-10-11T01:03:17.463Z"
+     "fetchedAt": "2026-12-10T19:48:05.887Z"
     }
    ],
    "verify": []
@@ -8223,7 +8553,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Large_Diesel_Engine",
      "page": "Module:Recipes/Large Diesel Engine",
      "revisionId": 31610,
-     "fetchedAt": "2026-10-11T01:03:17.463Z"
+     "fetchedAt": "2026-12-10T19:48:05.887Z"
     }
    ],
    "verify": []
@@ -8244,7 +8574,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Large_Pumpjack",
      "page": "Module:Recipes/Large Pumpjack",
      "revisionId": 31612,
-     "fetchedAt": "2026-10-11T01:03:18.965Z"
+     "fetchedAt": "2026-12-10T19:48:05.889Z"
     }
    ],
    "verify": []
@@ -8267,7 +8597,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Large_Pumpjack",
      "page": "Module:Recipes/Large Pumpjack",
      "revisionId": 31612,
-     "fetchedAt": "2026-10-11T01:03:18.965Z"
+     "fetchedAt": "2026-12-10T19:48:05.889Z"
     }
    ],
    "verify": []
@@ -8290,7 +8620,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Large_Pumpjack",
      "page": "Module:Recipes/Large Pumpjack",
      "revisionId": 31612,
-     "fetchedAt": "2026-10-11T01:03:18.965Z"
+     "fetchedAt": "2026-12-10T19:48:05.889Z"
     }
    ],
    "verify": []
@@ -8313,7 +8643,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Large_Pumpjack",
      "page": "Module:Recipes/Large Pumpjack",
      "revisionId": 31612,
-     "fetchedAt": "2026-10-11T01:03:18.965Z"
+     "fetchedAt": "2026-12-10T19:48:05.889Z"
     }
    ],
    "verify": []
@@ -8336,7 +8666,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Lathe",
      "page": "Module:Recipes/Lathe",
      "revisionId": 34068,
-     "fetchedAt": "2026-10-11T01:03:18.967Z"
+     "fetchedAt": "2026-12-10T19:48:05.890Z"
     }
    ],
    "verify": []
@@ -8359,7 +8689,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Lathe",
      "page": "Module:Recipes/Lathe",
      "revisionId": 34068,
-     "fetchedAt": "2026-10-11T01:03:18.967Z"
+     "fetchedAt": "2026-12-10T19:48:05.890Z"
     }
    ],
    "verify": []
@@ -8382,7 +8712,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Lathe",
      "page": "Module:Recipes/Lathe",
      "revisionId": 34068,
-     "fetchedAt": "2026-10-11T01:03:18.967Z"
+     "fetchedAt": "2026-12-10T19:48:05.890Z"
     }
    ],
    "verify": []
@@ -8405,7 +8735,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Lathe",
      "page": "Module:Recipes/Lathe",
      "revisionId": 34068,
-     "fetchedAt": "2026-10-11T01:03:18.967Z"
+     "fetchedAt": "2026-12-10T19:48:05.890Z"
     }
    ],
    "verify": []
@@ -8428,7 +8758,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Lathe",
      "page": "Module:Recipes/Lathe",
      "revisionId": 34068,
-     "fetchedAt": "2026-10-11T01:03:18.967Z"
+     "fetchedAt": "2026-12-10T19:48:05.890Z"
     }
    ],
    "verify": []
@@ -8441,7 +8771,7 @@
     "crude-oil": 0.75
    },
    "outputs": {
-    "hot-crude-oil": 0.75
+    "crude-oil": 0.75
    },
    "energyMFps": 10000,
    "research": "oil-refining",
@@ -8450,8 +8780,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Liquid_Boiler",
      "page": "Module:Recipes/Liquid Boiler",
-     "revisionId": 31554,
-     "fetchedAt": "2026-10-11T01:03:18.967Z"
+     "revisionId": 45712,
+     "fetchedAt": "2026-12-10T19:48:05.891Z"
     }
    ],
    "verify": []
@@ -8473,8 +8803,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Liquid_Boiler",
      "page": "Module:Recipes/Liquid Boiler",
-     "revisionId": 31554,
-     "fetchedAt": "2026-10-11T01:03:18.967Z"
+     "revisionId": 45712,
+     "fetchedAt": "2026-12-10T19:48:05.891Z"
     }
    ],
    "verify": []
@@ -8498,7 +8828,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Lithium_Brine_Extractor",
      "page": "Module:Recipes/Lithium Brine Extractor",
      "revisionId": 31614,
-     "fetchedAt": "2026-10-11T01:03:18.969Z"
+     "fetchedAt": "2026-12-10T19:48:05.893Z"
     }
    ],
    "verify": []
@@ -8521,30 +8851,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Lithium_Ore_Drill",
      "page": "Module:Recipes/Lithium Ore Drill",
      "revisionId": 31615,
-     "fetchedAt": "2026-10-11T01:03:18.969Z"
-    }
-   ],
-   "verify": []
-  },
-  {
-   "id": "lng_plant_01",
-   "machine": "lng-plant",
-   "durationS": 1,
-   "inputs": {
-    "refined-gas": 120
-   },
-   "outputs": {
-    "lng": 6.6
-   },
-   "energyMFps": 2250000,
-   "research": "lng-plant",
-   "sources": [
-    {
-     "wiki": "miraheze",
-     "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/LNG_Plant",
-     "page": "Module:Recipes/LNG Plant",
-     "revisionId": 31597,
-     "fetchedAt": "2026-10-11T01:03:17.462Z"
+     "fetchedAt": "2026-12-10T19:48:05.895Z"
     }
    ],
    "verify": []
@@ -8570,7 +8877,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Logic_Assembler",
      "page": "Module:Recipes/Logic Assembler",
      "revisionId": 31694,
-     "fetchedAt": "2026-10-11T01:03:18.970Z"
+     "fetchedAt": "2026-12-10T19:48:05.896Z"
     }
    ],
    "verify": [
@@ -8597,8 +8904,267 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Natural_Gas_Well",
      "page": "Module:Recipes/Natural Gas Well",
-     "revisionId": 31616,
-     "fetchedAt": "2026-10-11T01:03:18.971Z"
+     "revisionId": 45509,
+     "fetchedAt": "2026-12-10T19:48:05.897Z"
+    }
+   ],
+   "verify": []
+  },
+  {
+   "id": "natural_gas_well_02",
+   "machine": "natural-gas-well",
+   "durationS": 1,
+   "inputs": {
+    "nitrogen": 20
+   },
+   "outputs": {
+    "raw-gas": 50.1
+   },
+   "energyMFps": 78750,
+   "research": "natural-gas-well",
+   "sources": [
+    {
+     "wiki": "miraheze",
+     "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Natural_Gas_Well",
+     "page": "Module:Recipes/Natural Gas Well",
+     "revisionId": 45509,
+     "fetchedAt": "2026-12-10T19:48:05.897Z"
+    }
+   ],
+   "verify": []
+  },
+  {
+   "id": "natural_gas_well_03",
+   "machine": "natural-gas-well",
+   "durationS": 1,
+   "inputs": {
+    "pressurized-nitrogen": 2
+   },
+   "outputs": {
+    "raw-gas": 75
+   },
+   "energyMFps": 112500,
+   "research": "natural-gas-well",
+   "sources": [
+    {
+     "wiki": "miraheze",
+     "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Natural_Gas_Well",
+     "page": "Module:Recipes/Natural Gas Well",
+     "revisionId": 45509,
+     "fetchedAt": "2026-12-10T19:48:05.897Z"
+    }
+   ],
+   "verify": []
+  },
+  {
+   "id": "natural_gas_well_04",
+   "machine": "natural-gas-well",
+   "durationS": 1,
+   "inputs": {
+    "machine-oil": 1
+   },
+   "outputs": {
+    "raw-gas": 96
+   },
+   "energyMFps": 180000,
+   "research": "natural-gas-well",
+   "sources": [
+    {
+     "wiki": "miraheze",
+     "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Natural_Gas_Well",
+     "page": "Module:Recipes/Natural Gas Well",
+     "revisionId": 45509,
+     "fetchedAt": "2026-12-10T19:48:05.897Z"
+    }
+   ],
+   "verify": []
+  },
+  {
+   "id": "natural_gas_well_05",
+   "machine": "natural-gas-well",
+   "durationS": 1,
+   "inputs": {
+    "sand": 1
+   },
+   "outputs": {
+    "raw-gas": 37.5
+   },
+   "energyMFps": 90000,
+   "research": "natural-gas-well",
+   "sources": [
+    {
+     "wiki": "miraheze",
+     "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Natural_Gas_Well",
+     "page": "Module:Recipes/Natural Gas Well",
+     "revisionId": 45509,
+     "fetchedAt": "2026-12-10T19:48:05.897Z"
+    }
+   ],
+   "verify": []
+  },
+  {
+   "id": "natural_gas_well_06",
+   "machine": "natural-gas-well",
+   "durationS": 1,
+   "inputs": {
+    "aggregate": 1
+   },
+   "outputs": {
+    "raw-gas": 75
+   },
+   "energyMFps": 90000,
+   "research": "natural-gas-well",
+   "sources": [
+    {
+     "wiki": "miraheze",
+     "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Natural_Gas_Well",
+     "page": "Module:Recipes/Natural Gas Well",
+     "revisionId": 45509,
+     "fetchedAt": "2026-12-10T19:48:05.897Z"
+    }
+   ],
+   "verify": []
+  },
+  {
+   "id": "natural_gas_well_07",
+   "machine": "natural-gas-well",
+   "durationS": 1,
+   "inputs": {
+    "nitrogen": 10,
+    "sand": 1
+   },
+   "outputs": {
+    "raw-gas": 62.63
+   },
+   "energyMFps": 157500,
+   "research": "natural-gas-well",
+   "sources": [
+    {
+     "wiki": "miraheze",
+     "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Natural_Gas_Well",
+     "page": "Module:Recipes/Natural Gas Well",
+     "revisionId": 45509,
+     "fetchedAt": "2026-12-10T19:48:05.897Z"
+    }
+   ],
+   "verify": []
+  },
+  {
+   "id": "natural_gas_well_08",
+   "machine": "natural-gas-well",
+   "durationS": 1,
+   "inputs": {
+    "pressurized-nitrogen": 1,
+    "sand": 1
+   },
+   "outputs": {
+    "raw-gas": 93.75
+   },
+   "energyMFps": 225000,
+   "research": "natural-gas-well",
+   "sources": [
+    {
+     "wiki": "miraheze",
+     "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Natural_Gas_Well",
+     "page": "Module:Recipes/Natural Gas Well",
+     "revisionId": 45509,
+     "fetchedAt": "2026-12-10T19:48:05.897Z"
+    }
+   ],
+   "verify": []
+  },
+  {
+   "id": "natural_gas_well_09",
+   "machine": "natural-gas-well",
+   "durationS": 1,
+   "inputs": {
+    "machine-oil": 0.5,
+    "sand": 1
+   },
+   "outputs": {
+    "raw-gas": 120
+   },
+   "energyMFps": 360000,
+   "research": "natural-gas-well",
+   "sources": [
+    {
+     "wiki": "miraheze",
+     "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Natural_Gas_Well",
+     "page": "Module:Recipes/Natural Gas Well",
+     "revisionId": 45509,
+     "fetchedAt": "2026-12-10T19:48:05.897Z"
+    }
+   ],
+   "verify": []
+  },
+  {
+   "id": "natural_gas_well_10",
+   "machine": "natural-gas-well",
+   "durationS": 1,
+   "inputs": {
+    "nitrogen": 20,
+    "aggregate": 1
+   },
+   "outputs": {
+    "raw-gas": 125.25
+   },
+   "energyMFps": 157500,
+   "research": "natural-gas-well",
+   "sources": [
+    {
+     "wiki": "miraheze",
+     "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Natural_Gas_Well",
+     "page": "Module:Recipes/Natural Gas Well",
+     "revisionId": 45509,
+     "fetchedAt": "2026-12-10T19:48:05.897Z"
+    }
+   ],
+   "verify": []
+  },
+  {
+   "id": "natural_gas_well_11",
+   "machine": "natural-gas-well",
+   "durationS": 1,
+   "inputs": {
+    "pressurized-nitrogen": 2,
+    "aggregate": 1
+   },
+   "outputs": {
+    "raw-gas": 187.5
+   },
+   "energyMFps": 225000,
+   "research": "natural-gas-well",
+   "sources": [
+    {
+     "wiki": "miraheze",
+     "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Natural_Gas_Well",
+     "page": "Module:Recipes/Natural Gas Well",
+     "revisionId": 45509,
+     "fetchedAt": "2026-12-10T19:48:05.897Z"
+    }
+   ],
+   "verify": []
+  },
+  {
+   "id": "natural_gas_well_12",
+   "machine": "natural-gas-well",
+   "durationS": 1,
+   "inputs": {
+    "machine-oil": 1,
+    "aggregate": 1
+   },
+   "outputs": {
+    "raw-gas": 240
+   },
+   "energyMFps": 360000,
+   "research": "natural-gas-well",
+   "sources": [
+    {
+     "wiki": "miraheze",
+     "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Natural_Gas_Well",
+     "page": "Module:Recipes/Natural Gas Well",
+     "revisionId": 45509,
+     "fetchedAt": "2026-12-10T19:48:05.897Z"
     }
    ],
    "verify": []
@@ -8619,7 +9185,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/OG_Oil_Rig",
      "page": "Module:Recipes/OG Oil Rig",
      "revisionId": 38669,
-     "fetchedAt": "2026-10-11T01:03:18.972Z"
+     "fetchedAt": "2026-12-10T19:48:05.899Z"
     }
    ],
    "verify": []
@@ -8630,7 +9196,7 @@
    "durationS": 8,
    "inputs": {
     "sand": 16,
-    "sulfuric-acid": 7.5,
+    "hydrofluoric-acid": 20,
     "water": 40,
     "steam": 200
    },
@@ -8644,8 +9210,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Oil_Fracking_Tower",
      "page": "Module:Recipes/Oil Fracking Tower",
-     "revisionId": 31617,
-     "fetchedAt": "2026-10-11T01:03:18.973Z"
+     "revisionId": 45410,
+     "fetchedAt": "2026-12-10T19:48:05.900Z"
     }
    ],
    "verify": []
@@ -8656,7 +9222,7 @@
    "durationS": 8,
    "inputs": {
     "sand": 16,
-    "acetic-acid": 16,
+    "acetic-acid": 20,
     "water": 40,
     "steam": 200
    },
@@ -8670,8 +9236,34 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Oil_Fracking_Tower",
      "page": "Module:Recipes/Oil Fracking Tower",
-     "revisionId": 31617,
-     "fetchedAt": "2026-10-11T01:03:18.973Z"
+     "revisionId": 45410,
+     "fetchedAt": "2026-12-10T19:48:05.900Z"
+    }
+   ],
+   "verify": []
+  },
+  {
+   "id": "oil_fracking_tower_03",
+   "machine": "oil-fracking-tower",
+   "durationS": 8,
+   "inputs": {
+    "sand": 16,
+    "hydrochloric-acid": 20,
+    "water": 40,
+    "steam": 200
+   },
+   "outputs": {
+    "fracking-oil": 100
+   },
+   "energyMFps": 62500,
+   "research": "oil-fracking",
+   "sources": [
+    {
+     "wiki": "miraheze",
+     "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Oil_Fracking_Tower",
+     "page": "Module:Recipes/Oil Fracking Tower",
+     "revisionId": 45410,
+     "fetchedAt": "2026-12-10T19:48:05.900Z"
     }
    ],
    "verify": []
@@ -8692,7 +9284,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Oil_Rig",
      "page": "Module:Recipes/Oil Rig",
      "revisionId": 31561,
-     "fetchedAt": "2026-10-11T01:03:18.974Z"
+     "fetchedAt": "2026-12-10T19:48:05.901Z"
     }
    ],
    "verify": []
@@ -8719,7 +9311,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Ore_Enrichment_Facility",
      "page": "Module:Recipes/Ore Enrichment Facility",
      "revisionId": 42852,
-     "fetchedAt": "2026-10-11T01:03:18.975Z"
+     "fetchedAt": "2026-12-10T19:48:05.904Z"
     }
    ],
    "verify": []
@@ -8746,7 +9338,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Ore_Enrichment_Facility",
      "page": "Module:Recipes/Ore Enrichment Facility",
      "revisionId": 42852,
-     "fetchedAt": "2026-10-11T01:03:18.975Z"
+     "fetchedAt": "2026-12-10T19:48:05.904Z"
     }
    ],
    "verify": []
@@ -8773,7 +9365,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Ore_Enrichment_Facility",
      "page": "Module:Recipes/Ore Enrichment Facility",
      "revisionId": 42852,
-     "fetchedAt": "2026-10-11T01:03:18.975Z"
+     "fetchedAt": "2026-12-10T19:48:05.904Z"
     }
    ],
    "verify": []
@@ -8800,7 +9392,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Ore_Enrichment_Facility",
      "page": "Module:Recipes/Ore Enrichment Facility",
      "revisionId": 42852,
-     "fetchedAt": "2026-10-11T01:03:18.975Z"
+     "fetchedAt": "2026-12-10T19:48:05.904Z"
     }
    ],
    "verify": []
@@ -8827,7 +9419,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Ore_Enrichment_Facility",
      "page": "Module:Recipes/Ore Enrichment Facility",
      "revisionId": 42852,
-     "fetchedAt": "2026-10-11T01:03:18.975Z"
+     "fetchedAt": "2026-12-10T19:48:05.904Z"
     }
    ],
    "verify": []
@@ -8854,7 +9446,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Ore_Enrichment_Facility",
      "page": "Module:Recipes/Ore Enrichment Facility",
      "revisionId": 42852,
-     "fetchedAt": "2026-10-11T01:03:18.975Z"
+     "fetchedAt": "2026-12-10T19:48:05.904Z"
     }
    ],
    "verify": []
@@ -8880,7 +9472,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Ore_Enrichment_Facility",
      "page": "Module:Recipes/Ore Enrichment Facility",
      "revisionId": 42852,
-     "fetchedAt": "2026-10-11T01:03:18.975Z"
+     "fetchedAt": "2026-12-10T19:48:05.904Z"
     }
    ],
    "verify": []
@@ -8905,7 +9497,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Ore_Enrichment_Facility",
      "page": "Module:Recipes/Ore Enrichment Facility",
      "revisionId": 42852,
-     "fetchedAt": "2026-10-11T01:03:18.975Z"
+     "fetchedAt": "2026-12-10T19:48:05.904Z"
     }
    ],
    "verify": []
@@ -8930,7 +9522,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Ore_Enrichment_Facility",
      "page": "Module:Recipes/Ore Enrichment Facility",
      "revisionId": 42852,
-     "fetchedAt": "2026-10-11T01:03:18.975Z"
+     "fetchedAt": "2026-12-10T19:48:05.904Z"
     }
    ],
    "verify": []
@@ -8953,7 +9545,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Oxidation_Plant",
      "page": "Module:Recipes/Oxidation Plant",
      "revisionId": 33723,
-     "fetchedAt": "2026-10-11T01:03:18.976Z"
+     "fetchedAt": "2026-12-10T19:48:05.906Z"
     }
    ],
    "verify": []
@@ -8976,7 +9568,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Oxidation_Plant",
      "page": "Module:Recipes/Oxidation Plant",
      "revisionId": 33723,
-     "fetchedAt": "2026-10-11T01:03:18.976Z"
+     "fetchedAt": "2026-12-10T19:48:05.906Z"
     }
    ],
    "verify": []
@@ -8999,7 +9591,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Oxidation_Plant",
      "page": "Module:Recipes/Oxidation Plant",
      "revisionId": 33723,
-     "fetchedAt": "2026-10-11T01:03:18.976Z"
+     "fetchedAt": "2026-12-10T19:48:05.906Z"
     }
    ],
    "verify": []
@@ -9022,7 +9614,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Oxidation_Plant",
      "page": "Module:Recipes/Oxidation Plant",
      "revisionId": 33723,
-     "fetchedAt": "2026-10-11T01:03:18.976Z"
+     "fetchedAt": "2026-12-10T19:48:05.906Z"
     }
    ],
    "verify": []
@@ -9046,7 +9638,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Oxidation_Plant",
      "page": "Module:Recipes/Oxidation Plant",
      "revisionId": 33723,
-     "fetchedAt": "2026-10-11T01:03:18.976Z"
+     "fetchedAt": "2026-12-10T19:48:05.906Z"
     }
    ],
    "verify": []
@@ -9070,7 +9662,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Oxidation_Plant",
      "page": "Module:Recipes/Oxidation Plant",
      "revisionId": 33723,
-     "fetchedAt": "2026-10-11T01:03:18.976Z"
+     "fetchedAt": "2026-12-10T19:48:05.906Z"
     }
    ],
    "verify": []
@@ -9094,7 +9686,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Oxidation_Plant",
      "page": "Module:Recipes/Oxidation Plant",
      "revisionId": 33723,
-     "fetchedAt": "2026-10-11T01:03:18.976Z"
+     "fetchedAt": "2026-12-10T19:48:05.906Z"
     }
    ],
    "verify": []
@@ -9118,7 +9710,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Oxidation_Plant",
      "page": "Module:Recipes/Oxidation Plant",
      "revisionId": 33723,
-     "fetchedAt": "2026-10-11T01:03:18.976Z"
+     "fetchedAt": "2026-12-10T19:48:05.906Z"
     }
    ],
    "verify": []
@@ -9141,7 +9733,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Paper_Mill",
      "page": "Module:Recipes/Paper Mill",
      "revisionId": 31555,
-     "fetchedAt": "2026-10-11T01:03:18.976Z"
+     "fetchedAt": "2026-12-10T19:48:05.907Z"
     }
    ],
    "verify": []
@@ -9165,7 +9757,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Paper_Mill",
      "page": "Module:Recipes/Paper Mill",
      "revisionId": 31555,
-     "fetchedAt": "2026-10-11T01:03:18.976Z"
+     "fetchedAt": "2026-12-10T19:48:05.907Z"
     }
    ],
    "verify": []
@@ -9188,7 +9780,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Plastic_Molding_Machine",
      "page": "Module:Recipes/Plastic Molding Machine",
      "revisionId": 31599,
-     "fetchedAt": "2026-10-11T01:03:18.977Z"
+     "fetchedAt": "2026-12-10T19:48:05.909Z"
     }
    ],
    "verify": []
@@ -9211,7 +9803,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Plastic_Molding_Machine",
      "page": "Module:Recipes/Plastic Molding Machine",
      "revisionId": 31599,
-     "fetchedAt": "2026-10-11T01:03:18.977Z"
+     "fetchedAt": "2026-12-10T19:48:05.909Z"
     }
    ],
    "verify": []
@@ -9235,7 +9827,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Plastic_Production_Facility",
      "page": "Module:Recipes/Plastic Production Facility",
      "revisionId": 31600,
-     "fetchedAt": "2026-10-11T01:03:18.978Z"
+     "fetchedAt": "2026-12-10T19:48:05.911Z"
     }
    ],
    "verify": []
@@ -9259,7 +9851,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Plastic_Refinery",
      "page": "Module:Recipes/Plastic Refinery",
      "revisionId": 31601,
-     "fetchedAt": "2026-10-11T01:03:18.979Z"
+     "fetchedAt": "2026-12-10T19:48:05.912Z"
     }
    ],
    "verify": []
@@ -9283,7 +9875,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Plastic_Refinery",
      "page": "Module:Recipes/Plastic Refinery",
      "revisionId": 31601,
-     "fetchedAt": "2026-10-11T01:03:18.979Z"
+     "fetchedAt": "2026-12-10T19:48:05.912Z"
     }
    ],
    "verify": []
@@ -9308,7 +9900,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Polisher",
      "page": "Module:Recipes/Polisher",
      "revisionId": 31663,
-     "fetchedAt": "2026-10-11T01:03:18.980Z"
+     "fetchedAt": "2026-12-10T19:48:05.913Z"
     }
    ],
    "verify": []
@@ -9333,7 +9925,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Precision_Assembler",
      "page": "Module:Recipes/Precision Assembler",
      "revisionId": 34070,
-     "fetchedAt": "2026-10-11T01:03:18.981Z"
+     "fetchedAt": "2026-12-10T19:48:07.441Z"
     }
    ],
    "verify": []
@@ -9357,7 +9949,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Precision_Assembler",
      "page": "Module:Recipes/Precision Assembler",
      "revisionId": 34070,
-     "fetchedAt": "2026-10-11T01:03:18.981Z"
+     "fetchedAt": "2026-12-10T19:48:07.441Z"
     }
    ],
    "verify": []
@@ -9383,7 +9975,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Precision_Assembler",
      "page": "Module:Recipes/Precision Assembler",
      "revisionId": 34070,
-     "fetchedAt": "2026-10-11T01:03:18.981Z"
+     "fetchedAt": "2026-12-10T19:48:07.441Z"
     }
    ],
    "verify": []
@@ -9407,7 +9999,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Precision_Assembler",
      "page": "Module:Recipes/Precision Assembler",
      "revisionId": 34070,
-     "fetchedAt": "2026-10-11T01:03:18.981Z"
+     "fetchedAt": "2026-12-10T19:48:07.441Z"
     }
    ],
    "verify": []
@@ -9431,7 +10023,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Precision_Assembler",
      "page": "Module:Recipes/Precision Assembler",
      "revisionId": 34070,
-     "fetchedAt": "2026-10-11T01:03:18.981Z"
+     "fetchedAt": "2026-12-10T19:48:07.441Z"
     }
    ],
    "verify": []
@@ -9455,7 +10047,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Precision_Assembler",
      "page": "Module:Recipes/Precision Assembler",
      "revisionId": 34070,
-     "fetchedAt": "2026-10-11T01:03:18.981Z"
+     "fetchedAt": "2026-12-10T19:48:07.441Z"
     }
    ],
    "verify": []
@@ -9479,7 +10071,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Precision_Assembler",
      "page": "Module:Recipes/Precision Assembler",
      "revisionId": 34070,
-     "fetchedAt": "2026-10-11T01:03:18.981Z"
+     "fetchedAt": "2026-12-10T19:48:07.441Z"
     }
    ],
    "verify": []
@@ -9504,7 +10096,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Precision_Assembler",
      "page": "Module:Recipes/Precision Assembler",
      "revisionId": 34070,
-     "fetchedAt": "2026-10-11T01:03:18.981Z"
+     "fetchedAt": "2026-12-10T19:48:07.441Z"
     }
    ],
    "verify": []
@@ -9528,7 +10120,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Precision_Assembler",
      "page": "Module:Recipes/Precision Assembler",
      "revisionId": 34070,
-     "fetchedAt": "2026-10-11T01:03:18.981Z"
+     "fetchedAt": "2026-12-10T19:48:07.441Z"
     }
    ],
    "verify": []
@@ -9553,7 +10145,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Precision_Assembler",
      "page": "Module:Recipes/Precision Assembler",
      "revisionId": 34070,
-     "fetchedAt": "2026-10-11T01:03:18.981Z"
+     "fetchedAt": "2026-12-10T19:48:07.441Z"
     }
    ],
    "verify": []
@@ -9578,7 +10170,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Precision_Assembler",
      "page": "Module:Recipes/Precision Assembler",
      "revisionId": 34070,
-     "fetchedAt": "2026-10-11T01:03:18.981Z"
+     "fetchedAt": "2026-12-10T19:48:07.441Z"
     }
    ],
    "verify": []
@@ -9601,7 +10193,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Press",
      "page": "Module:Recipes/Press",
      "revisionId": 31535,
-     "fetchedAt": "2026-10-11T01:03:18.981Z"
+     "fetchedAt": "2026-12-10T19:48:07.442Z"
     }
    ],
    "verify": []
@@ -9624,7 +10216,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Press",
      "page": "Module:Recipes/Press",
      "revisionId": 31535,
-     "fetchedAt": "2026-10-11T01:03:18.981Z"
+     "fetchedAt": "2026-12-10T19:48:07.442Z"
     }
    ],
    "verify": []
@@ -9647,7 +10239,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Press",
      "page": "Module:Recipes/Press",
      "revisionId": 31535,
-     "fetchedAt": "2026-10-11T01:03:18.981Z"
+     "fetchedAt": "2026-12-10T19:48:07.442Z"
     }
    ],
    "verify": []
@@ -9670,7 +10262,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Press",
      "page": "Module:Recipes/Press",
      "revisionId": 31535,
-     "fetchedAt": "2026-10-11T01:03:18.981Z"
+     "fetchedAt": "2026-12-10T19:48:07.442Z"
     }
    ],
    "verify": []
@@ -9693,7 +10285,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Press",
      "page": "Module:Recipes/Press",
      "revisionId": 31535,
-     "fetchedAt": "2026-10-11T01:03:18.981Z"
+     "fetchedAt": "2026-12-10T19:48:07.442Z"
     }
    ],
    "verify": []
@@ -9716,7 +10308,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Press_MK2",
      "page": "Module:Recipes/Press MK2",
      "revisionId": 33659,
-     "fetchedAt": "2026-10-11T01:03:18.982Z"
+     "fetchedAt": "2026-12-10T19:48:07.443Z"
     }
    ],
    "verify": []
@@ -9739,7 +10331,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Press_MK2",
      "page": "Module:Recipes/Press MK2",
      "revisionId": 33659,
-     "fetchedAt": "2026-10-11T01:03:18.982Z"
+     "fetchedAt": "2026-12-10T19:48:07.443Z"
     }
    ],
    "verify": []
@@ -9762,7 +10354,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Press_MK2",
      "page": "Module:Recipes/Press MK2",
      "revisionId": 33659,
-     "fetchedAt": "2026-10-11T01:03:18.982Z"
+     "fetchedAt": "2026-12-10T19:48:07.443Z"
     }
    ],
    "verify": []
@@ -9785,7 +10377,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Press_MK2",
      "page": "Module:Recipes/Press MK2",
      "revisionId": 33659,
-     "fetchedAt": "2026-10-11T01:03:18.982Z"
+     "fetchedAt": "2026-12-10T19:48:07.443Z"
     }
    ],
    "verify": []
@@ -9808,7 +10400,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Press_MK2",
      "page": "Module:Recipes/Press MK2",
      "revisionId": 33659,
-     "fetchedAt": "2026-10-11T01:03:18.982Z"
+     "fetchedAt": "2026-12-10T19:48:07.443Z"
     }
    ],
    "verify": []
@@ -9831,7 +10423,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Press_MK2",
      "page": "Module:Recipes/Press MK2",
      "revisionId": 33659,
-     "fetchedAt": "2026-10-11T01:03:18.982Z"
+     "fetchedAt": "2026-12-10T19:48:07.443Z"
     }
    ],
    "verify": []
@@ -9856,7 +10448,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Pressurized_Water_Filter",
      "page": "Module:Recipes/Pressurized Water Filter",
      "revisionId": 31603,
-     "fetchedAt": "2026-10-11T01:03:20.449Z"
+     "fetchedAt": "2026-12-10T19:48:07.444Z"
     }
    ],
    "verify": []
@@ -9881,7 +10473,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Pressurized_Water_Filter",
      "page": "Module:Recipes/Pressurized Water Filter",
      "revisionId": 31603,
-     "fetchedAt": "2026-10-11T01:03:20.449Z"
+     "fetchedAt": "2026-12-10T19:48:07.444Z"
     }
    ],
    "verify": []
@@ -9906,7 +10498,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Pressurized_Water_Filter",
      "page": "Module:Recipes/Pressurized Water Filter",
      "revisionId": 31603,
-     "fetchedAt": "2026-10-11T01:03:20.449Z"
+     "fetchedAt": "2026-12-10T19:48:07.444Z"
     }
    ],
    "verify": []
@@ -9931,7 +10523,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Pressurized_Water_Filter",
      "page": "Module:Recipes/Pressurized Water Filter",
      "revisionId": 31603,
-     "fetchedAt": "2026-10-11T01:03:20.449Z"
+     "fetchedAt": "2026-12-10T19:48:07.444Z"
     }
    ],
    "verify": []
@@ -9956,7 +10548,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Pressurized_Water_Filter",
      "page": "Module:Recipes/Pressurized Water Filter",
      "revisionId": 31603,
-     "fetchedAt": "2026-10-11T01:03:20.449Z"
+     "fetchedAt": "2026-12-10T19:48:07.444Z"
     }
    ],
    "verify": []
@@ -9981,7 +10573,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Pressurized_Water_Filter",
      "page": "Module:Recipes/Pressurized Water Filter",
      "revisionId": 31603,
-     "fetchedAt": "2026-10-11T01:03:20.449Z"
+     "fetchedAt": "2026-12-10T19:48:07.444Z"
     }
    ],
    "verify": []
@@ -10006,7 +10598,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Pressurized_Water_Filter",
      "page": "Module:Recipes/Pressurized Water Filter",
      "revisionId": 31603,
-     "fetchedAt": "2026-10-11T01:03:20.449Z"
+     "fetchedAt": "2026-12-10T19:48:07.444Z"
     }
    ],
    "verify": []
@@ -10028,7 +10620,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Quarry",
      "page": "Module:Recipes/Quarry",
      "revisionId": 31562,
-     "fetchedAt": "2026-10-11T01:03:20.450Z"
+     "fetchedAt": "2026-12-10T19:48:07.446Z"
     }
    ],
    "verify": []
@@ -10049,7 +10641,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Quarry",
      "page": "Module:Recipes/Quarry",
      "revisionId": 31562,
-     "fetchedAt": "2026-10-11T01:03:20.450Z"
+     "fetchedAt": "2026-12-10T19:48:07.446Z"
     }
    ],
    "verify": []
@@ -10070,7 +10662,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Quarry",
      "page": "Module:Recipes/Quarry",
      "revisionId": 31562,
-     "fetchedAt": "2026-10-11T01:03:20.450Z"
+     "fetchedAt": "2026-12-10T19:48:07.446Z"
     }
    ],
    "verify": []
@@ -10094,7 +10686,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Quarry",
      "page": "Module:Recipes/Quarry",
      "revisionId": 31562,
-     "fetchedAt": "2026-10-11T01:03:20.450Z"
+     "fetchedAt": "2026-12-10T19:48:07.446Z"
     }
    ],
    "verify": []
@@ -10117,7 +10709,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Quarry",
      "page": "Module:Recipes/Quarry",
      "revisionId": 31562,
-     "fetchedAt": "2026-10-11T01:03:20.450Z"
+     "fetchedAt": "2026-12-10T19:48:07.446Z"
     }
    ],
    "verify": []
@@ -10140,7 +10732,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Quarry",
      "page": "Module:Recipes/Quarry",
      "revisionId": 31562,
-     "fetchedAt": "2026-10-11T01:03:20.450Z"
+     "fetchedAt": "2026-12-10T19:48:07.446Z"
     }
    ],
    "verify": []
@@ -10166,7 +10758,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Raw_Mill",
      "page": "Module:Recipes/Raw Mill",
      "revisionId": 31556,
-     "fetchedAt": "2026-10-11T01:03:20.451Z"
+     "fetchedAt": "2026-12-10T19:48:07.447Z"
     }
    ],
    "verify": []
@@ -10190,7 +10782,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Raw_Mill",
      "page": "Module:Recipes/Raw Mill",
      "revisionId": 31556,
-     "fetchedAt": "2026-10-11T01:03:20.451Z"
+     "fetchedAt": "2026-12-10T19:48:07.447Z"
     }
    ],
    "verify": []
@@ -10213,7 +10805,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Raw_Mill",
      "page": "Module:Recipes/Raw Mill",
      "revisionId": 31556,
-     "fetchedAt": "2026-10-11T01:03:20.451Z"
+     "fetchedAt": "2026-12-10T19:48:07.447Z"
     }
    ],
    "verify": []
@@ -10238,7 +10830,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Residue_Refinery",
      "page": "Module:Recipes/Residue Refinery",
      "revisionId": 38670,
-     "fetchedAt": "2026-10-11T01:03:20.452Z"
+     "fetchedAt": "2026-12-10T19:48:07.449Z"
     }
    ],
    "verify": []
@@ -10261,7 +10853,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Roller",
      "page": "Module:Recipes/Roller",
      "revisionId": 33245,
-     "fetchedAt": "2026-10-11T01:03:20.453Z"
+     "fetchedAt": "2026-12-10T19:48:07.450Z"
     }
    ],
    "verify": []
@@ -10284,7 +10876,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Roller",
      "page": "Module:Recipes/Roller",
      "revisionId": 33245,
-     "fetchedAt": "2026-10-11T01:03:20.453Z"
+     "fetchedAt": "2026-12-10T19:48:07.450Z"
     }
    ],
    "verify": []
@@ -10307,7 +10899,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Roller",
      "page": "Module:Recipes/Roller",
      "revisionId": 33245,
-     "fetchedAt": "2026-10-11T01:03:20.453Z"
+     "fetchedAt": "2026-12-10T19:48:07.450Z"
     }
    ],
    "verify": []
@@ -10330,7 +10922,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Roller",
      "page": "Module:Recipes/Roller",
      "revisionId": 33245,
-     "fetchedAt": "2026-10-11T01:03:20.453Z"
+     "fetchedAt": "2026-12-10T19:48:07.450Z"
     }
    ],
    "verify": []
@@ -10353,7 +10945,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Roller",
      "page": "Module:Recipes/Roller",
      "revisionId": 33245,
-     "fetchedAt": "2026-10-11T01:03:20.453Z"
+     "fetchedAt": "2026-12-10T19:48:07.450Z"
     }
    ],
    "verify": []
@@ -10376,7 +10968,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Roller",
      "page": "Module:Recipes/Roller",
      "revisionId": 33245,
-     "fetchedAt": "2026-10-11T01:03:20.453Z"
+     "fetchedAt": "2026-12-10T19:48:07.450Z"
     }
    ],
    "verify": []
@@ -10399,7 +10991,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Roller_MK2",
      "page": "Module:Recipes/Roller MK2",
      "revisionId": 31604,
-     "fetchedAt": "2026-10-11T01:03:20.453Z"
+     "fetchedAt": "2026-12-10T19:48:07.451Z"
     }
    ],
    "verify": []
@@ -10422,7 +11014,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Roller_MK2",
      "page": "Module:Recipes/Roller MK2",
      "revisionId": 31604,
-     "fetchedAt": "2026-10-11T01:03:20.453Z"
+     "fetchedAt": "2026-12-10T19:48:07.451Z"
     }
    ],
    "verify": []
@@ -10445,7 +11037,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Roller_MK2",
      "page": "Module:Recipes/Roller MK2",
      "revisionId": 31604,
-     "fetchedAt": "2026-10-11T01:03:20.453Z"
+     "fetchedAt": "2026-12-10T19:48:07.451Z"
     }
    ],
    "verify": []
@@ -10468,7 +11060,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Roller_MK2",
      "page": "Module:Recipes/Roller MK2",
      "revisionId": 31604,
-     "fetchedAt": "2026-10-11T01:03:20.453Z"
+     "fetchedAt": "2026-12-10T19:48:07.451Z"
     }
    ],
    "verify": []
@@ -10489,7 +11081,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Sand_Excavator",
      "page": "Module:Recipes/Sand Excavator",
      "revisionId": 31818,
-     "fetchedAt": "2026-10-11T01:03:20.454Z"
+     "fetchedAt": "2026-12-10T19:48:07.453Z"
     }
    ],
    "verify": []
@@ -10512,7 +11104,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Sawmill",
      "page": "Module:Recipes/Sawmill",
      "revisionId": 31538,
-     "fetchedAt": "2026-10-11T01:03:20.455Z"
+     "fetchedAt": "2026-12-10T19:48:07.454Z"
     }
    ],
    "verify": []
@@ -10535,7 +11127,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Sawmill",
      "page": "Module:Recipes/Sawmill",
      "revisionId": 31538,
-     "fetchedAt": "2026-10-11T01:03:20.455Z"
+     "fetchedAt": "2026-12-10T19:48:07.454Z"
     }
    ],
    "verify": []
@@ -10558,7 +11150,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Sawmill",
      "page": "Module:Recipes/Sawmill",
      "revisionId": 31538,
-     "fetchedAt": "2026-10-11T01:03:20.455Z"
+     "fetchedAt": "2026-12-10T19:48:07.454Z"
     }
    ],
    "verify": []
@@ -10581,7 +11173,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Sawmill",
      "page": "Module:Recipes/Sawmill",
      "revisionId": 31538,
-     "fetchedAt": "2026-10-11T01:03:20.455Z"
+     "fetchedAt": "2026-12-10T19:48:07.454Z"
     }
    ],
    "verify": []
@@ -10604,7 +11196,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Scrubber",
      "page": "Module:Recipes/Scrubber",
      "revisionId": 31621,
-     "fetchedAt": "2026-10-11T01:03:20.455Z"
+     "fetchedAt": "2026-12-10T19:48:07.455Z"
     }
    ],
    "verify": []
@@ -10627,7 +11219,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Scrubber",
      "page": "Module:Recipes/Scrubber",
      "revisionId": 31621,
-     "fetchedAt": "2026-10-11T01:03:20.455Z"
+     "fetchedAt": "2026-12-10T19:48:07.455Z"
     }
    ],
    "verify": []
@@ -10650,7 +11242,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Scrubber",
      "page": "Module:Recipes/Scrubber",
      "revisionId": 31621,
-     "fetchedAt": "2026-10-11T01:03:20.455Z"
+     "fetchedAt": "2026-12-10T19:48:07.455Z"
     }
    ],
    "verify": []
@@ -10673,7 +11265,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Scrubber",
      "page": "Module:Recipes/Scrubber",
      "revisionId": 31621,
-     "fetchedAt": "2026-10-11T01:03:20.455Z"
+     "fetchedAt": "2026-12-10T19:48:07.455Z"
     }
    ],
    "verify": []
@@ -10696,7 +11288,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Soil_Excavator",
      "page": "Module:Recipes/Soil Excavator",
      "revisionId": 31817,
-     "fetchedAt": "2026-10-11T01:03:20.456Z"
+     "fetchedAt": "2026-12-10T19:48:07.456Z"
     }
    ],
    "verify": []
@@ -10721,7 +11313,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Steam_Condenser",
      "page": "Module:Recipes/Steam Condenser",
      "revisionId": 31664,
-     "fetchedAt": "2026-10-11T01:03:20.457Z"
+     "fetchedAt": "2026-12-10T19:48:07.458Z"
     }
    ],
    "verify": []
@@ -10745,8 +11337,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Steam_Cracking_Plant",
      "page": "Module:Recipes/Steam Cracking Plant",
-     "revisionId": 38525,
-     "fetchedAt": "2026-10-11T01:03:20.458Z"
+     "revisionId": 45690,
+     "fetchedAt": "2026-12-10T19:48:07.459Z"
     }
    ],
    "verify": []
@@ -10770,8 +11362,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Steam_Cracking_Plant",
      "page": "Module:Recipes/Steam Cracking Plant",
-     "revisionId": 38525,
-     "fetchedAt": "2026-10-11T01:03:20.458Z"
+     "revisionId": 45690,
+     "fetchedAt": "2026-12-10T19:48:07.459Z"
     }
    ],
    "verify": []
@@ -10795,8 +11387,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Steam_Cracking_Plant",
      "page": "Module:Recipes/Steam Cracking Plant",
-     "revisionId": 38525,
-     "fetchedAt": "2026-10-11T01:03:20.458Z"
+     "revisionId": 45690,
+     "fetchedAt": "2026-12-10T19:48:07.459Z"
     }
    ],
    "verify": []
@@ -10820,8 +11412,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Steam_Cracking_Plant",
      "page": "Module:Recipes/Steam Cracking Plant",
-     "revisionId": 38525,
-     "fetchedAt": "2026-10-11T01:03:20.458Z"
+     "revisionId": 45690,
+     "fetchedAt": "2026-12-10T19:48:07.459Z"
     }
    ],
    "verify": []
@@ -10845,8 +11437,33 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Steam_Cracking_Plant",
      "page": "Module:Recipes/Steam Cracking Plant",
-     "revisionId": 38525,
-     "fetchedAt": "2026-10-11T01:03:20.458Z"
+     "revisionId": 45690,
+     "fetchedAt": "2026-12-10T19:48:07.459Z"
+    }
+   ],
+   "verify": []
+  },
+  {
+   "id": "steam_cracking_plant_06",
+   "machine": "steam-cracking-plant",
+   "durationS": 3,
+   "inputs": {
+    "ngl": 12,
+    "steam": 150
+   },
+   "outputs": {
+    "ethylene": 12,
+    "hydrogen": 12
+   },
+   "energyMFps": 60000,
+   "research": "plastics",
+   "sources": [
+    {
+     "wiki": "miraheze",
+     "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Steam_Cracking_Plant",
+     "page": "Module:Recipes/Steam Cracking Plant",
+     "revisionId": 45690,
+     "fetchedAt": "2026-12-10T19:48:07.459Z"
     }
    ],
    "verify": []
@@ -10867,8 +11484,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Tree",
      "page": "Tree",
-     "revisionId": 43449,
-     "fetchedAt": "2026-10-12T07:24:05.182Z"
+     "revisionId": 43876,
+     "fetchedAt": "2026-12-10T19:48:28.548Z"
     }
    ],
    "verify": [
@@ -10876,11 +11493,6 @@
      "field": "durationS",
      "reason": "approximatif",
      "detail": "« 0% - 5% (Normal) → ~363s (Normal) » : valeur arrondie (~) et dépendante de la pollution"
-    },
-    {
-     "field": "outputs.oak-log",
-     "reason": "approximatif",
-     "detail": "le wiki dit « au moins 2 » Oak Logs par arbre"
     }
    ]
   },
@@ -10905,8 +11517,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Trommel",
      "page": "Module:Recipes/Trommel",
-     "revisionId": 33194,
-     "fetchedAt": "2026-10-11T01:03:20.459Z"
+     "revisionId": 43888,
+     "fetchedAt": "2026-12-10T19:48:07.460Z"
     }
    ],
    "verify": []
@@ -10932,8 +11544,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Trommel",
      "page": "Module:Recipes/Trommel",
-     "revisionId": 33194,
-     "fetchedAt": "2026-10-11T01:03:20.459Z"
+     "revisionId": 43888,
+     "fetchedAt": "2026-12-10T19:48:07.460Z"
     }
    ],
    "verify": []
@@ -10944,7 +11556,7 @@
    "durationS": 28,
    "inputs": {
     "hydrochloric-acid": 5.6,
-    "deep-earth-fragment": 29
+    "deep-earth-fragment": 28
    },
    "outputs": {
     "18-karat-gold": 11.2,
@@ -10957,8 +11569,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Trommel",
      "page": "Module:Recipes/Trommel",
-     "revisionId": 33194,
-     "fetchedAt": "2026-10-11T01:03:20.459Z"
+     "revisionId": 43888,
+     "fetchedAt": "2026-12-10T19:48:07.460Z"
     }
    ],
    "verify": []
@@ -10982,8 +11594,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Trommel",
      "page": "Module:Recipes/Trommel",
-     "revisionId": 33194,
-     "fetchedAt": "2026-10-11T01:03:20.459Z"
+     "revisionId": 43888,
+     "fetchedAt": "2026-12-10T19:48:07.460Z"
     }
    ],
    "verify": []
@@ -11009,11 +11621,98 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Trommel",
      "page": "Module:Recipes/Trommel",
-     "revisionId": 33194,
-     "fetchedAt": "2026-10-11T01:03:20.459Z"
+     "revisionId": 43888,
+     "fetchedAt": "2026-12-10T19:48:07.460Z"
     }
    ],
    "verify": []
+  },
+  {
+   "id": "turbo_expander_01",
+   "machine": "turbo-expander",
+   "durationS": 1,
+   "inputs": {
+    "pressurized-nitrogen": 12
+   },
+   "outputs": {
+    "nitrogen": 120
+   },
+   "energyMFps": -1410000,
+   "research": "advanced-cryogenics",
+   "sources": [
+    {
+     "wiki": "miraheze",
+     "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Turbo_Expander",
+     "page": "Module:Recipes/Turbo Expander",
+     "revisionId": 45652,
+     "fetchedAt": "2026-12-10T19:48:07.461Z"
+    }
+   ],
+   "verify": [
+    {
+     "field": "energyMFps",
+     "reason": "variable",
+     "detail": "énergie variable selon la température du gaz"
+    }
+   ]
+  },
+  {
+   "id": "turbo_expander_02",
+   "machine": "turbo-expander",
+   "durationS": 1,
+   "inputs": {
+    "pressurized-hydrogen": 12
+   },
+   "outputs": {
+    "hydrogen": 120
+   },
+   "energyMFps": -1140000,
+   "research": "advanced-cryogenics",
+   "sources": [
+    {
+     "wiki": "miraheze",
+     "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Turbo_Expander",
+     "page": "Module:Recipes/Turbo Expander",
+     "revisionId": 45652,
+     "fetchedAt": "2026-12-10T19:48:07.461Z"
+    }
+   ],
+   "verify": [
+    {
+     "field": "energyMFps",
+     "reason": "variable",
+     "detail": "énergie variable selon la température du gaz"
+    }
+   ]
+  },
+  {
+   "id": "turbo_expander_03",
+   "machine": "turbo-expander",
+   "durationS": 1,
+   "inputs": {
+    "pressurized-helium": 12
+   },
+   "outputs": {
+    "helium": 120
+   },
+   "energyMFps": -1170000,
+   "research": "advanced-cryogenics",
+   "sources": [
+    {
+     "wiki": "miraheze",
+     "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Turbo_Expander",
+     "page": "Module:Recipes/Turbo Expander",
+     "revisionId": 45652,
+     "fetchedAt": "2026-12-10T19:48:07.461Z"
+    }
+   ],
+   "verify": [
+    {
+     "field": "energyMFps",
+     "reason": "variable",
+     "detail": "énergie variable selon la température du gaz"
+    }
+   ]
   },
   {
    "id": "uranium_drill_01",
@@ -11031,7 +11730,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Uranium_Drill",
      "page": "Module:Recipes/Uranium Drill",
      "revisionId": 38671,
-     "fetchedAt": "2026-10-11T01:03:20.460Z"
+     "fetchedAt": "2026-12-10T19:48:07.462Z"
     }
    ],
    "verify": []
@@ -11044,7 +11743,7 @@
     "liquid-nitrogen": 4
    },
    "outputs": {
-    "nitrogen": 120
+    "nitrogen": 32
    },
    "energyMFps": 15000,
    "research": "air-separation-unit",
@@ -11053,8 +11752,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Vaporizer",
      "page": "Module:Recipes/Vaporizer",
-     "revisionId": 31607,
-     "fetchedAt": "2026-10-11T01:03:20.461Z"
+     "revisionId": 45323,
+     "fetchedAt": "2026-12-10T19:48:07.463Z"
     }
    ],
    "verify": []
@@ -11067,7 +11766,7 @@
     "liquid-oxygen": 3
    },
    "outputs": {
-    "oxygen": 90
+    "oxygen": 24
    },
    "energyMFps": 15000,
    "research": "air-separation-unit",
@@ -11076,8 +11775,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Vaporizer",
      "page": "Module:Recipes/Vaporizer",
-     "revisionId": 31607,
-     "fetchedAt": "2026-10-11T01:03:20.461Z"
+     "revisionId": 45323,
+     "fetchedAt": "2026-12-10T19:48:07.463Z"
     }
    ],
    "verify": []
@@ -11090,7 +11789,7 @@
     "liquid-argon": 3
    },
    "outputs": {
-    "argon": 90
+    "argon": 24
    },
    "energyMFps": 15000,
    "research": "air-separation-unit",
@@ -11099,8 +11798,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Vaporizer",
      "page": "Module:Recipes/Vaporizer",
-     "revisionId": 31607,
-     "fetchedAt": "2026-10-11T01:03:20.461Z"
+     "revisionId": 45323,
+     "fetchedAt": "2026-12-10T19:48:07.463Z"
     }
    ],
    "verify": []
@@ -11124,7 +11823,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Vertical_Heat_Exchanger",
      "page": "Module:Recipes/Vertical Heat Exchanger",
      "revisionId": 34067,
-     "fetchedAt": "2026-10-11T01:03:20.462Z"
+     "fetchedAt": "2026-12-10T19:48:07.465Z"
     }
    ],
    "verify": [
@@ -11155,7 +11854,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Vertical_Heat_Exchanger",
      "page": "Module:Recipes/Vertical Heat Exchanger",
      "revisionId": 34067,
-     "fetchedAt": "2026-10-11T01:03:20.462Z"
+     "fetchedAt": "2026-12-10T19:48:07.465Z"
     }
    ],
    "verify": []
@@ -11176,7 +11875,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Water_Pump",
      "page": "Module:Recipes/Water Pump",
      "revisionId": 31541,
-     "fetchedAt": "2026-10-11T01:03:20.462Z"
+     "fetchedAt": "2026-12-10T19:48:08.864Z"
     }
    ],
    "verify": []
@@ -11197,7 +11896,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Water_Pump2",
      "page": "Module:Recipes/Water Pump2",
      "revisionId": 31563,
-     "fetchedAt": "2026-10-11T01:03:20.463Z"
+     "fetchedAt": "2026-12-10T19:48:08.867Z"
     }
    ],
    "verify": []
@@ -11221,7 +11920,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Water_Treatment_Plant",
      "page": "Module:Recipes/Water Treatment Plant",
      "revisionId": 34122,
-     "fetchedAt": "2026-10-11T01:03:20.464Z"
+     "fetchedAt": "2026-12-10T19:48:08.869Z"
     }
    ],
    "verify": []
@@ -11245,7 +11944,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Water_Treatment_Plant",
      "page": "Module:Recipes/Water Treatment Plant",
      "revisionId": 34122,
-     "fetchedAt": "2026-10-11T01:03:20.464Z"
+     "fetchedAt": "2026-12-10T19:48:08.869Z"
     }
    ],
    "verify": []
@@ -11269,7 +11968,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Module:Recipes/Water_Treatment_Plant",
      "page": "Module:Recipes/Water Treatment Plant",
      "revisionId": 34122,
-     "fetchedAt": "2026-10-11T01:03:20.464Z"
+     "fetchedAt": "2026-12-10T19:48:08.869Z"
     }
    ],
    "verify": []

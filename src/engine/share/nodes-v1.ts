@@ -152,4 +152,6 @@ export const NODES_V1: readonly string[] = [
   "utility",
   "valve-control",
   "van-depot",
+  "advanced-cryogenics",
+  "gas-turbines",
 ];

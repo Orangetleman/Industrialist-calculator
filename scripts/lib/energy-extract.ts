@@ -62,7 +62,7 @@ export function extractEnergyFacts(pages: Record<string, string>): EnergyFacts {
       boilers: find("Firebox", fb, /can sustain (\w+) \[\[Boiler\]\]s/, n1, "nombre de Boilers"),
     },
     boiler: {
-      coolantPerSec: find("Boiler", bo, /(\d+)L \[\[Water\]\] is used per second/, n1, "eau chaude consommée"),
+      coolantPerSec: find("Boiler", bo, /(\d+)L (?:of )?\[\[Water\]\] is used per second/, n1, "eau chaude consommée"),
       steamPerSec: find("Boiler", bo, /will output (\d+)L\/s of \[\[Steam\]\]/, n1, "vapeur produite"),
     },
     largeTurbine: { steamPerSec: find("Large Turbine", lt, /\((\d+)L\/s of \[\[Steam\]\] is needed for a fully online turbine\)/, n1, "vapeur à plein régime") },

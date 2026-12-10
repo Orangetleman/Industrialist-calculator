@@ -102,11 +102,11 @@ describe("panneau d'une flèche", () => {
     const e = plan.edges.find((x) => x.from === "coke-fuel" && x.to === "steel-ingot")!;
     const t = text(renderEdgeCalc(v, { ...e, loop: !!e.loop }));
     expect(t).toContain("360 × 50 ÷ 300");
-    expect(t).toContain("81,53 (Coke Fuel)");
-    expect(t).toContain("sous-produit : Light Oil, Advanced Oil Separator");
-    expect(t).toContain("82,39 /min");
-    expect(t).toContain("60 × 98,96 %");
-    expect(t).toContain("59,37 /min");
+    expect(t).toContain("77,59 (Coke Fuel)");
+    expect(t).toContain("sous-produit : Hydrogen Sulfide");
+    expect(t).toContain("78,38 /min");
+    expect(t).toContain("60 × 98,99 %");
+    expect(t).toContain("59,4 /min");
   });
 
   it("le calcul affiché redonne chaque flèche", () => {
@@ -128,7 +128,7 @@ describe("source d'une valeur", () => {
     const ca = data.recipes.get("craft_assembler_05")!;
     expect(sourceTag(ca, "durationS")).toContain("relevé en jeu");
     expect(sourceTag(data.recipes.get("advanced_assembler_05")!, "durationS", "durée")).toMatch(/durée : wiki/);
-    expect(sourceTag(data.recipes.get("tree_01")!, "outputs.oak-log")).toContain("</svg> à vérifier : le wiki dit « au moins 2 »");
+    expect(sourceTag(data.recipes.get("tree_01")!, "outputs.oak-log")).toMatch(/wiki/);
   });
 });
 

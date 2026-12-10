@@ -96,7 +96,8 @@ export function parsePipeTables(content: string): PipeRow[] {
     const masked = line.replace(/\{\{[^}]*\}\}/g, (m) => m.replace(/\|\|/g, "\u0001"));
     const cells = masked.slice(1).split("||").map((c) => c.replace(/\u0001/g, "||").trim());
     if (cells.length < 5) continue;
-    const [rawName, rawPrice, rawCap, rawFlow, rawSize, rawQuote = ""] = cells;
+    const [rawName0, rawPrice, rawCap, rawFlow, rawSize, rawQuote = ""] = cells;
+    const rawName = rawName0!.replace(/\{\{Tier\|(\d)\}\}/g, "{{Tier||$1}}"); // deux écritures sur le wiki
     const tierInName = /\{\{Tier\|\|(\d)\}\}/.exec(rawName!);
     const tierInSection = /Tier\s+(I{1,3}|IV)\b/.exec(section);
     const roman: Record<string, number> = { I: 1, II: 2, III: 3, IV: 4 };
@@ -193,12 +194,14 @@ export function extractRpFormulas(pages: Record<string, string>): RpFormulas {
       inputPerSec: find(rs2, p(rs2), new RegExp(`${N}u/s of any`), (m) => Number(m[1]), "consommation en u/s"),
     },
     rs3: {
-      rateCoef: find(rs3, p(rs3), new RegExp(`\\\\text\\{RP/s\\}=${N}n\\^\\{${N}\\}`), (m) => Number(m[1]), "RP/s = a·n^b"),
-      rateExp: find(rs3, p(rs3), new RegExp(`\\\\text\\{RP/s\\}=${N}n\\^\\{${N}\\}`), (m) => Number(m[2]), "RP/s = a·n^b"),
-      capCoef: find(rs3, p(rs3), new RegExp(`RP Cap\\}=${N}\\*\\(log_2\\(C\\+1\\)\\+\\}\\\\sqrt\\{C \\)`), (m) => Number(m[1]), "plafond k·(log₂(C+1)+√C)"),
-      samePenalty: find(rs3, p(rs3), /(\d+)% penalty[^.]*if both input/, (m) => Number(m[1]) / 100, "pénalité si les deux items sont identiques"),
-      inputPerSecPerNode: find(rs3, p(rs3), new RegExp(`consuming ${N} units per second from each node`), (m) => Number(m[1]), "consommation par entrée"),
-      factorThreshold: find(rs3, p(rs3), new RegExp(String.raw`x \\geq ${N} \\text\{:\} \\qquad \\text\{C\} = m\*\(\\log_\{4\} \(x/\1\) \+ 1\)`), (m) => Number(m[1]), "facteur de plafond (seuil)"),
+      // Page refondue le 2026-11-23 (tableau « Formulae »).
+      rateCoef: find(rs3, p(rs3), new RegExp(`<math>${N}\\*T\\^\\{${N}\\}\\*10`), (m) => Number(m[1]), "RP/s = a·n^b"),
+      rateExp: find(rs3, p(rs3), new RegExp(`<math>${N}\\*T\\^\\{${N}\\}\\*10`), (m) => Number(m[2]), "RP/s = a·n^b"),
+      capCoef: find(rs3, p(rs3), new RegExp(`<math>${N}\\*${N}\\*\\(log_\\{2\\}\\(A\\+1\\)\\+\\\\sqrt\\{A\\}\\)`), (m) => Math.round(Number(m[1]) * Number(m[2])), "plafond k·(log₂(C+1)+√C)"),
+      samePenalty: find(rs3, p(rs3), /suffers a (\d+)% penalty/, (m) => Number(m[1]) / 100, "pénalité si les deux items sont identiques"),
+      inputPerSecPerNode: find(rs3, p(rs3), new RegExp(`consuming ${N} units per second from each (?:input )?node`), (m) => Number(m[1]), "consommation par entrée"),
+      // La page ne donne plus que le seuil ; la formule m·(log₄(x ÷ 600) + 1) vient de sa version d'octobre 2026.
+      factorThreshold: find(rs3, p(rs3), new RegExp(`below \\{\\{Money\\|${N}\\}\\} will negatively impact the research cap`), (m) => Number(m[1]), "facteur de plafond (seuil)"),
     },
     rs4: {
       rateCoef: find(rs4, p(rs4), new RegExp(String.raw`RP_s/s = ${N}v\^\{${N}\}`), (m) => Number(m[1]), "RP/s = a·v^b"),

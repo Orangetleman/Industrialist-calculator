@@ -9,10 +9,10 @@
   },
   "recipes.json": {
     "Le Boiler a deux entrées d'eau (ports relevés en jeu) : « Water in (to convert to steam) » et « Hot water in », plus « Used water out ». Miraheze compte les deux entrées (6 en tout). L'eau chaude vient d'un chauffe-eau (« Coolant out (put into boiler coolant in) ») : sans chauffe-eau, pas de vapeur.": "The Boiler has two water inputs (ports recorded in game): “Water in (to convert to steam)” and “Hot water in”, plus “Used water out”. Miraheze counts both inputs (6 in total). The hot water comes from a water heater (“Coolant out (put into boiler coolant in)”): without a water heater, no steam.",
-    "« 0% - 5% (Normal) → ~363s (Normal) » : valeur arrondie (~) et dépendante de la pollution": "“0% - 5% (Normal) → ~363s (Normal)”: rounded value (~) that depends on pollution",
-    "le wiki dit « au moins 2 » Oak Logs par arbre": "the wiki says “at least 2” Oak Logs per tree"
+    "« 0% - 5% (Normal) → ~363s (Normal) » : valeur arrondie (~) et dépendante de la pollution": "“0% - 5% (Normal) → ~363s (Normal)”: rounded value (~) that depends on pollution"
   },
   "research.json": {
+    "captures de l'arbre de recherche en jeu (version 1.1), utilisateur, 2026-12-10": "in-game research tree screenshots (version 1.1), user, 2026-12-10",
     "relevé en jeu par l'utilisateur (conversation du 2026-10-12)": "recorded in game by the user (conversation of 2026-10-12)"
   },
   "energy.json": {

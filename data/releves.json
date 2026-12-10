@@ -39,10 +39,15 @@
   "startUnlockedNote": "Transportation et Truck Depot sont acquis d'office dans un nouveau monde (confirmé en jeu par l'utilisateur, 2026-10-12).",
   "note": "La Research Station3 accepte deux fois le même item, avec la pénalité de 30 % appliquée."
  },
+ "researchTree": {
+  "note": "Version 1.1 du jeu (9 décembre 2026), captures de l'arbre fournies par l'utilisateur le 2026-12-10 : LNG Plant est devenue Advanced Cryogenics (même prix, même place) ; Gas Turbines est nouvelle. L'arbre du wiki n'est pas encore à jour. Bâtiments : d'après leurs pages Miraheze.",
+  "rename": [{ "from": "LNG Plant", "to": "Advanced Cryogenics", "buildings": ["Gas Compressor", "Turbo Expander", "Electric Radiator"] }],
+  "add": [{ "name": "Gas Turbines", "category": "Energy", "rp": 350000, "parents": ["Large Diesel Engine", "Modular Diesel Engines", "Gas Burner"], "buildings": ["Gas Turbine Air Intake1", "Gas Turbine Air Intake2", "Gas Turbine Medium Compressor", "Gas Turbine Large Compressor", "Gas Turbine Combustion Chamber1", "Gas Turbine Combustion Chamber2", "Gas Turbine Blades", "Gas Turbine Heat Exchanger", "Gas Turbine Exhaust", "Gas Turbine Generator"] }]
+ },
  "hotWater": {
   "item": { "id": "hot-water", "name": "Hot Water" },
   "note": "Le Boiler a deux entrées d'eau (ports relevés en jeu) : « Water in (to convert to steam) » et « Hot water in », plus « Used water out ». Miraheze compte les deux entrées (6 en tout). L'eau chaude vient d'un chauffe-eau (« Coolant out (put into boiler coolant in) ») : sans chauffe-eau, pas de vapeur.",
-  "heaters": ["firebox_01", "gas_burner_01", "gas_burner_02", "industrial_firebox_09", "industrial_firebox_10", "industrial_firebox_11", "industrial_firebox_12", "geothermal_well_01"],
+  "heaters": ["firebox_01", "gas_burner_01", "gas_burner_02", "gas_burner_03", "industrial_firebox_09", "industrial_firebox_10", "industrial_firebox_11", "industrial_firebox_12", "geothermal_well_01"],
   "boilers": { "boiler_01": { "water": 3, "hot-water": 3 } }
  },
  "steamObservedC": {

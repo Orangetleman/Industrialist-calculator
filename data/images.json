@@ -224,15 +224,6 @@
   },
   {
    "kind": "machine",
-   "id": "condenser",
-   "file": "img/machine/condenser.png",
-   "image": "Condenser.png",
-   "url": "https://industrialist.miraheze.org/wiki/File:Condenser.png",
-   "license": "CC BY-NC-SA 4.0",
-   "fetchedAt": "2026-10-16T23:09:47.574Z"
-  },
-  {
-   "kind": "machine",
    "id": "copper-drill",
    "file": "img/machine/copper-drill.png",
    "image": "Copper Drill.png",
@@ -350,12 +341,30 @@
   },
   {
    "kind": "machine",
-   "id": "gas-refinery",
-   "file": "img/machine/gas-refinery.png",
-   "image": "Gas Refinery.png",
-   "url": "https://industrialist.miraheze.org/wiki/File:Gas_Refinery.png",
+   "id": "gas-compressor",
+   "file": "img/machine/gas-compressor.png",
+   "image": "Gas_Compressor.png",
+   "url": "https://industrialist.miraheze.org/wiki/File:Gas_Compressor.png",
    "license": "CC BY-NC-SA 4.0",
-   "fetchedAt": "2026-10-16T23:10:08.847Z"
+   "fetchedAt": "2026-12-10T20:36:51.298Z"
+  },
+  {
+   "kind": "machine",
+   "id": "gas-condenser",
+   "file": "img/machine/gas-condenser.png",
+   "image": "Gas Condenser.png",
+   "url": "https://industrialist.miraheze.org/wiki/File:Gas_Condenser.png",
+   "license": "CC BY-NC-SA 4.0",
+   "fetchedAt": "2026-12-10T20:36:52.801Z"
+  },
+  {
+   "kind": "machine",
+   "id": "gas-cryogenic-plant",
+   "file": "img/machine/gas-cryogenic-plant.png",
+   "image": "Gas Cryogenic Plant.png",
+   "url": "https://industrialist.miraheze.org/wiki/File:Gas_Cryogenic_Plant.png",
+   "license": "CC BY-NC-SA 4.0",
+   "fetchedAt": "2026-12-10T20:36:54.358Z"
   },
   {
    "kind": "machine",
@@ -581,15 +590,6 @@
    "url": "https://industrialist.miraheze.org/wiki/File:Lithium_Ore_Drill.png",
    "license": "CC BY-NC-SA 4.0",
    "fetchedAt": "2026-10-16T23:10:47.243Z"
-  },
-  {
-   "kind": "machine",
-   "id": "lng-plant",
-   "file": "img/machine/lng-plant.png",
-   "image": "LNG Plant.png",
-   "url": "https://industrialist.miraheze.org/wiki/File:LNG_Plant.png",
-   "license": "CC BY-NC-SA 4.0",
-   "fetchedAt": "2026-10-16T23:10:50.197Z"
   },
   {
    "kind": "machine",
@@ -851,6 +851,15 @@
    "url": "https://industrialist.miraheze.org/wiki/File:Trommel.png",
    "license": "CC BY-NC-SA 4.0",
    "fetchedAt": "2026-10-16T23:11:36.267Z"
+  },
+  {
+   "kind": "machine",
+   "id": "turbo-expander",
+   "file": "img/machine/turbo-expander.png",
+   "image": "Turbo Expander.png",
+   "url": "https://industrialist.miraheze.org/wiki/File:Turbo_Expander.png",
+   "license": "CC BY-NC-SA 4.0",
+   "fetchedAt": "2026-12-10T20:36:55.472Z"
   },
   {
    "kind": "machine",
@@ -1628,21 +1637,21 @@
   },
   {
    "kind": "objet",
+   "id": "helium",
+   "file": "img/objet/helium.png",
+   "image": "Icon-helium.png",
+   "url": "https://industrialist.miraheze.org/wiki/File:Icon-helium.png",
+   "license": "CC BY-NC-SA 4.0",
+   "fetchedAt": "2026-12-10T20:36:41.687Z"
+  },
+  {
+   "kind": "objet",
    "id": "high-pressure-steam",
    "file": "img/objet/high-pressure-steam.png",
    "image": "Icon-high-pressure-steam.png",
    "url": "https://industrialist.miraheze.org/wiki/File:Icon-high-pressure-steam.png",
    "license": "CC BY-NC-SA 4.0",
    "fetchedAt": "2026-10-16T23:05:52.841Z"
-  },
-  {
-   "kind": "objet",
-   "id": "hot-crude-oil",
-   "file": "img/objet/hot-crude-oil.png",
-   "image": "Icon-hot-crude-oil.png",
-   "url": "https://industrialist.miraheze.org/wiki/File:Icon-hot-crude-oil.png",
-   "license": "CC BY-NC-SA 4.0",
-   "fetchedAt": "2026-10-16T23:05:54.269Z"
   },
   {
    "kind": "objet",
@@ -2006,6 +2015,15 @@
   },
   {
    "kind": "objet",
+   "id": "methane",
+   "file": "img/objet/methane.png",
+   "image": "Icon-methane.png",
+   "url": "https://industrialist.miraheze.org/wiki/File:Icon-methane.png",
+   "license": "CC BY-NC-SA 4.0",
+   "fetchedAt": "2026-12-10T20:36:42.801Z"
+  },
+  {
+   "kind": "objet",
    "id": "microchip-scrap",
    "file": "img/objet/microchip-scrap.png",
    "image": "Icon-microchip-scrap.png",
@@ -2084,6 +2102,15 @@
    "url": "https://industrialist.miraheze.org/wiki/File:Icon-naphtha.png",
    "license": "CC BY-NC-SA 4.0",
    "fetchedAt": "2026-10-16T23:07:08.173Z"
+  },
+  {
+   "kind": "objet",
+   "id": "ngl",
+   "file": "img/objet/ngl.png",
+   "image": "Icon-ngl.png",
+   "url": "https://industrialist.miraheze.org/wiki/File:Icon-ngl.png",
+   "license": "CC BY-NC-SA 4.0",
+   "fetchedAt": "2026-12-10T20:36:44.110Z"
   },
   {
    "kind": "objet",
@@ -2240,6 +2267,33 @@
   },
   {
    "kind": "objet",
+   "id": "pressurized-helium",
+   "file": "img/objet/pressurized-helium.png",
+   "image": "Icon-pressurized-helium.png",
+   "url": "https://industrialist.miraheze.org/wiki/File:Icon-pressurized-helium.png",
+   "license": "CC BY-NC-SA 4.0",
+   "fetchedAt": "2026-12-10T20:36:45.802Z"
+  },
+  {
+   "kind": "objet",
+   "id": "pressurized-hydrogen",
+   "file": "img/objet/pressurized-hydrogen.png",
+   "image": "Icon-pressurized-hydrogen.png",
+   "url": "https://industrialist.miraheze.org/wiki/File:Icon-pressurized-hydrogen.png",
+   "license": "CC BY-NC-SA 4.0",
+   "fetchedAt": "2026-12-10T20:36:47.599Z"
+  },
+  {
+   "kind": "objet",
+   "id": "pressurized-nitrogen",
+   "file": "img/objet/pressurized-nitrogen.png",
+   "image": "Icon-pressurized-nitrogen.png",
+   "url": "https://industrialist.miraheze.org/wiki/File:Icon-pressurized-nitrogen.png",
+   "license": "CC BY-NC-SA 4.0",
+   "fetchedAt": "2026-12-10T20:36:48.932Z"
+  },
+  {
+   "kind": "objet",
    "id": "pta",
    "file": "img/objet/pta.png",
    "image": "icon-pta.png",
@@ -2345,15 +2399,6 @@
    "url": "https://industrialist.miraheze.org/wiki/File:Icon-refined-diesel-bottle.png",
    "license": "CC BY-NC-SA 4.0",
    "fetchedAt": "2026-10-16T23:07:51.843Z"
-  },
-  {
-   "kind": "objet",
-   "id": "refined-gas",
-   "file": "img/objet/refined-gas.png",
-   "image": "Icon-refined-gas.png",
-   "url": "https://industrialist.miraheze.org/wiki/File:Icon-refined-gas.png",
-   "license": "CC BY-NC-SA 4.0",
-   "fetchedAt": "2026-10-16T23:07:53.344Z"
   },
   {
    "kind": "objet",
@@ -2606,6 +2651,15 @@
    "url": "https://industrialist.miraheze.org/wiki/File:Icon-table-salt.png",
    "license": "CC BY-NC-SA 4.0",
    "fetchedAt": "2026-10-16T23:08:35.599Z"
+  },
+  {
+   "kind": "objet",
+   "id": "tail-gas",
+   "file": "img/objet/tail-gas.png",
+   "image": "Icon-tail-gas.png",
+   "url": "https://industrialist.miraheze.org/wiki/File:Icon-tail-gas.png",
+   "license": "CC BY-NC-SA 4.0",
+   "fetchedAt": "2026-12-10T20:36:50.323Z"
   },
   {
    "kind": "objet",

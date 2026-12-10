@@ -13,6 +13,7 @@
 import { mkdirSync, readFileSync, writeFileSync, existsSync } from "node:fs";
 import { join } from "node:path";
 import { extractModuleTable } from "./lib/lua-literal.ts";
+import { withGameTree } from "./lib/game-tree.ts";
 import { researchNodes } from "./lib/wiki-extract.ts";
 import { WIKIS, cacheFileName, type CachedPage, type WikiId } from "./lib/wiki-config.ts";
 
@@ -194,7 +195,7 @@ function buildingsFromResearch(): string[] {
   const page = readCached("miraheze", "Module:RS/Data");
   if (!page) return [];
   try {
-    return [...new Set(researchNodes(extractModuleTable(page.content, "p")).flatMap((n) => n.buildings))];
+    return [...new Set(withGameTree(researchNodes(extractModuleTable(page.content, "p"))).nodes.flatMap((n) => n.buildings))];
   } catch {
     return [];
   }

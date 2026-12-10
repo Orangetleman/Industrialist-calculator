@@ -1,10 +1,10 @@
 {
  "meta": {
-  "generatedAt": "2026-10-12T07:24:21.774Z",
+  "generatedAt": "2026-12-10T20:35:59.942Z",
   "primary": "miraheze",
   "counts": {
-   "items": 213,
-   "aVerifier": 2
+   "items": 218,
+   "aVerifier": 3
   }
  },
  "items": [
@@ -14,13 +14,14 @@
    "isFluid": false,
    "sellValue": 300,
    "researchValue": 1,
+   "description": "Gold with about 58% impurities.",
    "sources": [
     {
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/10_Karat_Gold",
      "page": "10 Karat Gold",
-     "revisionId": 40513,
-     "fetchedAt": "2026-10-11T01:03:43.091Z"
+     "revisionId": 45351,
+     "fetchedAt": "2026-12-10T19:48:57.889Z"
     }
    ],
    "verify": []
@@ -31,13 +32,14 @@
    "isFluid": false,
    "sellValue": 500,
    "researchValue": 1,
+   "description": "Gold with 50% impurities.",
    "sources": [
     {
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/12_Karat_Gold",
      "page": "12 Karat Gold",
-     "revisionId": 42782,
-     "fetchedAt": "2026-10-11T01:03:43.093Z"
+     "revisionId": 45357,
+     "fetchedAt": "2026-12-10T19:48:57.892Z"
     }
    ],
    "verify": []
@@ -48,13 +50,14 @@
    "isFluid": false,
    "sellValue": 800,
    "researchValue": 1,
+   "description": "Gold with slight impurities.",
    "sources": [
     {
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/18_Karat_Gold",
      "page": "18 Karat Gold",
-     "revisionId": 40512,
-     "fetchedAt": "2026-10-11T01:03:43.093Z"
+     "revisionId": 45358,
+     "fetchedAt": "2026-12-10T19:48:57.893Z"
     }
    ],
    "verify": []
@@ -71,8 +74,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/24_Karat_Gold",
      "page": "24 Karat Gold",
-     "revisionId": 40489,
-     "fetchedAt": "2026-10-11T01:03:43.094Z"
+     "revisionId": 43929,
+     "fetchedAt": "2026-12-10T19:48:57.894Z"
     }
    ],
    "verify": []
@@ -88,8 +91,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Microchip",
      "page": "Microchip",
-     "revisionId": 42847,
-     "fetchedAt": "2026-10-11T01:03:43.097Z"
+     "revisionId": 44256,
+     "fetchedAt": "2026-12-10T19:48:57.897Z"
     }
    ],
    "verify": [
@@ -106,13 +109,14 @@
    "isFluid": false,
    "sellValue": 160,
    "researchValue": 1,
+   "description": "Really impure gold, so impure in fact you can't refine it further.",
    "sources": [
     {
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/8_Karat_Gold",
      "page": "8 Karat Gold",
-     "revisionId": 42353,
-     "fetchedAt": "2026-10-11T01:03:43.096Z"
+     "revisionId": 45362,
+     "fetchedAt": "2026-12-10T19:48:57.896Z"
     }
    ],
    "verify": []
@@ -128,8 +132,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Microchip",
      "page": "Microchip",
-     "revisionId": 42847,
-     "fetchedAt": "2026-10-11T01:03:43.097Z"
+     "revisionId": 44256,
+     "fetchedAt": "2026-12-10T19:48:57.897Z"
     }
    ],
    "verify": [
@@ -146,13 +150,14 @@
    "isFluid": true,
    "sellValue": 14.5,
    "researchValue": 7,
+   "description": "Vinegar, decently weak acid.\nUseful mainly for organic chemistry.",
    "sources": [
     {
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Acetic_Acid",
      "page": "Acetic Acid",
-     "revisionId": 43287,
-     "fetchedAt": "2026-10-11T01:03:43.097Z"
+     "revisionId": 45391,
+     "fetchedAt": "2026-12-10T19:48:57.899Z"
     }
    ],
    "verify": []
@@ -169,8 +174,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Aggregate",
      "page": "Aggregate",
-     "revisionId": 42864,
-     "fetchedAt": "2026-10-11T01:03:43.098Z"
+     "revisionId": 45394,
+     "fetchedAt": "2026-12-10T19:48:57.900Z"
     }
    ],
    "verify": []
@@ -181,13 +186,14 @@
    "isFluid": false,
    "sellValue": 100,
    "researchValue": 1,
+   "description": "Aluminium oxide, brittle, unusable for most applications.\nTry crushing it.",
    "sources": [
     {
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Alumina",
      "page": "Alumina",
-     "revisionId": 41979,
-     "fetchedAt": "2026-10-11T01:03:43.099Z"
+     "revisionId": 45401,
+     "fetchedAt": "2026-12-10T19:48:57.901Z"
     }
    ],
    "verify": []
@@ -204,7 +210,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Alumina_Dust",
      "page": "Alumina Dust",
      "revisionId": 42851,
-     "fetchedAt": "2026-10-11T01:03:43.099Z"
+     "fetchedAt": "2026-12-10T19:48:57.903Z"
     }
    ],
    "verify": []
@@ -215,13 +221,14 @@
    "isFluid": false,
    "sellValue": 800,
    "researchValue": 65,
+   "description": "An ingot of pure aluminium, surprisingly malleable and light.",
    "sources": [
     {
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Aluminium_Ingot",
      "page": "Aluminium Ingot",
-     "revisionId": 40686,
-     "fetchedAt": "2026-10-11T01:03:43.100Z"
+     "revisionId": 45403,
+     "fetchedAt": "2026-12-10T19:48:57.905Z"
     }
    ],
    "verify": []
@@ -232,13 +239,14 @@
    "isFluid": true,
    "sellValue": 1,
    "researchValue": 15,
+   "description": "A colorless gas that is useful for fertiliser and chemical processes.",
    "sources": [
     {
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Ammonia",
      "page": "Ammonia",
-     "revisionId": 42539,
-     "fetchedAt": "2026-10-11T01:03:43.101Z"
+     "revisionId": 45404,
+     "fetchedAt": "2026-12-10T19:48:57.906Z"
     }
    ],
    "verify": []
@@ -249,13 +257,14 @@
    "isFluid": true,
    "sellValue": 2,
    "researchValue": 0,
+   "description": "One of the few noble gasses, inert.\nReally great in situations when you don't want the air to react with your compounds.",
    "sources": [
     {
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Argon",
      "page": "Argon",
-     "revisionId": 42475,
-     "fetchedAt": "2026-10-11T01:03:43.101Z"
+     "revisionId": 45405,
+     "fetchedAt": "2026-12-10T19:48:57.907Z"
     }
    ],
    "verify": []
@@ -266,13 +275,14 @@
    "isFluid": false,
    "sellValue": 50,
    "researchValue": 1,
+   "description": "An aluminium-rich rock.\nNot to be confused with industrial residue.\nUsually ground up into a fine powder for further processing.",
    "sources": [
     {
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Bauxite_Residue",
      "page": "Bauxite Residue",
-     "revisionId": 42454,
-     "fetchedAt": "2026-10-11T01:03:43.102Z"
+     "revisionId": 45411,
+     "fetchedAt": "2026-12-10T19:48:57.908Z"
     }
    ],
    "verify": []
@@ -283,13 +293,14 @@
    "isFluid": false,
    "sellValue": 8.7,
    "researchValue": 1,
+   "description": "Also known as coal powder.",
    "sources": [
     {
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Black_Dye",
      "page": "Black Dye",
-     "revisionId": 42713,
-     "fetchedAt": "2026-10-11T01:03:43.103Z"
+     "revisionId": 45412,
+     "fetchedAt": "2026-12-10T19:48:57.910Z"
     }
    ],
    "verify": []
@@ -300,13 +311,14 @@
    "isFluid": true,
    "sellValue": 1500,
    "researchValue": 12,
+   "description": "Really good neutron absorber, mainly used to moderate nuclear reactors.",
    "sources": [
     {
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Boric_Acid",
      "page": "Boric Acid",
-     "revisionId": 43289,
-     "fetchedAt": "2026-10-11T01:03:43.103Z"
+     "revisionId": 45417,
+     "fetchedAt": "2026-12-10T19:48:57.911Z"
     }
    ],
    "verify": []
@@ -317,13 +329,14 @@
    "isFluid": false,
    "sellValue": 0,
    "researchValue": 1,
+   "description": "The great neutron absorber, in both solid and liquid form.\nUsed in the production of Control Rods, later to be put in a nuclear reactor.",
    "sources": [
     {
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Boron",
      "page": "Boron",
-     "revisionId": 42800,
-     "fetchedAt": "2026-10-11T01:03:43.104Z"
+     "revisionId": 45426,
+     "fetchedAt": "2026-12-10T19:48:57.912Z"
     }
    ],
    "verify": []
@@ -334,13 +347,14 @@
    "isFluid": false,
    "sellValue": 80,
    "researchValue": 35,
+   "description": "A copper-zinc alloy.\nGreat for instruments.",
    "sources": [
     {
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Brass_Ingot",
      "page": "Brass Ingot",
-     "revisionId": 42704,
-     "fetchedAt": "2026-10-11T01:03:43.105Z"
+     "revisionId": 45428,
+     "fetchedAt": "2026-12-10T19:48:57.913Z"
     }
    ],
    "verify": []
@@ -351,13 +365,14 @@
    "isFluid": false,
    "sellValue": 50,
    "researchValue": 2,
+   "description": "A well-cooked clay brick.\nGreat for building homes, bad for your teeth! Don't throw it at things though.",
    "sources": [
     {
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Brick",
      "page": "Brick",
-     "revisionId": 42426,
-     "fetchedAt": "2026-10-11T01:03:43.106Z"
+     "revisionId": 45430,
+     "fetchedAt": "2026-12-10T19:48:57.914Z"
     }
    ],
    "verify": []
@@ -368,13 +383,14 @@
    "isFluid": false,
    "sellValue": 20000,
    "researchValue": 1,
+   "description": "Who added a CAT to the game?\nHello, sir Developers! There is a CAT in this game!\nHow is this even productive or useful in any sort of capacity?",
    "sources": [
     {
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Cat",
      "page": "Cat",
-     "revisionId": 41360,
-     "fetchedAt": "2026-10-11T01:03:44.559Z"
+     "revisionId": 45431,
+     "fetchedAt": "2026-12-10T19:48:59.305Z"
     }
    ],
    "verify": []
@@ -385,13 +401,14 @@
    "isFluid": false,
    "sellValue": 30,
    "researchValue": 1,
+   "description": "I eat cement. - Noobie",
    "sources": [
     {
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Cement",
      "page": "Cement",
-     "revisionId": 42779,
-     "fetchedAt": "2026-10-11T01:03:44.560Z"
+     "revisionId": 45415,
+     "fetchedAt": "2026-12-10T19:48:59.306Z"
     }
    ],
    "verify": []
@@ -409,7 +426,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Chair",
      "page": "Chair",
      "revisionId": 43432,
-     "fetchedAt": "2026-10-12T07:24:21.766Z"
+     "fetchedAt": "2026-12-10T19:48:59.308Z"
     }
    ],
    "verify": []
@@ -426,8 +443,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Charged_Lithium-Ion_Battery",
      "page": "Charged Lithium-Ion Battery",
-     "revisionId": 40781,
-     "fetchedAt": "2026-10-11T01:03:44.563Z"
+     "revisionId": 43623,
+     "fetchedAt": "2026-12-10T19:48:59.309Z"
     }
    ],
    "verify": []
@@ -438,13 +455,14 @@
    "isFluid": false,
    "sellValue": 130.5,
    "researchValue": 5,
+   "description": "A plastic bottle filled with water taken straight from the ground.\nSounds like a lawsuit.",
    "sources": [
     {
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Cheap_Water_Bottle",
      "page": "Cheap Water Bottle",
-     "revisionId": 40015,
-     "fetchedAt": "2026-10-11T01:03:44.563Z"
+     "revisionId": 45419,
+     "fetchedAt": "2026-12-10T19:48:59.310Z"
     }
    ],
    "verify": []
@@ -455,13 +473,14 @@
    "isFluid": true,
    "sellValue": 0.2,
    "researchValue": 0.5,
+   "description": "A really poisonous greenish-yellow gas.\nMakes acids, also useful for a lot of different chemical reactions.\nCombine it with sodium and you get.. table salt?",
    "sources": [
     {
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Chlorine",
      "page": "Chlorine",
-     "revisionId": 42466,
-     "fetchedAt": "2026-10-11T01:03:44.564Z"
+     "revisionId": 45432,
+     "fetchedAt": "2026-12-10T19:48:59.311Z"
     }
    ],
    "verify": []
@@ -472,13 +491,14 @@
    "isFluid": false,
    "sellValue": 3.48,
    "researchValue": 1,
+   "description": "halve it and then halve it again!",
    "sources": [
     {
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Chunk_Plank",
      "page": "Chunk Plank",
-     "revisionId": 40017,
-     "fetchedAt": "2026-10-11T01:03:44.565Z"
+     "revisionId": 45434,
+     "fetchedAt": "2026-12-10T19:48:59.312Z"
     }
    ],
    "verify": []
@@ -495,7 +515,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Clay",
      "page": "Clay",
      "revisionId": 42892,
-     "fetchedAt": "2026-10-11T01:03:44.566Z"
+     "fetchedAt": "2026-12-10T19:48:59.313Z"
     }
    ],
    "verify": []
@@ -506,13 +526,14 @@
    "isFluid": false,
    "sellValue": 28,
    "researchValue": 1,
+   "description": "A primitive building material for your home.",
    "sources": [
     {
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Clay_Brick",
      "page": "Clay Brick",
-     "revisionId": 42601,
-     "fetchedAt": "2026-10-11T01:03:44.567Z"
+     "revisionId": 45436,
+     "fetchedAt": "2026-12-10T19:48:59.314Z"
     }
    ],
    "verify": []
@@ -523,14 +544,14 @@
    "isFluid": false,
    "sellValue": 5.22,
    "researchValue": 1,
-   "description": "Coal.",
+   "description": "This is where it all starts...",
    "sources": [
     {
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Coal",
      "page": "Coal",
-     "revisionId": 42935,
-     "fetchedAt": "2026-10-11T01:03:44.568Z"
+     "revisionId": 45437,
+     "fetchedAt": "2026-12-10T19:48:59.315Z"
     }
    ],
    "verify": []
@@ -541,13 +562,14 @@
    "isFluid": false,
    "sellValue": 18,
    "researchValue": 9,
+   "description": "A type of fuel similar to Coal. Produces extremely hot fires, very useful to smelt ores.",
    "sources": [
     {
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Coke_Fuel",
      "page": "Coke Fuel",
-     "revisionId": 40021,
-     "fetchedAt": "2026-10-11T01:03:44.568Z"
+     "revisionId": 45440,
+     "fetchedAt": "2026-12-10T19:48:59.316Z"
     }
    ],
    "verify": []
@@ -563,8 +585,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Concentrated_Salt_Solution",
      "page": "Concentrated Salt Solution",
-     "revisionId": 42308,
-     "fetchedAt": "2026-10-11T01:03:44.569Z"
+     "revisionId": 43566,
+     "fetchedAt": "2026-12-10T19:48:59.317Z"
     }
    ],
    "verify": []
@@ -575,13 +597,14 @@
    "isFluid": false,
    "sellValue": 150,
    "researchValue": 1,
+   "description": "A cinderblock, perfect for making cheap houses.\nWho decided to build a home inside the Nuclear Power Plant?",
    "sources": [
     {
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Concrete_Block",
      "page": "Concrete Block",
-     "revisionId": 40346,
-     "fetchedAt": "2026-10-11T01:03:44.570Z"
+     "revisionId": 45443,
+     "fetchedAt": "2026-12-10T19:48:59.318Z"
     }
    ],
    "verify": []
@@ -592,13 +615,14 @@
    "isFluid": true,
    "sellValue": 0.1,
    "researchValue": 0,
+   "description": "Steam after getting condensed back into water, just like the name suggests.\nContains impurities that you want to remove.",
    "sources": [
     {
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Condensate",
      "page": "Condensate",
-     "revisionId": 43118,
-     "fetchedAt": "2026-10-11T01:03:44.571Z"
+     "revisionId": 45444,
+     "fetchedAt": "2026-12-10T19:48:59.319Z"
     }
    ],
    "verify": []
@@ -609,13 +633,14 @@
    "isFluid": true,
    "sellValue": -241,
    "researchValue": 0,
+   "description": "Outflow water of a nuclear reactor.\nDefinitely not a great idea to swim in it.",
    "sources": [
     {
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Contaminated_Water",
      "page": "Contaminated Water",
-     "revisionId": 42374,
-     "fetchedAt": "2026-10-11T01:03:44.572Z"
+     "revisionId": 45445,
+     "fetchedAt": "2026-12-10T19:48:59.321Z"
     }
    ],
    "verify": []
@@ -626,13 +651,14 @@
    "isFluid": false,
    "sellValue": 150000,
    "researchValue": 1,
+   "description": "The rod in your reactor responsible for making sure it doesn't explode.\nDon't use too few of them, the last time someone done that it ended quite badly.",
    "sources": [
     {
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Control_Rod",
      "page": "Control Rod",
-     "revisionId": 42351,
-     "fetchedAt": "2026-10-11T01:03:44.573Z"
+     "revisionId": 45446,
+     "fetchedAt": "2026-12-10T19:48:59.322Z"
     }
    ],
    "verify": []
@@ -643,13 +669,14 @@
    "isFluid": false,
    "sellValue": 20000,
    "researchValue": 25,
+   "description": "A drill head for the Mineshaft Drill, made out of copper. Not very durable.",
    "sources": [
     {
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Copper_Drill_Head",
      "page": "Copper Drill Head",
-     "revisionId": 40365,
-     "fetchedAt": "2026-10-11T01:03:44.575Z"
+     "revisionId": 45447,
+     "fetchedAt": "2026-12-10T19:48:59.323Z"
     }
    ],
    "verify": []
@@ -660,13 +687,14 @@
    "isFluid": false,
    "sellValue": 26.68,
    "researchValue": 1.5,
+   "description": "Copper is exceptionally conductive. Very common in production of electronics.",
    "sources": [
     {
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Copper_Ingot",
      "page": "Copper Ingot",
-     "revisionId": 42776,
-     "fetchedAt": "2026-10-11T01:03:44.576Z"
+     "revisionId": 45448,
+     "fetchedAt": "2026-12-10T19:48:59.324Z"
     }
    ],
    "verify": []
@@ -677,13 +705,14 @@
    "isFluid": false,
    "sellValue": 3,
    "researchValue": 1,
+   "description": "Combination of Copper Powder and a fuel, smelting this mixture will create more yield for your production.",
    "sources": [
     {
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Copper_Mix",
      "page": "Copper Mix",
-     "revisionId": 41694,
-     "fetchedAt": "2026-10-11T01:03:44.577Z"
+     "revisionId": 45450,
+     "fetchedAt": "2026-12-10T19:48:59.325Z"
     }
    ],
    "verify": []
@@ -694,13 +723,14 @@
    "isFluid": false,
    "sellValue": 32.86,
    "researchValue": 6,
+   "description": "A Copper Ingot squashed down into a flat plate.",
    "sources": [
     {
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Copper_Plate",
      "page": "Copper Plate",
-     "revisionId": 42586,
-     "fetchedAt": "2026-10-11T01:03:44.578Z"
+     "revisionId": 45451,
+     "fetchedAt": "2026-12-10T19:48:59.326Z"
     }
    ],
    "verify": []
@@ -711,13 +741,14 @@
    "isFluid": false,
    "sellValue": 7,
    "researchValue": 1,
+   "description": "Crushed Raw Copper, can be smelt directly or mixed with Coke Fuel for higher copper yield.",
    "sources": [
     {
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Copper_Powder",
      "page": "Copper Powder",
-     "revisionId": 40031,
-     "fetchedAt": "2026-10-11T01:03:46.093Z"
+     "revisionId": 45452,
+     "fetchedAt": "2026-12-10T19:49:00.895Z"
     }
    ],
    "verify": []
@@ -728,13 +759,14 @@
    "isFluid": false,
    "sellValue": 7.31,
    "researchValue": 1,
+   "description": "Fun fact: copper is 100% recyclable.",
    "sources": [
     {
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Copper_Wire",
      "page": "Copper Wire",
-     "revisionId": 41136,
-     "fetchedAt": "2026-10-11T01:03:46.094Z"
+     "revisionId": 45453,
+     "fetchedAt": "2026-12-10T19:49:00.897Z"
     }
    ],
    "verify": []
@@ -745,13 +777,14 @@
    "isFluid": false,
    "sellValue": 754,
    "researchValue": 35,
+   "description": "Useful for Piston engines, which doesn't exist here?\nLet's turn these into gearboxes instead!",
    "sources": [
     {
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Crankshaft",
      "page": "Crankshaft",
-     "revisionId": 43423,
-     "fetchedAt": "2026-10-11T01:03:46.095Z"
+     "revisionId": 45454,
+     "fetchedAt": "2026-12-10T19:49:00.898Z"
     }
    ],
    "verify": []
@@ -762,13 +795,14 @@
    "isFluid": true,
    "sellValue": 13.05,
    "researchValue": 1,
+   "description": "As the name may suggest, it is crude form of diesel. Should be refined in Diesel Refineries up to Refined Diesel for optimal usage.",
    "sources": [
     {
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Crude_Diesel",
      "page": "Crude Diesel",
-     "revisionId": 42523,
-     "fetchedAt": "2026-10-11T01:03:46.096Z"
+     "revisionId": 45456,
+     "fetchedAt": "2026-12-10T19:49:00.900Z"
     }
    ],
    "verify": []
@@ -779,13 +813,14 @@
    "isFluid": true,
    "sellValue": 11.6,
    "researchValue": 0.2,
+   "description": "Unrefined fossil fuel. Formed over millions of years from buried marine organisms. One of the most vital resources to modern technology. Can be refined into diesel and gasoline (among other products).",
    "sources": [
     {
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Crude_Oil",
      "page": "Crude Oil",
-     "revisionId": 42412,
-     "fetchedAt": "2026-10-11T01:03:46.096Z"
+     "revisionId": 45457,
+     "fetchedAt": "2026-12-10T19:49:00.901Z"
     }
    ],
    "verify": []
@@ -801,8 +836,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Crushed_Bauxite",
      "page": "Crushed Bauxite",
-     "revisionId": 42860,
-     "fetchedAt": "2026-10-11T01:03:46.097Z"
+     "revisionId": 45458,
+     "fetchedAt": "2026-12-10T19:49:00.902Z"
     }
    ],
    "verify": []
@@ -819,7 +854,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Cut_Oak_Log",
      "page": "Cut Oak Log",
      "revisionId": 40037,
-     "fetchedAt": "2026-10-11T01:03:46.097Z"
+     "fetchedAt": "2026-12-10T19:49:00.903Z"
     }
    ],
    "verify": []
@@ -836,8 +871,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Deep_Earth_Fragment",
      "page": "Deep Earth Fragment",
-     "revisionId": 43237,
-     "fetchedAt": "2026-10-11T01:03:46.098Z"
+     "revisionId": 43575,
+     "fetchedAt": "2026-12-10T19:49:00.904Z"
     }
    ],
    "verify": []
@@ -854,8 +889,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Depleted_UF6_Waste",
      "page": "Depleted UF6 Waste",
-     "revisionId": 42532,
-     "fetchedAt": "2026-10-11T01:03:46.098Z"
+     "revisionId": 44365,
+     "fetchedAt": "2026-12-10T19:49:00.905Z"
     }
    ],
    "verify": []
@@ -866,13 +901,14 @@
    "isFluid": true,
    "sellValue": 30.45,
    "researchValue": 2,
+   "description": "Just your plain old regular diesel, let's try refining it once more!",
    "sources": [
     {
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Diesel",
      "page": "Diesel",
-     "revisionId": 41728,
-     "fetchedAt": "2026-10-11T01:03:46.099Z"
+     "revisionId": 45460,
+     "fetchedAt": "2026-12-10T19:49:00.905Z"
     }
    ],
    "verify": []
@@ -883,13 +919,14 @@
    "isFluid": false,
    "sellValue": 60,
    "researchValue": 1,
+   "description": "I think Lithium Sulfate needs a shower.\nTry washing it under pressure.",
    "sources": [
     {
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Dirty_Lithium_Sulfate",
      "page": "Dirty Lithium Sulfate",
-     "revisionId": 43185,
-     "fetchedAt": "2026-10-11T01:03:46.100Z"
+     "revisionId": 45462,
+     "fetchedAt": "2026-12-10T19:49:00.906Z"
     }
    ],
    "verify": []
@@ -900,13 +937,14 @@
    "isFluid": true,
    "sellValue": 1,
    "researchValue": 0.3,
+   "description": "Water but purified.\nAmazing for scrubbers and when working with chemicals.",
    "sources": [
     {
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Distilled_Water",
      "page": "Distilled Water",
-     "revisionId": 42409,
-     "fetchedAt": "2026-10-11T01:03:46.101Z"
+     "revisionId": 45414,
+     "fetchedAt": "2026-12-10T19:49:00.907Z"
     }
    ],
    "verify": []
@@ -917,13 +955,14 @@
    "isFluid": false,
    "sellValue": 120,
    "researchValue": 25,
+   "description": "Quite useful for digging holes, especically really big/deep ones.\nAnyone tried digging to China?",
    "sources": [
     {
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Dynamite",
      "page": "Dynamite",
-     "revisionId": 41901,
-     "fetchedAt": "2026-10-11T01:03:46.102Z"
+     "revisionId": 45466,
+     "fetchedAt": "2026-12-10T19:49:00.908Z"
     }
    ],
    "verify": []
@@ -934,13 +973,14 @@
    "isFluid": false,
    "sellValue": 4500,
    "researchValue": 200,
+   "description": "Used to manufacture cats... who decided this?",
    "sources": [
     {
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Electric_Motor",
      "page": "Electric Motor",
-     "revisionId": 41860,
-     "fetchedAt": "2026-10-11T01:03:46.102Z"
+     "revisionId": 45469,
+     "fetchedAt": "2026-12-10T19:49:00.909Z"
     }
    ],
    "verify": []
@@ -951,13 +991,14 @@
    "isFluid": false,
    "sellValue": 950,
    "researchValue": 1,
+   "description": "Wrap Steel Rods with Insulated Copper Wires, you will have yourself an electromagnet. Maybe we can use this to make an Electric Motor.",
    "sources": [
     {
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Electromagnet",
      "page": "Electromagnet",
-     "revisionId": 40045,
-     "fetchedAt": "2026-10-11T01:03:46.103Z"
+     "revisionId": 45472,
+     "fetchedAt": "2026-12-10T19:49:00.911Z"
     }
    ],
    "verify": []
@@ -968,13 +1009,14 @@
    "isFluid": true,
    "sellValue": 150,
    "researchValue": 0,
+   "description": "Uranium hexafluoride, this time with enough Uranium-235 to sensibly fuel a reactor. Can be turned into pellets now.",
    "sources": [
     {
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Enriched_UF6_Gas",
      "page": "Enriched UF6 Gas",
-     "revisionId": 41998,
-     "fetchedAt": "2026-10-11T01:03:46.104Z"
+     "revisionId": 45484,
+     "fetchedAt": "2026-12-10T19:49:00.912Z"
     }
    ],
    "verify": []
@@ -990,8 +1032,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Enriched_UO2_Pellets",
      "page": "Enriched UO2 Pellets",
-     "revisionId": 41235,
-     "fetchedAt": "2026-10-11T01:03:46.105Z"
+     "revisionId": 44255,
+     "fetchedAt": "2026-12-10T19:49:00.913Z"
     }
    ],
    "verify": []
@@ -1007,8 +1049,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Ethanol",
      "page": "Ethanol",
-     "revisionId": 42377,
-     "fetchedAt": "2026-10-11T01:03:46.106Z"
+     "revisionId": 45468,
+     "fetchedAt": "2026-12-10T19:49:00.914Z"
     }
    ],
    "verify": []
@@ -1019,13 +1061,14 @@
    "isFluid": true,
    "sellValue": 14.5,
    "researchValue": 0.2,
+   "description": "A colorless flammable gas, used for plastic production.",
    "sources": [
     {
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Ethylene",
      "page": "Ethylene",
-     "revisionId": 42815,
-     "fetchedAt": "2026-10-11T01:03:46.107Z"
+     "revisionId": 45492,
+     "fetchedAt": "2026-12-10T19:49:00.916Z"
     }
    ],
    "verify": []
@@ -1036,13 +1079,14 @@
    "isFluid": false,
    "sellValue": 2500,
    "researchValue": 1,
+   "description": "The alloy used to make permanent magnets.\nStill magnetic although not being that useful as an ingot.",
    "sources": [
     {
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Ferroaluminium_Alloy_Ingot",
      "page": "Ferroaluminium Alloy Ingot",
-     "revisionId": 42678,
-     "fetchedAt": "2026-10-11T01:03:46.107Z"
+     "revisionId": 45504,
+     "fetchedAt": "2026-12-10T19:49:00.917Z"
     }
    ],
    "verify": []
@@ -1053,13 +1097,14 @@
    "isFluid": false,
    "sellValue": 8500,
    "researchValue": 120,
+   "description": "An Iron & Aluminium based magnet, quite useful for producing Electric Motors!",
    "sources": [
     {
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Ferroaluminium_Magnet",
      "page": "Ferroaluminium Magnet",
-     "revisionId": 41944,
-     "fetchedAt": "2026-10-11T01:03:47.623Z"
+     "revisionId": 45507,
+     "fetchedAt": "2026-12-10T19:49:02.436Z"
     }
    ],
    "verify": []
@@ -1070,13 +1115,14 @@
    "isFluid": false,
    "sellValue": 20,
    "researchValue": 1,
+   "description": "A simple contraption which traps the heavier parts of exhaust, drastically reducing the pollution released.\nExhaustingly good!",
    "sources": [
     {
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Filter",
      "page": "Filter",
-     "revisionId": 40053,
-     "fetchedAt": "2026-10-11T01:03:47.625Z"
+     "revisionId": 45508,
+     "fetchedAt": "2026-12-10T19:49:02.438Z"
     }
    ],
    "verify": []
@@ -1087,13 +1133,14 @@
    "isFluid": true,
    "sellValue": 0.55,
    "researchValue": 0.2,
+   "description": "Cleaner version of water, not the best but better.",
    "sources": [
     {
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Filtered_Water",
      "page": "Filtered Water",
-     "revisionId": 42366,
-     "fetchedAt": "2026-10-11T01:03:47.626Z"
+     "revisionId": 45512,
+     "fetchedAt": "2026-12-10T19:49:02.439Z"
     }
    ],
    "verify": []
@@ -1110,8 +1157,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Fission_Byproducts",
      "page": "Fission Byproducts",
-     "revisionId": 40055,
-     "fetchedAt": "2026-10-11T01:03:47.627Z"
+     "revisionId": 44638,
+     "fetchedAt": "2026-12-10T19:49:02.440Z"
     }
    ],
    "verify": []
@@ -1127,8 +1174,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Fracking_Oil",
      "page": "Fracking Oil",
-     "revisionId": 40056,
-     "fetchedAt": "2026-10-11T01:03:47.628Z"
+     "revisionId": 45519,
+     "fetchedAt": "2026-12-10T19:49:02.441Z"
     }
    ],
    "verify": []
@@ -1139,13 +1186,14 @@
    "isFluid": false,
    "sellValue": 123,
    "researchValue": 33,
+   "description": "'How am I supposed to build from a 10mm platform' - No one\n'With galvanized square steel of course' - Little John\nBy combining Zinc Ingot and Steel Ingot, you will get this amazing construction material.\nDon't forget about the screws you borrowed from your aunt!",
    "sources": [
     {
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Galvanized_Steel",
      "page": "Galvanized Steel",
-     "revisionId": 40057,
-     "fetchedAt": "2026-10-11T01:03:47.628Z"
+     "revisionId": 45515,
+     "fetchedAt": "2026-12-10T19:49:02.442Z"
     }
    ],
    "verify": []
@@ -1156,13 +1204,14 @@
    "isFluid": true,
    "sellValue": 40.6,
    "researchValue": 7.5,
+   "description": "Gasoline.",
    "sources": [
     {
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Gasoline",
      "page": "Gasoline",
-     "revisionId": 43139,
-     "fetchedAt": "2026-10-11T01:03:47.629Z"
+     "revisionId": 45521,
+     "fetchedAt": "2026-12-10T19:49:02.443Z"
     }
    ],
    "verify": []
@@ -1173,13 +1222,14 @@
    "isFluid": true,
    "sellValue": 57,
    "researchValue": 13,
+   "description": "Unleaded 95 octane rating gasoline.\nThe standard when it comes to commercial gasoline.",
    "sources": [
     {
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/GasolineE10",
      "page": "GasolineE10",
-     "revisionId": 43494,
-     "fetchedAt": "2026-10-12T07:24:21.772Z"
+     "revisionId": 45522,
+     "fetchedAt": "2026-12-10T19:49:02.444Z"
     }
    ],
    "verify": []
@@ -1190,13 +1240,14 @@
    "isFluid": false,
    "sellValue": 98.6,
    "researchValue": 20,
+   "description": "One of the most important inventions around the world, the steampunk genre loves them.",
    "sources": [
     {
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Gear",
      "page": "Gear",
-     "revisionId": 41725,
-     "fetchedAt": "2026-10-11T01:03:47.631Z"
+     "revisionId": 45527,
+     "fetchedAt": "2026-12-10T19:49:02.445Z"
     }
    ],
    "verify": []
@@ -1207,13 +1258,14 @@
    "isFluid": false,
    "sellValue": 2552,
    "researchValue": 50,
+   "description": "Useful for all vehicles, which also doesn't exist here..?\nGreat for selling!",
    "sources": [
     {
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Gearbox",
      "page": "Gearbox",
-     "revisionId": 40061,
-     "fetchedAt": "2026-10-11T01:03:47.632Z"
+     "revisionId": 45530,
+     "fetchedAt": "2026-12-10T19:49:02.446Z"
     }
    ],
    "verify": []
@@ -1224,13 +1276,14 @@
    "isFluid": false,
    "sellValue": 80,
    "researchValue": 14,
+   "description": "A brittle, but stable and see-through material.\nGreat for making windows.",
    "sources": [
     {
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Glass",
      "page": "Glass",
-     "revisionId": 40062,
-     "fetchedAt": "2026-10-11T01:03:47.633Z"
+     "revisionId": 45531,
+     "fetchedAt": "2026-12-10T19:49:02.447Z"
     }
    ],
    "verify": []
@@ -1241,13 +1294,14 @@
    "isFluid": false,
    "sellValue": 4250,
    "researchValue": 70,
+   "description": "The standard precious element in all of history.\nConducts electricity really well, and is also really malleable.\nWe should totally add a gem to this!",
    "sources": [
     {
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Gold_Ingot",
      "page": "Gold Ingot",
-     "revisionId": 40063,
-     "fetchedAt": "2026-10-11T01:03:47.634Z"
+     "revisionId": 45533,
+     "fetchedAt": "2026-12-10T19:49:02.448Z"
     }
    ],
    "verify": []
@@ -1258,13 +1312,14 @@
    "isFluid": false,
    "sellValue": 200,
    "researchValue": 1,
+   "description": "A wire made out of gold.\nQuite significant in all types of electronics.",
    "sources": [
     {
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Gold_Wire",
      "page": "Gold Wire",
-     "revisionId": 42816,
-     "fetchedAt": "2026-10-11T01:03:47.634Z"
+     "revisionId": 45534,
+     "fetchedAt": "2026-12-10T19:49:02.449Z"
     }
    ],
    "verify": []
@@ -1275,13 +1330,14 @@
    "isFluid": false,
    "sellValue": 80,
    "researchValue": 1,
+   "description": "An iron-graphite based electrode, mainly used for batteries.",
    "sources": [
     {
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Graphite-Iron_Electrode",
      "page": "Graphite-Iron Electrode",
-     "revisionId": 42668,
-     "fetchedAt": "2026-10-11T01:03:47.635Z"
+     "revisionId": 45535,
+     "fetchedAt": "2026-12-10T19:49:02.450Z"
     }
    ],
    "verify": []
@@ -1292,13 +1348,14 @@
    "isFluid": false,
    "sellValue": 60,
    "researchValue": 1,
+   "description": "An alternative to the iron-based electrode, works just as fine when making electronics.",
    "sources": [
     {
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Graphite-Zinc_Electrode",
      "page": "Graphite-Zinc Electrode",
-     "revisionId": 40066,
-     "fetchedAt": "2026-10-11T01:03:47.636Z"
+     "revisionId": 45536,
+     "fetchedAt": "2026-12-10T19:49:02.451Z"
     }
    ],
    "verify": []
@@ -1309,13 +1366,14 @@
    "isFluid": false,
    "sellValue": 4,
    "researchValue": 0.1,
+   "description": "Mainly used for aggregate and concrete.\nNo, you don't get flint from it here.",
    "sources": [
     {
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Gravel",
      "page": "Gravel",
-     "revisionId": 41826,
-     "fetchedAt": "2026-10-11T01:03:47.637Z"
+     "revisionId": 45537,
+     "fetchedAt": "2026-12-10T19:49:02.453Z"
     }
    ],
    "verify": []
@@ -1326,13 +1384,14 @@
    "isFluid": false,
    "sellValue": 70,
    "researchValue": 1,
+   "description": "Quite explosive, watch yourself.\nUsed for making digging materials.",
    "sources": [
     {
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Gunpowder",
      "page": "Gunpowder",
-     "revisionId": 41535,
-     "fetchedAt": "2026-10-11T01:03:47.637Z"
+     "revisionId": 45542,
+     "fetchedAt": "2026-12-10T19:49:02.454Z"
     }
    ],
    "verify": []
@@ -1343,13 +1402,14 @@
    "isFluid": false,
    "sellValue": 200,
    "researchValue": 20,
+   "description": "Plastic casing, but harder & stronger!",
    "sources": [
     {
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Hardened_Plastic_Casing",
      "page": "Hardened Plastic Casing",
-     "revisionId": 40069,
-     "fetchedAt": "2026-10-11T01:03:47.638Z"
+     "revisionId": 45543,
+     "fetchedAt": "2026-12-10T19:49:02.455Z"
     }
    ],
    "verify": []
@@ -1360,13 +1420,14 @@
    "isFluid": false,
    "sellValue": 2.5,
    "researchValue": 10,
+   "description": "Plastic pellets, but harder & stronger!",
    "sources": [
     {
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Hardened_Plastic_Pellets",
      "page": "Hardened Plastic Pellets",
-     "revisionId": 42427,
-     "fetchedAt": "2026-10-11T01:03:47.640Z"
+     "revisionId": 45544,
+     "fetchedAt": "2026-12-10T19:49:02.456Z"
     }
    ],
    "verify": []
@@ -1382,8 +1443,26 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Heavy_Oil",
      "page": "Heavy Oil",
-     "revisionId": 43243,
-     "fetchedAt": "2026-10-11T01:03:47.641Z"
+     "revisionId": 45548,
+     "fetchedAt": "2026-12-10T19:49:02.456Z"
+    }
+   ],
+   "verify": []
+  },
+  {
+   "id": "helium",
+   "name": "Helium",
+   "isFluid": true,
+   "sellValue": 2000,
+   "researchValue": 0,
+   "description": "oOOoO very floaty, maybe I can fill a balloon with it?\nVery light is an extremely good coolant.",
+   "sources": [
+    {
+     "wiki": "miraheze",
+     "url": "https://industrialist.miraheze.org/wiki/Helium",
+     "page": "Helium",
+     "revisionId": 45670,
+     "fetchedAt": "2026-12-10T19:49:03.903Z"
     }
    ],
    "verify": []
@@ -1394,30 +1473,14 @@
    "isFluid": true,
    "sellValue": 0.03,
    "researchValue": 0,
+   "description": "Steam under high pressure, really hot, great for making an absurd amount of power.",
    "sources": [
     {
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/High_Pressure_Steam",
      "page": "High Pressure Steam",
-     "revisionId": 42379,
-     "fetchedAt": "2026-10-11T01:03:49.218Z"
-    }
-   ],
-   "verify": []
-  },
-  {
-   "id": "hot-crude-oil",
-   "name": "Hot Crude Oil",
-   "isFluid": true,
-   "sellValue": 0.14,
-   "researchValue": 0,
-   "sources": [
-    {
-     "wiki": "miraheze",
-     "url": "https://industrialist.miraheze.org/wiki/Hot_Crude_Oil",
-     "page": "Hot Crude Oil",
-     "revisionId": 40073,
-     "fetchedAt": "2026-10-11T01:03:49.220Z"
+     "revisionId": 45549,
+     "fetchedAt": "2026-12-10T19:49:03.904Z"
     }
    ],
    "verify": []
@@ -1428,13 +1491,14 @@
    "isFluid": true,
    "sellValue": 80,
    "researchValue": 10,
+   "description": "The baseline of a strong acid.\nAlso what your stomach uses to digest food.\nHas a ton of usese, for example neutralizing base or decreasing the pH.",
    "sources": [
     {
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Hydrochloric_Acid",
      "page": "Hydrochloric Acid",
-     "revisionId": 43291,
-     "fetchedAt": "2026-10-11T01:03:49.221Z"
+     "revisionId": 45552,
+     "fetchedAt": "2026-12-10T19:49:03.905Z"
     }
    ],
    "verify": []
@@ -1445,13 +1509,14 @@
    "isFluid": true,
    "sellValue": 600,
    "researchValue": 13,
+   "description": "Technically a really weak acid, but at the same time, it's really angry...\nVery useful for uranium refining, specifically for manufacturing UF6.",
    "sources": [
     {
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Hydrofluoric_Acid",
      "page": "Hydrofluoric Acid",
-     "revisionId": 42381,
-     "fetchedAt": "2026-10-11T01:03:49.222Z"
+     "revisionId": 45424,
+     "fetchedAt": "2026-12-10T19:49:03.906Z"
     }
    ],
    "verify": []
@@ -1467,8 +1532,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Hydrogen",
      "page": "Hydrogen",
-     "revisionId": 43419,
-     "fetchedAt": "2026-10-11T01:03:49.223Z"
+     "revisionId": 45553,
+     "fetchedAt": "2026-12-10T19:49:03.907Z"
     }
    ],
    "verify": []
@@ -1479,13 +1544,14 @@
    "isFluid": true,
    "sellValue": 8,
    "researchValue": 0,
+   "description": "Reeks of rotten eggs, I don't recommend smelling it at all.",
    "sources": [
     {
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Hydrogen_Sulfide",
      "page": "Hydrogen Sulfide",
-     "revisionId": 42869,
-     "fetchedAt": "2026-10-11T01:03:49.224Z"
+     "revisionId": 45700,
+     "fetchedAt": "2026-12-10T19:49:03.908Z"
     }
    ],
    "verify": []
@@ -1502,7 +1568,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Impure_Boron",
      "page": "Impure Boron",
      "revisionId": 42912,
-     "fetchedAt": "2026-10-11T01:03:49.225Z"
+     "fetchedAt": "2026-12-10T19:49:03.909Z"
     }
    ],
    "verify": []
@@ -1513,13 +1579,14 @@
    "isFluid": false,
    "sellValue": 40,
    "researchValue": 1,
+   "description": "A copper wire with a layer of protection.\nBasically what most of the world uses for any sort of electrical work, exposed wires are not fun",
    "sources": [
     {
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Insulated_Wire",
      "page": "Insulated Wire",
-     "revisionId": 42592,
-     "fetchedAt": "2026-10-11T01:03:49.226Z"
+     "revisionId": 45555,
+     "fetchedAt": "2026-12-10T19:49:03.910Z"
     }
    ],
    "verify": []
@@ -1530,13 +1597,14 @@
    "isFluid": false,
    "sellValue": 43.85,
    "researchValue": 4,
+   "description": "Boing! Boing! Boing!\nMade from rolling plates into a coil shape, one of the best items to sell early game\nNot to be confused with the classic speed coils!",
    "sources": [
     {
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Iron_Coil",
      "page": "Iron Coil",
-     "revisionId": 41635,
-     "fetchedAt": "2026-10-11T01:03:49.226Z"
+     "revisionId": 45556,
+     "fetchedAt": "2026-12-10T19:49:03.911Z"
     }
    ],
    "verify": []
@@ -1547,13 +1615,14 @@
    "isFluid": false,
    "sellValue": 145000,
    "researchValue": 30,
+   "description": "A mineshaft drill-head made out of pure iron.\nDecently strong, useful for low depth.",
    "sources": [
     {
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Iron_Drill_Head",
      "page": "Iron Drill Head",
-     "revisionId": 42400,
-     "fetchedAt": "2026-10-11T01:03:49.227Z"
+     "revisionId": 45558,
+     "fetchedAt": "2026-12-10T19:49:03.912Z"
     }
    ],
    "verify": []
@@ -1564,13 +1633,14 @@
    "isFluid": false,
    "sellValue": 65.54,
    "researchValue": 1,
+   "description": "Pure iron is surprisingly useless. It is too soft and rusts very quickly.",
    "sources": [
     {
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Iron_Ingot",
      "page": "Iron Ingot",
-     "revisionId": 42485,
-     "fetchedAt": "2026-10-11T01:03:49.228Z"
+     "revisionId": 45572,
+     "fetchedAt": "2026-12-10T19:49:03.913Z"
     }
    ],
    "verify": []
@@ -1581,13 +1651,14 @@
    "isFluid": false,
    "sellValue": 10,
    "researchValue": 1,
+   "description": "Who discovered blasting iron powder makes it tastier?\nExtremely efficient way of making steel!",
    "sources": [
     {
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Iron_Mix",
      "page": "Iron Mix",
-     "revisionId": 40083,
-     "fetchedAt": "2026-10-11T01:03:49.229Z"
+     "revisionId": 45571,
+     "fetchedAt": "2026-12-10T19:49:03.914Z"
     }
    ],
    "verify": []
@@ -1598,13 +1669,14 @@
    "isFluid": false,
    "sellValue": 70.18,
    "researchValue": 1,
+   "description": "An iron plate. Machined with high precision!",
    "sources": [
     {
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Iron_Plate",
      "page": "Iron Plate",
-     "revisionId": 40084,
-     "fetchedAt": "2026-10-11T01:03:49.230Z"
+     "revisionId": 45570,
+     "fetchedAt": "2026-12-10T19:49:03.916Z"
     }
    ],
    "verify": []
@@ -1615,13 +1687,14 @@
    "isFluid": false,
    "sellValue": 295.8,
    "researchValue": 1,
+   "description": "How does this even make sense?",
    "sources": [
     {
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Iron_Plate%5E2",
      "page": "Iron Plate^2",
-     "revisionId": 43069,
-     "fetchedAt": "2026-10-11T01:03:49.231Z"
+     "revisionId": 45567,
+     "fetchedAt": "2026-12-10T19:49:03.917Z"
     }
    ],
    "verify": []
@@ -1632,13 +1705,14 @@
    "isFluid": false,
    "sellValue": 15,
    "researchValue": 1,
+   "description": "Raw Iron crushed up into a fine powder.\nPretty useless on its own.",
    "sources": [
     {
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Iron_Powder",
      "page": "Iron Powder",
-     "revisionId": 41696,
-     "fetchedAt": "2026-10-11T01:03:49.231Z"
+     "revisionId": 45566,
+     "fetchedAt": "2026-12-10T19:49:03.918Z"
     }
    ],
    "verify": []
@@ -1649,13 +1723,14 @@
    "isFluid": false,
    "sellValue": 25,
    "researchValue": 1,
+   "description": "Is it an amazing element? Yeah!\nIt is also obnoxiously toxic? Also yeah!",
    "sources": [
     {
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Lead_Ingot",
      "page": "Lead Ingot",
-     "revisionId": 41988,
-     "fetchedAt": "2026-10-11T01:03:49.233Z"
+     "revisionId": 45560,
+     "fetchedAt": "2026-12-10T19:49:03.921Z"
     }
    ],
    "verify": []
@@ -1666,13 +1741,14 @@
    "isFluid": true,
    "sellValue": 112,
    "researchValue": 23,
+   "description": "Really efficient, too bad it's carcinogenic.",
    "sources": [
     {
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Leaded_Gasoline",
      "page": "Leaded Gasoline",
-     "revisionId": 43040,
-     "fetchedAt": "2026-10-11T01:03:49.234Z"
+     "revisionId": 45574,
+     "fetchedAt": "2026-12-10T19:49:03.922Z"
     }
    ],
    "verify": []
@@ -1688,8 +1764,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Light_Oil",
      "page": "Light Oil",
-     "revisionId": 43362,
-     "fetchedAt": "2026-10-11T01:03:49.234Z"
+     "revisionId": 45575,
+     "fetchedAt": "2026-12-10T19:49:03.923Z"
     }
    ],
    "verify": []
@@ -1700,13 +1776,14 @@
    "isFluid": false,
    "sellValue": 1,
    "researchValue": 0.2,
+   "description": "Is this how you make lime juice?",
    "sources": [
     {
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Limestone",
      "page": "Limestone",
-     "revisionId": 40090,
-     "fetchedAt": "2026-10-11T01:03:49.235Z"
+     "revisionId": 45576,
+     "fetchedAt": "2026-12-10T19:49:03.924Z"
     }
    ],
    "verify": []
@@ -1717,13 +1794,14 @@
    "isFluid": true,
    "sellValue": 200,
    "researchValue": 0,
+   "description": "Alumina dust heated up to produce a molten metal.\nWe should try molding this!",
    "sources": [
     {
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Liquid_Aluminium",
      "page": "Liquid Aluminium",
-     "revisionId": 41990,
-     "fetchedAt": "2026-10-11T01:03:50.641Z"
+     "revisionId": 45577,
+     "fetchedAt": "2026-12-10T19:49:05.319Z"
     }
    ],
    "verify": []
@@ -1734,13 +1812,14 @@
    "isFluid": true,
    "sellValue": 50,
    "researchValue": 3,
+   "description": "It's freezing here! Acts as a shield from unwanted reactions since it is an inert gas.",
    "sources": [
     {
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Liquid_Argon",
      "page": "Liquid Argon",
-     "revisionId": 40092,
-     "fetchedAt": "2026-10-11T01:03:50.643Z"
+     "revisionId": 45425,
+     "fetchedAt": "2026-12-10T19:49:05.320Z"
     }
    ],
    "verify": []
@@ -1751,13 +1830,14 @@
    "isFluid": true,
    "sellValue": 30,
    "researchValue": 0,
+   "description": "I don't think that this is a trumpet yet.\nMolten alloy consisting of copper and zinc.",
    "sources": [
     {
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Liquid_Brass",
      "page": "Liquid Brass",
-     "revisionId": 40712,
-     "fetchedAt": "2026-10-11T01:03:50.644Z"
+     "revisionId": 45579,
+     "fetchedAt": "2026-12-10T19:49:05.321Z"
     }
    ],
    "verify": []
@@ -1768,13 +1848,14 @@
    "isFluid": true,
    "sellValue": 7.54,
    "researchValue": 0,
+   "description": "Molten copper which is quite warm, maybe don't touch it.",
    "sources": [
     {
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Liquid_Copper",
      "page": "Liquid Copper",
-     "revisionId": 42446,
-     "fetchedAt": "2026-10-11T01:03:50.645Z"
+     "revisionId": 45582,
+     "fetchedAt": "2026-12-10T19:49:05.322Z"
     }
    ],
    "verify": []
@@ -1785,13 +1866,14 @@
    "isFluid": true,
    "sellValue": 10,
    "researchValue": 1,
+   "description": "Molten glass, not really see through at this temperature.",
    "sources": [
     {
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Liquid_Glass",
      "page": "Liquid Glass",
-     "revisionId": 40095,
-     "fetchedAt": "2026-10-11T01:03:50.645Z"
+     "revisionId": 45583,
+     "fetchedAt": "2026-12-10T19:49:05.323Z"
     }
    ],
    "verify": []
@@ -1802,13 +1884,14 @@
    "isFluid": true,
    "sellValue": 1000,
    "researchValue": 0,
+   "description": "Gold ore melted down into a liquid.\nJeweler's dream and a nightmare.\nMaybe mold it into something?",
    "sources": [
     {
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Liquid_Gold",
      "page": "Liquid Gold",
-     "revisionId": 42771,
-     "fetchedAt": "2026-10-11T01:03:50.646Z"
+     "revisionId": 45423,
+     "fetchedAt": "2026-12-10T19:49:05.324Z"
     }
    ],
    "verify": []
@@ -1819,13 +1902,14 @@
    "isFluid": true,
    "sellValue": 23.2,
    "researchValue": 0,
+   "description": "Scalding hot molten iron, watch your fingers!",
    "sources": [
     {
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Liquid_Iron",
      "page": "Liquid Iron",
-     "revisionId": 43134,
-     "fetchedAt": "2026-10-11T01:03:50.647Z"
+     "revisionId": 45585,
+     "fetchedAt": "2026-12-10T19:49:05.325Z"
     }
    ],
    "verify": []
@@ -1836,13 +1920,14 @@
    "isFluid": true,
    "sellValue": 5,
    "researchValue": 0,
+   "description": "Did you know you can easily float in a pool of this liquid? I didn't either!\nI wouldn't try that if I were you though!",
    "sources": [
     {
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Liquid_Lead",
      "page": "Liquid Lead",
-     "revisionId": 42333,
-     "fetchedAt": "2026-10-11T01:03:50.647Z"
+     "revisionId": 45588,
+     "fetchedAt": "2026-12-10T19:49:05.326Z"
     }
    ],
    "verify": []
@@ -1853,13 +1938,14 @@
    "isFluid": true,
    "sellValue": 4,
    "researchValue": 3,
+   "description": "Cooled & condensed Nitrogen.\nNotice:\nUsing cold Liquid Nitrogen for Gas Cryogenic Plant is suboptimal. Cool down nitrogen (as a gas) using compressors, heat exchangers and turbo expanders (read more about those in their pages). It will save you a lot of power!",
    "sources": [
     {
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Liquid_Nitrogen",
      "page": "Liquid Nitrogen",
-     "revisionId": 41976,
-     "fetchedAt": "2026-10-11T01:03:50.648Z"
+     "revisionId": 45593,
+     "fetchedAt": "2026-12-10T19:49:05.327Z"
     }
    ],
    "verify": []
@@ -1870,13 +1956,14 @@
    "isFluid": true,
    "sellValue": 6,
    "researchValue": 3,
+   "description": "Hey, who turned on the AC?\nIt is weakly attracted to magnets and has many use cases, such as an oxidizer and providing high amounts of oxygen",
    "sources": [
     {
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Liquid_Oxygen",
      "page": "Liquid Oxygen",
-     "revisionId": 42823,
-     "fetchedAt": "2026-10-11T01:03:50.649Z"
+     "revisionId": 45429,
+     "fetchedAt": "2026-12-10T19:49:05.329Z"
     }
    ],
    "verify": []
@@ -1887,13 +1974,14 @@
    "isFluid": true,
    "sellValue": 12,
    "researchValue": 0,
+   "description": "Melted sulfur or a product of oxidation. Crucial for sulfuric acid production.\nDo not breathe in the fumes - it might smell a bit like plastic.",
    "sources": [
     {
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Liquid_Sulfur",
      "page": "Liquid Sulfur",
-     "revisionId": 40101,
-     "fetchedAt": "2026-10-11T01:03:50.649Z"
+     "revisionId": 45595,
+     "fetchedAt": "2026-12-10T19:49:05.330Z"
     }
    ],
    "verify": []
@@ -1910,8 +1998,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Lithium_Battery_Pack",
      "page": "Lithium Battery Pack",
-     "revisionId": 40780,
-     "fetchedAt": "2026-10-11T01:03:50.650Z"
+     "revisionId": 44509,
+     "fetchedAt": "2026-12-10T19:49:05.331Z"
     }
    ],
    "verify": []
@@ -1922,13 +2010,14 @@
    "isFluid": true,
    "sellValue": 25,
    "researchValue": 1,
+   "description": "A liquid with a high concentration of lithium, usually treated with an acid to produce lithium.",
    "sources": [
     {
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Lithium_Brine",
      "page": "Lithium Brine",
-     "revisionId": 40103,
-     "fetchedAt": "2026-10-11T01:03:50.650Z"
+     "revisionId": 45596,
+     "fetchedAt": "2026-12-10T19:49:05.333Z"
     }
    ],
    "verify": []
@@ -1945,8 +2034,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Lithium_Carbonate",
      "page": "Lithium Carbonate",
-     "revisionId": 40104,
-     "fetchedAt": "2026-10-11T01:03:50.651Z"
+     "revisionId": 43618,
+     "fetchedAt": "2026-12-10T19:49:05.334Z"
     }
    ],
    "verify": []
@@ -1957,13 +2046,14 @@
    "isFluid": false,
    "sellValue": 10,
    "researchValue": 1,
+   "description": "A lithium-rich rock.\nNeeds strong acids for processing into lithium.",
    "sources": [
     {
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Lithium_Ore",
      "page": "Lithium Ore",
-     "revisionId": 40105,
-     "fetchedAt": "2026-10-11T01:03:50.652Z"
+     "revisionId": 45598,
+     "fetchedAt": "2026-12-10T19:49:05.335Z"
     }
    ],
    "verify": []
@@ -1980,7 +2070,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Lithium_Sulfate",
      "page": "Lithium Sulfate",
      "revisionId": 40106,
-     "fetchedAt": "2026-10-11T01:03:50.652Z"
+     "fetchedAt": "2026-12-10T19:49:05.336Z"
     }
    ],
    "verify": []
@@ -1989,15 +2079,16 @@
    "id": "lng",
    "name": "LNG",
    "isFluid": true,
-   "sellValue": 160,
+   "sellValue": 400,
    "researchValue": 2,
+   "description": "Cooled and condensed Methane. Makes transporting Methane (for selling) a whole lot more efficient!",
    "sources": [
     {
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/LNG",
      "page": "LNG",
-     "revisionId": 42799,
-     "fetchedAt": "2026-10-11T01:03:49.232Z"
+     "revisionId": 45238,
+     "fetchedAt": "2026-12-10T19:49:03.919Z"
     }
    ],
    "verify": []
@@ -2008,13 +2099,14 @@
    "isFluid": false,
    "sellValue": 65,
    "researchValue": 1,
+   "description": "A plate used for making circuits.\nAlso might be your computer's motherboard.",
    "sources": [
     {
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Logic_Plate",
      "page": "Logic Plate",
-     "revisionId": 42965,
-     "fetchedAt": "2026-10-11T01:03:50.653Z"
+     "revisionId": 45604,
+     "fetchedAt": "2026-12-10T19:49:05.337Z"
     }
    ],
    "verify": []
@@ -2025,13 +2117,14 @@
    "isFluid": false,
    "sellValue": 20000,
    "researchValue": 1,
+   "description": "Nuclear reactor fuel rods if you were on a budget, works for about 2 hours before needing replacement.\nQuite a decent way to make spent fuel.",
    "sources": [
     {
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Low_Enrichment_Fuel_Rod",
      "page": "Low Enrichment Fuel Rod",
-     "revisionId": 42966,
-     "fetchedAt": "2026-10-11T01:03:50.654Z"
+     "revisionId": 45550,
+     "fetchedAt": "2026-12-10T19:49:05.338Z"
     }
    ],
    "verify": []
@@ -2048,7 +2141,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Low_Pressure_Steam",
      "page": "Low Pressure Steam",
      "revisionId": 40110,
-     "fetchedAt": "2026-10-11T01:03:50.655Z"
+     "fetchedAt": "2026-12-10T19:49:05.339Z"
     }
    ],
    "verify": []
@@ -2059,13 +2152,14 @@
    "isFluid": true,
    "sellValue": 29,
    "researchValue": 4,
+   "description": "A machine part lubricant. Helps stuff move better. Some machines use it as an optional input to increase speed, while others require it for operation.",
    "sources": [
     {
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Machine_Oil",
      "page": "Machine Oil",
-     "revisionId": 42535,
-     "fetchedAt": "2026-10-11T01:03:52.083Z"
+     "revisionId": 45607,
+     "fetchedAt": "2026-12-10T19:49:06.567Z"
     }
    ],
    "verify": []
@@ -2083,7 +2177,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Medium_Earth_Fragment",
      "page": "Medium Earth Fragment",
      "revisionId": 43236,
-     "fetchedAt": "2026-10-11T01:03:52.084Z"
+     "fetchedAt": "2026-12-10T19:49:06.569Z"
     }
    ],
    "verify": []
@@ -2094,13 +2188,32 @@
    "isFluid": true,
    "sellValue": 2.9,
    "researchValue": 0.2,
+   "description": "Monoethylene glycol, an essential chemical used for plastic production.",
    "sources": [
     {
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/MEG",
      "page": "MEG",
-     "revisionId": 42368,
-     "fetchedAt": "2026-10-11T01:03:50.656Z"
+     "revisionId": 45612,
+     "fetchedAt": "2026-12-10T19:49:05.340Z"
+    }
+   ],
+   "verify": []
+  },
+  {
+   "id": "methane",
+   "name": "Methane",
+   "isFluid": true,
+   "sellValue": 1.49,
+   "researchValue": 0.01,
+   "description": "The amazing organic gas fueling your kitchen stove.\nThe starting point when it comes to organic chemistry.",
+   "sources": [
+    {
+     "wiki": "miraheze",
+     "url": "https://industrialist.miraheze.org/wiki/Methane",
+     "page": "Methane",
+     "revisionId": 45511,
+     "fetchedAt": "2026-12-10T19:49:06.570Z"
     }
    ],
    "verify": []
@@ -2111,13 +2224,14 @@
    "isFluid": false,
    "sellValue": 0,
    "researchValue": 1,
+   "description": "Waste output from the Logic Assembler from assembling in the wrong order!",
    "sources": [
     {
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Microchip_Scrap",
      "page": "Microchip Scrap",
-     "revisionId": 40744,
-     "fetchedAt": "2026-10-11T01:03:52.085Z"
+     "revisionId": 45613,
+     "fetchedAt": "2026-12-10T19:49:06.572Z"
     }
    ],
    "verify": []
@@ -2125,16 +2239,17 @@
   {
    "id": "mixed-fissile-nitrates",
    "name": "Mixed Fissile Nitrates",
-   "isFluid": true,
+   "isFluid": false,
    "sellValue": 0,
    "researchValue": 1,
+   "description": "Mainly composed of uranyl and plutonyl nitrates, try oxidizing it!",
    "sources": [
     {
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Mixed_Fissile_Nitrates",
      "page": "Mixed Fissile Nitrates",
-     "revisionId": 42763,
-     "fetchedAt": "2026-10-11T01:03:52.086Z"
+     "revisionId": 45614,
+     "fetchedAt": "2026-12-10T19:49:06.573Z"
     }
    ],
    "verify": []
@@ -2142,16 +2257,17 @@
   {
    "id": "mixed-fissile-oxides",
    "name": "Mixed Fissile Oxides",
-   "isFluid": true,
+   "isFluid": false,
    "sellValue": 0,
    "researchValue": 1,
+   "description": "A mix of plutonium and uranium oxides, try separating them!",
    "sources": [
     {
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Mixed_Fissile_Oxides",
      "page": "Mixed Fissile Oxides",
-     "revisionId": 42542,
-     "fetchedAt": "2026-10-11T01:03:52.086Z"
+     "revisionId": 45622,
+     "fetchedAt": "2026-12-10T19:49:06.574Z"
     }
    ],
    "verify": []
@@ -2168,7 +2284,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Mixed_Uranium_Oxides",
      "page": "Mixed Uranium Oxides",
      "revisionId": 42543,
-     "fetchedAt": "2026-10-11T01:03:52.087Z"
+     "fetchedAt": "2026-12-10T19:49:06.576Z"
     }
    ],
    "verify": []
@@ -2179,13 +2295,14 @@
    "isFluid": true,
    "sellValue": 1100,
    "researchValue": 1,
+   "description": "Magnets in a molten form.\nHowever this doesn't attract metals at this temperature.",
    "sources": [
     {
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Molten_Ferroaluminium_Alloy",
      "page": "Molten Ferroaluminium Alloy",
-     "revisionId": 40119,
-     "fetchedAt": "2026-10-11T01:03:52.089Z"
+     "revisionId": 45621,
+     "fetchedAt": "2026-12-10T19:49:06.577Z"
     }
    ],
    "verify": []
@@ -2196,13 +2313,14 @@
    "isFluid": true,
    "sellValue": 580,
    "researchValue": 1,
+   "description": "Molten form of a Gold-Aluminium alloy that should be solidified.",
    "sources": [
     {
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Molten_Purple_Gold",
      "page": "Molten Purple Gold",
-     "revisionId": 42602,
-     "fetchedAt": "2026-10-11T01:03:52.089Z"
+     "revisionId": 45620,
+     "fetchedAt": "2026-12-10T19:49:06.578Z"
     }
    ],
    "verify": []
@@ -2213,13 +2331,14 @@
    "isFluid": false,
    "sellValue": 1000000,
    "researchValue": 100,
+   "description": "Made from recycling spent fuel, it can last up to around 70 hours when used correctly!",
    "sources": [
     {
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/MOX_Fuel_Rod",
      "page": "MOX Fuel Rod",
-     "revisionId": 43286,
-     "fetchedAt": "2026-10-11T01:03:52.082Z"
+     "revisionId": 45546,
+     "fetchedAt": "2026-12-10T19:49:06.566Z"
     }
    ],
    "verify": []
@@ -2237,7 +2356,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Nails",
      "page": "Nails",
      "revisionId": 42447,
-     "fetchedAt": "2026-10-11T01:03:52.090Z"
+     "fetchedAt": "2026-12-10T19:49:06.580Z"
     }
    ],
    "verify": []
@@ -2253,8 +2372,26 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Naphtha",
      "page": "Naphtha",
-     "revisionId": 41726,
-     "fetchedAt": "2026-10-11T01:03:52.091Z"
+     "revisionId": 44572,
+     "fetchedAt": "2026-12-10T19:49:06.581Z"
+    }
+   ],
+   "verify": []
+  },
+  {
+   "id": "ngl",
+   "name": "NGL",
+   "isFluid": true,
+   "sellValue": 35,
+   "researchValue": 2,
+   "description": "NGL stands for Natural Gas Liquids. A mix of ethane, propane, butane and some other hydrocarbons. Useful for plastics. Can also be used as a methane-like fuel, although way less clean due to purity.",
+   "sources": [
+    {
+     "wiki": "miraheze",
+     "url": "https://industrialist.miraheze.org/wiki/NGL",
+     "page": "NGL",
+     "revisionId": 45719,
+     "fetchedAt": "2026-12-10T19:49:06.579Z"
     }
    ],
    "verify": []
@@ -2265,13 +2402,14 @@
    "isFluid": true,
    "sellValue": 0.15,
    "researchValue": 0,
+   "description": "The element that composes ~80% of the air you breathe. It is inert, but its compounds are really useful.",
    "sources": [
     {
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Nitrogen",
      "page": "Nitrogen",
-     "revisionId": 42011,
-     "fetchedAt": "2026-10-11T01:03:52.092Z"
+     "revisionId": 45619,
+     "fetchedAt": "2026-12-10T19:49:06.583Z"
     }
    ],
    "verify": []
@@ -2289,7 +2427,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Oak_Log",
      "page": "Oak Log",
      "revisionId": 42423,
-     "fetchedAt": "2026-10-11T01:03:52.093Z"
+     "fetchedAt": "2026-12-10T19:49:06.584Z"
     }
    ],
    "verify": []
@@ -2300,13 +2438,14 @@
    "isFluid": false,
    "sellValue": 208.8,
    "researchValue": 20,
+   "description": "Tastes kind of like honey but not sweet.\nNot the worst when it comes to sell value.",
    "sources": [
     {
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Oil_Bottle",
      "page": "Oil Bottle",
-     "revisionId": 42557,
-     "fetchedAt": "2026-10-11T01:03:52.093Z"
+     "revisionId": 45422,
+     "fetchedAt": "2026-12-10T19:49:06.586Z"
     }
    ],
    "verify": []
@@ -2317,13 +2456,14 @@
    "isFluid": true,
    "sellValue": 0.1,
    "researchValue": 0.5,
+   "description": "A very common element, used for a multitude of recipes.\nAlso extremely critical for survival.",
    "sources": [
     {
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Oxygen",
      "page": "Oxygen",
-     "revisionId": 42010,
-     "fetchedAt": "2026-10-11T01:03:52.094Z"
+     "revisionId": 45427,
+     "fetchedAt": "2026-12-10T19:49:06.587Z"
     }
    ],
    "verify": []
@@ -2334,13 +2474,14 @@
    "isFluid": false,
    "sellValue": 14.5,
    "researchValue": 7,
+   "description": "Documents, your homework, your essays.\nSomehow used when building coal power plants too!",
    "sources": [
     {
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Paper",
      "page": "Paper",
-     "revisionId": 40719,
-     "fetchedAt": "2026-10-11T01:03:52.095Z"
+     "revisionId": 45617,
+     "fetchedAt": "2026-12-10T19:49:06.589Z"
     }
    ],
    "verify": []
@@ -2356,8 +2497,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Paraxylene",
      "page": "Paraxylene",
-     "revisionId": 41582,
-     "fetchedAt": "2026-10-11T01:03:52.096Z"
+     "revisionId": 44526,
+     "fetchedAt": "2026-12-10T19:49:06.591Z"
     }
    ],
    "verify": []
@@ -2373,8 +2514,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Phosphorus_Oxychloride",
      "page": "Phosphorus Oxychloride",
-     "revisionId": 43169,
-     "fetchedAt": "2026-10-11T01:03:52.097Z"
+     "revisionId": 44276,
+     "fetchedAt": "2026-12-10T19:49:08.431Z"
     }
    ],
    "verify": []
@@ -2385,13 +2526,14 @@
    "isFluid": false,
    "sellValue": 40.6,
    "researchValue": 1,
+   "description": "How did you just turn planks into a cube.\nI guess it works?",
    "sources": [
     {
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Plank%5E2",
      "page": "Plank^2",
-     "revisionId": 43045,
-     "fetchedAt": "2026-10-11T01:03:52.098Z"
+     "revisionId": 45610,
+     "fetchedAt": "2026-12-10T19:49:08.433Z"
     }
    ],
    "verify": []
@@ -2408,8 +2550,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Planks",
      "page": "Planks",
-     "revisionId": 40133,
-     "fetchedAt": "2026-10-11T01:03:54.030Z"
+     "revisionId": 45135,
+     "fetchedAt": "2026-12-10T19:49:08.434Z"
     }
    ],
    "verify": []
@@ -2420,13 +2562,14 @@
    "isFluid": false,
    "sellValue": 72.5,
    "researchValue": 30,
+   "description": "A fluid container moulded from Plastic Pellets.\nAh, yes, micro-plastics!",
    "sources": [
     {
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Plastic_Bottle",
      "page": "Plastic Bottle",
-     "revisionId": 40134,
-     "fetchedAt": "2026-10-11T01:03:54.032Z"
+     "revisionId": 45420,
+     "fetchedAt": "2026-12-10T19:49:08.435Z"
     }
    ],
    "verify": []
@@ -2437,13 +2580,14 @@
    "isFluid": false,
    "sellValue": 145,
    "researchValue": 7,
+   "description": "Casing out of plastic made for various applications, very versatile!",
    "sources": [
     {
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Plastic_Casing",
      "page": "Plastic Casing",
-     "revisionId": 43462,
-     "fetchedAt": "2026-10-12T07:24:21.773Z"
+     "revisionId": 45609,
+     "fetchedAt": "2026-12-10T19:49:08.437Z"
     }
    ],
    "verify": []
@@ -2460,7 +2604,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Plastic_Pellets",
      "page": "Plastic Pellets",
      "revisionId": 42362,
-     "fetchedAt": "2026-10-11T01:03:54.034Z"
+     "fetchedAt": "2026-12-10T19:49:08.439Z"
     }
    ],
    "verify": []
@@ -2476,8 +2620,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Plutonium_Oxide_Pellets",
      "page": "Plutonium Oxide Pellets",
-     "revisionId": 40137,
-     "fetchedAt": "2026-10-11T01:03:54.035Z"
+     "revisionId": 44334,
+     "fetchedAt": "2026-12-10T19:49:08.440Z"
     }
    ],
    "verify": []
@@ -2488,13 +2632,14 @@
    "isFluid": true,
    "sellValue": 21.75,
    "researchValue": 1.5,
+   "description": "The first step to refining diesel, still better than crude, but still a long way from ideal.",
    "sources": [
     {
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Poor_Quality_Diesel",
      "page": "Poor Quality Diesel",
-     "revisionId": 42531,
-     "fetchedAt": "2026-10-11T01:03:54.035Z"
+     "revisionId": 45605,
+     "fetchedAt": "2026-12-10T19:49:08.441Z"
     }
    ],
    "verify": []
@@ -2510,8 +2655,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Powdered_Tungsten",
      "page": "Powdered Tungsten",
-     "revisionId": 42769,
-     "fetchedAt": "2026-10-11T01:03:54.036Z"
+     "revisionId": 44146,
+     "fetchedAt": "2026-12-10T19:49:08.442Z"
     }
    ],
    "verify": []
@@ -2522,13 +2667,14 @@
    "isFluid": false,
    "sellValue": 210,
    "researchValue": 1,
+   "description": "Quite dense powder, try compressing it into plates.",
    "sources": [
     {
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Powdered_Tungsten_Carbide",
      "page": "Powdered Tungsten Carbide",
-     "revisionId": 43397,
-     "fetchedAt": "2026-10-11T01:03:54.037Z"
+     "revisionId": 45602,
+     "fetchedAt": "2026-12-10T19:49:08.443Z"
     }
    ],
    "verify": []
@@ -2539,13 +2685,66 @@
    "isFluid": false,
    "sellValue": 174,
    "researchValue": 1,
+   "description": "Destination: The North pole!\nBest method to package a gift, obviously.",
    "sources": [
     {
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Present_Box",
      "page": "Present Box",
-     "revisionId": 40141,
-     "fetchedAt": "2026-10-11T01:03:54.038Z"
+     "revisionId": 45601,
+     "fetchedAt": "2026-12-10T19:49:08.444Z"
+    }
+   ],
+   "verify": []
+  },
+  {
+   "id": "pressurized-helium",
+   "name": "Pressurized Helium",
+   "isFluid": true,
+   "sellValue": 0.15,
+   "researchValue": 0,
+   "sources": [
+    {
+     "wiki": "miraheze",
+     "url": "https://industrialist.miraheze.org/wiki/Pressurized_Helium",
+     "page": "Pressurized Helium",
+     "revisionId": 45660,
+     "fetchedAt": "2026-12-10T19:49:08.445Z"
+    }
+   ],
+   "verify": []
+  },
+  {
+   "id": "pressurized-hydrogen",
+   "name": "Pressurized Hydrogen",
+   "isFluid": true,
+   "sellValue": 0.02,
+   "researchValue": 0,
+   "sources": [
+    {
+     "wiki": "miraheze",
+     "url": "https://industrialist.miraheze.org/wiki/Pressurized_Hydrogen",
+     "page": "Pressurized Hydrogen",
+     "revisionId": 45694,
+     "fetchedAt": "2026-12-10T19:49:08.446Z"
+    }
+   ],
+   "verify": []
+  },
+  {
+   "id": "pressurized-nitrogen",
+   "name": "Pressurized Nitrogen",
+   "isFluid": true,
+   "sellValue": 0.15,
+   "researchValue": 0,
+   "description": "Compressed nitrogen with a pressure ratio of 1:10.",
+   "sources": [
+    {
+     "wiki": "miraheze",
+     "url": "https://industrialist.miraheze.org/wiki/Pressurized_Nitrogen",
+     "page": "Pressurized Nitrogen",
+     "revisionId": 45668,
+     "fetchedAt": "2026-12-10T19:49:08.447Z"
     }
    ],
    "verify": []
@@ -2556,13 +2755,14 @@
    "isFluid": true,
    "sellValue": 2.9,
    "researchValue": 0.2,
+   "description": "Purified Terephthalic Acid. Used in the production of Plastic Pellets.",
    "sources": [
     {
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/PTA",
      "page": "PTA",
-     "revisionId": 40271,
-     "fetchedAt": "2026-10-11T01:03:52.095Z"
+     "revisionId": 45618,
+     "fetchedAt": "2026-12-10T19:49:06.588Z"
     }
    ],
    "verify": []
@@ -2573,13 +2773,14 @@
    "isFluid": false,
    "sellValue": 20000,
    "researchValue": 100,
+   "description": "Since when did adding aluminium to gold makes it go purple?\n\nGreat for making thrones.",
    "sources": [
     {
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Purple_Gold_Ingot",
      "page": "Purple Gold Ingot",
-     "revisionId": 43171,
-     "fetchedAt": "2026-10-11T01:03:54.039Z"
+     "revisionId": 45600,
+     "fetchedAt": "2026-12-10T19:49:08.448Z"
     }
    ],
    "verify": []
@@ -2590,13 +2791,14 @@
    "isFluid": false,
    "sellValue": 5.51,
    "researchValue": 1,
+   "description": "Copper alongside other random junk. What junk? No idea.",
    "sources": [
     {
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Raw_Copper",
      "page": "Raw Copper",
-     "revisionId": 41992,
-     "fetchedAt": "2026-10-11T01:03:54.040Z"
+     "revisionId": 45594,
+     "fetchedAt": "2026-12-10T19:49:08.449Z"
     }
    ],
    "verify": []
@@ -2607,13 +2809,14 @@
    "isFluid": true,
    "sellValue": 0.03,
    "researchValue": 0,
+   "description": "Natural gas straight from the ground. Not that useful in its raw form.",
    "sources": [
     {
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Raw_Gas",
      "page": "Raw Gas",
-     "revisionId": 40145,
-     "fetchedAt": "2026-10-11T01:03:54.041Z"
+     "revisionId": 45698,
+     "fetchedAt": "2026-12-10T19:49:08.451Z"
     }
    ],
    "verify": []
@@ -2624,13 +2827,14 @@
    "isFluid": false,
    "sellValue": 5.8,
    "researchValue": 1,
+   "description": "One of the most common elements on earth. Of course, raw iron is not pure and needs to be refined.",
    "sources": [
     {
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Raw_Iron",
      "page": "Raw Iron",
-     "revisionId": 40146,
-     "fetchedAt": "2026-10-11T01:03:54.042Z"
+     "revisionId": 45590,
+     "fetchedAt": "2026-12-10T19:49:08.452Z"
     }
    ],
    "verify": []
@@ -2646,8 +2850,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Raw_Lead",
      "page": "Raw Lead",
-     "revisionId": 43085,
-     "fetchedAt": "2026-10-11T01:03:54.043Z"
+     "revisionId": 45562,
+     "fetchedAt": "2026-12-10T19:49:08.453Z"
     }
    ],
    "verify": []
@@ -2658,14 +2862,14 @@
    "isFluid": false,
    "sellValue": 54,
    "researchValue": 1,
-   "description": "Obtained from mineshaft drill at deep levels.",
+   "description": "Obtained from a mineshaft drill at deep levels.\nFresh from the depths of the earth.\n This ore holds an incredible amount of energy.\nWith a little processing and a lot of caution, you can make some serious energy with it!",
    "sources": [
     {
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Raw_Uranium",
      "page": "Raw Uranium",
-     "revisionId": 41845,
-     "fetchedAt": "2026-10-11T01:03:54.044Z"
+     "revisionId": 45545,
+     "fetchedAt": "2026-12-10T19:49:08.454Z"
     }
    ],
    "verify": []
@@ -2682,7 +2886,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Raw_Zinc",
      "page": "Raw Zinc",
      "revisionId": 40149,
-     "fetchedAt": "2026-10-11T01:03:54.045Z"
+     "fetchedAt": "2026-12-10T19:49:09.941Z"
     }
    ],
    "verify": []
@@ -2700,7 +2904,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Raw_Zirconium",
      "page": "Raw Zirconium",
      "revisionId": 40150,
-     "fetchedAt": "2026-10-11T01:03:54.046Z"
+     "fetchedAt": "2026-12-10T19:49:09.942Z"
     }
    ],
    "verify": []
@@ -2711,13 +2915,14 @@
    "isFluid": false,
    "sellValue": 2,
    "researchValue": 1,
+   "description": "That's some quite bad porridge.\nUseful for construction if you mix it right.",
    "sources": [
     {
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Rawmix",
      "page": "Rawmix",
-     "revisionId": 42920,
-     "fetchedAt": "2026-10-11T01:03:54.046Z"
+     "revisionId": 45624,
+     "fetchedAt": "2026-12-10T19:49:09.943Z"
     }
    ],
    "verify": []
@@ -2728,13 +2933,14 @@
    "isFluid": true,
    "sellValue": 40.6,
    "researchValue": 3,
+   "description": "The finaly step in diesel refining before it turns into gasoline.\nRuns quite smooth in engines, I would give it a try!",
    "sources": [
     {
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Refined_Diesel",
      "page": "Refined Diesel",
-     "revisionId": 42940,
-     "fetchedAt": "2026-10-11T01:03:54.047Z"
+     "revisionId": 45625,
+     "fetchedAt": "2026-12-10T19:49:09.944Z"
     }
    ],
    "verify": []
@@ -2745,30 +2951,14 @@
    "isFluid": false,
    "sellValue": 449.5,
    "researchValue": 15,
+   "description": "Bottled refined diesel, it seems like selling it in a tanker didn't suit you.",
    "sources": [
     {
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Refined_Diesel_Bottle",
      "page": "Refined Diesel Bottle",
-     "revisionId": 42556,
-     "fetchedAt": "2026-10-11T01:03:54.048Z"
-    }
-   ],
-   "verify": []
-  },
-  {
-   "id": "refined-gas",
-   "name": "Refined Gas",
-   "isFluid": true,
-   "sellValue": 0.29,
-   "researchValue": 0.01,
-   "sources": [
-    {
-     "wiki": "miraheze",
-     "url": "https://industrialist.miraheze.org/wiki/Refined_Gas",
-     "page": "Refined Gas",
-     "revisionId": 42761,
-     "fetchedAt": "2026-10-11T01:03:55.234Z"
+     "revisionId": 45626,
+     "fetchedAt": "2026-12-10T19:49:09.945Z"
     }
    ],
    "verify": []
@@ -2779,13 +2969,14 @@
    "isFluid": false,
    "sellValue": 630,
    "researchValue": 4,
+   "description": "Cinderblocks with rebar added as a bonus.\nQuite a good choice for building stuff that needs extra strength.",
    "sources": [
     {
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Reinforced_Concrete_Block",
      "page": "Reinforced Concrete Block",
-     "revisionId": 42533,
-     "fetchedAt": "2026-10-11T01:03:55.234Z"
+     "revisionId": 45628,
+     "fetchedAt": "2026-12-10T19:49:09.947Z"
     }
    ],
    "verify": []
@@ -2796,13 +2987,14 @@
    "isFluid": false,
    "sellValue": 0,
    "researchValue": 1,
+   "description": "Professional recycler. Very good for nuclear fuel rods!",
    "sources": [
     {
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Reprocessed_Uranium",
      "page": "Reprocessed Uranium",
-     "revisionId": 43282,
-     "fetchedAt": "2026-10-11T01:03:55.235Z"
+     "revisionId": 45589,
+     "fetchedAt": "2026-12-10T19:49:09.948Z"
     }
    ],
    "verify": []
@@ -2813,13 +3005,14 @@
    "isFluid": true,
    "sellValue": -5.8,
    "researchValue": 0,
+   "description": "Unusuable byproducts of many processes. Entirely unusable. Should be stored or disposed of. Highly polluting! Dumping/burning residue is not a good idea.",
    "sources": [
     {
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Residue",
      "page": "Residue",
-     "revisionId": 42233,
-     "fetchedAt": "2026-10-11T01:03:55.236Z"
+     "revisionId": 45584,
+     "fetchedAt": "2026-12-10T19:49:09.949Z"
     }
    ],
    "verify": []
@@ -2837,7 +3030,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Residue_Bottle",
      "page": "Residue Bottle",
      "revisionId": 40158,
-     "fetchedAt": "2026-10-11T01:03:55.237Z"
+     "fetchedAt": "2026-12-10T19:49:09.950Z"
     }
    ],
    "verify": []
@@ -2848,13 +3041,14 @@
    "isFluid": false,
    "sellValue": 4,
    "researchValue": 1,
+   "description": "Soil rich in valuable elements.\nThe next gold rush starts here.",
    "sources": [
     {
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Rich_Soil",
      "page": "Rich Soil",
-     "revisionId": 42359,
-     "fetchedAt": "2026-10-11T01:03:55.238Z"
+     "revisionId": 45581,
+     "fetchedAt": "2026-12-10T19:49:09.951Z"
     }
    ],
    "verify": []
@@ -2865,13 +3059,14 @@
    "isFluid": false,
    "sellValue": 4,
    "researchValue": 1,
+   "description": "Paper, scissors! I won because I said so.\nWho am i? The rock.",
    "sources": [
     {
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Rock",
      "page": "Rock",
-     "revisionId": 40160,
-     "fetchedAt": "2026-10-11T01:03:55.239Z"
+     "revisionId": 45578,
+     "fetchedAt": "2026-12-10T19:49:09.952Z"
     }
    ],
    "verify": []
@@ -2882,13 +3077,14 @@
    "isFluid": false,
    "sellValue": 19.4,
    "researchValue": 90,
+   "description": "Great choice for insulators, tires, and anything that should be squishy but firm at the same time.",
    "sources": [
     {
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Rubber",
      "page": "Rubber",
-     "revisionId": 42345,
-     "fetchedAt": "2026-10-11T01:03:55.240Z"
+     "revisionId": 45569,
+     "fetchedAt": "2026-12-10T19:49:09.953Z"
     }
    ],
    "verify": []
@@ -2899,13 +3095,14 @@
    "isFluid": false,
    "sellValue": 4,
    "researchValue": 0.1,
+   "description": "Silicon Dioxide is made from this, the structure of modern technology.\nThe rapid growth of electroncis is causing a shortage.\nEver ate sand as a kid?",
    "sources": [
     {
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Sand",
      "page": "Sand",
-     "revisionId": 42407,
-     "fetchedAt": "2026-10-11T01:03:55.241Z"
+     "revisionId": 45413,
+     "fetchedAt": "2026-12-10T19:49:09.954Z"
     }
    ],
    "verify": []
@@ -2922,7 +3119,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Semiconductor",
      "page": "Semiconductor",
      "revisionId": 40163,
-     "fetchedAt": "2026-10-11T01:03:55.242Z"
+     "fetchedAt": "2026-12-10T19:49:09.955Z"
     }
    ],
    "verify": []
@@ -2940,7 +3137,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Shallow_Earth_Fragment",
      "page": "Shallow Earth Fragment",
      "revisionId": 43143,
-     "fetchedAt": "2026-10-11T01:03:55.243Z"
+     "fetchedAt": "2026-12-10T19:49:09.956Z"
     }
    ],
    "verify": []
@@ -2951,13 +3148,14 @@
    "isFluid": false,
    "sellValue": 50,
    "researchValue": 1,
+   "description": "The backbone of all modern technology, being highly involved in the production of semi-conductors!",
    "sources": [
     {
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Silicon",
      "page": "Silicon",
-     "revisionId": 42628,
-     "fetchedAt": "2026-10-11T01:03:55.244Z"
+     "revisionId": 45568,
+     "fetchedAt": "2026-12-10T19:49:09.957Z"
     }
    ],
    "verify": []
@@ -2968,13 +3166,14 @@
    "isFluid": true,
    "sellValue": 45,
    "researchValue": 0,
+   "description": "Uranium hexafluoride, with a slightly higher concentration of strongly fissile Uranium-235.\nCan be processed further.",
    "sources": [
     {
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Slightly_Enriched_UF6_Gas",
      "page": "Slightly Enriched UF6 Gas",
-     "revisionId": 43284,
-     "fetchedAt": "2026-10-11T01:03:55.245Z"
+     "revisionId": 45565,
+     "fetchedAt": "2026-12-10T19:49:09.958Z"
     }
    ],
    "verify": []
@@ -2985,13 +3184,14 @@
    "isFluid": false,
    "sellValue": 8,
    "researchValue": 1,
+   "description": "Useful chemical produced when burning wood in specific conditions, mainly used in chemical reactions.",
    "sources": [
     {
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Sodium_Carbonate",
      "page": "Sodium Carbonate",
-     "revisionId": 43133,
-     "fetchedAt": "2026-10-11T01:03:55.246Z"
+     "revisionId": 45564,
+     "fetchedAt": "2026-12-10T19:49:09.959Z"
     }
    ],
    "verify": []
@@ -3002,13 +3202,14 @@
    "isFluid": true,
    "sellValue": 10,
    "researchValue": 1,
+   "description": "A really strong base, diluted to make a solution.\nGreat for neutralizing acids, or increasing the pH of things.",
    "sources": [
     {
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Sodium_Hydroxide_Solution",
      "page": "Sodium Hydroxide Solution",
-     "revisionId": 41967,
-     "fetchedAt": "2026-10-11T01:03:55.246Z"
+     "revisionId": 45563,
+     "fetchedAt": "2026-12-10T19:49:09.961Z"
     }
    ],
    "verify": []
@@ -3019,13 +3220,14 @@
    "isFluid": false,
    "sellValue": 2,
    "researchValue": 0.1,
+   "description": "Dirt, gravel, sand, all of the above and more mixed together.\nProcess it to separate each material.",
    "sources": [
     {
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Soil",
      "page": "Soil",
-     "revisionId": 43003,
-     "fetchedAt": "2026-10-11T01:03:55.247Z"
+     "revisionId": 45559,
+     "fetchedAt": "2026-12-10T19:49:11.441Z"
     }
    ],
    "verify": []
@@ -3042,8 +3244,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Spent_Fuel",
      "page": "Spent Fuel",
-     "revisionId": 42498,
-     "fetchedAt": "2026-10-11T01:03:55.248Z"
+     "revisionId": 43873,
+     "fetchedAt": "2026-12-10T19:49:11.443Z"
     }
    ],
    "verify": []
@@ -3054,13 +3256,14 @@
    "isFluid": false,
    "sellValue": 150000,
    "researchValue": 100,
+   "description": "The standard when it comes to fueling your nuclear reactor, just remember to use control rods!\n\nLasts around 35 hours on average before needing to be replaced.",
    "sources": [
     {
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Standard_Fuel_Rod",
      "page": "Standard Fuel Rod",
-     "revisionId": 40172,
-     "fetchedAt": "2026-10-11T01:03:55.248Z"
+     "revisionId": 45547,
+     "fetchedAt": "2026-12-10T19:49:11.444Z"
     }
    ],
    "verify": []
@@ -3071,13 +3274,14 @@
    "isFluid": true,
    "sellValue": 0.03,
    "researchValue": 0,
+   "description": "The power of steam is still unmatched. Most of the world's power generation is still run by steam power via turbines to this day.",
    "sources": [
     {
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Steam",
      "page": "Steam",
-     "revisionId": 41732,
-     "fetchedAt": "2026-10-11T01:03:55.249Z"
+     "revisionId": 45540,
+     "fetchedAt": "2026-12-10T19:48:15.030Z"
     }
    ],
    "verify": []
@@ -3088,13 +3292,14 @@
    "isFluid": false,
    "sellValue": 75,
    "researchValue": 1,
+   "description": "An enormous coil of pure steel.\nWhile transport is necessary, it can be quite a challenge.",
    "sources": [
     {
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Steel_Coil",
      "page": "Steel Coil",
-     "revisionId": 40174,
-     "fetchedAt": "2026-10-11T01:03:55.250Z"
+     "revisionId": 45539,
+     "fetchedAt": "2026-12-10T19:49:11.445Z"
     }
    ],
    "verify": []
@@ -3105,13 +3310,14 @@
    "isFluid": false,
    "sellValue": 190000,
    "researchValue": 125,
+   "description": "A mineshaft drill-head made out of steel.\nReally strong, suitable for medium-high depths.",
    "sources": [
     {
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Steel_Drill_Head",
      "page": "Steel Drill Head",
-     "revisionId": 40175,
-     "fetchedAt": "2026-10-11T01:03:56.898Z"
+     "revisionId": 45538,
+     "fetchedAt": "2026-12-10T19:49:11.446Z"
     }
    ],
    "verify": []
@@ -3122,13 +3328,14 @@
    "isFluid": false,
    "sellValue": 48.72,
    "researchValue": 1,
+   "description": "An alloy of carbon and iron.\nReally strong material, used pretty much everywhere in life.",
    "sources": [
     {
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Steel_Ingot",
      "page": "Steel Ingot",
-     "revisionId": 40176,
-     "fetchedAt": "2026-10-11T01:03:56.899Z"
+     "revisionId": 45525,
+     "fetchedAt": "2026-12-10T19:49:11.448Z"
     }
    ],
    "verify": []
@@ -3139,13 +3346,14 @@
    "isFluid": false,
    "sellValue": 89.9,
    "researchValue": 18,
+   "description": "Thinly pressed Steel that is useful for gears and electric motors.",
    "sources": [
     {
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Steel_Plate",
      "page": "Steel Plate",
-     "revisionId": 42751,
-     "fetchedAt": "2026-10-11T01:03:56.900Z"
+     "revisionId": 45524,
+     "fetchedAt": "2026-12-10T19:49:11.449Z"
     }
    ],
    "verify": []
@@ -3156,13 +3364,14 @@
    "isFluid": false,
    "sellValue": 92.8,
    "researchValue": 1,
+   "description": "A rod made out of steel. Please don't drop it on the ground.",
    "sources": [
     {
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Steel_Rod",
      "page": "Steel Rod",
-     "revisionId": 43388,
-     "fetchedAt": "2026-10-11T01:03:56.901Z"
+     "revisionId": 45523,
+     "fetchedAt": "2026-12-10T19:49:11.450Z"
     }
    ],
    "verify": []
@@ -3173,13 +3382,14 @@
    "isFluid": false,
    "sellValue": 30,
    "researchValue": 12,
+   "description": "Bright yellow toxic rock used for several different things.",
    "sources": [
     {
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Sulfur",
      "page": "Sulfur",
-     "revisionId": 40179,
-     "fetchedAt": "2026-10-11T01:03:56.901Z"
+     "revisionId": 45520,
+     "fetchedAt": "2026-12-10T19:49:11.451Z"
     }
    ],
    "verify": []
@@ -3196,7 +3406,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Sulfur_Dioxide",
      "page": "Sulfur Dioxide",
      "revisionId": 42801,
-     "fetchedAt": "2026-10-11T01:03:56.902Z"
+     "fetchedAt": "2026-12-10T19:49:11.452Z"
     }
    ],
    "verify": []
@@ -3212,8 +3422,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Sulfur_Trioxide",
      "page": "Sulfur Trioxide",
-     "revisionId": 40181,
-     "fetchedAt": "2026-10-11T01:03:56.903Z"
+     "revisionId": 44570,
+     "fetchedAt": "2026-12-10T19:49:11.453Z"
     }
    ],
    "verify": []
@@ -3224,13 +3434,14 @@
    "isFluid": true,
    "sellValue": 65,
    "researchValue": 4,
+   "description": "Great oxidizer and a really strong acid.",
    "sources": [
     {
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Sulfuric_Acid",
      "page": "Sulfuric Acid",
-     "revisionId": 42822,
-     "fetchedAt": "2026-10-11T01:03:56.904Z"
+     "revisionId": 45518,
+     "fetchedAt": "2026-12-10T19:49:11.455Z"
     }
    ],
    "verify": []
@@ -3241,13 +3452,32 @@
    "isFluid": false,
    "sellValue": 4,
    "researchValue": 1,
+   "description": "Two harsh compounds form the universal condiment found all over the world, also a great preservative.\nMost food tastes bland without it.",
    "sources": [
     {
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Table_Salt",
      "page": "Table Salt",
-     "revisionId": 42007,
-     "fetchedAt": "2026-10-11T01:03:56.904Z"
+     "revisionId": 45517,
+     "fetchedAt": "2026-12-10T19:49:11.456Z"
+    }
+   ],
+   "verify": []
+  },
+  {
+   "id": "tail-gas",
+   "name": "Tail Gas",
+   "isFluid": true,
+   "sellValue": 3,
+   "researchValue": 2,
+   "description": "Tail gas is a by-product of the cryogenic distillation of natural gas. Tail gas contains various concentrations of methane, ethane, propane and other products. it is considered not pure at all and is usually refined further into Natural Gas Liquids (NGL) and Methane. Can be used as a methane-like fuel, although not very efficiently.",
+   "sources": [
+    {
+     "wiki": "miraheze",
+     "url": "https://industrialist.miraheze.org/wiki/Tail_Gas",
+     "page": "Tail Gas",
+     "revisionId": 45743,
+     "fetchedAt": "2026-12-10T19:49:11.457Z"
     }
    ],
    "verify": []
@@ -3258,13 +3488,14 @@
    "isFluid": true,
    "sellValue": 21,
    "researchValue": 7,
+   "description": "What would happen if we used lead to increase engine efficiency?\nGreat idea right? What could possibly go wrong?",
    "sources": [
     {
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Tetraethyllead",
      "page": "Tetraethyllead",
-     "revisionId": 43057,
-     "fetchedAt": "2026-10-11T01:03:56.905Z"
+     "revisionId": 45502,
+     "fetchedAt": "2026-12-10T19:49:11.458Z"
     }
    ],
    "verify": []
@@ -3275,13 +3506,14 @@
    "isFluid": false,
    "sellValue": 2000,
    "researchValue": 40,
+   "description": "Are there more wheels or doors in the world, hmm... Truly one of the questions of mankind.\nAssembled with a Tire Rim and Rubber.",
    "sources": [
     {
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Tire",
      "page": "Tire",
-     "revisionId": 42867,
-     "fetchedAt": "2026-10-11T01:03:56.906Z"
+     "revisionId": 45501,
+     "fetchedAt": "2026-12-10T19:49:11.459Z"
     }
    ],
    "verify": []
@@ -3297,8 +3529,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Tire_Rim",
      "page": "Tire Rim",
-     "revisionId": 43137,
-     "fetchedAt": "2026-10-11T01:03:56.907Z"
+     "revisionId": 43872,
+     "fetchedAt": "2026-12-10T19:49:11.460Z"
     }
    ],
    "verify": []
@@ -3309,13 +3541,14 @@
    "isFluid": false,
    "sellValue": 101.5,
    "researchValue": 2,
+   "description": "A wooden toy, quite fun!",
    "sources": [
     {
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Toy",
      "page": "Toy",
-     "revisionId": 41853,
-     "fetchedAt": "2026-10-11T01:03:56.907Z"
+     "revisionId": 45500,
+     "fetchedAt": "2026-12-10T19:49:11.461Z"
     }
    ],
    "verify": []
@@ -3326,13 +3559,14 @@
    "isFluid": false,
    "sellValue": 6,
    "researchValue": 1,
+   "description": "Raw Copper treated with hydrochloric acid to purify most of the impurities.",
    "sources": [
     {
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Treated_Raw_Copper",
      "page": "Treated Raw Copper",
-     "revisionId": 42853,
-     "fetchedAt": "2026-10-11T01:03:56.908Z"
+     "revisionId": 45499,
+     "fetchedAt": "2026-12-10T19:49:11.463Z"
     }
    ],
    "verify": []
@@ -3343,13 +3577,14 @@
    "isFluid": false,
    "sellValue": 8,
    "researchValue": 1,
+   "description": "Raw iron but cleaned extensively, perfect for large scale iron production.\nEfficient smelting👍.",
    "sources": [
     {
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Treated_Raw_Iron",
      "page": "Treated Raw Iron",
-     "revisionId": 42854,
-     "fetchedAt": "2026-10-11T01:03:56.909Z"
+     "revisionId": 45498,
+     "fetchedAt": "2026-12-10T19:49:11.465Z"
     }
    ],
    "verify": []
@@ -3360,13 +3595,14 @@
    "isFluid": false,
    "sellValue": 15,
    "researchValue": 1,
+   "description": "Crushed version of Deep Earth Fragment, to be processed further into more usable resources.",
    "sources": [
     {
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Treated_Rock",
      "page": "Treated Rock",
-     "revisionId": 42309,
-     "fetchedAt": "2026-10-11T01:03:56.910Z"
+     "revisionId": 45497,
+     "fetchedAt": "2026-12-10T19:49:12.818Z"
     }
    ],
    "verify": []
@@ -3377,13 +3613,14 @@
    "isFluid": true,
    "sellValue": 0,
    "researchValue": 0,
+   "description": "A really unique chemical, used to increase the efficiency of uranium refining.",
    "sources": [
     {
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Tributyl_Phosphate",
      "page": "Tributyl Phosphate",
-     "revisionId": 42616,
-     "fetchedAt": "2026-10-11T01:03:56.911Z"
+     "revisionId": 45496,
+     "fetchedAt": "2026-12-10T19:49:12.820Z"
     }
    ],
    "verify": []
@@ -3394,13 +3631,14 @@
    "isFluid": false,
    "sellValue": 800000,
    "researchValue": 225,
+   "description": "The most durable drill in the game, however it is quite difficult to produce in decent quantities.",
    "sources": [
     {
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Tungsten_Carbide_Drill_Head",
      "page": "Tungsten Carbide Drill Head",
-     "revisionId": 42054,
-     "fetchedAt": "2026-10-11T01:03:56.912Z"
+     "revisionId": 45483,
+     "fetchedAt": "2026-12-10T19:49:12.821Z"
     }
    ],
    "verify": []
@@ -3416,8 +3654,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Tungsten_Carbide_Plate",
      "page": "Tungsten Carbide Plate",
-     "revisionId": 40193,
-     "fetchedAt": "2026-10-11T01:03:56.913Z"
+     "revisionId": 44248,
+     "fetchedAt": "2026-12-10T19:49:12.822Z"
     }
    ],
    "verify": []
@@ -3428,13 +3666,14 @@
    "isFluid": false,
    "sellValue": 2000,
    "researchValue": 1,
+   "description": "A lithium-ion battery fresh from the assembly, uncharged.\nGo plug it into an outlet or something.",
    "sources": [
     {
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Uncharged_Lithium-Ion_Battery",
      "page": "Uncharged Lithium-Ion Battery",
-     "revisionId": 42335,
-     "fetchedAt": "2026-10-11T01:03:56.913Z"
+     "revisionId": 45482,
+     "fetchedAt": "2026-12-10T19:49:12.823Z"
     }
    ],
    "verify": []
@@ -3445,13 +3684,14 @@
    "isFluid": true,
    "sellValue": 30,
    "researchValue": 0,
+   "description": "Uranium hexafluoride, with a really low concentration of strongly fissile Uranium-235.\nGo spin it in a centrifuge.",
    "sources": [
     {
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Unenriched_UF6_Gas",
      "page": "Unenriched UF6 Gas",
-     "revisionId": 43285,
-     "fetchedAt": "2026-10-11T01:03:58.129Z"
+     "revisionId": 45481,
+     "fetchedAt": "2026-12-10T19:49:12.824Z"
     }
    ],
    "verify": []
@@ -3468,7 +3708,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Uranium",
      "page": "Uranium",
      "revisionId": 41846,
-     "fetchedAt": "2026-10-11T01:03:58.130Z"
+     "fetchedAt": "2026-12-10T19:49:12.825Z"
     }
    ],
    "verify": []
@@ -3479,13 +3719,14 @@
    "isFluid": true,
    "sellValue": 0.23,
    "researchValue": 0,
+   "description": "It's water. One of the most universal liquids in Industrialist. Also known as the universal solvent. Most often used as a liquid to transfer heat, thanks to water's high heat capacity.",
    "sources": [
     {
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Water",
      "page": "Water",
-     "revisionId": 43460,
-     "fetchedAt": "2026-10-12T07:24:21.774Z"
+     "revisionId": 45418,
+     "fetchedAt": "2026-12-10T19:49:12.826Z"
     }
    ],
    "verify": []
@@ -3496,13 +3737,14 @@
    "isFluid": false,
    "sellValue": 174,
    "researchValue": 20,
+   "description": "A bottle full of filtered water and microplastics.",
    "sources": [
     {
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Water_Bottle",
      "page": "Water Bottle",
-     "revisionId": 42559,
-     "fetchedAt": "2026-10-11T01:03:58.132Z"
+     "revisionId": 45421,
+     "fetchedAt": "2026-12-10T19:49:12.827Z"
     }
    ],
    "verify": []
@@ -3513,16 +3755,23 @@
    "isFluid": true,
    "sellValue": 0.14,
    "researchValue": 0,
+   "description": "Dehydrated Natural gas.\nAble to be refined further.",
    "sources": [
     {
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Water-Free_Gas",
      "page": "Water-Free Gas",
-     "revisionId": 42418,
-     "fetchedAt": "2026-10-11T01:03:58.132Z"
+     "revisionId": 45478,
+     "fetchedAt": "2026-12-10T19:49:12.829Z"
     }
    ],
-   "verify": []
+   "verify": [
+    {
+     "field": "name",
+     "reason": "contradiction",
+     "detail": "orthographes multiples : Water-Free Gas / Water Free Gas"
+    }
+   ]
   },
   {
    "id": "wet-concrete",
@@ -3530,13 +3779,14 @@
    "isFluid": false,
    "sellValue": 120,
    "researchValue": 1,
+   "description": "Can be used to make different concrete related products, such as bricks.\nTastes pretty bad alone, add a serving of steel rods!",
    "sources": [
     {
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Wet_Concrete",
      "page": "Wet Concrete",
-     "revisionId": 40200,
-     "fetchedAt": "2026-10-11T01:03:58.133Z"
+     "revisionId": 45474,
+     "fetchedAt": "2026-12-10T19:49:12.830Z"
     }
    ],
    "verify": []
@@ -3547,13 +3797,14 @@
    "isFluid": false,
    "sellValue": 0,
    "researchValue": 5,
+   "description": "No, this is not an actual cake, it's very bad for your health.\nUsed for all the nuclear fuel production though, which is neat.",
    "sources": [
     {
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Yellowcake",
      "page": "Yellowcake",
-     "revisionId": 41950,
-     "fetchedAt": "2026-10-11T01:03:58.134Z"
+     "revisionId": 45475,
+     "fetchedAt": "2026-12-10T19:49:12.832Z"
     }
    ],
    "verify": []
@@ -3564,13 +3815,14 @@
    "isFluid": false,
    "sellValue": 20,
    "researchValue": 1,
+   "description": "Interesting element used for alloys, galvanization, electrodes, and more!",
    "sources": [
     {
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Zinc",
      "page": "Zinc",
-     "revisionId": 40202,
-     "fetchedAt": "2026-10-11T01:03:58.135Z"
+     "revisionId": 45476,
+     "fetchedAt": "2026-12-10T19:49:12.833Z"
     }
    ],
    "verify": []
@@ -3587,7 +3839,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Zinc_Sulfate",
      "page": "Zinc Sulfate",
      "revisionId": 40203,
-     "fetchedAt": "2026-10-11T01:03:58.136Z"
+     "fetchedAt": "2026-12-10T19:49:12.834Z"
     }
    ],
    "verify": []
@@ -3604,7 +3856,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Zirconium_Chloride",
      "page": "Zirconium Chloride",
      "revisionId": 42401,
-     "fetchedAt": "2026-10-11T01:03:58.136Z"
+     "fetchedAt": "2026-12-10T19:49:12.835Z"
     }
    ],
    "verify": []
@@ -3615,13 +3867,14 @@
    "isFluid": false,
    "sellValue": 45,
    "researchValue": 1,
+   "description": "Zirconium sponge, used for further zirconium products.",
    "sources": [
     {
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Zirconium_Dioxide",
      "page": "Zirconium Dioxide",
-     "revisionId": 40205,
-     "fetchedAt": "2026-10-11T01:03:58.137Z"
+     "revisionId": 45470,
+     "fetchedAt": "2026-12-10T19:49:12.837Z"
     }
    ],
    "verify": []
@@ -3632,13 +3885,14 @@
    "isFluid": false,
    "sellValue": 180,
    "researchValue": 1,
+   "description": "Great at letting neutrons pass through it, commonly found being used as a base container for most nuclear fuel rods.\nOne crucial step forward to clean energy!",
    "sources": [
     {
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Zirconium_Rod",
      "page": "Zirconium Rod",
-     "revisionId": 40206,
-     "fetchedAt": "2026-10-11T01:03:58.138Z"
+     "revisionId": 45467,
+     "fetchedAt": "2026-12-10T19:49:12.838Z"
     }
    ],
    "verify": []

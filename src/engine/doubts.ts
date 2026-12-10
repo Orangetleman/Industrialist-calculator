@@ -45,6 +45,9 @@ export function describeDoubts(data: Pick<GameData, "items" | "machines" | "reci
       if (f.help) continue;
       const side = /^(inputs|outputs)\.(.+)$/.exec(f.field);
       if (f.mode === "world_pollution") f.help = doubtHelp("asuResidue");
+      else if (f.mode === "steam_temperature") f.help = doubtHelp("steamTime", { m, s: r.durationS ?? "—" });
+      else if (f.field === "coolant") f.help = doubtHelp("coolant", { m });
+      else if (f.field === "energyMFps" && (r.machine === "gas-compressor" || r.machine === "turbo-expander")) f.help = doubtHelp("gasTemp", { m });
       else if (f.mode === "maxwell") f.help = doubtHelp("maxwell", { m }, { send: "value" });
       else if (f.mode === "semi-random") f.help = doubtHelp("semiRandom", { m, item: iName(Object.keys(r.outputs)[0] ?? "") }, { send: "value" });
       else if (side?.[1] === "inputs" && f.reason === "non-sourcé" && note(f).includes("deux fois")) {

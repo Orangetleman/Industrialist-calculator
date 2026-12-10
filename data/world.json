@@ -1,6 +1,6 @@
 {
  "meta": {
-  "generatedAt": "2026-10-12T07:24:12.835Z",
+  "generatedAt": "2026-12-10T20:35:59.942Z",
   "primary": "miraheze",
   "counts": {
    "facts": 10
@@ -13,8 +13,8 @@
     "wiki": "miraheze",
     "url": "https://industrialist.miraheze.org/wiki/Weather_%26_Time",
     "page": "Weather & Time",
-    "revisionId": 43458,
-    "fetchedAt": "2026-10-12T07:24:00.790Z"
+    "revisionId": 44798,
+    "fetchedAt": "2026-12-10T19:48:15.032Z"
    },
    "quote": "A day lasts around 16 minutes"
   },
@@ -24,8 +24,8 @@
     "wiki": "miraheze",
     "url": "https://industrialist.miraheze.org/wiki/Weather_%26_Time",
     "page": "Weather & Time",
-    "revisionId": 43458,
-    "fetchedAt": "2026-10-12T07:24:00.790Z"
+    "revisionId": 44798,
+    "fetchedAt": "2026-12-10T19:48:15.032Z"
    },
    "quote": "sun will rise at 6 and set at 17"
   },
@@ -35,8 +35,8 @@
     "wiki": "miraheze",
     "url": "https://industrialist.miraheze.org/wiki/Weather_%26_Time",
     "page": "Weather & Time",
-    "revisionId": 43458,
-    "fetchedAt": "2026-10-12T07:24:00.790Z"
+    "revisionId": 44798,
+    "fetchedAt": "2026-12-10T19:48:15.032Z"
    },
    "quote": "sun will rise at 6 and set at 17"
   },
@@ -46,8 +46,8 @@
     "wiki": "miraheze",
     "url": "https://industrialist.miraheze.org/wiki/Weather_%26_Time",
     "page": "Weather & Time",
-    "revisionId": 43458,
-    "fetchedAt": "2026-10-12T07:24:00.790Z"
+    "revisionId": 44798,
+    "fetchedAt": "2026-12-10T19:48:15.032Z"
    },
    "quote": "spawns into the world is 7"
   },
@@ -57,8 +57,8 @@
     "wiki": "miraheze",
     "url": "https://industrialist.miraheze.org/wiki/Steam",
     "page": "Steam",
-    "revisionId": 41732,
-    "fetchedAt": "2026-10-11T01:03:55.249Z"
+    "revisionId": 45540,
+    "fetchedAt": "2026-12-10T19:48:15.030Z"
    },
    "quote": "rate of 3L of [[Water]] -> 90L of '''Steam'''"
   },
@@ -68,8 +68,8 @@
     "wiki": "miraheze",
     "url": "https://industrialist.miraheze.org/wiki/Steam",
     "page": "Steam",
-    "revisionId": 41732,
-    "fetchedAt": "2026-10-11T01:03:55.249Z"
+    "revisionId": 45540,
+    "fetchedAt": "2026-12-10T19:48:15.030Z"
    },
    "quote": "rate of 3L of [[Water]] -> 90L of '''Steam'''"
   },
@@ -79,8 +79,8 @@
     "wiki": "miraheze",
     "url": "https://industrialist.miraheze.org/wiki/Steam",
     "page": "Steam",
-    "revisionId": 41732,
-    "fetchedAt": "2026-10-11T01:03:55.249Z"
+    "revisionId": 45540,
+    "fetchedAt": "2026-12-10T19:48:15.030Z"
    },
    "quote": "lose around {{Heat|0.01}} for every connection"
   },
@@ -90,8 +90,8 @@
     "wiki": "miraheze",
     "url": "https://industrialist.miraheze.org/wiki/Logic",
     "page": "Logic",
-    "revisionId": 38590,
-    "fetchedAt": "2026-10-12T07:24:00.780Z"
+    "revisionId": 44015,
+    "fetchedAt": "2026-12-10T19:48:15.023Z"
    },
    "quote": "logic tick of delay built in (1/6th a second"
   },
@@ -104,8 +104,8 @@
     "wiki": "miraheze",
     "url": "https://industrialist.miraheze.org/wiki/Truck_Depot",
     "page": "Truck Depot",
-    "revisionId": 42606,
-    "fetchedAt": "2026-10-11T02:15:54.903Z"
+    "revisionId": 44873,
+    "fetchedAt": "2026-12-10T19:48:47.310Z"
    },
    "quote": "capacity of 10 items. After it is filled, it will automatically sell all its contents and return after 15 seconds"
   },
@@ -115,8 +115,8 @@
     "wiki": "miraheze",
     "url": "https://industrialist.miraheze.org/wiki/Pollution",
     "page": "Pollution",
-    "revisionId": 43253,
-    "fetchedAt": "2026-10-12T07:24:00.788Z"
+    "revisionId": 44473,
+    "fetchedAt": "2026-12-10T19:48:15.027Z"
    },
    "quote": "remove up to {{Pollution|6.48}}"
   }
