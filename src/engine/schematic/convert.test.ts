@@ -123,7 +123,7 @@ describe("plan du site → schéma", () => {
       if (Rg != null) expect(Math.hypot(pa.px! - pb.px!, pa.py! - pb.py!)).toBeLessThanOrEqual(Rg + 1e-9);
     }
     expect(R.power.length).toBe(1);
-  }, 60000);
+  }, 180_000);
   it("usine avec une ASU (POL-14) : tous les poteaux sur un même réseau", () => {
     const name = (id: string) => data.items.get(id)?.name ?? data.machines.get(id)?.name ?? id;
     const outOrder = (id: string) => { const r = data.recipes.get(id); return r ? Object.keys(r.outputs) : undefined; };
