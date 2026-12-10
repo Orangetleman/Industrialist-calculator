@@ -1,5 +1,5 @@
 // Bac à sable, écran (B3, PLAN-BAC-A-SABLE.md) : ce qui se calcule sans page, testé à part. Menu de pose
-// (catégories, tiers, familles de tuyaux, raccourcis [tier, catégorie, bloc]), pose en ligne, touches, et les
+// (catégories, tiers, familles de tuyaux, raccourcis [catégorie, tier, bloc]), pose en ligne, touches, et les
 // textes des alertes du moteur dans la langue choisie. Le calcul du montage reste dans src/engine/sandbox/.
 
 import type { Alert, PipeRole, Reason, RouteError, SbBlock, SbCatalog, WireError } from "../engine/sandbox/index.ts";
@@ -52,17 +52,17 @@ export function buildMenu(cat: SbCatalog, category: (id: string) => string | nul
 }
 
 /**
- * Menu de pose en arbre (MB7, téléphone) : tier › catégorie › famille › pièce. Une étape rend ses choix : d'autres
+ * Menu de pose en arbre (MB7, téléphone) : catégorie › tier › famille › pièce. Une étape rend ses choix : d'autres
  * étapes (`into`) ou des pièces (`key`, et `v` pour une pièce d'une famille). Chemin inconnu : l'étape la plus proche.
  */
 export type TreeItem = { into: string } | { key: string; v: string };
 export function treeLevel(cat: SbCatalog, menu: Menu, path: string[], fams: (e: Entry) => boolean = (e) => !!e.fam): TreeItem[] {
-  const tiers = [...new Set(menu.entries.map((e) => e.tier))].filter((x): x is number => x !== null).sort((a, b) => a - b);
-  const [tr, c, f] = path;
-  if (!tr || !tiers.includes(Number(tr))) return tiers.map((x) => ({ into: String(x) }));
-  const tier = Number(tr);
-  if (!c) return CATS.filter((x) => entriesFor(cat, menu, tier, x.id).length).map((x) => ({ into: x.id }));
-  const list = entriesFor(cat, menu, tier, c);
+  const [c, tr, f] = path;
+  const cats = CATS.filter((x) => menu.entries.some((e) => e.cat === x.id));
+  if (!c || !cats.some((x) => x.id === c)) return cats.map((x) => ({ into: x.id }));
+  const tiers = TIERS.filter((x) => entriesFor(cat, menu, x, c).length);
+  if (!tr || !tiers.includes(Number(tr) as 1)) return tiers.map((x) => ({ into: String(x) }));
+  const list = entriesFor(cat, menu, Number(tr), c);
   if (f) {
     const e = menu.byKey.get(f);
     if (e?.fam) return [...menu.variants[e.fam]].sort((a, b) => +locked(cat, a) - +locked(cat, b)).map((v) => ({ key: e.key, v }));
@@ -77,10 +77,10 @@ export function entriesFor(cat: SbCatalog, menu: Menu, tier: number, catId: stri
   return menu.entries.filter((e) => e.tier === tier && e.cat === catId).sort((a, b) => +locked(cat, a.def) - +locked(cat, b.def));
 }
 
-/** Raccourci `[tier, catégorie, bloc]` ; au-delà de 9 : dizaine puis unité, comme Mindustry. */
+/** Raccourci `[catégorie, tier, bloc]` (l'ordre du menu Build du jeu) ; au-delà de 9 : dizaine puis unité, comme Mindustry. */
 export function shortcut(cat: SbCatalog, menu: Menu, e: Entry): string {
   const ti = TIERS.indexOf(e.tier as 1) + 1, ci = CATS.findIndex((c) => c.id === e.cat) + 1, n = entriesFor(cat, menu, e.tier ?? 0, e.cat).indexOf(e) + 1;
-  return `[${ti},${ci},${n < 10 ? n : `${Math.floor(n / 10)},${n % 10}`}]`;
+  return `[${ci},${ti},${n < 10 ? n : `${Math.floor(n / 10)},${n % 10}`}]`;
 }
 
 /** Case d'ancrage (coin haut gauche) d'un bloc centré sur la case visée. */

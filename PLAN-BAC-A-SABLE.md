@@ -120,7 +120,7 @@ joueur (`navigator.keyboard.getLayoutMap`, sinon les touches déjà frappées). 
 | --- | --- | --- |
 | Se déplacer | ZQSD / WASD, Maj = vite ; clic molette glissé | move_x/move_y, boost |
 | Zoomer | Molette ; Ctrl + molette quand un bloc est en main | zoom |
-| Choisir un bloc | Menu : tier, catégorie, bloc ; chiffres `[tier, catégorie, bloc]` | block_select_01…10 |
+| Choisir un bloc | Menu : catégorie, tier, bloc ; chiffres `[catégorie, tier, bloc]` (ordre du jeu depuis 2026-12-10) | block_select_01…10 |
 | Parcourir la grille | Flèches ; `,` / `.` : catégorie | block_select_*, category_prev/next |
 | Infos | Survol, clic (gardé), **?** ou F1 | cadre d'infos, block_info |
 | Poser | Clic ; maintenir et glisser : en ligne, sans diagonale | select, normalizeLine |

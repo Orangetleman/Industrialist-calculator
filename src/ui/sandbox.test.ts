@@ -37,18 +37,19 @@ describe("menu de pose", () => {
     expect(firstLocked).toBeGreaterThan(0);
     expect(list.slice(firstLocked).every((e) => !cat.blocks.get(e.def)!.geo)).toBe(true);
   });
-  it("arbre du téléphone (MB7) : tier, catégorie, famille, pièce ; chaque bâtiment du menu s'y trouve", () => {
-    expect(treeLevel(cat, menu, [])).toEqual([1, 2, 3, 4].map((n) => ({ into: String(n) })));
-    const pipes = treeLevel(cat, menu, ["1", "Pipes"]);
+  it("arbre du téléphone (MB7) : catégorie, tier, famille, pièce ; chaque bâtiment du menu s'y trouve", () => {
+    expect(treeLevel(cat, menu, [])).toContainEqual({ into: "Pipes" });
+    expect(treeLevel(cat, menu, ["Pipes"])).toContainEqual({ into: "1" });
+    const pipes = treeLevel(cat, menu, ["Pipes", "1"]);
     expect(pipes).toContainEqual({ into: "fam:o1" });
-    expect(treeLevel(cat, menu, ["1", "Pipes", "fam:f1"])).toContainEqual({ key: "fam:f1", v: "short-fluid-pipe" });
+    expect(treeLevel(cat, menu, ["Pipes", "1", "fam:f1"])).toContainEqual({ key: "fam:f1", v: "short-fluid-pipe" });
     const seen = new Set<string>();
     for (const tr of treeLevel(cat, menu, [])) for (const ca of treeLevel(cat, menu, [(tr as { into: string }).into])) for (const x of treeLevel(cat, menu, [(tr as { into: string }).into, (ca as { into: string }).into])) seen.add("into" in x ? x.into : x.key);
     const reachable = menu.entries.filter((e) => e.tier !== null && e.cat);
     expect(reachable.filter((e) => !seen.has(e.key)).map((e) => e.key)).toEqual([]);
   });
-  it("raccourci [tier, catégorie, bloc]", () => {
-    expect(shortcut(cat, menu, menu.byKey.get("press")!)).toBe("[1,5,3]");
+  it("raccourci [catégorie, tier, bloc]", () => {
+    expect(shortcut(cat, menu, menu.byKey.get("press")!)).toBe("[5,1,3]");
     expect(shortcut(cat, menu, menu.byKey.get("fam:o1")!)).toBe("[1,1,1]");
   });
   it("port libre : les machines qui fournissent ce qu'il attend", () => {

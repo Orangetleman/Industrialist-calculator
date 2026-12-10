@@ -221,8 +221,8 @@ export function initSandbox(root: HTMLElement, deps: SandboxDeps) {
         <button type="button" id="bac-vec" class="${ui.vec ? "on" : ""}" aria-pressed="${ui.vec}" title="${esc(t("bac.tool.links", { k: k("links") }))}" aria-label="${esc(t("bac.tool.links", { k: k("links") }))}">${ic("link")}</button>
       </div>
     </div>
-    <div class="bac-col" id="bac-cats" role="toolbar" aria-label="${esc(t("bac.cats.aria"))}"></div>
     <div class="bac-col tiers" id="bac-tiers" role="toolbar" aria-label="${esc(t("bac.tiers.aria"))}"></div>
+    <div class="bac-col" id="bac-cats" role="toolbar" aria-label="${esc(t("bac.cats.aria"))}"></div>
   </div>
 </div>
 <div class="bac-pan bac-mob" id="bac-mob" aria-label="${esc(t("bac.mob.aria"))}">
@@ -538,9 +538,9 @@ export function initSandbox(root: HTMLElement, deps: SandboxDeps) {
   function renderPanel(): void {
     if (!ui.mounted) return;
     const d = dctx();
-    $("bac-tiers").innerHTML = TIERS.map((tr) => `<button type="button" class="bac-b ${ui.tier === tr ? "on" : ""}" data-tier="${tr}" aria-pressed="${ui.tier === tr}" title="${esc(t("bac.tier", { t: ROMAN[tr]! }))}">${ROMAN[tr]}</button>`).join("");
+    $("bac-tiers").innerHTML = TIERS.map((tr) => `<button type="button" class="bac-b ${ui.tier === tr ? "on" : ""}" ${entriesFor(cat, menu, tr, ui.cat).length || ui.filter ? "" : "disabled"} data-tier="${tr}" aria-pressed="${ui.tier === tr}" title="${esc(t("bac.tier", { t: ROMAN[tr]! }))}">${ROMAN[tr]}</button>`).join("");
     $("bac-cats").innerHTML = CATS.map((c) => {
-      const has = entriesFor(cat, menu, ui.tier, c.id).length;
+      const has = catHas(c.id);
       if (!has && SET.hideEmptyCats) return "";
       const nm = t(`bac.cat.${c.id}` as Key);
       return `<button type="button" class="bac-b ${ui.cat === c.id && !ui.filter ? "on" : ""}" ${has ? "" : "disabled"} data-cat="${c.id}" aria-pressed="${ui.cat === c.id}" title="${esc(nm)}" aria-label="${esc(nm)}">${ic(c.ic)}</button>`;
@@ -573,10 +573,17 @@ export function initSandbox(root: HTMLElement, deps: SandboxDeps) {
     });
   }
   const entryName = (e: Entry) => (e.fam ? t(`bac.fam.${FAMS[e.fam].kind}` as Key, { t: ROMAN[FAMS[e.fam].tier]! }) : names.block(e.def));
+  /** La catégorie d'abord (comme le menu Build du jeu), puis le tier : on garde le tier choisi s'il existe dans la catégorie, sinon le plus proche. */
+  const catHas = (id: string) => TIERS.some((tr) => entriesFor(cat, menu, tr, id).length);
+  function setCat(id: string): void {
+    ui.cat = id;
+    ui.filter = null;
+    if (!entriesFor(cat, menu, ui.tier, id).length) ui.tier = TIERS.find((tr) => entriesFor(cat, menu, tr, id).length) ?? ui.tier;
+    renderPanel();
+  }
   function setTier(tr: number): void {
     ui.tier = tr;
     ui.filter = null;
-    if (!entriesFor(cat, menu, tr, ui.cat).length) ui.cat = CATS.find((c) => entriesFor(cat, menu, tr, c.id).length)?.id ?? ui.cat;
     renderPanel();
   }
   function select(e: Entry | undefined, v?: string): void {
@@ -1330,7 +1337,7 @@ export function initSandbox(root: HTMLElement, deps: SandboxDeps) {
     svg.addEventListener("mouseleave", () => { ui.hoverU = null; renderInfo(); drawGhost(); });
 
     $("bac-tiers").addEventListener("click", (e) => { const b = (e.target as HTMLElement).closest<HTMLElement>("[data-tier]"); if (b) setTier(Number(b.dataset.tier)); });
-    $("bac-cats").addEventListener("click", (e) => { const b = (e.target as HTMLElement).closest<HTMLButtonElement>("[data-cat]"); if (b && !b.disabled) { ui.cat = b.dataset.cat!; ui.filter = null; renderPanel(); } });
+    $("bac-cats").addEventListener("click", (e) => { const b = (e.target as HTMLElement).closest<HTMLButtonElement>("[data-cat]"); if (b && !b.disabled) setCat(b.dataset.cat!); });
     $("bac-grid").addEventListener("click", (e) => { const b = (e.target as HTMLElement).closest<HTMLElement>("[data-key]"); if (b) select(menu.byKey.get(b.dataset.key!)); });
     $("bac-grid").addEventListener("mouseover", (e) => { const k = (e.target as HTMLElement).closest<HTMLElement>("[data-key]")?.dataset.key ?? null; if (k !== ui.hoverBtn) { ui.hoverBtn = k; renderInfo(); } });
     $("bac-grid").addEventListener("mouseleave", () => { ui.hoverBtn = null; renderInfo(); });
@@ -1481,7 +1488,7 @@ export function initSandbox(root: HTMLElement, deps: SandboxDeps) {
     else drawGhost();
     mob.listen?.();
   }
-  const crumb = (p: string, i: number) => (i === 0 ? `T${p}` : i === 1 ? t(`bac.cat.${p}` as Key) : entryName(menu.byKey.get(p)!));
+  const crumb = (p: string, i: number) => (i === 0 ? t(`bac.cat.${p}` as Key) : i === 1 ? `T${p}` : entryName(menu.byKey.get(p)!));
   function mobTree(keep = false): void {
     const el = $("bac-mtree"), on = mobileOn() && mob.tool === "poser";
     el.hidden = !on;
@@ -1496,7 +1503,7 @@ export function initSandbox(root: HTMLElement, deps: SandboxDeps) {
     }
     const found = q ? menu.entries.flatMap((e) => (e.fam ? menu.variants[e.fam].map((v) => ({ key: e.key, v })) : [{ key: e.key, v: e.def }])).filter((x) => names.block(x.v).toLowerCase().includes(q)).sort((a, b) => +locked(cat, a.v) - +locked(cat, b.v)).slice(0, 40) : null;
     const items = found ?? treeLevel(cat, menu, mob.path);
-    const opts = items.map((x) => ("key" in x ? leaf(x.key, x.v) : `<button type="button" data-mb="into" data-k="${esc(x.into)}">${mob.path.length === 1 ? ic(CATS.find((c) => c.id === x.into)!.ic) : mob.path.length === 2 ? blockIcon(d, menu.byKey.get(x.into)!.def, 34) : ""}<span>${esc(crumb(x.into, mob.path.length))}</span><i>›</i></button>`)).join("");
+    const opts = items.map((x) => ("key" in x ? leaf(x.key, x.v) : `<button type="button" data-mb="into" data-k="${esc(x.into)}">${mob.path.length === 0 ? ic(CATS.find((c) => c.id === x.into)!.ic) : mob.path.length === 2 ? blockIcon(d, menu.byKey.get(x.into)!.def, 34) : ""}<span>${esc(crumb(x.into, mob.path.length))}</span><i>›</i></button>`)).join("");
     const body = opts || `<p>${esc(t("bac.filter.none"))}</p>`;
     if (keep && el.querySelector(".mopts")) { el.querySelector(".mopts")!.innerHTML = body; el.querySelector(".mopts")!.scrollTop = 0; return; }
     el.innerHTML = `${crumbs}${mob.path.length ? "" : `<input type="search" id="bac-mq" value="${esc(mob.q)}" placeholder="${esc(t("mob.bac.search"))}" aria-label="${esc(t("mob.bac.search"))}">`}<div class="mopts">${body}</div>`;
@@ -1514,7 +1521,7 @@ export function initSandbox(root: HTMLElement, deps: SandboxDeps) {
     if (a === "leaf") {
       const v = b.dataset.v!, en = menu.byKey.get(b.dataset.key!)!;
       if (locked(cat, v)) return say(t(en.fam ? "bac.locked.piece" : "bac.locked.block"));
-      if (mob.q) mob.path = [String(en.tier ?? ""), en.cat, ...(en.fam ? [en.key] : [])].filter(Boolean);
+      if (mob.q) mob.path = [en.cat, String(en.tier ?? ""), ...(en.fam ? [en.key] : [])].filter(Boolean);
       mob.q = "";
       ui.sel = null;
       select(en, v);
@@ -1681,10 +1688,10 @@ export function initSandbox(root: HTMLElement, deps: SandboxDeps) {
       const d = Number(e.code.slice(5)), now = performance.now();
       digits = now - lastDigit > 400 ? [d] : [...digits, d];
       lastDigit = now;
-      const tr = TIERS[(digits[0] || 10) - 1];
-      if (!tr) return;
-      setTier(tr);
-      if (digits.length >= 2) { const c = CATS[(digits[1] || 10) - 1]; if (c && entriesFor(cat, menu, ui.tier, c.id).length) { ui.cat = c.id; renderPanel(); } }
+      const c = CATS[(digits[0] || 10) - 1];
+      if (!c || !catHas(c.id)) return;
+      setCat(c.id);
+      if (digits.length >= 2) { const tr = TIERS[(digits[1] || 10) - 1]; if (tr && entriesFor(cat, menu, tr, ui.cat).length) setTier(tr); }
       if (digits.length >= 3) { const rest = digits.slice(2), n = rest.length === 1 ? rest[0] || 10 : rest[0]! * 10 + rest[1]!; select(entriesFor(cat, menu, ui.tier, ui.cat)[n - 1]); }
       return;
     }
@@ -1707,10 +1714,8 @@ export function initSandbox(root: HTMLElement, deps: SandboxDeps) {
         case "research": location.hash = "#arbre"; break;
         case "info": { const id = ui.sel?.v ?? (target() != null ? byU.get(target()!)?.id : null); if (id) blockInfo(id); } break;
         case "catPrev": case "catNext": {
-          const ne = CATS.filter((c) => entriesFor(cat, menu, ui.tier, c.id).length), j = ne.findIndex((c) => c.id === ui.cat);
-          ui.cat = ne[(j + (a === "catNext" ? 1 : ne.length - 1)) % ne.length]!.id;
-          ui.filter = null;
-          renderPanel();
+          const ne = CATS.filter((c) => catHas(c.id)), j = ne.findIndex((c) => c.id === ui.cat);
+          setCat(ne[(j + (a === "catNext" ? 1 : ne.length - 1)) % ne.length]!.id);
           break;
         }
         default: break;
