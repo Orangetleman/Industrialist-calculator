@@ -1423,11 +1423,12 @@ export function designFactory(input: FactoryInput, progress: FactoryProgress = (
     for (let k = 0; ; k++) {
       failedNow = new Set();
       routeBetweenOnce();
-      // Avec des lignes : ce qui a échoué est tracé d'abord au tour suivant (4 tours au plus).
-      if (!input.lines?.length || !failedNow.size || k >= 3 || [...failedNow].every((x) => early.has(x))) return;
+      // Avec des lignes (ou quand le meilleur essai a échoué) : ce qui a échoué est tracé d'abord au tour suivant (4 tours au plus).
+      if ((!input.lines?.length && !retry) || !failedNow.size || k >= 3 || [...failedNow].every((x) => early.has(x))) return;
       early = new Set([...early, ...failedNow]);
     }
   };
+  let retry = false;
   let M0 = 2; // marge autour des modules ; plus large quand des lignes doivent faire le tour
   /** Retire la marge que rien n'utilise. */
   const crop = () => {
@@ -1494,6 +1495,34 @@ export function designFactory(input: FactoryInput, progress: FactoryProgress = (
   const note = (t: (typeof tries)[number]) => t.area * (1 + 0.25 * Math.max(0, t.long - 6)) + 10 * t.pipes;
   const bestTry = [...pool].sort((a, b) => note(a) - note(b))[0];
   if (bestTry) attempt(bestTry.CLR, bestTry.wDist, bestTry.bySize);
+  /** Écarte les modules d'un cran de `k` cases : un de plus pour chaque module entièrement à gauche (ou au-dessus). */
+  const spreadBoxes = (keep: { b: Box; x: number; y: number }[], k: number) => {
+    const xs = [...new Set(keep.map((q) => q.x))].sort((p, q) => p - q);
+    const ys = [...new Set(keep.map((q) => q.y))].sort((p, q) => p - q);
+    for (const q of keep) {
+      q.b.x = q.x + k * keep.filter((o) => o.x + o.b.w <= q.x).map((o) => xs.indexOf(o.x)).filter((v, i, l) => l.indexOf(v) === i).length;
+      q.b.y = q.y + k * keep.filter((o) => o.y + o.b.h <= q.y).map((o) => ys.indexOf(o.y)).filter((v, i, l) => l.indexOf(v) === i).length;
+    }
+  };
+  // Module par module, il reste des liaisons sans passage : on les trace d'abord, puis on écarte peu à peu les modules.
+  if (!full && problems.length && !glued.length) {
+    const keep = boxes.map((b) => ({ b, x: b.x, y: b.y }));
+    retry = true;
+    const at = (k: number) => {
+      spreadBoxes(keep, k);
+      M0 = 2 + Math.min(4, k);
+      margin();
+      routeBetween();
+    };
+    let best = { n: problems.length, k: -1 };
+    for (let k = 0; k <= 6 && best.n && !late(); k++) {
+      at(k);
+      if (problems.length < best.n) best = { n: problems.length, k };
+    }
+    if (best.k < 0) retry = false;
+    if (problems.length !== best.n) at(Math.max(0, best.k));
+    crop();
+  }
 
   // ------------------------------------------------------------ recalcul complet du tuyautage
   // Option « recalculé pour l'usine entière » : chaque module simple est refait avec des collecteurs sans bout
@@ -1893,13 +1922,7 @@ export function designFactory(input: FactoryInput, progress: FactoryProgress = (
     const keep = boxes.map((b) => ({ b, x: b.x, y: b.y }));
     let best: { n: number; M: number; k: number } = { n: problems.length, M: M0, k: 0 };
     const spread = (M: number, k: number) => {
-      const xs = [...new Set(keep.map((q) => q.x))].sort((p, q) => p - q);
-      const ys = [...new Set(keep.map((q) => q.y))].sort((p, q) => p - q);
-      // Un cran de plus à chaque module entièrement à gauche (ou au-dessus).
-      for (const q of keep) {
-        q.b.x = q.x + k * keep.filter((o) => o.x + o.b.w <= q.x).map((o) => xs.indexOf(o.x)).filter((v, i, l) => l.indexOf(v) === i).length;
-        q.b.y = q.y + k * keep.filter((o) => o.y + o.b.h <= q.y).map((o) => ys.indexOf(o.y)).filter((v, i, l) => l.indexOf(v) === i).length;
-      }
+      spreadBoxes(keep, k);
       M0 = M;
       margin();
       routeBetween();

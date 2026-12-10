@@ -101,6 +101,8 @@ describe("moteur diesel modulaire : une machine composée", () => {
     expect(b.mod!.machines.length).toBe(st.machines);
     expect(b.mod!.problems.filter((p) => p.level === "erreur")).toEqual([]);
     expect(u.problems.filter((q) => JSON.stringify(q).includes(st.key))).toEqual([]);
+    // Module par module : toutes les liaisons de l'usine, eau comprise, trouvent un passage.
+    if (!full) expect(u.problems.filter((q) => q.code === "fac.unrouted")).toEqual([]);
     const item = st.inputs[0]!.item;
     const portsAt = b.mod!.machines.map((m) => `${b.x + m.ports.find((p) => p.type === "fluide")!.cell.x},${b.y + m.ports.find((p) => p.type === "fluide")!.cell.y}`);
     const from = u.boxes.find((q) => q.key === u.nets.find((n) => n.item === item && n.to.includes(st.key))!.from)!;
