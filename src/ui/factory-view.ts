@@ -12,6 +12,7 @@ import type { FactoryArrow } from "../engine/build/flow.ts";
 import { STEP, type Dir } from "../engine/build/geometry.ts";
 import type { PlacedPiece } from "../engine/build/module.ts";
 import { colon, esc, fmt, fmtMF, fmtMoney, semi } from "./format.ts";
+import { unitSvg } from "./assembly-view.ts";
 import { icon, withIcons } from "./icons.ts";
 import { t } from "../i18n/i18n.ts";
 import { pieceRole, renderModuleInfo, renderModuleSvg } from "./module-view.ts";
@@ -156,7 +157,8 @@ export function renderFactorySvg(f: FactoryPlan, name: Name, plot: Plot, tierOf:
     s += `<g class="u-mod" data-mod="${esc(b.key)}" data-tip="${esc(moduleTip(f, b, name))}"><rect x="${b.x * C}" y="${b.y * C}" width="${b.w * C}" height="${b.h * C}" rx="6" class="${b.mod ? "u-box" : "u-farm"}"/>`;
     if (b.mod) {
       s += `<g class="u-detail">`;
-      for (const m of b.mod.machines) s += `<rect x="${(b.x + m.x) * C + 1}" y="${(b.y + m.y) * C + 1}" width="${m.w * C - 2}" height="${m.h * C - 2}" rx="2" class="u-mach"/>`;
+      if (b.mod.unit) for (const m of b.mod.machines) s += unitSvg(m, b.mod.unit, b.x * C, b.y * C, name, C);
+      else for (const m of b.mod.machines) s += `<rect x="${(b.x + m.x) * C + 1}" y="${(b.y + m.y) * C + 1}" width="${m.w * C - 2}" height="${m.h * C - 2}" rx="2" class="u-mach"/>`;
       const item = (net: string) => b.mod!.nets.find((n) => n.id === net)?.item ?? "";
       const wide = (net: string) => b.mod!.nets.find((n) => n.id === net)?.pipe?.tier === 3;
       for (const p of b.mod.pieces) {

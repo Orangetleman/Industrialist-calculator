@@ -9,6 +9,7 @@ import { OPPOSITE, place, type Cell, type Dir, type Placed, type Rot } from "./g
 import { Grid, route, type Bounds } from "./route.ts";
 import { messageKey, msg, type Message } from "../message.ts";
 import type { SbCatalog } from "../sandbox/catalog.ts";
+import type { UnitBlock } from "./composite.ts";
 import { checkModule, type Check } from "./verify.ts";
 
 export type Flow = { item: string; perMin: number; fluid: boolean };
@@ -52,6 +53,8 @@ export type ModuleRequest = {
   parts?: Record<string, number[]>;
   /** Bloc d'un module replié : numéro (à partir de 0) de sa première ligne, par ressource. */
   lineBase?: Record<string, number>;
+  /** Machine composée : les blocs d'un exemplaire (moteur diesel modulaire). */
+  unit?: UnitBlock[];
 };
 
 export type Passage = { row: "haut" | "bas"; after: number };
@@ -118,6 +121,8 @@ export type ModulePlan = {
   priority: PoseCriterion[];
   /** S56 : vérifié par le moteur du bac à sable (true : chaque machine reçoit tout ; null : pas vérifiable). */
   checked?: boolean | null;
+  /** Machine composée : les blocs d'un exemplaire, à dessiner et à poser à sa place. */
+  unit?: UnitBlock[];
   other: { first: PoseCriterion; width: number; height: number; cost: number; pieces: number; crossings: number; template: ModulePlan["template"]; folds: number } | null;
 };
 
@@ -174,7 +179,15 @@ export function portAssignments(entry: Pick<PortsEntry, "ports">, req: Pick<Modu
     });
   };
   walk(0, []);
-  return out;
+  // Machine composée : un même bloc posé plusieurs fois (entrées de carburant) reçoit partout la même ressource.
+  return out.map((o) => {
+    const all = [...o];
+    for (const a of o) {
+      const p = entry.ports[a.port]!;
+      if (p.twin) entry.ports.forEach((q, j) => { if (q.twin === p.twin && q.type === p.type && q.direction === p.direction && !all.some((x) => x.port === j)) all.push({ ...a, port: j }); });
+    }
+    return all;
+  });
 }
 
 /**
@@ -1244,6 +1257,7 @@ function finish(l: Layout, req: ModuleRequest, portsKnown: boolean, cat: Catalog
     folds: 1,
     rot: l.rot,
     portsKnown,
+    ...(req.unit ? { unit: req.unit } : {}),
     width: maxX - minX + 1,
     height: maxY - minY + 1,
     machines,
@@ -1268,15 +1282,18 @@ export function requestFromStep(
   isFluid: (item: string) => boolean,
   machineCost: number | null,
   outOrder?: string[],
+  /** Machine composée : ses blocs ; une ressource qui n'est pas un objet (l'énergie) ne sort par aucun port. */
+  unit?: { blocks: UnitBlock[] },
 ): ModuleRequest | null {
   if (s.machineKind === "farm" || s.parts || s.machines < 1) return null;
   return {
     machine: s.machine,
     count: s.machines,
     inputs: s.inputs.map((f) => ({ item: f.item, perMin: f.perMin, fluid: isFluid(f.item) })),
-    outputs: [{ item: s.item, perMin: s.demandPerMin, fluid: isFluid(s.item) }, ...s.byproducts.map((f) => ({ item: f.item, perMin: f.perMin, fluid: isFluid(f.item) }))],
+    outputs: [...(unit ? [] : [{ item: s.item, perMin: s.demandPerMin, fluid: isFluid(s.item) }]), ...s.byproducts.map((f) => ({ item: f.item, perMin: f.perMin, fluid: isFluid(f.item) }))],
     powerMFps: s.energyAvg !== null ? s.energyAvg / s.machines : null,
     machineCost,
+    ...(unit ? { unit: unit.blocks } : {}),
     ...(outOrder ? { outOrder } : {}),
   };
 }

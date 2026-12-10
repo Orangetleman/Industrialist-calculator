@@ -16,6 +16,7 @@ import { orientPipes } from "../sandbox/orient";
 import { mergeStraights } from "../sandbox/path";
 import { pipeFor, type Catalog, type PieceRole } from "../build/catalog";
 import type { ModulePlan, PlacedPiece } from "../build/module";
+import { unitBlocks } from "../build/composite";
 import type { FactoryPlan } from "../build/factory";
 
 export type Converted = { layout: Layout; width: number; height: number; skipped: string[] };
@@ -95,6 +96,11 @@ class Builder {
     const recs = (this.sb.blocks.get(m.machine)?.recipes ?? []).filter((r) => Object.keys(r.out).some((i) => outs.has(i)));
     const choice = (recs.find((r) => Object.keys(r.in).every((i) => ins.has(i))) ?? recs[0])?.id;
     for (const p of m.machines) {
+      // Machine composée (moteur diesel modulaire) : ses blocs, un par un.
+      if (m.unit) {
+        for (const q of unitBlocks(p, m.unit)) this.add({ id: q.machine, x: ox + q.x, y: oy + q.y, r: q.rot });
+        continue;
+      }
       const b = this.add({ id: p.machine, x: ox + p.x, y: oy + p.y, r: p.rot, ...(choice ? { choice } : {}) });
       if (b) this.machines.set(`${key}|${p.id}`, b);
     }
@@ -117,6 +123,7 @@ class Builder {
     for (const p of m.pieces) if (!p.crossNet && inNet.has(p.net)) inAt.add(`${ox + p.x},${oy + p.y}`);
     for (const pm of m.machines) {
       const b = this.machines.get(`${key}|${pm.id}`), d = b && this.sb.blocks.get(b.id);
+      if (!b || !d) continue;
       geo(d!, b!)?.ports.forEach((q, i) => {
         if (q.d !== "s" || q.cells?.length !== 1) return;
         const k = `${q.cells[0]![0] + STEP[q.dir as Dir][0]},${q.cells[0]![1] + STEP[q.dir as Dir][1]}`, pc = this.at.get(k);

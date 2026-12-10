@@ -144,6 +144,8 @@ export type Port = {
   items?: string[];
   /** Largeur en cases le long du bord (S52) : 2 pour le port d'un grand tuyau fluide, qui occupe sa case et la suivante. Absent = 1. */
   span?: 2;
+  /** Machine composée (moteur diesel modulaire) : le bloc qui porte ce port ; ses ports semblables reçoivent la même ressource. */
+  twin?: string;
 };
 /** Relevé d'un bâtiment. Les rotations ne sont pas par bâtiment : 4 quarts de tour pour tous (world.json). */
 export type PortsEntry = {

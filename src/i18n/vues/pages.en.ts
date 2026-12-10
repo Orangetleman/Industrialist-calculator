@@ -205,6 +205,7 @@ export const pagesEn: { [K in keyof typeof pagesFr]: Msg } = {
   "m.asm.farms": "{n} tree farms ({t} trees)",
   "m.asm.farm": "Tree farm ({t} trees)",
   "m.asm.engine": "{n} × Diesel Engine{cyl}",
+  "m.asm.engineName": "Diesel Engine{cyl}",
   "m.asm.cyl": " ({n} cylinders)",
   "m.asm.ranges.on": "Each block's circle: a block is in range as soon as the circle touches it.",
   "m.asm.ranges.off": "Or click a block: its circle and what it serves light up.",

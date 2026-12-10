@@ -204,6 +204,7 @@ export const pagesFr = {
   "m.asm.farms": "{n} fermes d'arbres ({t} arbres)",
   "m.asm.farm": "Ferme d'arbres ({t} arbres)",
   "m.asm.engine": "{n} × moteur diesel{cyl}",
+  "m.asm.engineName": "moteur diesel{cyl}",
   "m.asm.cyl": " ({n} cylindres)",
   "m.asm.ranges.on": "Le cercle de chaque bloc : un bloc est à portée dès que le cercle le touche.",
   "m.asm.ranges.off": "Ou clique un bloc : son cercle et ce qu'il dessert s'éclairent.",

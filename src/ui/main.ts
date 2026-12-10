@@ -27,7 +27,8 @@ import { factoryFlows, type FactoryArrow } from "../engine/build/flow.ts";
 import { designModule, passageOptions, requestFromStep, type ModulePlan, type ModuleRequest, type PassageOption, type PoseCriterion } from "../engine/build/module.ts";
 import type { Step } from "../engine/solve.ts";
 import { renderModuleInfo, renderModuleSvg, renderPassagePick } from "./module-view.ts";
-import { designDiesel, designFarm, farmPipes, turnFarm, type DieselPlan, type FarmSet } from "../engine/build/assembly.ts";
+import { composite, type Composite } from "../engine/build/composite.ts";
+import { designDiesel, DIESEL_IDS, designFarm, farmPipes, turnFarm, type DieselPlan, type FarmSet } from "../engine/build/assembly.ts";
 import { dieselConfigs, type DieselConfig, type DieselReading } from "../engine/modular-calc.ts";
 import { DEFAULT_DIESEL, dieselRecipeFor, loadDieselReadings, renderDieselHud, saveDieselReadings, type DieselChoice } from "./diesel.ts";
 import { rangesButton, renderDieselInfo, renderDieselSvg, renderFarmInfo, renderFarmSvg } from "./assembly-view.ts";
@@ -1154,7 +1155,7 @@ function gateAllowed(): { objet: boolean; fluide: boolean } {
 
 /** Le plan, avec les machines qu'il faut en plus pour que chaque débit se partage entre les tuyaux. */
 function withLineExtras(p: Plan): Plan {
-  return addMachines(p, anyName, lineExtras(p, { isFluid: (id) => !!data.items.get(id)?.isFluid, machine: (id) => data.machines.get(id) ?? null, ports: currentPorts().machines, gate: gateAllowed() }, CATALOG));
+  return addMachines(p, anyName, lineExtras(p, { isFluid: (id) => !!data.items.get(id)?.isFluid, machine: (id) => data.machines.get(id) ?? null, ports: currentPorts().machines, gate: gateAllowed(), unit: (key) => unitOf(key, p) }, CATALOG));
 }
 /** Nombres entiers du plan qui dépassent l'arrondi (débit partagé), pour le graphe. */
 function graphWorld() {
@@ -2053,7 +2054,7 @@ let focusKey = "";
 let poseSel: string | null = null;
 let focusSel: string | null = null;
 let poseKey = "";
-const anyName = (id: string) => data.items.get(id)?.name ?? data.machines.get(id)?.name ?? id;
+const anyName = (id: string) => data.items.get(id)?.name ?? data.machines.get(id)?.name ?? (id.startsWith("moteur:") ? unitName(id) : id);
 
 /** Critères des plans de pose, en mots de joueur, dans la langue choisie. */
 const critText = (c: PoseCriterion): { label: string; why: string } => ({ label: t(`mv.crit.${c}`), why: t(`m.crit.${c}.why`) });
@@ -2114,12 +2115,13 @@ function moduleOf(key: string): ModulePlan | null {
   }
   if (!modules.has(key)) {
     const s = plan?.steps.find((x) => x.key === key);
-    const m = s ? data.machines.get(s.machine) : undefined;
-    const base = s && m ? requestFromStep(s, (id) => !!data.items.get(id)?.isFluid, m.cost, outOrder(s.recipeId)) : null;
+    const unit = unitOf(key);
+    const m = unit ? { id: unit.id, cost: unit.cost, size: null } : s ? data.machines.get(s.machine) : undefined;
+    const base = s && m ? requestFromStep(unit ? { ...s, machine: unit.id, parts: undefined } : s, (id) => !!data.items.get(id)?.isFluid, m.cost, outOrder(s.recipeId), unit ?? undefined) : null;
     const req = base && { ...base, tier3Only: settings.tier3Only, priority: settings.posePriority };
     if (req) moduleReqs.set(key, req);
     // S56 : chaque essai est vérifié par le moteur du bac à sable.
-    modules.set(key, req && m ? designModule(req, pts.machines[m.id] ?? null, m.size, CATALOG, anyName, sandboxCatalog()) : null);
+    modules.set(key, req && m ? designModule(req, unit?.entry ?? pts.machines[m.id] ?? null, m.size, CATALOG, anyName, sandboxCatalog()) : null);
   }
   return modules.get(key) ?? null;
 }
@@ -2128,8 +2130,9 @@ function moduleOf(key: string): ModulePlan | null {
 function passagesOf(key: string, mod: ModulePlan): PassageOption[] {
   if (!modulePassages.has(key)) {
     const req = moduleReqs.get(key);
+    const unit = unitOf(key);
     const m = data.machines.get(mod.machine);
-    modulePassages.set(key, req && m ? passageOptions(mod, req, currentPorts().machines[m.id] ?? null, m.size, CATALOG, anyName) : []);
+    modulePassages.set(key, req && (m || unit) ? passageOptions(mod, req, unit?.entry ?? currentPorts().machines[mod.machine] ?? null, m?.size ?? null, CATALOG, anyName) : []);
   }
   return modulePassages.get(key)!;
 }
@@ -3127,7 +3130,7 @@ function renderPose(): void {
   input("pose-nogate").checked = !!settings.usine.noGate;
   renderPriority();
   // Priorités et tuyaux de tier III : seulement pour les modules et l'usine (rien à départager dans un ensemble).
-  const curAsm = poseStep !== USINE && asms.some((s) => s.key === poseStep);
+  const curAsm = poseStep !== USINE && asms.some((s) => s.key === poseStep && assemblyKind(s) === "ferme");
   $("pose-priority").closest<HTMLElement>(".pose-prio")!.hidden = curAsm;
   input("pose-tier3").closest<HTMLElement>("label")!.hidden = curAsm;
   $("pose-more").hidden = curAsm;
@@ -3152,7 +3155,10 @@ function renderPose(): void {
   const vias = base.template === "double rangée" && base.folds === 1 ? passagesOf(poseStep, base) : [];
   const chosen = vias.find((o) => viaKey(o) === poseVia.get(poseStep!));
   const m = chosen?.plan ?? base;
-  const survey = surveyState(m.machine, REPO_PORTS, currentPorts().local);
+  // Moteur diesel : le relevé qui compte est celui du bloc où arrive le carburant.
+  const surveyed = m.unit ? DIESEL_IDS.fuel : m.machine;
+  const survey = surveyState(surveyed, REPO_PORTS, currentPorts().local);
+  const engine = engineInfo(poseStep);
   const info = renderModuleInfo(m, anyName, survey, plotOf(player));
   const surveyText = t(survey === "depot" ? "m.pose.survey.depot" : survey === "local" ? "m.pose.survey.local" : "m.pose.survey.none");
   const inFactory = fullFactory()?.plan?.boxes.find((b) => b.key === poseStep);
@@ -3160,11 +3166,11 @@ function renderPose(): void {
     ? t("m.pose.inFactory.html", { turn: turnText(inFactory.rot) ? t("m.pose.inFactory.turn", { turn: turnText(inFactory.rot) }) : "", w: String(inFactory.w), h: String(inFactory.h), btn: `<button type="button" class="link" data-focus="${esc(poseStep)}">${t("m.pose.seeInFactory")}</button>` })
     : `<button type="button" class="link" data-focus="${esc(poseStep)}">${t("m.pose.seeFactory")}</button> <span class="muted">${t("m.pose.recalc", { bg: fullFactory()?.plan ? "" : t("m.pose.bg") })}</span>`;
   poseSchem = { name: anyName(m.machine), conv: () => layoutFromModule(m, sandboxCatalog()) };
-  $("pose-links").innerHTML = `<p class="pose-actions">${schemButtons()} · <button type="button" class="link" data-flow="${esc(poseStep)}">${t("m.pose.toFlow")}</button> · <button type="button" class="link" data-edit="${esc(m.machine)}">${esc(anyName(m.machine))}${colon()}${surveyText} ${icon("edit")}</button></p><p class="pose-actions">${factoryLine}</p>${renderStepLinks(viewCtx(), poseStep)}`;
+  $("pose-links").innerHTML = `<p class="pose-actions">${schemButtons()} · <button type="button" class="link" data-flow="${esc(poseStep)}">${t("m.pose.toFlow")}</button> · <button type="button" class="link" data-edit="${esc(surveyed)}">${esc(anyName(surveyed))}${colon()}${surveyText} ${icon("edit")}</button></p><p class="pose-actions">${factoryLine}</p>${renderStepLinks(viewCtx(), poseStep)}`;
   $("pose-bar").innerHTML = `<div class="u-bar">${linksButton(settings.usine.links)}<span class="hint">${t(settings.usine.links ? "m.pose.links.on" : "m.pose.links.off")}</span></div>`;
-  $("pose-head").innerHTML = info.head + stepSettingLine(poseStep) + renderPassagePick(base, vias, chosen ? viaKey(chosen) : "", anyName, advisedPassages(poseStep));
-  $("pose-legend").innerHTML = info.legend;
-  $("pose-details").innerHTML = info.details;
+  $("pose-head").innerHTML = info.head + (engine?.head ?? "") + stepSettingLine(poseStep) + renderPassagePick(base, vias, chosen ? viaKey(chosen) : "", anyName, advisedPassages(poseStep));
+  $("pose-legend").innerHTML = info.legend + (engine?.legend ?? "");
+  $("pose-details").innerHTML = info.details + (engine?.details ?? "");
   showPoseSvg(renderModuleSvg(m, anyName), `${signature}|${poseStep}|${settings.tier3Only}|${settings.posePriority.join(",")}`);
   setFrameClasses($("pose-frame"), { "u-links": settings.usine.links });
 }
@@ -3200,12 +3206,12 @@ function assemblyOf(key: string): Assembly | null {
   } else if (kind === "moteur" && r?.parts) {
     const config = dieselConfigs(REPO_MODULAR, dieselReadings).find((c) => c.id === r.id) ?? null;
     // Moteur à 32 cylindres : nombres de blocs à relever (MOD-14), posés au minimum du wiki.
-    const todo = r.verify.some((v) => v.field === "parts" && v.reason === "manquant") ? ["diesel-engine-air-input", "diesel-engine-exhaust", "diesel-engine-fuel-input", "diesel-engine-generator"] : [];
+    const todo = engineTodo(r);
     const size = (id: string) => {
       const sz = data.machines.get(id)?.size;
       return sz ? { w: sz.w, h: sz.l } : { w: 2, h: 2 };
     };
-    const diesel = designDiesel(r.parts, st.machines, size, currentPorts().machines, todo);
+    const diesel = designDiesel(r.parts, 1, size, currentPorts().machines, todo);
     a = { kind, diesel, config, todo, width: diesel.width, height: diesel.height, label: t("m.asm.engine", { n: String(st.machines), cyl: config ? t("m.asm.cyl", { n: String(config.cylinders) }) : "" }) };
   }
   asmCache.set(k, a);
@@ -3239,6 +3245,38 @@ function assemblyView(key: string, a: Assembly, rot = 0): { title: string; head:
     reading: !!c?.reading,
   });
   return { title: a.label, ...info, svg: renderDieselSvg(a.diesel, anyName), bar: `<div class="u-bar"><span class="hint">${t("m.asm.dsl.hint")}</span></div>` };
+}
+
+/** Blocs d'un moteur dont le nombre est à relever en jeu (MOD-14) : posés au minimum. */
+const engineTodo = (r: { verify: { field: string; reason: string }[] }): string[] => (r.verify.some((v) => v.field === "parts" && v.reason === "manquant") ? ["diesel-engine-air-input", "diesel-engine-exhaust", "diesel-engine-fuel-input", "diesel-engine-generator"] : []);
+/** Nom d'une machine composée (identifiant : sa recette). */
+function unitName(id: string): string {
+  const c = dieselConfigs(REPO_MODULAR, dieselReadings).find((q) => q.id === id);
+  return t("m.asm.engineName", { cyl: c ? t("m.asm.cyl", { n: String(c.cylinders) }) : "" });
+}
+const unitCache = new Map<string, Composite>();
+/** Moteur diesel modulaire d'une étape : une machine composée, avec les ports relevés de ses blocs (câblée comme les autres). */
+function unitOf(key: string, p: Plan | null | undefined = plan): Composite | null {
+  const st = p?.steps.find((s) => s.key === key);
+  const r = st && assemblyKind(st) === "moteur" ? data.recipes.get(st.recipeId) : undefined;
+  if (!st || !r?.parts) return null;
+  const name = unitName(r.id);
+  const k = `${r.id}|${currentPorts().sig}|${name}|${JSON.stringify(r.parts)}`;
+  if (!unitCache.has(k)) {
+    const size = (id: string) => {
+      const sz = data.machines.get(id)?.size;
+      return sz ? { w: sz.w, h: sz.l } : { w: 2, h: 2 };
+    };
+    const d = designDiesel(r.parts, 1, size, currentPorts().machines, engineTodo(r));
+    const cost = d.blocks.reduce<number | null>((s, b) => { const c = data.machines.get(b.machine)?.cost; return s === null || c == null ? null : s + c; }, 0);
+    unitCache.set(k, composite(r.id, name, cost, d.blocks, currentPorts().machines));
+  }
+  return unitCache.get(k)!;
+}
+/** Ce qu'il faut savoir d'un moteur (blocs, réglages, ordre de pose), sous le plan de pose de ses exemplaires. */
+function engineInfo(key: string): { head: string; legend: string; details: string } | null {
+  const a = unitOf(key) ? assemblyOf(key) : null;
+  return a?.kind === "moteur" ? assemblyView(key, a) : null;
 }
 
 /** Plan de pose d'un ensemble modulaire dans l'onglet Plans de pose. */
@@ -3376,13 +3414,14 @@ function factoryInputNow(complete = false): FactoryInput {
         const a = assemblyOf(key);
         if (!a) return null;
         const base = { w: a.width, h: a.height, label: a.label };
-        if (a.kind !== "ferme") return base;
+        if (a.kind !== "ferme") return base; // moteur : une machine composée (`unit`), jamais une place réservée
         const item = plan!.steps.find((s) => s.key === key)!.item;
         const ends: AsmEnd[] = [];
         if (a.farm.exit) ends.push({ item, role: "sortie", x: a.farm.exit.x, y: a.farm.exit.y, dir: "E" });
         if (a.farm.entry) ends.push({ item: a.water, role: "entrée", x: a.farm.entry.x, y: a.farm.entry.y, dir: "W" });
         return { ...base, ends, pipes: a.pipes.count, pipesCost: a.pipes.cost };
       },
+      unit: unitOf,
       sb: sandboxCatalog(),
       outOrder,
       gate: gateAllowed(),
@@ -3628,9 +3667,10 @@ function showFocus(key: string | null): void {
   $("focus-bar-opts").innerHTML = `<div class="u-bar">${linksButton(settings.usine.links)}<span class="hint">${t("m.focus.hint")}</span></div>`;
   // S26 : « Module posé ✓ » dans le panneau aussi (le même réglage que la liste sous l'usine).
   const posed = posedSet().has(key!);
-  $("focus-head").innerHTML = `<p class="focus-posed"><label${posed ? ' class="done"' : ""}><input type="checkbox" data-posed="${esc(key!)}"${posed ? " checked" : ""}> ${withIcons(t("m.focus.posed"))}</label></p>` + out.head + bubbleAlerts(key!) + stepSettingLine(key!) + `<p class="pose-actions"><button type="button" class="link" data-pose="${esc(key!)}">${t("m.focus.poseAlone")}</button> · <button type="button" class="link" data-flow="${esc(key!)}">${t("m.focus.toFlow")}</button></p>`;
-  $("focus-legend").innerHTML = out.legend;
-  $("focus-details").innerHTML = out.details;
+  $("focus-head").innerHTML = `<p class="focus-posed"><label${posed ? ' class="done"' : ""}><input type="checkbox" data-posed="${esc(key!)}"${posed ? " checked" : ""}> ${withIcons(t("m.focus.posed"))}</label></p>` + out.head + (engineInfo(key!)?.head ?? "") + bubbleAlerts(key!) + stepSettingLine(key!) + `<p class="pose-actions"><button type="button" class="link" data-pose="${esc(key!)}">${t("m.focus.poseAlone")}</button> · <button type="button" class="link" data-flow="${esc(key!)}">${t("m.focus.toFlow")}</button></p>`;
+  const engine = engineInfo(key!);
+  $("focus-legend").innerHTML = out.legend + (engine?.legend ?? "");
+  $("focus-details").innerHTML = out.details + (engine?.details ?? "");
   const frame = $("focus-frame");
   $("focus-canvas").innerHTML = out.svg.svg;
   focusPZ ??= new PanZoom(frame, { minWidth: 80, fitOnReset: true });

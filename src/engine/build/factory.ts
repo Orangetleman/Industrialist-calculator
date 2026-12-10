@@ -10,6 +10,7 @@ import type { Catalog } from "./catalog.ts";
 import { OPPOSITE, place as placeBlock, STEP, type Dir, type Rot } from "./geometry.ts";
 import type { SbCatalog } from "../sandbox/catalog.ts";
 import { layoutFromModules, touchRoute } from "../schematic/convert.ts";
+import { asUnits, type Composite } from "./composite.ts";
 import { allKnown, checkCatalog, checkLayout, feedsOf, runFor } from "./verify.ts";
 import { alternatives, designModule, passageOptions, passageText, redesign, requestFromStep, withoutNet, withPieces, type ModulePlan, type ModuleRequest, type Namer, type Passage, type PoseCriterion } from "./module.ts";
 import { planLines, type Chain } from "./lines.ts";
@@ -232,14 +233,16 @@ type PlanStep = Parameters<typeof requestFromStep>[0] & { key: string; depth: nu
  * les liaisons et les noms. Les étapes sans module (arbres, centrales composées) gardent une place réservée.
  */
 export function factoryInput(
-  plan: { steps: PlanStep[]; edges: FactoryEdge[]; fixed?: { steps: { key: string }[] }; lineExtras?: { key: string; n: number; item: string }[] },
-  look: {
+  plan0: { steps: PlanStep[]; edges: FactoryEdge[]; fixed?: { steps: { key: string }[] }; lineExtras?: { key: string; n: number; item: string }[] },
+  look0: {
     name: Namer;
     isFluid: (item: string) => boolean;
     machine: (id: string) => { cost: number | null; size: { w: number; l: number } | null } | null;
     ports: Record<string, PortsEntry>;
     /** Taille réelle d'une étape sans module (ensemble modulaire posé, S14). */
     reserve?: (key: string) => Reserve | null;
+    /** Étape faite d'une machine composée (moteur diesel modulaire) : posée et câblée comme une machine ordinaire. */
+    unit?: (key: string) => Composite | null;
     /** S56 : catalogue du bac à sable, pour vérifier les plans de pose. */
     sb?: SbCatalog | null;
     /** Produits d'une recette dans l'ordre (ports de sortie, comme le bac à sable). */
@@ -252,6 +255,8 @@ export function factoryInput(
   pose: { priority: PoseCriterion[]; tier3Only?: boolean },
   options: FactoryOptions = {},
 ): FactoryInput {
+  const { plan, units } = asUnits(plan0, look0.unit);
+  const look = units.size ? withUnits(look0, units) : look0;
   const names: Record<string, string> = {};
   const nm = (id: string) => (names[id] ??= look.name(id));
   const gates = gateSet(look.gate, look.ports, cat);
@@ -261,7 +266,8 @@ export function factoryInput(
     const s = extra ? { ...s0, machines: s0.machines + extra } : s0;
     const parts = partsOf(s0.key, s.machines, lines);
     const m = look.machine(s.machine);
-    const base = m ? requestFromStep(s, look.isFluid, m.cost, s.recipeId ? look.outOrder?.(s.recipeId) : undefined) : null;
+    const unit = units.get(s.machine);
+    const base = m ? requestFromStep(s, look.isFluid, m.cost, s.recipeId ? look.outOrder?.(s.recipeId) : undefined, unit) : null;
     const req = base ? { ...base, priority: pose.priority, ...(pose.tier3Only ? { tier3Only: true } : {}), ...(parts ? { parts } : {}) } : null;
     for (const f of [...s.inputs, ...s.byproducts]) nm(f.item);
     const reserve = req ? null : (look.reserve?.(s.key) ?? null);
@@ -318,9 +324,19 @@ function itemLines(plan: { steps: PlanStep[]; edges: FactoryEdge[]; fixed?: { st
   return out;
 }
 
+/** Les machines composées, connues comme les autres (prix, ports, nom). */
+function withUnits<L extends { machine: (id: string) => { cost: number | null; size: { w: number; l: number } | null } | null; ports: Record<string, PortsEntry>; name?: Namer }>(look: L, units: Map<string, Composite>): L {
+  return {
+    ...look,
+    machine: (id: string) => { const c = units.get(id); return c ? { cost: c.cost, size: null } : look.machine(id); },
+    ports: { ...look.ports, ...Object.fromEntries([...units].map(([id, c]) => [id, c.entry])) },
+    ...(look.name ? { name: (id: string) => units.get(id)?.name ?? look.name!(id) } : {}),
+  };
+}
+
 /** Machines à ajouter au plan pour que chaque débit se partage entre les tuyaux (pas d'Overflow Gate possible). */
-export function lineExtras(plan: Parameters<typeof itemLines>[0], look: { isFluid: (item: string) => boolean; machine: (id: string) => unknown; ports: Record<string, PortsEntry>; gate?: GateAllowed }, cat: Catalog): { key: string; n: number; item: string }[] {
-  return itemLines(plan, look, cat, gateSet(look.gate, look.ports, cat)).flatMap((l) => (l.extra ? [{ key: l.from, n: l.extra, item: l.item }] : []));
+export function lineExtras(plan: Parameters<typeof itemLines>[0], look: { isFluid: (item: string) => boolean; machine: (id: string) => unknown; ports: Record<string, PortsEntry>; gate?: GateAllowed; unit?: (key: string) => Composite | null }, cat: Catalog): { key: string; n: number; item: string }[] {
+  return itemLines(asUnits(plan, look.unit).plan, look, cat, gateSet(look.gate, look.ports, cat)).flatMap((l) => (l.extra ? [{ key: l.from, n: l.extra, item: l.item }] : []));
 }
 
 /** Machines de chaque ligne d'une étape, par ressource. */

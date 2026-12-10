@@ -4,7 +4,8 @@
 // « Afficher les portées » montre tous les cercles.
 
 import type { AsmBlock, DieselPlan, FarmSet, farmPipes } from "../engine/build/assembly.ts";
-import { STEP, type Dir } from "../engine/build/geometry.ts";
+import { unitBlocks, type UnitBlock } from "../engine/build/composite.ts";
+import { STEP, type Dir, type Placed } from "../engine/build/geometry.ts";
 import { esc, fmt, fmtMoney, fmtPct } from "./format.ts";
 import { icon, withIcons } from "./icons.ts";
 import { t, type Key } from "../i18n/i18n.ts";
@@ -210,6 +211,17 @@ export function renderDieselSvg(p: DieselPlan, name: (id: string) => string): { 
     s += blockG(b, ox, oy, k?.color ?? "#9aa7b4", k ? t(k.short) : "", tip, b.port ? portArrow(b.port, "#d77fd0", ox, oy) : "");
   }
   return { svg: s + "</svg>", width: W, height: H };
+}
+
+/** Les blocs d'une machine composée posée dans un module (cases de `C` unités SVG, origine `ox`, `oy`). */
+export function unitSvg(m: Placed, unit: readonly UnitBlock[], ox: number, oy: number, name: (id: string) => string, C = 16): string {
+  return unitBlocks(m, unit)
+    .map((b) => {
+      const k = ENGINE[b.machine.replace("diesel-engine-", "")];
+      const color = k?.color ?? "#9aa7b4";
+      return `<g data-machine="${esc(b.machine)}" data-tip="${esc(`${name(b.machine)}${b.todo ? t("as.dsl.todo") : ""}`)}"><rect class="m-unit" x="${ox + b.x * C + 1}" y="${oy + b.y * C + 1}" width="${b.w * C - 2}" height="${b.h * C - 2}" rx="3" style="${b.todo ? `fill:#1d2126;stroke:${color};stroke-width:${C / 8};stroke-dasharray:${C / 3.2} ${C / 5}` : `fill:${color};stroke:#1d2126;stroke-width:1`}"/></g>`;
+    })
+    .join("");
 }
 
 export type DieselInfoCtx = {

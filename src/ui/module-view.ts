@@ -5,6 +5,7 @@
 import { passageWhere, tplMsg, type ModulePlan, type PassageOption, type PlacedPiece, type PoseCriterion } from "../engine/build/module.ts";
 import { moduleFlows, type FlowArrow } from "../engine/build/flow.ts";
 import { STEP, type Dir } from "../engine/build/geometry.ts";
+import { unitSvg } from "./assembly-view.ts";
 import type { SurveyState } from "./buildings-model.ts";
 import { colon, esc, fmt, fmtMoney, semi } from "./format.ts";
 import { t, type Key } from "../i18n/i18n.ts";
@@ -73,9 +74,10 @@ export function renderModuleSvg(m: ModulePlan, name: (id: string) => string, opt
   // Machines : un clic ouvre la fiche de la machine. Infobulles en `data-tip` (la bulle du cadre, au survol et au clic).
   for (const mm of m.machines) {
     s += `<g class="mm" data-machine="${esc(m.machine)}" data-tip="${esc(t("mv.machine.tip", { m: name(m.machine), n: mm.id.slice(1) }))}"><rect x="${ox + mm.x * C}" y="${oy + mm.y * C}" width="${mm.w * C}" height="${mm.h * C}" rx="3"/>`;
+    if (m.unit) s += unitSvg(mm, m.unit, ox, oy, name);
     const no = t("mv.no", { n: mm.id.slice(1) });
     const label = mm.w * C >= 70 ? name(m.machine) : no;
-    s += `<text x="${ox + (mm.x + mm.w / 2) * C}" y="${oy + (mm.y + mm.h / 2) * C + 4}" text-anchor="middle">${esc(label.length * 6.5 > mm.w * C - 6 ? no : label)}</text>`;
+    s += `<text${m.unit ? ' class="m-unit-t"' : ""} x="${ox + (mm.x + mm.w / 2) * C}" y="${oy + (mm.y + mm.h / 2) * C + 4}" text-anchor="middle">${esc(label.length * 6.5 > mm.w * C - 6 ? no : label)}</text>`;
     for (const p of mm.power) s += `<circle class="plug" cx="${ox + p.x * C}" cy="${oy + p.y * C}" r="3.5" data-tip="${esc(t("mv.plug.tip", { n: mm.id.slice(1) }))}"/>`;
     s += `</g>`;
   }
