@@ -754,11 +754,14 @@ n'est pas repris : une recette ajoutée doit avoir une sortie, ce que le moteur 
   voids »), **confirmé** par Miraheze (page Liquid Oxygen : « voids clogged outputs (excluding its Residue output) » ;
   description de la machine : « Does not shut off automatically when full on gasses »). Liquid Nitrogen, Oxygen et Argon
   en trop ne sont plus à évacuer ; le **Residue** le reste.
-- **VID-03** (2026-12-10) **Quand ces machines s'arrêtent-elles ?** Le joueur : elles tournent tant qu'au moins une sortie
-  n'est pas pleine (« ususally residue »), donc s'arrêteraient toutes sorties pleines. Pour la seule Air Separation Unit
-  ou aussi l'Electrolysis Plant et le Mineshaft Drill ? Il ne le dit pas, et le wiki non plus. Sans effet sur les plans
-  (le produit demandé part toujours). Le bac à sable, lui, ne ralentit jamais l'Electrolysis Plant ni le Mineshaft Drill
-  (supposé), et freine l'Air Separation Unit sur son seul Residue. **Désaccord** : Residue plein mais un gaz qui
-  s'écoule, le joueur dit que la machine tourne, le wiki laisse entendre qu'elle s'arrête (cas prudent retenu). À relever
-  en jeu : remplir toutes les sorties de chaque machine, puis le Residue seul.
+- **VID-03** (2026-12-10) **Quand ces machines s'arrêtent-elles ?** Air Separation Unit, **réglé** : elle s'arrête quand
+  son Residue est plein et continue gaz pleins (le joueur a corrigé son premier message, d'accord avec le wiki) ; c'est
+  ce que fait le bac à sable. Reste : l'Electrolysis Plant et le Mineshaft Drill s'arrêtent-ils toutes sorties pleines ?
+  Le bac à sable suppose que non ; sans effet sur les plans. À relever en jeu : remplir toutes leurs sorties.
+- **VID-04** (2026-12-10) **Air Separation Unit, énergie réelle** : gaz pleins, elle consomme sans arrêt (le joueur dit
+  25 MMF/s, le wiki et un guide Discord de joueur du 2026-04-29 disent 20). Le plan affiche une consommation moyenne au
+  prorata du besoin (60 Liquid Argon/min : 6,67 MMF/s), et un Residue au même prorata : vrai seulement si le joueur
+  bride la sortie Residue. Montage du guide : marche = besoin ÷ production du gaz le plus demandé ; Residue à retirer =
+  débit × marche ; horloge logique = 40 ÷ ce débit × 6 ticks (40 L par impulsion, 6 ticks/s, 1 000 ticks au plus par
+  horloge ; valeurs du guide, non vérifiées). Sans lui : 20 MMF/s et tout le Residue en continu.
 <!-- notes-manuelles:fin -->
