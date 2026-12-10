@@ -5,6 +5,7 @@
 // passages du collecteur central d'une double rangée, et une seule prise par collecteur. Pur, sans DOM :
 // tourne aussi dans un Web Worker (entrée et résultat se copient tels quels).
 
+import { isVoided, voidedOutputs } from "../voids.ts";
 import type { PortsEntry } from "../extension-types.ts";
 import type { Catalog } from "./catalog.ts";
 import { OPPOSITE, place as placeBlock, STEP, type Dir, type Rot } from "./geometry.ts";
@@ -263,7 +264,8 @@ export function factoryInput(
   const lines = itemLines(plan, look, cat, gates);
   const steps = plan.steps.map((s0): FactoryStep => {
     const extra = lines.filter((l) => l.from === s0.key).reduce((t, l) => t + l.extra, 0);
-    const s = extra ? { ...s0, machines: s0.machines + extra } : s0;
+    // Ce que la machine détruit seule ne demande ni collecteur ni tuyau.
+    const s = { ...s0, machines: s0.machines + extra, voided: voidedOutputs(plan, s0) };
     const parts = partsOf(s0.key, s.machines, lines);
     const m = look.machine(s.machine);
     const unit = units.get(s.machine);
@@ -281,7 +283,7 @@ export function factoryInput(
     s.byproducts
       // Toutes les liaisons comptent, boucles comprises (un sous-produit qui remonte la chaîne est consommé).
       .map((b) => ({ b, left: b.perMin - plan.edges.filter((e) => e.from === s.key && e.item === b.item).reduce((t, e) => t + e.perMin, 0) }))
-      .filter(({ left }) => left > 1e-6)
+      .filter(({ b, left }) => left > 1e-6 && !isVoided(plan, s, b.item))
       .map(({ b, left }): FactoryEvacReq => ({ from: s.key, item: b.item, perMin: left, ...(options.evacSides?.[b.item] ? { side: options.evacSides[b.item] } : {}) })),
   );
   return { steps, edges, evac, names, cat, plot, options, ...(lines.length ? { lines } : {}), ...(Object.keys(gates).length ? { gates } : {}), ...(plan.lineExtras?.length ? { extras: plan.lineExtras } : {}), ...(look.sb ? { sb: look.sb } : {}) };

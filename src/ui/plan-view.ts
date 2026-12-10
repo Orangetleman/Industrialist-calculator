@@ -5,6 +5,7 @@
 import { controllerPanel } from "./assembly-view.ts";
 import { gameChips, type GameView } from "./game-settings-view.ts";
 import { renderDieselHud, type DieselChoice } from "./diesel.ts";
+import { voidedPerMin, voidsOutputs } from "../engine/voids.ts";
 import { renderMineshaftHud, type MineshaftView } from "./mineshaft-view.ts";
 import type { DieselConfig } from "../engine/modular-calc.ts";
 import type { Criterion } from "../engine/choose.ts";
@@ -207,9 +208,9 @@ function pollutionLine(v: ViewCtx): string {
 }
 
 /** `io` : ce qui entre dans le plan (cyan) ou en sort (mauve), avec son icône (S59). */
-function chipLine(label: string, chips: string[], io?: "in" | "out"): string {
+function chipLine(label: string, chips: string[], io?: "in" | "out" | "void"): string {
   if (!chips.length) return "";
-  return `<p class="chips${io ? ` io-${io}` : ""}"><span class="chips-k">${io ? icon(io) : ""}${label}</span> ${chips.join(" ")}</p>`;
+  return `<p class="chips${io ? ` io-${io}` : ""}"><span class="chips-k">${io && io !== "void" ? icon(io) : ""}${label}</span> ${chips.join(" ")}</p>`;
 }
 const chip = (name: string, n: string, cls = "") => `<span class="chip${cls ? ` ${cls}` : ""}">${esc(name)} <span class="n">${esc(n)}</span></span>`;
 
@@ -291,9 +292,11 @@ export function renderAnswer(v: ViewCtx): string {
     chipLine(t("ans.chips.existing"), p.existing.map((x) => chip(itemN(v, x.item), t("ans.chips.existing.n", { used: fmtRate(x.used), available: fmtRate(x.available) }), "ok"))),
     chipLine(
       t("ans.chips.surplus"),
-      p.surplus.filter((s) => s.item !== ENERGY && s.item !== POLLUTION).map((s) => chip(itemN(v, s.item), `${fmtRate(s.perMin)}/min`)),
+      p.surplus.map((s) => ({ ...s, perMin: s.perMin - voidedPerMin(p, s.item) })).filter((s) => s.perMin > 1e-6 && s.item !== ENERGY && s.item !== POLLUTION).map((s) => chip(itemN(v, s.item), `${fmtRate(s.perMin)}/min`)),
       "out",
     ),
+    // Surplus que la machine détruit elle-même (Electrolysis Plant, Mineshaft Drill) : rien à brancher.
+    chipLine(t("ans.chips.voided"), p.surplus.map((s) => ({ item: s.item, perMin: voidedPerMin(p, s.item) })).filter((s) => s.perMin > 1e-6).map((s) => chip(itemN(v, s.item), `${fmtRate(s.perMin)}/min`)), "void"),
   ].join("");
   const notes = [
     v.fresh ? `<li>${t("ans.fresh.html")}</li>` : "",
@@ -565,7 +568,7 @@ export function renderStepLinks(v: ViewCtx, key: string): string {
     outs.unshift(`<li><b>${esc(itemN(v, st.item))}</b> <span class="num">${esc(fmtRate(sale?.perMin ?? kept))}/min</span> → ${t(sale ? "pv.out.sell" : "pv.out.goal")}</li>`);
   }
   for (const x of p.surplus.filter((x) => x.from.includes(st.recipeId))) {
-    outs.push(`<li><b>${esc(itemN(v, x.item))}</b> <span class="num">${esc(fmtRate(x.perMin))}/min</span> → ${t("pv.out.surplus", { all: x.from.length > 1 ? t("pv.out.surplus.all") : "" })}</li>`);
+    outs.push(`<li><b>${esc(itemN(v, x.item))}</b> <span class="num">${esc(fmtRate(x.perMin))}/min</span> → ${voidsOutputs(st.machine) ? t("pv.out.voided") : t("pv.out.surplus", { all: x.from.length > 1 ? t("pv.out.surplus.all") : "" })}</li>`);
   }
   const list = (title: string, items: string[], none: string) => `<div><h4>${title}</h4>${items.length ? `<ul class="links-list">${items.join("")}</ul>` : `<p class="muted">${none}</p>`}</div>`;
   return `<div class="step-links">${list(t("pv.ins"), ins, t("pv.ins.none"))}${list(t("pv.outs"), outs, t("pv.outs.none"))}</div>`;

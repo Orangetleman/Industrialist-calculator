@@ -31,6 +31,8 @@ export type ModuleRequest = {
    * sortie dans cet ordre, comme dans le bac à sable (sinon le plan et le bac à sable les croisent ; à vérifier en jeu).
    */
   outOrder?: string[];
+  /** Produits que la machine détruit seule (src/engine/voids.ts) : leur port reste pris, sans tuyau. */
+  voided?: Flow[];
   /** Ce qui départage les dispositions, dans l'ordre (par défaut : place, prix, pièces). */
   priority?: PoseCriterion[];
   /**
@@ -144,7 +146,7 @@ export type Namer = (id: string) => string;
  * n'importe quel port du même type (objet ou fluide), même un port de sortie ; une sortie, elle, doit
  * partir de son port de sortie. Plafonné à `max`.
  */
-export function portAssignments(entry: Pick<PortsEntry, "ports">, req: Pick<ModuleRequest, "inputs" | "outputs" | "outOrder">, max = 24): Assign[][] {
+export function portAssignments(entry: Pick<PortsEntry, "ports">, req: Pick<ModuleRequest, "inputs" | "outputs" | "outOrder" | "voided">, max = 24): Assign[][] {
   // Sorties : chacune part de son port de sortie (relevé du 2026-10-14 : une sortie ne se redirige pas). Le port qui
   // nomme le produit (objets relevés) d'abord, sinon dans l'ordre de la recette, comme le bac à sable.
   const used = new Set<number>();
@@ -152,12 +154,16 @@ export function portAssignments(entry: Pick<PortsEntry, "ports">, req: Pick<Modu
   const rank = (i: string) => { const k = req.outOrder?.indexOf(i) ?? -1; return k < 0 ? Infinity : k; };
   const isOut = (p: PortsEntry["ports"][number]) => p.direction === "sortie" || p.direction === "les deux";
   const named = (f: Flow) => entry.ports.findIndex((p, k) => !used.has(k) && p.type === (f.fluid ? "fluide" : "objet") && isOut(p) && !!p.items?.includes(f.item));
-  for (const f of [...req.outputs].sort((a, b) => +(named(b) >= 0) - +(named(a) >= 0) || rank(a.item) - rank(b.item))) {
+  for (const f of [...req.outputs, ...(req.voided ?? [])].sort((a, b) => +(named(b) >= 0) - +(named(a) >= 0) || rank(a.item) - rank(b.item))) {
     const kind: PipeKind = f.fluid ? "fluide" : "objet";
     const n = named(f), j = n >= 0 ? n : entry.ports.findIndex((p, k) => !used.has(k) && p.type === kind && isOut(p) && !p.items?.length);
-    if (j < 0) return [];
+    const gone = !!req.voided?.includes(f);
+    if (j < 0) {
+      if (gone) continue;
+      return [];
+    }
     used.add(j);
-    outs.push({ port: j, item: f.item, role: "sortie", kind });
+    if (!gone) outs.push({ port: j, item: f.item, role: "sortie", kind });
   }
   // Entrées : n'importe quel port libre du même type, même un port de sortie (le jeu redirige l'entrée).
   const out: Assign[][] = [];
@@ -1278,7 +1284,7 @@ function finish(l: Layout, req: ModuleRequest, portsKnown: boolean, cat: Catalog
 
 /** Demande de module pour une étape du plan (machines simples ; ni arbres ni installations composées). */
 export function requestFromStep(
-  s: { machine: string; machines: number; machineKind: string; parts?: unknown; item: string; demandPerMin: number; energyAvg: number | null; inputs: { item: string; perMin: number }[]; byproducts: { item: string; perMin: number }[] },
+  s: { machine: string; machines: number; machineKind: string; parts?: unknown; item: string; demandPerMin: number; energyAvg: number | null; inputs: { item: string; perMin: number }[]; byproducts: { item: string; perMin: number }[]; voided?: string[] },
   isFluid: (item: string) => boolean,
   machineCost: number | null,
   outOrder?: string[],
@@ -1286,11 +1292,14 @@ export function requestFromStep(
   unit?: { blocks: UnitBlock[] },
 ): ModuleRequest | null {
   if (s.machineKind === "farm" || s.parts || s.machines < 1) return null;
+  const flow = (f: { item: string; perMin: number }): Flow => ({ item: f.item, perMin: f.perMin, fluid: isFluid(f.item) });
+  const gone = s.byproducts.filter((b) => s.voided?.includes(b.item));
   return {
     machine: s.machine,
     count: s.machines,
     inputs: s.inputs.map((f) => ({ item: f.item, perMin: f.perMin, fluid: isFluid(f.item) })),
-    outputs: [...(unit ? [] : [{ item: s.item, perMin: s.demandPerMin, fluid: isFluid(s.item) }]), ...s.byproducts.map((f) => ({ item: f.item, perMin: f.perMin, fluid: isFluid(f.item) }))],
+    outputs: [...(unit ? [] : [{ item: s.item, perMin: s.demandPerMin, fluid: isFluid(s.item) }]), ...s.byproducts.filter((b) => !gone.includes(b)).map(flow)],
+    ...(gone.length ? { voided: gone.map(flow) } : {}),
     powerMFps: s.energyAvg !== null ? s.energyAvg / s.machines : null,
     machineCost,
     ...(unit ? { unit: unit.blocks } : {}),

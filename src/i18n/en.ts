@@ -343,6 +343,7 @@ export const en: { [K in keyof typeof fr]: Msg } = {
   "ans.chips.existing": "Already in place, used:",
   "ans.chips.existing.n": "{used} / {available} per min",
   "ans.chips.surplus": "Surplus to remove:",
+  "ans.chips.voided": "Voided by the machine (nothing to connect):",
   "ans.fresh.html": `The plan starts from a new game (only what you have from the start). <a href="#usine">Enter your unlocked research</a> for a plan that fits you.`,
   "ans.tier": "At {btn} instead of {cur}, your machines run at {a} ({b} here).",
   "ans.mf.none.html": "No allowed machine makes <b>{item}</b> ({rate}/min missing): {list} {verb} by the machine filter. {allow}",

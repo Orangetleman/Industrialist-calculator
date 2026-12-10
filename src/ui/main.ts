@@ -42,6 +42,7 @@ import type { EnergyFile, InterfacesFile, LogisticsFile, PortsEntry, PortsFile, 
 import { applyMachineSettings, type Interfaces, type MachineSettings, mergeInterfaces } from "../engine/interfaces.ts";
 import interfacesJson from "../../data/interfaces.json";
 import modularJson from "../../data/modular.json";
+import { voidedOutputs } from "../engine/voids.ts";
 import mineshaftJson from "../../data/mineshaft.json";
 import { DEFAULT_MINESHAFT, sameMineshaft, withMineshaft, type MineshaftChoice, type MineshaftFile } from "../engine/mineshaft.ts";
 import { mineshaftPatch, renderMineshaftHud, type MineshaftView } from "./mineshaft-view.ts";
@@ -2117,7 +2118,7 @@ function moduleOf(key: string): ModulePlan | null {
     const s = plan?.steps.find((x) => x.key === key);
     const unit = unitOf(key);
     const m = unit ? { id: unit.id, cost: unit.cost, size: null } : s ? data.machines.get(s.machine) : undefined;
-    const base = s && m ? requestFromStep(unit ? { ...s, machine: unit.id, parts: undefined } : s, (id) => !!data.items.get(id)?.isFluid, m.cost, outOrder(s.recipeId), unit ?? undefined) : null;
+    const base = s && m ? requestFromStep(unit ? { ...s, machine: unit.id, parts: undefined } : { ...s, voided: voidedOutputs(plan!, s) }, (id) => !!data.items.get(id)?.isFluid, m.cost, outOrder(s.recipeId), unit ?? undefined) : null;
     const req = base && { ...base, tier3Only: settings.tier3Only, priority: settings.posePriority };
     if (req) moduleReqs.set(key, req);
     // S56 : chaque essai est vérifié par le moteur du bac à sable.
@@ -2964,13 +2965,13 @@ function shareFacts(): string[] {
 
 /** Fenêtre « Entrées / sorties » (maquette volets.html) : ce qui entre et ce qui sort, repris de la réponse. */
 function renderIoPane(): void {
-  const ins = $("answer").querySelector(".io-in"), outs = $("answer").querySelector(".io-out");
+  const ins = $("answer").querySelector(".io-in"), outs = $("answer").querySelector(".io-out"), gone = $("answer").querySelector(".io-void");
   const n = (p: Element | null) => (p ? Math.max(0, p.children.length - 1) : 0); // le premier enfant est le titre « À extraire » / « À évacuer »
-  $("cat-io").hidden = !ins && !outs;
+  $("cat-io").hidden = !ins && !outs && !gone;
   $("cat-io-n").textContent = `${n(ins)} · ${n(outs)}`;
-  $("io-list").replaceChildren(...[ins, outs].filter((x): x is Element => !!x).map((x) => x.cloneNode(true)));
+  $("io-list").replaceChildren(...[ins, outs, gone].filter((x): x is Element => !!x).map((x) => x.cloneNode(true)));
   // Le reste de la réponse (centrales, remarques) : fenêtre « Notes », pour garder le menu léger.
-  const rest = [...$("answer").querySelectorAll(".answer > :not(h2):not(.kpis):not(.io-in):not(.io-out)")];
+  const rest = [...$("answer").querySelectorAll(".answer > :not(h2):not(.kpis):not(.io-in):not(.io-out):not(.io-void)")];
   $("cat-notes").hidden = !rest.length;
   $("notes-list").replaceChildren(...rest.map((x) => x.cloneNode(true)));
 }

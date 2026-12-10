@@ -744,4 +744,11 @@ n'est pas repris : une recette ajoutée doit avoir une sortie, ce que le moteur 
   - **MSD-07** Rendements : écarts de décimales avec Industrialist Calculator (2 000 m Raw Lead 9,27 / wiki 9,3 ;
     4 000 m Table Salt 58,54 / 58,84 ; 7 000 m Rock absent du wiki ; 7 800 m Medium Earth Fragment 7,67 / 6,67) ;
     valeurs du wiki retenues.
+- **VID-01** (2026-12-10) **Electrolysis Plant et Mineshaft Drill détruisent seuls leur surplus** : retour d'un joueur sur
+  l'Electrolysis Plant, **confirmé** par Miraheze (page Electrolysis Plant, rév. 44629 : « one of the very few machines
+  that void clogged outputs » ; Mineshaft Drill, rév. 44241, même phrase) et par Fandom (Electrolysis Plant, rév. 17170).
+  Toutes les sorties des trois recettes de l'Electrolysis Plant. Le plan ne les dit plus à évacuer, l'usine n'y pose plus
+  de tuyau et le bac à sable ne ralentit plus ces machines. Le changelog 1.1 étudié n'en dit rien.
+  Non étendu, à décider : **Quarry** (Miraheze : seulement avec Soil & Clay) et **Air Separation Unit** (Miraheze, page
+  Liquid Oxygen : sauf son Residue).
 <!-- notes-manuelles:fin -->

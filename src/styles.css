@@ -1708,7 +1708,7 @@ table.rh-log td.num { white-space: nowrap; }
 
 /* ---------------------------------------------------------------- Plus près de la maquette volets.html */
 /* Volet droit : seulement les chiffres clés en lignes ; la phrase et les flux passent dans leurs fenêtres. */
-.cmd-right .answer > h2, .cmd-right #answer .io-in, .cmd-right #answer .io-out { display: none; }
+.cmd-right .answer > h2, .cmd-right #answer .io-in, .cmd-right #answer .io-out, .cmd-right #answer .io-void { display: none; }
 .cmd-right .answer { border-left: 0 !important; padding: 4px 0 !important; gap: 0 !important; }
 .cmd-right .kpi { padding: 5px 12px !important; }
 .cmd-right #answer { padding: 0 !important; }
@@ -1770,7 +1770,7 @@ table.rh-log td.num { white-space: nowrap; }
   #page-plan:not([hidden]) { position: relative; }
   .cmd-drawer { position: absolute; top: 0; bottom: auto; left: 0; height: auto; max-height: 100%; border-bottom: 2px solid var(--accent); }
 }
-.cmd-right #answer .answer > :not(h2):not(.kpis):not(.io-in):not(.io-out) { display: none; } .cmd-notes > * { margin: 0; padding: 10px 12px; border-bottom: 1px solid var(--line); font-size: .8rem; }
+.cmd-right #answer .answer > :not(h2):not(.kpis):not(.io-in):not(.io-out):not(.io-void) { display: none; } .cmd-notes > * { margin: 0; padding: 10px 12px; border-bottom: 1px solid var(--line); font-size: .8rem; }
 
 /* ---------------------------------------------------------------- Palettes des machines et des recherches */
 #mf-search, #rp-node { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }

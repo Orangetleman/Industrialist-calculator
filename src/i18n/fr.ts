@@ -349,6 +349,7 @@ export const fr = {
   "ans.chips.existing": "Déjà en place, utilisé :",
   "ans.chips.existing.n": "{used} / {available} par min",
   "ans.chips.surplus": "À évacuer :",
+  "ans.chips.voided": "Détruit par la machine (rien à brancher) :",
   "ans.fresh.html": `Le calcul part d'une partie neuve (seulement ce qui est acquis d'office). <a href="#usine">Indique tes recherches débloquées</a> pour un plan qui te correspond.`,
   "ans.tier": "À {btn} au lieu de {cur}, tes machines tournent à {a} ({b} ici).",
   "ans.mf.none.html": "Aucune machine permise ne fabrique <b>{item}</b> ({rate}/min manquent) : {list} {verb} par le filtre de machines. {allow}",

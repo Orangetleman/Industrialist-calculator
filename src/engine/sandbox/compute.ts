@@ -8,6 +8,7 @@ import { geo, portKey, facingKey, cellsOf, crossLane, machineLinks, type Layout,
 import type { Dir, SbBlock, SbCatalog, SbRecipe } from "./catalog.ts";
 import { MaxFlow, type Arc } from "./maxflow.ts";
 import { elecRole } from "./wires.ts";
+import { voidsOutputs } from "../voids.ts";
 
 const BIG = 1e12;
 
@@ -436,7 +437,8 @@ function once(cat: SbCatalog, layout: Layout, settings: SandboxSettings, pcap: M
       if (!mi.rec) continue;
       let inL = 1, inW: string | null = null, outL = 1, outW: string | null = null;
       for (const i of Object.keys(mi.rec.in)) { const k = `${u}|${i}`; if (!deliv.has(k)) continue; const r = deliv.get(k)! / (mi.rec.in[i]! / mi.rec.s); if (r < inL - 1e-9) { inL = r; inW = i; } }
-      for (const i of Object.keys(mi.rec.out)) { const k = `${u}|${i}`; if (!(supp.get(k)! > 1e-12)) continue; const r = (mi.f * sent.get(k)!) / supp.get(k)!; if (r < outL - 1e-9) { outL = r; outW = i; } }
+      // Une machine qui détruit son surplus ne ralentit jamais à cause d'une sortie bouchée.
+      if (!voidsOutputs(D(u).id)) for (const i of Object.keys(mi.rec.out)) { const k = `${u}|${i}`; if (!(supp.get(k)! > 1e-12)) continue; const r = (mi.f * sent.get(k)!) / supp.get(k)!; if (r < outL - 1e-9) { outL = r; outW = i; } }
       const nf = Math.max(0, Math.min(1, inL, outL, mi.f, pcap.get(u) ?? 1));
       mi.fin = Math.min(mi.fin, inL);
       if (inL < outL - 1e-9) mi.why = ["in", inW!]; else if (outL < inL - 1e-9) mi.why = ["out", outW!]; else if (nf > 0.999) mi.why = null;

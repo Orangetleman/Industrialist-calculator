@@ -10,6 +10,7 @@
 //   entrée = demande × quantité ÷ sortie (quantités nettes par cycle) ;
 //   flèche = besoin de l'arrivée × part du départ dans la production de l'objet.
 
+import { voidsOutputs } from "../engine/voids.ts";
 import { ENERGY, POLLUTION } from "../engine/resources.ts";
 import { gameChips } from "./game-settings-view.ts";
 import type { Step } from "../engine/solve.ts";
@@ -157,7 +158,7 @@ function demandRow(v: ViewCtx, s: Step, unit = "/min"): Row {
   const rest = s.demandPerMin - parts.reduce((t, p) => t + p.x, 0);
   if (rest > EPS * Math.max(1, s.demandPerMin)) {
     const sale = v.plan.sales.find((x) => x.item === s.item);
-    const label = t(v.plan.finals.includes(s.key) ? (sale ? "cv.sale" : "cv.goal") : "cv.surplus");
+    const label = t(v.plan.finals.includes(s.key) ? (sale ? "cv.sale" : "cv.goal") : voidsOutputs(s.machine) ? "cv.voided" : "cv.surplus");
     parts.push({ x: rest, label });
   }
   const formula = parts.length ? parts.map((p) => `${num(p.x)} (${esc(p.label)})`).join(" + ") : t("cv.none");
