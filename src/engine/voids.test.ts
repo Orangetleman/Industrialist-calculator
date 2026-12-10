@@ -12,7 +12,7 @@ import { portAssignments } from "./build/module.ts";
 import type { PortsEntry } from "./extension-types.ts";
 import type { SbCatalog, SbBlock } from "./sandbox/catalog.ts";
 import { computeSandbox } from "./sandbox/compute.ts";
-import { isVoided, voidedOutputs, voidedPerMin, voidsOutputs } from "./voids.ts";
+import { isVoided, voidedOutputs, voidedPerMin, voidsOutput } from "./voids.ts";
 
 const { data } = buildGameData({ items: itemsJson, machines: machinesJson, recipes: recipesJson, research: researchJson, energy: energyJson } as unknown as RawFiles, []);
 const player = { unlocked: new Set(data.nodes.keys()) };
@@ -21,7 +21,8 @@ const plan = solve(data, player, { item: "hydrogen", ratePerMin: 60, criterion: 
 
 describe("machines qui détruisent leur surplus", () => {
   it("seulement les machines sourcées", () => {
-    expect(["mineshaft-drill", "electrolysis-plant", "quarry", "air-separation-unit"].map(voidsOutputs)).toEqual([true, true, false, false]);
+    expect(["mineshaft-drill", "electrolysis-plant", "air-separation-unit", "quarry"].map((m) => voidsOutput(m, "oxygen"))).toEqual([true, true, true, false]);
+    expect(voidsOutput("air-separation-unit", "residue")).toBe(false);
   });
 
   it("hydrogène : l'oxygène en trop est détruit, ni évacué ni raccordé", () => {
@@ -32,6 +33,17 @@ describe("machines qui détruisent leur surplus", () => {
     const input = factoryInput(plan, look, { pipes: [], gates: {} } as never, { w: 100, h: 100 }, { priority: ["place", "forme", "prix", "pieces"] });
     expect(input.evac).toEqual([]);
     expect(input.steps.find((s) => s.key === st.key)!.req!.outputs.map((o) => o.item)).toEqual(["hydrogen"]);
+  });
+
+  it("Air Separation Unit : les gaz en trop sont détruits, le Residue reste à évacuer", () => {
+    const p = solve(data, player, { item: "liquid-argon", ratePerMin: 180, criterion: "machines", tiers: false });
+    const st = p.steps.find((s) => s.machine === "air-separation-unit")!;
+    expect(voidedOutputs(p, st).sort()).toEqual(["liquid-nitrogen", "liquid-oxygen"]);
+    expect(voidedPerMin(p, "residue")).toBe(0);
+    expect(p.surplus.map((x) => x.item)).toContain("residue");
+    const look = { name, isFluid: (id: string) => !!data.items.get(id)?.isFluid, machine: (id: string) => data.machines.get(id) ?? null, ports: {} };
+    const input = factoryInput(p, look, { pipes: [], gates: {} } as never, { w: 100, h: 100 }, { priority: ["place", "forme", "prix", "pieces"] });
+    expect(input.evac!.map((e) => e.item)).toEqual(["residue"]);
   });
 
   it("le surplus d'une autre machine reste à évacuer ; un objet aussi demandé n'est pas « détruit »", () => {
@@ -52,15 +64,17 @@ describe("machines qui détruisent leur surplus", () => {
   });
 
   it("bac à sable : une sortie bouchée n'arrête pas l'Electrolysis Plant, mais arrête une autre machine", () => {
-    const run = (id: string) => {
+    const run = (id: string, item = "x") => {
       const base = { tier: null, cost: 0, poll: 0, incomplete: [] };
-      const maker: SbBlock = { ...base, id, name: id, geo: { w: 1, h: 1, ports: [{ t: "o", d: "s", s: "S", c: 1 }] }, recipes: [{ id: "r", s: 1, in: {}, out: { x: 2 }, e: null }] } as SbBlock;
-      const user: SbBlock = { ...base, id: "user", name: "user", geo: { w: 1, h: 1, ports: [{ t: "o", d: "e", s: "N", c: 1 }] }, recipes: [{ id: "u", s: 1, in: { x: 1 }, out: { y: 1 }, e: null }] } as SbBlock;
-      const cat: SbCatalog = { blocks: new Map([[id, maker], ["user", user]]), items: new Map([["x", { name: "x", fluid: false, price: 1 }], ["y", { name: "y", fluid: false, price: 1 }]]) } as unknown as SbCatalog;
+      const maker: SbBlock = { ...base, id, name: id, geo: { w: 1, h: 1, ports: [{ t: "o", d: "s", s: "S", c: 1 }] }, recipes: [{ id: "r", s: 1, in: {}, out: { [item]: 2 }, e: null }] } as SbBlock;
+      const user: SbBlock = { ...base, id: "user", name: "user", geo: { w: 1, h: 1, ports: [{ t: "o", d: "e", s: "N", c: 1 }] }, recipes: [{ id: "u", s: 1, in: { [item]: 1 }, out: { y: 1 }, e: null }] } as SbBlock;
+      const cat: SbCatalog = { blocks: new Map([[id, maker], ["user", user]]), items: new Map([[item, { name: item, fluid: false, price: 1 }], ["y", { name: "y", fluid: false, price: 1 }]]) } as unknown as SbCatalog;
       const layout = { blocks: [{ u: 0, id, x: 0, y: 0, r: 0 }, { u: 1, id: "user", x: 0, y: 1, r: 0 }], wires: [] } as never;
       return [...computeSandbox(cat, layout).machines.values()].map((m) => m.f);
     };
     expect(run("autre")[0]).toBeCloseTo(0.5, 3);
     expect(run("electrolysis-plant").map((f) => Math.round(f * 1000) / 1000)).toEqual([1, 1]);
+    expect(run("air-separation-unit")[0]).toBeCloseTo(1, 3);
+    expect(run("air-separation-unit", "residue")[0]).toBeCloseTo(0.5, 3);
   });
 });

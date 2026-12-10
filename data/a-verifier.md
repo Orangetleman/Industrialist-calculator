@@ -749,6 +749,16 @@ n'est pas repris : une recette ajoutée doit avoir une sortie, ce que le moteur 
   that void clogged outputs » ; Mineshaft Drill, rév. 44241, même phrase) et par Fandom (Electrolysis Plant, rév. 17170).
   Toutes les sorties des trois recettes de l'Electrolysis Plant. Le plan ne les dit plus à évacuer, l'usine n'y pose plus
   de tuyau et le bac à sable ne ralentit plus ces machines. Le changelog 1.1 étudié n'en dit rien.
-  Non étendu, à décider : **Quarry** (Miraheze : seulement avec Soil & Clay) et **Air Separation Unit** (Miraheze, page
-  Liquid Oxygen : sauf son Residue).
+  Non étendu, à décider : **Quarry** (Miraheze : seulement avec Soil & Clay).
+- **VID-02** (2026-12-10) **Air Separation Unit, gaz détruits** : retour d'un joueur (« air separtion tower also auto
+  voids »), **confirmé** par Miraheze (page Liquid Oxygen : « voids clogged outputs (excluding its Residue output) » ;
+  description de la machine : « Does not shut off automatically when full on gasses »). Liquid Nitrogen, Oxygen et Argon
+  en trop ne sont plus à évacuer ; le **Residue** le reste.
+- **VID-03** (2026-12-10) **Quand ces machines s'arrêtent-elles ?** Le joueur : elles tournent tant qu'au moins une sortie
+  n'est pas pleine (« ususally residue »), donc s'arrêteraient toutes sorties pleines. Pour la seule Air Separation Unit
+  ou aussi l'Electrolysis Plant et le Mineshaft Drill ? Il ne le dit pas, et le wiki non plus. Sans effet sur les plans
+  (le produit demandé part toujours). Le bac à sable, lui, ne ralentit jamais l'Electrolysis Plant ni le Mineshaft Drill
+  (supposé), et freine l'Air Separation Unit sur son seul Residue. **Désaccord** : Residue plein mais un gaz qui
+  s'écoule, le joueur dit que la machine tourne, le wiki laisse entendre qu'elle s'arrête (cas prudent retenu). À relever
+  en jeu : remplir toutes les sorties de chaque machine, puis le Residue seul.
 <!-- notes-manuelles:fin -->

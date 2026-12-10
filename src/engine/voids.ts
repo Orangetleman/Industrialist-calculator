@@ -1,9 +1,16 @@
 // Machines qui détruisent seules ce qui bouche leurs sorties : rien à brancher sur une sortie inutile, et un surplus ne
 // les arrête pas. Seulement celles qu'une source donne sans condition (data/a-verifier.md, VID-01). Pur, sans DOM.
 
-/** Mineshaft Drill et Electrolysis Plant : « one of the very few machines that void clogged outputs » (Miraheze). */
-const VOIDING = new Set(["mineshaft-drill", "electrolysis-plant"]);
-export const voidsOutputs = (machine: string): boolean => VOIDING.has(machine);
+/**
+ * Machine → produits qu'elle ne détruit pas. Mineshaft Drill et Electrolysis Plant : « one of the very few machines that
+ * void clogged outputs » (Miraheze) ; Air Separation Unit : « voids clogged outputs (excluding its Residue output) ».
+ */
+const VOIDING = new Map<string, readonly string[]>([
+  ["mineshaft-drill", []],
+  ["electrolysis-plant", []],
+  ["air-separation-unit", ["residue"]],
+]);
+export const voidsOutput = (machine: string, item: string): boolean => VOIDING.get(machine)?.includes(item) === false;
 
 type VoidStep = { key: string; machine: string; item: string; demandPerMin: number; byproducts: { item: string; perMin: number }[] };
 export type VoidPlan = { steps: VoidStep[]; edges: { from: string; item: string; perMin: number }[]; surplus?: { item: string; perMin: number }[] };
@@ -17,12 +24,12 @@ function left(plan: VoidPlan, s: VoidStep, item: string): number {
 /** Part du surplus d'un objet que les machines détruisent elles-mêmes (/min). */
 export function voidedPerMin(plan: VoidPlan, item: string): number {
   const extra = plan.surplus?.find((x) => x.item === item)?.perMin ?? 0;
-  return Math.min(extra, plan.steps.reduce((t, s) => t + (voidsOutputs(s.machine) ? left(plan, s, item) : 0), 0));
+  return Math.min(extra, plan.steps.reduce((t, s) => t + (voidsOutput(s.machine, item) ? left(plan, s, item) : 0), 0));
 }
 
 /** Ce sous-produit de l'étape n'est-il qu'un surplus que sa machine détruit (ni objectif, ni vente) ? */
 export function isVoided(plan: VoidPlan, s: VoidStep, item: string): boolean {
-  if (!voidsOutputs(s.machine) || item === s.item) return false;
+  if (!voidsOutput(s.machine, item) || item === s.item) return false;
   const extra = plan.surplus?.find((x) => x.item === item)?.perMin ?? 0;
   const all = plan.steps.reduce((t, x) => t + left(plan, x, item), 0);
   return extra > 0 && all <= extra + 1e-6 * Math.max(1, extra);

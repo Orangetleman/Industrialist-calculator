@@ -5,7 +5,7 @@
 import { controllerPanel } from "./assembly-view.ts";
 import { gameChips, type GameView } from "./game-settings-view.ts";
 import { renderDieselHud, type DieselChoice } from "./diesel.ts";
-import { voidedPerMin, voidsOutputs } from "../engine/voids.ts";
+import { voidedPerMin, voidsOutput } from "../engine/voids.ts";
 import { renderMineshaftHud, type MineshaftView } from "./mineshaft-view.ts";
 import type { DieselConfig } from "../engine/modular-calc.ts";
 import type { Criterion } from "../engine/choose.ts";
@@ -568,7 +568,7 @@ export function renderStepLinks(v: ViewCtx, key: string): string {
     outs.unshift(`<li><b>${esc(itemN(v, st.item))}</b> <span class="num">${esc(fmtRate(sale?.perMin ?? kept))}/min</span> → ${t(sale ? "pv.out.sell" : "pv.out.goal")}</li>`);
   }
   for (const x of p.surplus.filter((x) => x.from.includes(st.recipeId))) {
-    outs.push(`<li><b>${esc(itemN(v, x.item))}</b> <span class="num">${esc(fmtRate(x.perMin))}/min</span> → ${voidsOutputs(st.machine) ? t("pv.out.voided") : t("pv.out.surplus", { all: x.from.length > 1 ? t("pv.out.surplus.all") : "" })}</li>`);
+    outs.push(`<li><b>${esc(itemN(v, x.item))}</b> <span class="num">${esc(fmtRate(x.perMin))}/min</span> → ${voidsOutput(st.machine, x.item) ? t("pv.out.voided") : t("pv.out.surplus", { all: x.from.length > 1 ? t("pv.out.surplus.all") : "" })}</li>`);
   }
   const list = (title: string, items: string[], none: string) => `<div><h4>${title}</h4>${items.length ? `<ul class="links-list">${items.join("")}</ul>` : `<p class="muted">${none}</p>`}</div>`;
   return `<div class="step-links">${list(t("pv.ins"), ins, t("pv.ins.none"))}${list(t("pv.outs"), outs, t("pv.outs.none"))}</div>`;
