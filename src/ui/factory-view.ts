@@ -227,7 +227,7 @@ export function renderFactorySvg(f: FactoryPlan, name: Name, plot: Plot, tierOf:
   s += `<g class="u-power">`;
   for (const p of f.poleNodes) for (const q of p.plugs) s += `<line class="u-plug" data-pole="${esc(p.id)}" x1="${p.x * C}" y1="${p.y * C}" x2="${q.x * C}" y2="${q.y * C}" marker-end="url(#ub)"/>`;
   for (const l of f.links) {
-    const tip = t("uf.cable.tip", { what: t(l.internal ? "uf.cable.internal" : "uf.cable"), to: l.to.module ? sub(l.to.module) : t("uf.cable.pole", { n: l.to.plugs.length }), load: fmtMF(l.load), type: l.to.type.name, cap: fmtMF(l.to.type.capacityMFps), lines: l.lines > 1 ? t("uf.cable.lines", { n: String(l.lines) }) : "", relays: l.relays ? t("uf.cable.relays", { n: String(l.relays), type: l.relayType.name, r: String(l.relayType.rangeCells) }) : "" });
+    const tip = t("uf.cable.tip", { what: t(l.internal ? "uf.cable.internal" : "uf.cable"), to: l.to.module ? sub(l.to.module) : t("uf.cable.pole", { n: l.to.plugs.length }), load: fmtMF(l.load), type: l.to.type.name, cap: fmtMF(l.to.type.capacityMFps), lines: l.lines > 1 ? t("uf.cable.lines", { n: String(l.lines) }) : "", relays: (l.relays ? t("uf.cable.relays", { n: String(l.relays), type: l.relayType.name, r: String(l.relayType.rangeCells) }) : "") + (l.transformer ? t("uf.cable.transformer") : "") });
     s += `<g class="u-cable${l.internal ? " internal" : ""}${l.lines > 1 ? " over" : ""}" data-sel="c:${esc(l.to.id)}" data-pole="${esc(l.to.id)}" data-parent="${esc(l.from.id)}" data-tip="${esc(`${tip}\n${t("uf.cable.click")}`)}"><line class="u-cable-hit" x1="${l.from.x * C}" y1="${l.from.y * C}" x2="${l.to.x * C}" y2="${l.to.y * C}"/><line class="u-cable-line" x1="${l.from.x * C}" y1="${l.from.y * C}" x2="${l.to.x * C}" y2="${l.to.y * C}" marker-end="url(#ua)"/></g>`;
   }
   for (const p of f.poleNodes) s += `<rect class="u-pole" x="${(p.x - p.type.size.w / 2) * C}" y="${(p.y - p.type.size.h / 2) * C}" width="${p.type.size.w * C}" height="${p.type.size.h * C}" data-tip="${esc(t("uf.pole.tip", { type: p.type.name, n: String(p.plugs.length), load: fmtMF(p.load), cap: fmtMF(p.type.capacityMFps) }))}"/>`;
@@ -341,7 +341,7 @@ export function renderFactoryInfo(f: FactoryPlan, name: Name, plot: Plot, tierOf
     contacts: f.glued.length ? t("uf.n.contacts", { n: f.glued.length }) : "",
     power: esc(fmtMF(st.total)),
     poles: t("uf.n.poles", { n: String(f.poleNodes.length) }),
-    relays: st.relays ? t("uf.relays", { n: String(st.relays) }) : "",
+    relays: (st.relays ? t("uf.relays", { n: String(st.relays) }) : "") + (st.transformers ? t("uf.transformers", { n: String(st.transformers) }) : ""),
     upgraded: st.upgraded ? t("uf.upgraded", { n: String(st.upgraded) }) : "",
     cost: esc(fmtMoney(st.polesCost)),
   });

@@ -436,6 +436,8 @@ export const usineEn: { [K in keyof typeof usineFr]: Msg } = {
   "uf.cable.pole": { one: "a pole ({n} socket)", other: "a pole ({n} sockets)" },
   "uf.cable.tip": "{what} to {to}: carries {load} (everything downstream); a {type} carries {cap}{lines}{relays}",
   "uf.cable.lines": ": {n} lines in parallel",
+  "uf.cable.transformer": " · leaves the power input through an HV Transformer (normal grid to HV; HV only comes from an HV Transformer or a Modular Turbine)",
+  "uf.transformers": " + {n} HV Transformer at the power input (HV branches)",
   "uf.cable.relays": " · {n} {type} relays (range {r} cells)",
   "uf.cable.click": "Click to see what it powers",
   "uf.pole.tip": "{type}: {n} socket(s), {load} of {cap}",

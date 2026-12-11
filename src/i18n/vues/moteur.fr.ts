@@ -76,6 +76,7 @@ export const moteurFr = {
     other: "{n} croisements sont collés à un port : leurs deux tuyaux se relient à la machine ; en mode tuyaux (touche 3, « \" » en AZERTY), dirige chaque vecteur vers la bonne entrée ou sortie.",
   },
   "eng.ord.poles": "Poser {n} {pole} {where} du module, et relier chaque prise.",
+  "eng.ord.hvFeed": "Le {pole} ne porte que du HV : le relier à un {tr} (compté dans les pièces), lui-même relié à un poteau du réseau normal. Le HV ne vient que d'un {tr} ou d'une Modular Turbine.",
   "eng.ord.along": "le long",
   "eng.ord.blocks": "Poser {k} blocs de {n} {m} en {tpl}, {stack}{last}.",
   "eng.ord.blocks.last": " (le dernier n'en a que {n})",

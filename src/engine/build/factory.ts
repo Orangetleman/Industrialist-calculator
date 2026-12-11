@@ -7,7 +7,7 @@
 
 import { isVoided, voidedOutputs } from "../voids.ts";
 import type { PortsEntry } from "../extension-types.ts";
-import type { Catalog } from "./catalog.ts";
+import { needsHV, type Catalog } from "./catalog.ts";
 import { OPPOSITE, place as placeBlock, STEP, type Dir, type Rot } from "./geometry.ts";
 import type { SbCatalog } from "../sandbox/catalog.ts";
 import { layoutFromModules, touchRoute } from "../schematic/convert.ts";
@@ -105,9 +105,9 @@ export type Reserve = { w: number; h: number; label: string; ends?: AsmEnd[]; pi
 type Pole = Catalog["poles"][number];
 type Pt = { x: number; y: number };
 export type FactoryBox = { key: string; machine: string; label: string; sub: string; x: number; y: number; w: number; h: number; rot: number; col: number; mod: ModulePlan | null; power: number; /** Place d'un ensemble modulaire, à la taille de son plan de pose (S14). */ assembly?: boolean };
-export type FactoryPlug = Pt & { key: string; load: number };
+export type FactoryPlug = Pt & { key: string; load: number; /** Prise d'une machine HV (Air Separation Unit) : seul un HV Pole la sert. */ hv?: boolean };
 export type FactoryPole = Pt & { id: string; type: Pole; plugs: FactoryPlug[]; load: number; module?: string };
-export type FactoryCable = { from: Pt & { id: string }; to: FactoryPole; d: number; relays: number; relayType: Pole; load: number; lines: number; internal: boolean };
+export type FactoryCable = { from: Pt & { id: string }; to: FactoryPole; d: number; relays: number; relayType: Pole; load: number; lines: number; internal: boolean; /** Branche HV partie de l'arrivée : un HV Transformer y passe du réseau normal au HV. */ transformer?: boolean };
 export type FactoryNet = { id: string; item: string; perMin: number; from: string; to: string[]; /** Autres sources (fusion). */ more?: string[]; /** Débit du tuyau le plus rapide (par seconde), dépassé ou non. */ cap?: number; over?: boolean };
 /** Overflow Gate posée sur un tuyau : sa place, sa rotation, la case d'entrée, celle de sortie et celle du surplus. */
 export type FactoryGate = { id: string; net: string; x: number; y: number; w: number; h: number; rot: Rot; from: Pt; to: Pt; side: Pt; perSec: number };
@@ -169,6 +169,8 @@ export type FactoryPlan = {
     newPoles: number;
     /** Cases de tuyau retirées à la fin (appendices qui ne menaient nulle part), en mode recalculé. */
     pruned: number;
+    /** HV Transformers à l'arrivée (un par branche HV), comptés dans `polesCost`. */
+    transformers: number;
   };
   /** Traces de calcul (essais, passages, prises), pour la mise au point. */
   debug: { tries: string[]; passages: string[]; taps: string[] };
@@ -417,7 +419,7 @@ export function designFactory(input: FactoryInput, progress: FactoryProgress = (
     passagesKept: new Map(),
     full,
     CLRused: 0,
-    stats: { pipeCells: 0, allPipeCells: 0, crossings: 0, allCrossings: 0, total: 0, relays: 0, upgraded: 0, overloaded: 0, polesCost: 0, modulesCost: 0, keptPoles: 0, newPoles: 0, pruned: 0 },
+    stats: { pipeCells: 0, allPipeCells: 0, crossings: 0, allCrossings: 0, total: 0, relays: 0, upgraded: 0, overloaded: 0, polesCost: 0, modulesCost: 0, keptPoles: 0, newPoles: 0, pruned: 0, transformers: 0 },
     debug: { tries: [], passages: [], taps: [] },
   });
   if (!boxes.length) return empty();
@@ -2054,7 +2056,8 @@ export function designFactory(input: FactoryInput, progress: FactoryProgress = (
     const each = b.power / Math.max(1, b.mod.machines.length);
     for (const m of b.mod.machines) {
       for (const c of m.cells) occupied.add(`${b.x + c.x},${b.y + c.y}`);
-      const ps = m.power.filter((p) => p.direction !== "sortie").map((p) => ({ x: b.x + p.x, y: b.y + p.y, key: b.key, load: each / Math.max(1, m.power.filter((q) => q.direction !== "sortie").length) }));
+      const hv = needsHV(b.machine);
+      const ps = m.power.filter((p) => p.direction !== "sortie").map((p) => ({ x: b.x + p.x, y: b.y + p.y, key: b.key, load: each / Math.max(1, m.power.filter((q) => q.direction !== "sortie").length), ...(hv ? { hv } : {}) }));
       plugs.push(...ps);
       plugsByMachine.set(`${b.key}|${m.id}`, ps);
     }
@@ -2063,10 +2066,13 @@ export function designFactory(input: FactoryInput, progress: FactoryProgress = (
   for (const [k, o] of grid.cells) if (o.kind === "tuyau") occupied.add(k);
   const feed = { x: 1, y: 1 };
   // Couverture gloutonne d'un ensemble de prises (portée, capacité = somme des nœuds) sur des cases libres ;
-  // pour chaque modèle de poteau, puis le moins cher au total.
-  const cover = (list: FactoryPlug[], tag: string): FactoryPole[] => {
+  // pour chaque modèle de poteau, puis le moins cher au total. Les prises HV n'ont que des HV Poles, les autres que
+  // des poteaux du réseau normal.
+  const cover = (list: FactoryPlug[], tag: string): FactoryPole[] => [...coverWith(list.filter((q) => !q.hv), false, tag), ...coverWith(list.filter((q) => q.hv), true, `${tag}h`)];
+  const coverWith = (list: FactoryPlug[], hv: boolean, tag: string): FactoryPole[] => {
+    if (!list.length) return [];
     let bestSet: { nodes: FactoryPole[]; cost: number } | null = null;
-    for (const type of cat.poles.filter((q) => q.id !== "hv-pole")) {
+    for (const type of cat.poles.filter((q) => q.hv === hv)) {
       const R = type.rangeCells;
       const cands: Pt[] = [];
       for (let x = 0; x + type.size.w <= W; x += 2)
@@ -2134,15 +2140,18 @@ export function designFactory(input: FactoryInput, progress: FactoryProgress = (
   // Arbre orienté depuis l'arrivée, construit au moindre coût : à chaque étape, on ajoute le raccordement qui
   // coûte le moins en tout — relais sur le câble, et renforts des poteaux en amont qui porteront la charge en
   // plus (capacité = somme des nœuds). Raccorder directement à l'arrivée ouvre une nouvelle branche.
-  const poleTypes = cat.poles.filter((t) => t.id !== "hv-pole");
+  // Deux réseaux : le normal et le HV (HV Poles), reliés à l'arrivée par un HV Transformer par branche HV.
+  const typesOf = (hv: boolean) => cat.poles.filter((t) => t.hv === hv);
   const price = (t: Pole) => t.price ?? 0;
-  const strongest = cat.poles.reduce((a, b) => (b.capacityMFps > a.capacityMFps ? b : a));
-  /** Modèle d'un poteau qui porte `load` : le sien s'il suffit, sinon le moins cher qui suffit. */
-  const typeFor = (own: Pole, load: number) => (own.capacityMFps >= load ? own : ([...poleTypes].filter((t) => t.capacityMFps >= load).sort((a, b) => price(a) - price(b))[0] ?? strongest));
-  /** Relais sur un câble de longueur d qui porte `load` : le modèle le moins cher au total. */
-  const relaysFor = (d: number, load: number) => {
+  const strongestOf = (hv: boolean) => typesOf(hv).reduce((a, b) => (b.capacityMFps > a.capacityMFps ? b : a), typesOf(hv)[0] ?? cat.poles[0]!);
+  const trPrice = cat.transformer?.price ?? 0;
+  /** Modèle d'un poteau qui porte `load` : le sien s'il suffit, sinon le moins cher qui suffit (même tension). */
+  const typeFor = (own: Pole, load: number) => (own.capacityMFps >= load ? own : (typesOf(own.hv).filter((t) => t.capacityMFps >= load).sort((a, b) => price(a) - price(b))[0] ?? strongestOf(own.hv)));
+  /** Relais sur un câble de longueur d qui porte `load` : le modèle le moins cher au total (même tension). */
+  const relaysFor = (d: number, load: number, hv = false) => {
+    const strongest = strongestOf(hv);
     let best = { n: 0, type: strongest, cost: Infinity };
-    for (const t of poleTypes.filter((t) => t.capacityMFps >= load)) {
+    for (const t of typesOf(hv).filter((t) => t.capacityMFps >= load)) {
       const n = Math.max(0, Math.ceil(d / t.rangeCells) - 1);
       const cost = n * price(t);
       if (cost < best.cost) best = { n, type: t, cost };
@@ -2165,7 +2174,7 @@ export function designFactory(input: FactoryInput, progress: FactoryProgress = (
       const pu = parent.get(u)!;
       if (!isInternal(pu, poleById.get(u)!)) {
         const d = dist(nodeById.get(u)!, nodeById.get(pu)!);
-        cost += relaysFor(d, sub.get(u)! + extra).cost - relaysFor(d, sub.get(u)!).cost;
+        cost += relaysFor(d, sub.get(u)! + extra, t0.hv).cost - relaysFor(d, sub.get(u)!, t0.hv).cost;
       }
     }
     return cost;
@@ -2177,10 +2186,12 @@ export function designFactory(input: FactoryInput, progress: FactoryProgress = (
     for (const id of todo) {
       const n = poleById.get(id)!;
       for (const a of inTree) {
+        // Un poteau ne se relie qu'à un poteau de même tension ; un HV Pole peut partir de l'arrivée par un transformateur.
+        if (a !== "feed" && own.get(a)!.hv !== n.type.hv) continue;
         const internal = isInternal(a, n);
         const d = dist(n, nodeById.get(a)!);
         // Les poteaux d'une même file de module restent reliés entre eux (déjà à portée).
-        const cost = (internal ? -1e6 : relaysFor(d, n.load).cost + d * 0.5) + (a === "feed" ? 0 : upstream(a, n.load));
+        const cost = (internal ? -1e6 : relaysFor(d, n.load, n.type.hv).cost + d * 0.5) + (a === "feed" ? (n.type.hv ? trPrice : 0) : upstream(a, n.load));
         if (!best || cost < best.cost) best = { a, n, cost };
       }
     }
@@ -2203,8 +2214,9 @@ export function designFactory(input: FactoryInput, progress: FactoryProgress = (
     const a = parent.get(p.id)!;
     const internal = isInternal(a, p);
     const d = dist(p, nodeById.get(a)!);
-    const r = internal ? { n: 0, type: p.type } : relaysFor(d, sub.get(p.id)!);
-    links.push({ from: nodeById.get(a)!, to: p, d, relays: r.n, relayType: r.type, load: sub.get(p.id)!, lines: Math.max(1, Math.ceil(sub.get(p.id)! / strongest.capacityMFps - 1e-9)), internal });
+    const r = internal ? { n: 0, type: p.type } : relaysFor(d, sub.get(p.id)!, p.type.hv);
+    const tr = a === "feed" && p.type.hv;
+    links.push({ from: nodeById.get(a)!, to: p, d, relays: r.n, relayType: r.type, load: sub.get(p.id)!, lines: Math.max(1, Math.ceil(sub.get(p.id)! / strongestOf(p.type.hv).capacityMFps - 1e-9)), internal, ...(tr ? { transformer: true } : {}) });
   }
   progress(1, msg("fac.step.done"));
   return {
@@ -2236,11 +2248,13 @@ export function designFactory(input: FactoryInput, progress: FactoryProgress = (
       relays: links.reduce((s, l) => s + l.relays, 0),
       upgraded,
       overloaded: links.filter((l) => l.lines > 1).length,
-      polesCost: poleNodes.reduce((s, p) => s + price(p.type), 0) + links.reduce((s, l) => s + l.relays * price(l.relayType), 0),
-      modulesCost: boxes.reduce((s, b) => s + (b.mod?.cost ?? 0), 0) + input.steps.reduce((t, s) => t + (byKey.get(s.key)?.mod ? 0 : (s.reserve?.pipesCost ?? 0)), 0) + gates.reduce((t, g) => t + (Object.values(input.gates ?? {}).find((q) => q.id === g.id)?.price ?? 0), 0),
+      polesCost: poleNodes.reduce((s, p) => s + price(p.type), 0) + links.reduce((s, l) => s + l.relays * price(l.relayType) + (l.transformer ? trPrice : 0), 0),
+      // Le HV Transformer d'un module HV est compté une fois par branche HV, dans `polesCost`.
+      modulesCost: boxes.reduce((s, b) => s + (b.mod?.cost ?? 0) - (b.mod?.parts.filter((q) => q.id === cat.transformer?.id).reduce((t, q) => t + (q.unitPrice ?? 0) * q.count, 0) ?? 0), 0) + input.steps.reduce((t, s) => t + (byKey.get(s.key)?.mod ? 0 : (s.reserve?.pipesCost ?? 0)), 0) + gates.reduce((t, g) => t + (Object.values(input.gates ?? {}).find((q) => q.id === g.id)?.price ?? 0), 0),
       keptPoles,
       newPoles,
       pruned,
+      transformers: links.filter((l) => l.transformer).length,
     },
     debug: { tries: tries.map((t) => `${t.area} ${t.pipes} CLR${t.CLR} w${t.wDist} ${t.bySize}${t.problems ? ` (${t.problems} non tracées)` : ""}`), passages: passLog, taps: [...tapLog, `redressement : ${straightened} cases gagnées`] },
   };

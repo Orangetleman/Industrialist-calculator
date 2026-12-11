@@ -290,8 +290,9 @@ function poles(f: FactoryPlan, b: Builder) {
     });
   };
   // Les branches qui partent de l'arrivée électrique sont reliées entre elles : un seul réseau à brancher sur ses générateurs.
-  const roots = f.links.filter((l) => l.from.id === "feed").map((l) => l.to);
-  const links = [...f.links.filter((l) => l.from.id !== "feed"), ...roots.slice(1).map((t, i) => ({ ...f.links.find((l) => l.to === t)!, from: roots[i]!, to: t }))];
+  // Les câbles HV n'y sont pas tracés : ni le HV Pole ni le HV Transformer n'ont de ports relevés (VID-05).
+  const roots = f.links.filter((l) => l.from.id === "feed" && !l.to.type.hv).map((l) => l.to);
+  const links = [...f.links.filter((l) => l.from.id !== "feed" && !l.to.type.hv), ...roots.slice(1).map((t, i) => ({ ...f.links.find((l) => l.to === t)!, from: roots[i]!, to: t }))];
   // Poteau du plan sans case libre dans le bac à sable : ses câbles partent de son amont.
   const up = new Map(links.map((l) => [l.to.id, l.from.id]));
   const placedOrUp = (id: string) => { for (let k = 0; k < 50 && !at.has(id) && up.has(id); k++) id = up.get(id)!; return at.get(id); };

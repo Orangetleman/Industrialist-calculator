@@ -124,7 +124,7 @@ describe("plan du site → schéma", () => {
     }
     expect(R.power.length).toBe(1);
   }, 180_000);
-  it("usine avec une ASU (POL-14) : tous les poteaux sur un même réseau", () => {
+  it("usine avec une ASU (POL-14, VID-05) : un réseau normal, l'ASU alimentée en HV", () => {
     const name = (id: string) => data.items.get(id)?.name ?? data.machines.get(id)?.name ?? id;
     const outOrder = (id: string) => { const r = data.recipes.get(id); return r ? Object.keys(r.outputs) : undefined; };
     const plan = solve(data, { unlocked: new Set(data.nodes.keys()) }, { item: "argon", ratePerMin: 60, criterion: "machines", tiers: false });
@@ -140,11 +140,32 @@ describe("plan du site → schéma", () => {
       for (const g of hit) groups.splice(groups.indexOf(g), 1);
       groups.push(merged);
     }
-    // VID-04 : l'ASU tourne sans arrêt (20 MMF/s) : aucun poteau du plan ne suffit (HMVT : 6), elle est signalée
-    // sans poteau au lieu d'en recevoir un trop faible ; les autres poteaux restent sur un seul réseau.
+    // Le réseau normal : un seul au plus (le HV n'est pas tracé dans le bac à sable, faute de ports relevés : VID-05).
     expect(groups.length).toBeLessThanOrEqual(1);
+    // VID-05 : l'ASU (HV, 20 MMF/s en continu) reçoit un HV Pole, avec un HV Transformer dans ses pièces.
     const asu = f.boxes.find((b) => b.machine === "air-separation-unit")!;
-    expect(asu.mod!.poles).toEqual([]);
-    expect(JSON.stringify(asu.mod!.problems)).toContain("mod.noPole");
+    expect(asu.mod!.poles.length).toBeGreaterThan(0);
+    expect(asu.mod!.poles.every((q) => q.pole === "hv-pole")).toBe(true);
+    expect(asu.mod!.parts.some((q) => q.id === "hv-transformer")).toBe(true);
+    expect(JSON.stringify(asu.mod!.problems)).not.toContain("mod.noPole");
+    expect(JSON.stringify(asu.mod!.order)).toContain("ord.hvFeed");
+    // Dans l'usine : chaque prise de l'ASU est servie par un HV Pole, relié à l'arrivée par une branche HV
+    // (un HV Transformer), sans poteau du réseau normal sur le chemin ; tous les autres poteaux en restent au normal.
+    const asuPlugs = f.poleNodes.filter((p) => p.plugs.some((q) => q.key === asu.key));
+    expect(asuPlugs.length).toBeGreaterThan(0);
+    expect(asuPlugs.every((p) => p.type.hv && p.plugs.every((q) => q.hv))).toBe(true);
+    expect(f.poleNodes.filter((p) => !p.plugs.some((q) => q.key === asu.key)).every((p) => !p.type.hv)).toBe(true);
+    const parentOf = new Map(f.links.map((l) => [l.to.id, l]));
+    for (const p of asuPlugs) {
+      let l = parentOf.get(p.id)!;
+      for (let k = 0; k < 50 && l.from.id !== "feed"; k++) {
+        expect(l.to.type.hv).toBe(true);
+        l = parentOf.get(l.from.id)!;
+      }
+      expect(l.from.id).toBe("feed");
+      expect(l.transformer).toBe(true);
+    }
+    expect(f.stats.transformers).toBeGreaterThan(0);
+    expect(f.links.filter((l) => l.transformer).every((l) => l.to.type.hv)).toBe(true);
   }, 120000);
 });

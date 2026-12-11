@@ -24,7 +24,7 @@ import { STEP } from "./geometry.ts";
 
 const file = modularJson as unknown as ModularFile;
 const cat = buildCatalog(logisticsJson as unknown as LogisticsFile, powerJson as unknown as PowerFile, (relevesJson as { poleRangeTiles: Record<string, number> }).poleRangeTiles);
-const farmPoles = cat.poles.map((p) => ({ id: p.id, name: p.name, rangeCells: p.rangeCells, capacityMFps: p.capacityMFps, w: p.size.w, h: p.size.h, price: p.price }));
+const farmPoles = cat.poles.filter((p) => !p.hv).map((p) => ({ id: p.id, name: p.name, rangeCells: p.rangeCells, capacityMFps: p.capacityMFps, w: p.size.w, h: p.size.h, price: p.price }));
 const base = { items: itemsJson, machines: machinesJson, recipes: recipesJson, research: researchJson, energy: energyJson, modular: file, farmPoles } as unknown as RawFiles;
 const { data } = buildGameData(base, [overridesJson as unknown as OverridesFile]);
 const g = farmGeometry(file, data.machines, farmPoles)!;

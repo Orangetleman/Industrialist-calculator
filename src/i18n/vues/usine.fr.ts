@@ -435,6 +435,8 @@ export const usineFr = {
   "uf.cable.pole": { one: "un poteau ({n} prise)", other: "un poteau ({n} prises)" },
   "uf.cable.tip": "{what} vers {to} : porte {load} (tout ce qui est en aval) ; un {type} porte {cap}{lines}{relays}",
   "uf.cable.lines": " : {n} lignes en parallèle",
+  "uf.cable.transformer": " · part de l'arrivée par un HV Transformer (du réseau normal au HV ; le HV ne vient que d'un HV Transformer ou d'une Modular Turbine)",
+  "uf.transformers": " + {n} HV Transformer à l'arrivée (branches HV)",
   "uf.cable.relays": " · {n} relais {type} (portée {r} cases)",
   "uf.cable.click": "Clique pour voir ce qu'il alimente",
   "uf.pole.tip": "{type} : {n} prise(s), {load} sur {cap}",

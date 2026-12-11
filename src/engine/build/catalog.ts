@@ -19,7 +19,9 @@ export type Catalog = {
   /** Overflow Gate : sert d'abord sa sortie principale, le surplus part sur les côtés. */
   gates: { objet: Piece | null; fluide: Piece | null };
   /** Portée en tuiles (unité du wiki) et en cases : relevé en jeu, une tuile = deux cases. */
-  poles: { id: string; name: string; perNodeMFps: number; nodes: number; /** Capacité du poteau : la somme de ses nœuds (relevé du 2026-10-13 : on compte le poteau comme si tous ses nœuds étaient reliés). */ capacityMFps: number; rangeTiles: number; rangeCells: number; size: { w: number; h: number }; price: number | null }[];
+  poles: { id: string; name: string; /** Poteau HV : relié au réseau normal par un HV Transformer (description du jeu). */ hv: boolean; perNodeMFps: number; nodes: number; /** Capacité du poteau : la somme de ses nœuds (relevé du 2026-10-13 : on compte le poteau comme si tous ses nœuds étaient reliés). */ capacityMFps: number; rangeTiles: number; rangeCells: number; size: { w: number; h: number }; price: number | null }[];
+  /** HV Transformer : passe du réseau normal aux poteaux HV (et inversement). */
+  transformer: Piece | null;
   /** Hypothèses faites faute de donnée, à confirmer en jeu (affichées avec chaque plan). */
   assumptions: Message[];
 };
@@ -31,6 +33,15 @@ const SETS: { kind: PipeKind; tier: PipeTier; ids: Record<Exclude<PieceRole, "cr
   { kind: "objet", tier: 3, ids: { droit: "short-pipe2", coude: "pipe-turn2", té: "pipe-junction2", croix: "pipe-section2" } },
   { kind: "fluide", tier: 3, ids: { droit: "short-fluid-pipe2", coude: "pipe-fluid-turn2", té: "pipe-fluid-junction2", croix: "pipe-fluid-section2" } },
 ];
+
+const HV_POLE = "hv-pole";
+const HV_TRANSFORMER = "hv-transformer";
+/**
+ * Machines qui demandent du courant HV : Air Separation Unit (wiki Miraheze, VID-05 dans data/a-verifier.md). Le HV
+ * vient d'un HV Transformer (ou d'une Modular Turbine) ; seul un HV Pole le transporte.
+ */
+const HV_MACHINES = new Set(["air-separation-unit"]);
+export const needsHV = (machine: string): boolean => HV_MACHINES.has(machine);
 
 export function buildCatalog(logistics: LogisticsFile, power: PowerFile, poleRangeTiles: Record<string, number> = {}, cellsPerTile = 2): Catalog {
   const byId = new Map(logistics.pipes.map((p) => [p.id, p]));
@@ -46,10 +57,11 @@ export function buildCatalog(logistics: LogisticsFile, power: PowerFile, poleRan
     pipes.push({ kind: s.kind, tier: s.tier, flowPerSec: flow, pieces: ps as PipeSet["pieces"] });
   }
   const poles = power.entries
-    .filter((e) => e.subcategory === "Transfer Poles" && e.transfer && ["lv-pole", "mv-pole", "small-mv-pole", "advanced-mv-pole", "hmvt"].includes(e.id))
+    .filter((e) => e.subcategory === "Transfer Poles" && e.transfer && ["lv-pole", "mv-pole", "small-mv-pole", "advanced-mv-pole", "hmvt", HV_POLE].includes(e.id))
     .map((e) => ({
       id: e.id,
       name: e.name,
+      hv: e.id === HV_POLE,
       perNodeMFps: e.transfer!.perNode,
       capacityMFps: e.transfer!.perNode * Math.max(1, e.transfer!.nodes ?? 1),
       nodes: e.transfer!.nodes,
@@ -64,6 +76,7 @@ export function buildCatalog(logistics: LogisticsFile, power: PowerFile, poleRan
     crossings: { objet: piece("pipe-intersection"), fluide: piece("fluid-pipe-intersection"), mixte: piece("fluid-pipe-and-item-intersection") },
     gates: { objet: piece("item-overflow-gate"), fluide: piece("overflow-gate") },
     poles,
+    transformer: ((t) => (t ? { id: t.id, name: t.name, price: t.cost ?? null, flowPerSec: null } : null))(power.entries.find((e) => e.id === HV_TRANSFORMER)),
     // Relevés de l'utilisateur (2026-10-13) : Junction = 3 voies, Section = 4 voies ; un croisement de
     // tier III se raccorde aux tuyaux de tier I ; un collecteur répartit les objets entre les machines.
     assumptions: [],

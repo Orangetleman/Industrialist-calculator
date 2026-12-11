@@ -765,5 +765,15 @@ n'est pas repris : une recette ajoutée doit avoir une sortie, ce que le moteur 
   par horloge ; intervalle = 40 ÷ Residue à retirer par seconde × 6).
 - **VID-05** (2026-12-11) **Air Separation Unit, câblage** : elle demande du HV (Miraheze), or le plan ne pose que des
   poteaux jusqu'au HMVT (6 MMF/s). À 20 MMF/s, il la laisse sans poteau et le signale ; avant, sous-utilisée, elle
-  recevait un HMVT trop faible. Reste à faire : HV Pole et HV Transformer dans le plan de pose.
+  recevait un HMVT trop faible. **Fait le 2026-12-11** : le plan de pose (module et usine entière) lui donne des
+  **HV Poles** (seul poteau qui porte 20 MMF/s : 8 nœuds × 120 MMF/s) et compte un **HV Transformer** (750 k$) dans ses
+  pièces ; l'usine relie chaque branche HV à l'arrivée par un HV Transformer, sans passer par le réseau normal, et
+  ne donne jamais de HV Pole aux autres machines. Reste à relever en jeu :
+  - **VID-06** Ports de l'ASU (dont sa prise HV) : non relevés, le plan suppose une prise au centre ; ports du HV Pole
+    et du HV Transformer non relevés non plus, donc le bac à sable et le schéma ne tracent pas les câbles HV.
+  - **VID-07** Où brancher le HV Transformer : le plan le met à l'arrivée électrique (réseau normal → HV), un par
+    branche HV. Le réseau normal doit alors porter 20 MMF/s par ASU jusqu'au transformateur, plus qu'un HMVT (6) :
+    à vérifier si plusieurs câbles en parallèle suffisent, ou s'il vaut mieux une Modular Turbine (HV direct).
+  - **VID-08** Le Mineshaft Drill demande aussi du HV (texte du site, MSD-04) mais garde ses poteaux normaux : non
+    changé ici, à décider (un HV Pole coûte 2,5 M$).
 <!-- notes-manuelles:fin -->

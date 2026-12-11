@@ -233,7 +233,7 @@ const RELEVES = relevesJson as { poleRangeTiles?: Record<string, number>; grid?:
 const CELLS_PER_TILE = RELEVES.grid?.tileCells ?? 2;
 const CATALOG = buildCatalog(logisticsJson as unknown as LogisticsFile, powerJson as unknown as PowerFile, RELEVES.poleRangeTiles ?? {}, CELLS_PER_TILE);
 // Poteaux qui peuvent alimenter le contrôleur d'une ferme (S14) : ceux des plans de pose (le HV demande un transformateur).
-(files as RawFiles).farmPoles = CATALOG.poles.map((p) => ({ id: p.id, name: p.name, rangeCells: p.rangeCells, capacityMFps: p.capacityMFps, w: p.size.w, h: p.size.h, price: p.price }));
+(files as RawFiles).farmPoles = CATALOG.poles.filter((p) => !p.hv).map((p) => ({ id: p.id, name: p.name, rangeCells: p.rangeCells, capacityMFps: p.capacityMFps, w: p.size.w, h: p.size.h, price: p.price }));
 const REPO_PORTS = portsJson as unknown as PortsFile;
 /** Relevés de bâtiments pour les plans de pose : ceux du dépôt, remplacés par les relevés locaux. */
 let ports = { raw: null as string | null, fix: null as unknown, dsl: null as unknown, sig: "", machines: REPO_PORTS.machines, local: {} as Record<string, PortsEntry> };

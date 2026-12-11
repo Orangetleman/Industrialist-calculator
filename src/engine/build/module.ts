@@ -4,7 +4,7 @@
 // le plus compact, puis le moins cher. Pur, sans DOM.
 
 import type { Port, PortsEntry } from "../extension-types.ts";
-import { pipeFor, type Catalog, type PieceRole, type PipeKind, type PipeSet } from "./catalog.ts";
+import { needsHV, pipeFor, type Catalog, type PieceRole, type PipeKind, type PipeSet } from "./catalog.ts";
 import { OPPOSITE, place, type Cell, type Dir, type Placed, type Rot } from "./geometry.ts";
 import { Grid, route, type Bounds } from "./route.ts";
 import { messageKey, msg, type Message } from "../message.ts";
@@ -506,7 +506,9 @@ function placePoles(l: Layout, req: ModuleRequest, cat: Catalog, name: Namer): {
   const plugs = l.machines.flatMap((m) => m.power.filter((p) => p.type === "énergie" && p.direction !== "sortie").map((p) => ({ m: m.id, x: p.x, y: p.y })));
   if (!plugs.length) return { poles: [], problems: [], pole: null };
   const each = req.powerMFps ?? 0;
-  const types = cat.poles.filter((p) => p.capacityMFps >= each);
+  // Une machine HV n'a que des HV Poles ; les autres, les poteaux du réseau normal.
+  const hv = needsHV(req.machine);
+  const types = cat.poles.filter((p) => p.hv === hv && p.capacityMFps >= each);
   if (!types.length) return { poles: [], problems: [{ level: "attention", message: msg("mod.noPole") }], pole: null };
   // Une seule file (au-dessus ou au-dessous) quand elle atteint toutes les prises : deux rangées de moins.
   const pick = (use: FileUse) => {
@@ -1027,6 +1029,8 @@ function countParts(req: ModuleRequest, pieces: PlacedPiece[], poles: PlacedPole
     const def = cat.poles.find((x) => x.id === q.pole);
     addPart(q.pole, def?.name ?? q.pole, def?.price ?? null);
   }
+  // Poteaux HV : un HV Transformer les relie au réseau normal.
+  if (cat.transformer && poles.some((q) => cat.poles.find((x) => x.id === q.pole)?.hv)) addPart(cat.transformer.id, cat.transformer.name, cat.transformer.price);
   const list = [...parts.values()];
   return { parts: list, cost: list.reduce((s, p) => s + (p.unitPrice ?? 0) * p.count, 0), costUnknown: list.filter((p) => p.unitPrice === null).length };
 }
@@ -1255,6 +1259,7 @@ function finish(l: Layout, req: ModuleRequest, portsKnown: boolean, cat: Catalog
     msg("ord.connect", { cross: crossings ? msg("ord.connect.cross", { n: crossings }) : undefined }),
     ...(atPorts ? [msg("ord.crossAtPort", { n: atPorts })] : []),
     ...(power.poles.length ? [msg("ord.poles", { n: power.poles.length, pole: power.pole!.name, where: msg(new Set(power.poles.map((p) => p.y)).size > 1 ? "d.updown" : "ord.along") })] : []),
+    ...(power.pole?.hv && power.poles.length ? [msg("ord.hvFeed", { pole: power.pole.name, tr: cat.transformer?.name ?? "HV Transformer" })] : []),
   ];
   return {
     machine: req.machine,

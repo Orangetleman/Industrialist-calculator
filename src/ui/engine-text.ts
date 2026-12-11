@@ -67,7 +67,7 @@ export function orderPhase(m: Message): "batiments" | "tuyaux" | "electricite" |
   if (m.code === "ord.eachBlock" && isMessage(o)) return orderPhase(o);
   if (m.code === "ord.eachBlock" && o && typeof o === "object" && "lc" in o) return orderPhase((o as { lc: Message }).lc);
   if (m.code === "ord.place" || m.code === "ord.blocks") return "batiments";
-  if (m.code === "ord.poles") return "electricite";
+  if (m.code === "ord.poles" || m.code === "ord.hvFeed") return "electricite";
   return "tuyaux";
 }
 

@@ -73,6 +73,7 @@ export const moteurEn: { [K in keyof typeof moteurFr]: Msg } = {
     other: "{n} crossings sit against a port: both of their pipes connect to the machine; in Pipe mode (key 3), point each vector at the right input or output.",
   },
   "eng.ord.poles": "Place {n} × {pole} {where} the module, and connect each socket.",
+  "eng.ord.hvFeed": "The {pole} only carries HV: connect it to a {tr} (counted in the parts), itself connected to a pole of the normal grid. HV only comes from a {tr} or a Modular Turbine.",
   "eng.ord.along": "along",
   "eng.ord.blocks": "Place {k} blocks of {n} × {m} in a {tpl}, {stack}{last}.",
   "eng.ord.blocks.last": " (the last one has only {n})",
