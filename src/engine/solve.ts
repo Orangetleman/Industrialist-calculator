@@ -6,6 +6,7 @@
 // Pur : aucune dépendance au DOM. Le résultat (Plan) est sérialisable.
 
 import { alwaysOn } from "./voids.ts";
+import { isMineshaftRecipe } from "./mineshaft.ts";
 import { farmCounts } from "./build/assembly.ts";
 import { Chooser, ratePerMachine, type Candidate, type Criterion, type LeafReason } from "./choose.ts";
 import { itemName, type GameData } from "./data.ts";
@@ -508,6 +509,8 @@ function solveInner(data: GameData, player: PlayerState, req: SolveRequest, nest
     !energyMode && (criterion === "machines" || criterion === "cost" || criterion === "pollution")
       ? new Set([...model.items].flatMap((i) => (model.usable.get(i)?.length ? [chooser.choose(i).eff?.recipe.id ?? ""] : [])))
       : undefined;
+  // Profondeurs du Mineshaft Drill : le plan essaie aussi chacune seule (retour d'un joueur, 2026-12-11).
+  const msdVariants = model.recipes.filter((p) => isMineshaftRecipe(p.id)).map((p) => p.id);
   let idleLoad = 0;
   const run = (rate: number) =>
     optimize(model, {
@@ -520,6 +523,8 @@ function solveInner(data: GameData, player: PlayerState, req: SolveRequest, nest
       maxPollution: req.maxPollution ?? null,
       budget: req.budget ?? null,
       preferred,
+      variants: msdVariants.length > 1 ? [msdVariants] : undefined,
+      keepRecipes: !!req.onlyRecipes,
       existing: new Map(Object.entries(req.existing ?? {})),
     });
   if (!noItem && req.finalMachines !== undefined) {

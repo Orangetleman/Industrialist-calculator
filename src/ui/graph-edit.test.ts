@@ -115,7 +115,7 @@ describe("parcours G4 : Gearbox modifié à la main → Recalculer → Appliquer
     //    l'objectif fixé à 5 machines de moins (cadenas), et une étape amont supprimée.
     let g: Graph = planToGraph(proposal).graph;
     const target = g.nodes.find((n) => n.id === g.target!.node)!;
-    const fixedN = target.machines - 5;
+    const fixedN = Math.round(target.machines) - 5; // nombre exact : 20 à l'arrondi du simplexe près
     const wantRate = (120 * fixedN) / target.machines;
     g = applyCommand(g, { type: "batch", commands: [{ type: "setMachines", id: target.id, machines: fixedN }, { type: "setFixed", id: target.id, fixed: true }] }, data, world);
     const upstream = g.edges.find((e) => e.to === target.id)!.from;

@@ -13,6 +13,7 @@ import { buildGameData, type RawFiles } from "./data.ts";
 import { cleanMineshaftChoice, DEFAULT_MINESHAFT, isMineshaftRecipe, mineshaftCycle, mineshaftDepths, withMineshaft, type MineshaftFile } from "./mineshaft.ts";
 import { solve, type Plan } from "./solve.ts";
 import type { OverridesFile } from "./types.ts";
+import type { MachineFilter } from "./machine-filter.ts";
 
 const FILE = mineshaftJson as unknown as MineshaftFile;
 const base = { items: itemsJson, machines: machinesJson, recipes: recipesJson, research: researchJson, energy: energyJson } as unknown as RawFiles;
@@ -117,5 +118,27 @@ describe("cas du joueur : Purple Gold Ingot (60/min)", () => {
     expect(step(p, "10-karat-gold")!.machines).toBe(80);
     expect(step(p, "liquid-gold")!.machines).toBe(100);
     expect(machines(p)).toBeGreaterThan(2 * machines(solve(data, all, { ...req, criterion: "machines" })));
+  });
+});
+
+describe("retour d'un joueur (2026-12-11) : « it really likes mineshaft drills »", () => {
+  // Place d'abord, 120/s. Avant : le simplexe gardait la voie Mineshaft Drill (moins de cases en machines
+  // fractionnaires), mais sa petite chaîne (têtes, acide, un puits à 900 m pour 0,07 machine) arrondie la rendait
+  // pire que la Quarry : 10 141 cases contre 9 326 (Fracking Oil), 42 443 contre 41 726 (Gasoline).
+  const req = { ratePerMin: 7200, criterion: "area", tiers: false } as const;
+  const noMsd: MachineFilter = { mode: "exclure", ids: ["mineshaft-drill"] };
+  const footprint = (p: Plan) => p.totals.footprint;
+  const depths = (p: Plan) => new Set(p.steps.filter((s) => s.machine === "mineshaft-drill").map((s) => s.recipeId));
+
+  it("Fracking Oil : jamais pire qu'avec la Quarry seule", () => {
+    const p = solve(data, all, { ...req, item: "fracking-oil" });
+    expect(footprint(p)).toBeLessThanOrEqual(footprint(solve(data, all, { ...req, item: "fracking-oil", machines: noMsd })));
+    expect(footprint(p)).toBeLessThan(10141);
+  });
+
+  it("Gasoline : des puits, mais tous à la même profondeur, et moins de place que la Quarry", () => {
+    const p = solve(data, all, { ...req, item: "gasoline" });
+    expect(footprint(p)).toBeLessThan(footprint(solve(data, all, { ...req, item: "gasoline", machines: noMsd })));
+    expect(depths(p).size).toBe(1);
   });
 });

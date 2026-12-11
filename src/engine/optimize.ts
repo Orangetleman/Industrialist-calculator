@@ -30,6 +30,13 @@ export type OptimizeRequest = {
   existing?: Map<string, number>;
   /** Recettes du choix heuristique (moteur v1) : une solution candidate de plus. */
   preferred?: Set<string>;
+  /**
+   * Groupes de recettes qui sont des réglages d'une même machine (Mineshaft Drill : une recette par profondeur). Le
+   * plan essaie aussi chaque réglage seul : un réglage unique s'arrondit souvent mieux qu'un mélange.
+   */
+  variants?: string[][];
+  /** Recettes imposées (machines fixées, graphe) : ne pas essayer de plan sans l'une d'elles (étape 5). */
+  keepRecipes?: boolean;
 };
 
 export type OptimizeResult = {
@@ -251,26 +258,75 @@ export function optimize(model: FlowModel, req: OptimizeRequest): OptimizeResult
   let x = solveOn(() => true);
   if (!x) return fail();
   if (req.criterion === "machines" || req.criterion === "cost" || req.criterion === "pollution" || req.criterion === "area") {
-    const banned = new Set<number>();
-    let cur = x;
-    for (let round = 0; round < 8; round++) {
-      const small = model.recipes.map((_, j) => j).filter((j) => cur[j]! > 1e-9 && cur[j]! < 1 - 1e-9).sort((p, q) => cur[p]! - cur[q]!);
-      if (!small.length) break;
-      let next: number[] | null = null;
-      for (const tryBan of [small, small.slice(0, Math.ceil(small.length / 2)), small.slice(0, 1)]) {
-        next = solveOn((j) => j >= nR || (!banned.has(j) && !tryBan.includes(j)));
-        if (next) {
-          for (const j of tryBan) banned.add(j);
-          break;
+    // Élagage : écarter les recettes à moins d'une machine (toutes, la moitié, puis une), en partant de `start`.
+    const prune = (start: number[], allow: (j: number) => boolean): number[] => {
+      const banned = new Set<number>();
+      let best = start;
+      let cur = start;
+      for (let round = 0; round < 8; round++) {
+        const small = model.recipes.map((_, j) => j).filter((j) => cur[j]! > 1e-9 && cur[j]! < 1 - 1e-9).sort((p, q) => cur[p]! - cur[q]!);
+        if (!small.length) break;
+        let next: number[] | null = null;
+        for (const tryBan of [small, small.slice(0, Math.ceil(small.length / 2)), small.slice(0, 1)]) {
+          next = solveOn((j) => j >= nR || (allow(j) && !banned.has(j) && !tryBan.includes(j)));
+          if (next) {
+            for (const j of tryBan) banned.add(j);
+            break;
+          }
         }
+        if (!next) break;
+        cur = next;
+        if (better(cur, best)) best = cur;
       }
-      if (!next) break;
-      cur = next;
-      if (better(cur, x)) x = cur;
-    }
+      return best;
+    };
+    x = prune(x, () => true);
     if (req.preferred?.size) {
       const v1 = solveOn((j) => j >= nR || req.preferred!.has(model.recipes[j]!.id));
       if (v1 && better(v1, x)) x = v1;
+    }
+    // 5. Une machine peut sembler rentable en fractionnaire et traîner une petite chaîne qui, arrondie, coûte plus
+    //    qu'elle ne fait gagner (ex. Mineshaft Drill : têtes de forage, acide, un second puits pour 0,07 machine ;
+    //    retour d'un joueur, 2026-12-11). L'élagage ne retire que des recettes à moins d'une machine : on essaie
+    //    aussi le plan sans chacune des machines qui perdent le plus à l'arrondi, et on garde le meilleur total entier.
+    const value = (q: { cost: number | null; pollution: number | null; area: number | null }) =>
+      req.criterion === "cost" ? (q.cost ?? 0) : req.criterion === "pollution" ? (q.pollution ?? 0) : req.criterion === "area" ? (q.area ?? 0) : 1;
+    //    Même chose recette par recette : un second puits à une autre profondeur pour quelques centièmes de machine.
+    const waste = new Map<string, number>();
+    const wasteOf = new Map<number, number>();
+    model.recipes.forEach((p, j) => {
+      const t = x![j]!;
+      if (t <= 1e-9) return;
+      const exact = p.parts ? p.parts.reduce((s, q) => s + (q.perFarm ? q.count : t * q.count) * value(q), 0) : t * value(p);
+      const m = p.eff.recipe.machine;
+      const w = rounded(p, t, value) - exact;
+      waste.set(m, (waste.get(m) ?? 0) + w);
+      wasteOf.set(j, w);
+    });
+    const top = <K,>(m: Map<K, number>, cmp: (a: K, b: K) => number) => [...m].filter(([, w]) => w > 1e-6).sort((a, b) => b[1] - a[1] || cmp(a[0], b[0])).slice(0, 4).map(([k]) => k);
+    const tries: ((j: number) => boolean)[] = [
+      ...top(waste, (a, b) => a.localeCompare(b)).map((m) => (j: number) => model.recipes[j]!.eff.recipe.machine !== m),
+      ...top(wasteOf, (a, b) => a - b).map((r) => (j: number) => j !== r),
+    ];
+    // Réglage unique : chaque réglage d'une machine du plan, seul (ex. tous les puits à la même profondeur).
+    for (const group of req.variants ?? []) {
+      const ids = new Set(group);
+      if (!model.recipes.some((p, j) => ids.has(p.id) && x![j]! > 1e-9)) continue;
+      for (const id of group) if (model.recipes.some((p) => p.id === id)) tries.push((j) => !ids.has(model.recipes[j]!.id) || model.recipes[j]!.id === id);
+    }
+    // Un essai n'est gardé que s'il tient toutes les contraintes : un dépôt de très grande capacité peut, par arrondi
+    // numérique, sortir à 0 alors que le plan vend (il compterait alors 0 machine).
+    const holds = (v: number[]) =>
+      full.rows.every((r) => {
+        const sum = r.terms.reduce((t, [j, a]) => t + a * v[j]!, 0);
+        const tol = 1e-6 * Math.max(1, Math.abs(r.rhs), ...r.terms.map(([j, a]) => Math.abs(a * v[j]!)));
+        return r.op === ">=" ? sum >= r.rhs - tol : r.op === "<=" ? sum <= r.rhs + tol : Math.abs(sum - r.rhs) <= tol;
+      });
+    for (const allow of req.keepRecipes ? [] : tries) {
+      const c = solveOn((j) => j >= nR || allow(j));
+      if (!c) continue;
+      const pc = prune(c, allow);
+      if (holds(pc) && better(pc, x)) x = pc;
     }
   }
   const keep = (v: number) => v > 1e-9;

@@ -66,3 +66,30 @@ Mesures (tout débloqué, `solve`, Purple Gold Ingot) :
 ## Lot à part (non fait)
 
 Importer le graphe de `!ratios` (Industrialist Calculator) : noté seulement.
+
+## Retour d'un joueur, 2026-12-11 : « it really likes mineshaft drills »
+
+120 Gasoline/s ou 120 Fracking Oil/s, place d'abord : le plan prenait des Mineshaft Drills pour le sable alors
+que des Quarries faisaient mieux, et mettait parfois un second puits à une autre profondeur.
+
+**Cause.** Le simplexe compte des machines fractionnaires : la voie Mineshaft Drill y est la moins chère
+(Fracking Oil : 6 575 cases contre 6 965). Mais elle traîne une petite chaîne (têtes de forage, Steel, Iron,
+acide, un puits à 900 m pour 0,07 machine) qui, arrondie en machines entières, la rend pire : 10 141 cases
+contre 9 326. L'élagage d'après le simplexe ne retirait que des recettes à moins d'une machine, une à une : il
+ne pouvait pas retirer toute la voie. Et la profondeur « auto » offrait plusieurs profondeurs à la fois : le
+mélange s'arrondit plus mal qu'une profondeur unique.
+
+**Correctif (`src/engine/optimize.ts`, étape 5).** Pour les critères comptés en machines entières (place,
+machines, prix, pollution), après l'élagage : essayer le plan sans chacune des 4 machines et des 4 recettes qui
+perdent le plus à l'arrondi, et avec chaque profondeur du Mineshaft Drill seule ; garder le meilleur total entier
+(et seulement un plan qui tient toutes les contraintes). Pas pour les recettes imposées (machines fixées, graphe).
+Offrir les 41 profondeurs au simplexe a été essayé et écarté : il s'éparpille (Deep Earth Fragment 3 000/min :
+7 866 cases au lieu de 5 712).
+
+| 7 200/min, place d'abord | Avant | Après | Sans Mineshaft Drill |
+| --- | --- | --- | --- |
+| Fracking Oil | 10 141 cases, 106 machines | 7 726 cases, 67 machines (Quarry) | 7 726 |
+| Gasoline | 42 443 cases (puits à 300, 900 et 4 000 m) | 41 079 cases (tous à 900 m) | 41 726 |
+
+Sur 81 plans comparés (9 objets × place / machines / prix × 3 débits), aucun ne recule, 28 gagnent ; calcul
+environ 25 % plus long. Pour Gasoline, les puits restent meilleurs que la Quarry une fois la chaîne arrondie.
