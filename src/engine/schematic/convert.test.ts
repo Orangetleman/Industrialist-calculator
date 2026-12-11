@@ -124,6 +124,12 @@ describe("plan du site → schéma", () => {
     }
     expect(R.power.length).toBe(1);
   }, 180_000);
+  it("Mineshaft Drill (VID-08) : HV Poles et HV Transformer, comme l'ASU", () => {
+    const m = designModule({ machine: "mineshaft-drill", count: 2, inputs: [], outputs: [{ item: "sand", perMin: 60, fluid: false }], powerMFps: 3_100_000, machineCost: data.machines.get("mineshaft-drill")!.cost }, files.ports.machines["mineshaft-drill"] ?? null, data.machines.get("mineshaft-drill")!.size, cat);
+    expect(m.poles.length).toBeGreaterThan(0);
+    expect(m.poles.every((q) => q.pole === "hv-pole")).toBe(true);
+    expect(m.parts.some((q) => q.id === "hv-transformer")).toBe(true);
+  });
   it("usine avec une ASU (POL-14, VID-05) : un réseau normal, l'ASU alimentée en HV", () => {
     const name = (id: string) => data.items.get(id)?.name ?? data.machines.get(id)?.name ?? id;
     const outOrder = (id: string) => { const r = data.recipes.get(id); return r ? Object.keys(r.outputs) : undefined; };

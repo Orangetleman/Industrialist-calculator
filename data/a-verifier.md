@@ -774,6 +774,7 @@ n'est pas repris : une recette ajoutée doit avoir une sortie, ce que le moteur 
   - **VID-07** Où brancher le HV Transformer : le plan le met à l'arrivée électrique (réseau normal → HV), un par
     branche HV. Le réseau normal doit alors porter 20 MMF/s par ASU jusqu'au transformateur, plus qu'un HMVT (6) :
     à vérifier si plusieurs câbles en parallèle suffisent, ou s'il vaut mieux une Modular Turbine (HV direct).
-  - **VID-08** Le Mineshaft Drill demande aussi du HV (texte du site, MSD-04) mais garde ses poteaux normaux : non
-    changé ici, à décider (un HV Pole coûte 2,5 M$).
+  - **VID-08** Le Mineshaft Drill demande aussi du HV (Miraheze, rév. 44241 : « Regular Power cannot be used to power
+    the Mineshaft Drill ») : **fait le 2026-12-11**, il reçoit des HV Poles comme l'ASU. Ses ports ne sont pas relevés
+    non plus (prise supposée au centre).
 <!-- notes-manuelles:fin -->

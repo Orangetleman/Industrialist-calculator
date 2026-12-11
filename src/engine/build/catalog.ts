@@ -37,10 +37,11 @@ const SETS: { kind: PipeKind; tier: PipeTier; ids: Record<Exclude<PieceRole, "cr
 const HV_POLE = "hv-pole";
 const HV_TRANSFORMER = "hv-transformer";
 /**
- * Machines qui demandent du courant HV : Air Separation Unit (wiki Miraheze, VID-05 dans data/a-verifier.md). Le HV
- * vient d'un HV Transformer (ou d'une Modular Turbine) ; seul un HV Pole le transporte.
+ * Machines qui demandent du courant HV (wiki Miraheze) : Air Separation Unit (VID-05 dans data/a-verifier.md) et
+ * Mineshaft Drill (« Regular Power cannot be used », VID-08). Le HV vient d'un HV Transformer (ou d'une Modular
+ * Turbine) ; seul un HV Pole le transporte.
  */
-const HV_MACHINES = new Set(["air-separation-unit"]);
+const HV_MACHINES = new Set(["air-separation-unit", "mineshaft-drill"]);
 export const needsHV = (machine: string): boolean => HV_MACHINES.has(machine);
 
 export function buildCatalog(logistics: LogisticsFile, power: PowerFile, poleRangeTiles: Record<string, number> = {}, cellsPerTile = 2): Catalog {
