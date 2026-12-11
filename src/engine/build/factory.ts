@@ -114,7 +114,7 @@ export type FactoryGate = { id: string; net: string; x: number; y: number; w: nu
 /** Ressource dont le débit dépasse un tuyau : ses lignes, de la sortie de chaque groupe de machines aux clients. */
 /** Overflow Gate de chaque type (ports relevés). */
 export type GateSet = Partial<Record<"objet" | "fluide", { id: string; price: number | null; entry: PortsEntry }>>;
-export type ItemLines = { item: string; from: string; kind: "objet" | "fluide"; cap: number; perSource: number; gate: boolean; chains: Chain[]; /** Machines ajoutées au module producteur. */ extra: number };
+export type ItemLines = { item: string; from: string; kind: "objet" | "fluide"; cap: number; perSource: number; /** Débit de chaque sortie, dans l'ordre (Overflow Gate) ; sinon `perSource`. */ flows?: number[]; gate: boolean; chains: Chain[]; /** Machines ajoutées au module producteur. */ extra: number };
 /**
  * Passage du collecteur central gardé pour un module : le texte, les choix (ressource, rangée, machine) et si
  * le module en devient plus grand qu'avant (seulement avec l'option `widen`).
@@ -311,17 +311,22 @@ function itemLines(plan: { steps: PlanStep[]; edges: FactoryEdge[]; fixed?: { st
     if (s > cap + 1e-6) continue;
     const gate = !!gates[kind];
     // Le plus de machines par sortie d'abord (moins de tuyaux) ; sans machine de plus si possible.
-    let best: { r: NonNullable<ReturnType<typeof planLines>>; k: number } | null = null;
+    // Chaque groupe de producteurs donne son vrai débit (groupes inégaux, comme `partsOf`) : sans cela, tous comptaient
+    // pour le plus petit, il « manquait » un peu de débit et le calcul finissait à un producteur par tuyau (retour du
+    // 2026-12-11 : des dizaines de tuyaux tier I pour l'eau).
+    let best: { r: NonNullable<ReturnType<typeof planLines>>; k: number; flows: number[] } | null = null;
     for (let k = Math.floor(cap / s + 1e-6); k >= 1; k--) {
-      const r = planLines(list, Math.ceil(p.machines / k), Math.min(cap, s * Math.max(1, Math.floor(p.machines / Math.ceil(p.machines / k)))), cap, gate);
+      const G = Math.ceil(p.machines / k);
+      const flows = shares(p.machines, G).map((n) => Math.min(cap, s * Math.max(1, n)));
+      const r = planLines(list, G, Math.min(cap, s * Math.max(1, Math.floor(p.machines / G))), cap, gate, flows);
       if (!r) continue;
-      if (!best || r.extra < best.r.extra) best = { r, k };
+      if (!best || r.extra < best.r.extra) best = { r, k, flows };
       if (!r.extra) break;
     }
     // Nombre fixé par le joueur : on n'ajoute rien (le dépassement sera signalé).
     if (!best || (best.r.extra && (best.k > 1 || plan.fixed?.steps.some((q) => q.key === p.key)))) continue;
     const G = Math.ceil(p.machines / best.k);
-    out.push({ item, from: from!, kind, cap, perSource: s * Math.max(1, Math.floor(p.machines / G)), gate: best.r.gate, chains: best.r.chains, extra: best.r.extra });
+    out.push({ item, from: from!, kind, cap, perSource: s * Math.max(1, Math.floor(p.machines / G)), ...(best.r.gate ? { flows: best.flows } : {}), gate: best.r.gate, chains: best.r.chains, extra: best.r.extra });
   }
   return out;
 }
@@ -341,6 +346,9 @@ export function lineExtras(plan: Parameters<typeof itemLines>[0], look: { isFlui
   return itemLines(asUnits(plan, look.unit).plan, look, cat, gateSet(look.gate, look.ports, cat)).flatMap((l) => (l.extra ? [{ key: l.from, n: l.extra, item: l.item }] : []));
 }
 
+/** `machines` réparties en `n` parts aussi égales que possible (les plus petites d'abord). */
+const shares = (machines: number, n: number): number[] => Array.from({ length: n }, (_, i) => Math.floor(((i + 1) * machines) / n) - Math.floor((i * machines) / n));
+
 /** Machines de chaque ligne d'une étape, par ressource. */
 function partsOf(key: string, machines: number, lines: ItemLines[]): Record<string, number[]> | null {
   const out: Record<string, number[]> = {};
@@ -349,7 +357,7 @@ function partsOf(key: string, machines: number, lines: ItemLines[]): Record<stri
     if (l.from === key) {
       const n = all.filter((q) => q.source >= 0).length;
       // Parts aussi égales que possible.
-      out[l.item] = Array.from({ length: n }, (_, i) => Math.floor(((i + 1) * machines) / n) - Math.floor((i * machines) / n));
+      out[l.item] = shares(machines, n);
     }
     const mine = all.filter((q) => q.client === key && q.machines);
     if (mine.length) out[l.item] = mine.map((q) => q.machines);
@@ -1103,7 +1111,7 @@ export function designFactory(input: FactoryInput, progress: FactoryProgress = (
       for (const ch of chains)
         ch.forEach((p, i) => {
           // Moyenne qui passe : ce que la ligne sert, et ce que les suivantes attendent d'elle.
-          const later = ch.slice(i + 1).reduce((t, q) => t + q.line.demand - (q.src >= 0 ? l.perSource : 0), 0);
+          const later = ch.slice(i + 1).reduce((t, q) => t + q.line.demand - (q.src >= 0 ? (l.flows?.[q.src] ?? l.perSource) : 0), 0);
           const load = p.line.demand + Math.max(0, later);
           nets.push({ id: p.id, item: l.item, perMin: Math.min(l.cap, load) * 60, from: l.from, to: p.line.client && p.line.machines ? [p.line.client] : [], cap: l.cap });
         });
@@ -1221,7 +1229,7 @@ export function designFactory(input: FactoryInput, progress: FactoryProgress = (
                 undo();
                 continue;
               }
-              if (g) gates.push({ id: input.gates![l.kind]!.id, net: p.id, x: g.x, y: g.y, w: g.g.w, h: g.g.h, rot: g.g.rot, from: g.from, to: g.to, side: sd.c, perSec: Math.max(0, ch.slice(i + 1).reduce((t, r) => t + r.line.demand - (r.src >= 0 ? l.perSource : 0), 0)) });
+              if (g) gates.push({ id: input.gates![l.kind]!.id, net: p.id, x: g.x, y: g.y, w: g.g.w, h: g.g.h, rot: g.g.rot, from: g.from, to: g.to, side: sd.c, perSec: Math.max(0, ch.slice(i + 1).reduce((t, r) => t + r.line.demand - (r.src >= 0 ? (l.flows?.[r.src] ?? l.perSource) : 0), 0)) });
               break;
             }
           }

@@ -16,9 +16,13 @@ export type LinesPlan = { chains: Chain[]; sources: number; /** Machines product
 
 const EPS = 1e-6;
 
-/** Avec Overflow Gate : `sources` sorties de `s` par seconde, tuyau limité à `cap`. null : une machine dépasse le tuyau. */
-export function linesWithGate(clients: Client[], sources: number, s: number, cap: number): LinesPlan | null {
-  if (s > cap + EPS || clients.some((c) => c.p > cap + EPS)) return null;
+/**
+ * Avec Overflow Gate : `sources` sorties de `s` par seconde, tuyau limité à `cap`. null : une machine dépasse le tuyau.
+ * `flows` : le vrai débit de chaque sortie, dans l'ordre (groupes de producteurs inégaux) ; au-delà, `s`.
+ */
+export function linesWithGate(clients: Client[], sources: number, s: number, cap: number, flows: number[] = []): LinesPlan | null {
+  const at = (i: number) => flows[i] ?? s;
+  if (Math.max(s, ...flows) > cap + EPS || clients.some((c) => c.p > cap + EPS)) return null;
   const left = clients.map((c) => ({ ...c }));
   const chains: Chain[] = [];
   let chain: Chain = [];
@@ -33,7 +37,7 @@ export function linesWithGate(clients: Client[], sources: number, s: number, cap
     const c = left.find((q) => q.n > 0)!;
     // Le surplus suffit à une machine de plus (client suivant) : une ligne sans nouvelle sortie.
     const alone = carry >= c.p - EPS;
-    const inc = carry + (alone ? 0 : s);
+    const inc = carry + (alone ? 0 : at(used));
     if (inc > cap + EPS) return null;
     const m = Math.min(c.n, Math.floor(inc / c.p + EPS));
     chain.push({ source: alone ? -1 : used++, client: m ? c.key : null, machines: m, demand: m * c.p });
@@ -43,17 +47,18 @@ export function linesWithGate(clients: Client[], sources: number, s: number, cap
     else if (c.n === 0) {
       // Fin d'un client : le surplus n'est gardé que s'il manque des sorties.
       const need = left.reduce((t, q) => t + q.n * q.p, 0);
-      if (need <= (sources - used) * s + EPS && fits(left, sources - used, s, cap)) close();
+      const rest = Array.from({ length: Math.max(0, sources - used) }, (_, i) => at(used + i));
+      if (need <= rest.reduce((a, b) => a + b, 0) + EPS && fits(left, rest, s, cap)) close();
     }
   }
   close();
   return count(chains, used, sources, true);
 }
 
-/** Les clients restants tiennent-ils dans `k` sorties sans report ? */
-function fits(left: Client[], k: number, s: number, cap: number): boolean {
-  const r = linesWithGate(left.filter((c) => c.n > 0).map((c) => ({ ...c })), k, s, cap);
-  return !!r && r.sources <= k;
+/** Les clients restants tiennent-ils dans les sorties `rest` (leurs débits) sans report ? */
+function fits(left: Client[], rest: number[], s: number, cap: number): boolean {
+  const r = linesWithGate(left.filter((c) => c.n > 0).map((c) => ({ ...c })), rest.length, s, cap, rest);
+  return !!r && r.sources <= rest.length;
 }
 
 /** Sans Overflow Gate : groupes d'une ou deux sorties ; une sortie de plus quand rien ne tient. */
@@ -97,10 +102,11 @@ export function linesWithoutGate(clients: Client[], sources: number, s: number, 
 }
 
 /** Le choix : sans pont ni pièce de plus si les sorties suffisent ; sinon l'Overflow Gate ; sinon des machines de plus. */
-export function planLines(clients: Client[], sources: number, s: number, cap: number, gate: boolean): (LinesPlan & { gate: boolean }) | null {
+/** `flows` : débit de chaque sortie (Overflow Gate seulement ; sans, chacune compte pour `s`, la plus faible). */
+export function planLines(clients: Client[], sources: number, s: number, cap: number, gate: boolean, flows: number[] = []): (LinesPlan & { gate: boolean }) | null {
   const plain = linesWithoutGate(clients, sources, s, cap);
   if (plain && (!gate || !plain.extra)) return { ...plain, gate: false };
-  const g = gate ? linesWithGate(clients, sources, s, cap) : null;
+  const g = gate ? linesWithGate(clients, sources, s, cap, flows) : null;
   if (g && (!plain || g.extra < plain.extra)) return { ...g, gate: true };
   return plain ? { ...plain, gate: false } : null;
 }

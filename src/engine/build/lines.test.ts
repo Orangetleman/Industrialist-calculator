@@ -50,6 +50,14 @@ describe("lignes de tuyaux (débit au-delà d'un tuyau)", () => {
     expect([off.gate, off.extra]).toEqual([false, 1]);
   });
 
+  it("groupes de producteurs inégaux (59 pompes de 6/s en 19 + 20 + 20) : chaque sortie compte pour son vrai débit, pas de producteur de plus", () => {
+    const cl: Client[] = [{ key: "frack", n: 58, p: 6 }]; // 348/s
+    expect(linesWithGate(cl, 3, 114, CAP)!.extra).toBe(1); // tout compté au plus petit groupe : il « manque » 6/s
+    const r = linesWithGate(cl, 3, 114, CAP, [114, 120, 120])!;
+    expect([r.extra, r.sources]).toEqual([0, 3]);
+    expect(total(r.chains, "frack")).toBe(58);
+  });
+
   it("embranchement à trois : parts égales, une branche pleine renvoie son flux ; fusion de trois flux", () => {
     expect(splitFlow(90, [60, 60, 60], CAP)).toEqual([30, 30, 30]);
     const r = splitFlow(90, [10, 60, 60], CAP);
