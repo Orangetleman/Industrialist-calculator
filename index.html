@@ -192,7 +192,6 @@
           <label class="inline"><span data-i18n="adv.pollution">Pollution au plus</span> <input id="max-pollution" type="number" min="0" step="any" inputmode="decimal" placeholder="—"> %/h</label>
           <label class="check"><input type="checkbox" id="use-existing"> <span data-i18n="adv.existing">Utiliser ma production déjà en place</span> <span class="hint" id="existing-hint-plan"></span></label>
           <label class="check"><input type="checkbox" id="unverified"> <span data-i18n="adv.unverified">Utiliser aussi les valeurs « à vérifier »</span> <span class="hint" data-i18n="adv.unverified.hint">(recettes aux valeurs variables ou manquantes)</span></label>
-          <label class="inline pw-import" data-goals="objet"><span class="btn" data-i18n="pw.button">Importer un graphe (Industrialist Calculator)</span><input type="file" id="pw-import" accept=".json,application/json" hidden> <span class="hint" data-i18n="pw.hint">Fichier « …_save.json » exporté depuis le panneau Saves du calculateur de Pollywrath. Ses recettes sont imposées et son objet cible devient l'objectif ; nous recalculons les quantités.</span></label>
         </div>
         <p class="hint" id="adv-note"></p>
       </details>
@@ -326,6 +325,9 @@
                 <button type="button" class="primary" data-share="bac"><span data-ic="edit"></span> <span data-i18n="plan.share.bac.s">Bac à sable</span></button>
                 <button type="button" data-share="file"><span data-ic="download"></span> <span data-i18n="plan.share.file">Fichier</span></button>
               </div>
+              <!-- Retours de Jolly (2026-12-13) : l'import d'un graphe d'Industrialist Calculator, à sa place (une seule). -->
+              <button type="button" class="cmd-pw" data-share="pw" data-i18n-attr="title=pw.hint" title="Fichier « …_save.json » du panneau Saves d'Industrialist Calculator. Le graphe s'ouvre tel quel dans l'onglet Schéma, réglages compris."><span data-ic="folder"></span> <span class="cmd-pw-t"><span data-i18n="pw.button.s">Importer un graphe</span> <small data-i18n="pw.button.src">(Industrialist Calculator)</small></span></button>
+              <input type="file" id="pw-import" accept=".json,application/json" hidden>
             </section>
           </div>
         </div>

@@ -110,6 +110,20 @@ describe("recettes spéciales : réglages", () => {
     expect(hot.verify.some((v) => (v.detail as { code?: string } | undefined)?.code === "pw.setting")).toBe(true);
   });
 
+  it("doutes décrits en entier ; aux bornes de l'écran données par le wiki, rien à vérifier", () => {
+    const pw = (id: string) => variantRecipe(imp.data, id, ctx)!.verify.filter((v) => (v.detail as { code?: string } | undefined)?.code === "pw.setting");
+    expect(pw("chemical_plant_15~v100e120")).toEqual([]);
+    expect(pw("chemical_plant_15~v200e80")).toEqual([]);
+    const mid = pw("chemical_plant_15~v100e110");
+    expect(mid).toHaveLength(1);
+    expect(mid[0]!.field).toBe("inputs.chlorine");
+    for (const id of ["chemical_plant_15~v100e110", "alloyer_01~t250", "industrial_drill_01~t300", "water_treatment_plant_01~t200", "tree_01~f50h2s24"]) {
+      const [f] = pw(id);
+      expect(f?.help, id).toBeDefined();
+      expect(f!.field, id).toMatch(/^(durationS|parts|(inputs|outputs)\.[a-z-]+)$/);
+    }
+  });
+
   it("aller-retour des identifiants : notre variante → leur recette et leurs réglages", () => {
     expect(specialFor("chemical_plant_05~v150e90")).toEqual({ theirId: "r_chemical_plant_05", settings: { speed_factor: 150, efficiency_factor: 90 } });
     expect(specialFor("industrial_firebox_10")).toEqual({ theirId: "r_industrial_firebox_03", settings: { fuel_type: "Coal" } });

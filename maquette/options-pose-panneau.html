@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maquette — options de construction dans « Ce plan » (retour Jolly, 2026-12-13)</title>
+<link rel="stylesheet" href="../src/styles.css">
+<style>
+body { padding: 16px; }
+.mq { display: flex; gap: 28px; flex-wrap: wrap; align-items: flex-start; }
+.col { width: 310px; display: flex; flex-direction: column; gap: 8px; }
+.col > h1 { font-size: 1rem; margin: 0; }
+.col > p { margin: 0; font-size: .85rem; opacity: .8; }
+.rail { border: 1px solid var(--line, #3a3056); padding: 10px; display: flex; flex-direction: column; gap: 6px; }
+.cat { display: flex; justify-content: space-between; padding: 6px 0; border-bottom: 1px solid var(--line, #3a3056); font-size: .85rem; color: var(--accent, #ff8a1f); text-transform: uppercase; letter-spacing: .04em; }
+.sub { font-size: .8rem; opacity: .75; }
+.blk { display: flex; flex-direction: column; gap: 8px; padding: 8px 0; border-bottom: 1px solid var(--line, #3a3056); }
+.blk h3 { margin: 0; font-size: .8rem; text-transform: uppercase; letter-spacing: .04em; opacity: .85; }
+.opt { display: flex; flex-direction: column; gap: 4px; font-size: .85rem; }
+.seg { display: flex; }
+.seg button { flex: 1; padding: 4px 6px; font-size: .78rem; border-radius: 0; }
+.seg button[aria-pressed="true"] { background: var(--accent, #ff8a1f); color: #1a1228; border-color: var(--accent, #ff8a1f); }
+.why { font-size: .72rem; opacity: .7; }
+.new { outline: 2px dashed #57d39b; outline-offset: 3px; }
+.idea { outline: 2px dashed #6aa8ff; outline-offset: 3px; }
+.soon { opacity: .5; }
+.legend { font-size: .8rem; }
+.legend .g { color: #57d39b; } .legend .b { color: #6aa8ff; }
+.old { font-size: .82rem; display: flex; flex-direction: column; gap: 4px; }
+.gone { text-decoration: line-through; opacity: .5; }
+</style>
+</head>
+<body>
+<div class="mq">
+  <div class="col">
+    <h1>Aujourd'hui</h1>
+    <p>Volet de gauche › « Réglages » › « Plan de pose » › « Plus d'options » (replié), tout en bas, après les priorités de disposition.</p>
+    <div class="rail old">
+      <div class="cat">Plan de pose</div>
+      <span>▸ Plus d'options <span class="sub">calcul, disposition des modules, tuyaux</span></span>
+      <span class="sub">…ouvert :</span>
+      <span>Calcul : par module / toute l'usine</span>
+      <span>Liaisons : tuyaux / machines collées</span>
+      <span>Disposition des modules (liste à ordonner)</span>
+      <span>☐ Seulement des tuyaux de tier III</span>
+      <span>☐ Sans Overflow Gate</span>
+    </div>
+  </div>
+
+  <div class="col">
+    <h1>Proposition</h1>
+    <p>Volet de droite « Ce plan » › « Plan de pose » : un bloc « Construction » en tête, toujours visible, sans dépliage. Un clic recalcule le plan de pose, comme aujourd'hui.</p>
+    <div class="rail">
+      <div class="cat"><span>‹ Plan de pose</span></div>
+      <div class="blk new">
+        <h3>Construction</h3>
+        <div class="opt">
+          <span>Tuyaux</span>
+          <div class="seg" role="group">
+            <button type="button" aria-pressed="true">Le moins cher</button>
+            <button type="button">Tier III partout</button>
+          </div>
+          <span class="why">le moins cher qui suffit au débit ; tier III : plus rapides, plus chers</span>
+        </div>
+        <div class="opt">
+          <span>Overflow Gate</span>
+          <div class="seg" role="group">
+            <button type="button" aria-pressed="true">Si besoin</button>
+            <button type="button">Jamais</button>
+          </div>
+          <span class="why">jamais : une machine de plus quand les tuyaux ne peuvent pas se partager autrement</span>
+        </div>
+        <div class="opt soon idea">
+          <span>Têtes de forage (Mineshaft Drill)</span>
+          <div class="seg" role="group">
+            <button type="button" aria-pressed="true">Comme les autres entrées</button>
+            <button type="button">Valve bypass</button>
+          </div>
+          <span class="why">lot 4, après le relevé en jeu de l'Item Valve Control</span>
+        </div>
+        <div class="opt idea">
+          <span>Croisements de tuyaux (Pipe Section)</span>
+          <div class="seg" role="group">
+            <button type="button" aria-pressed="true">Permis</button>
+            <button type="button">Les éviter</button>
+          </div>
+          <span class="why">les éviter : détours plus longs, plan parfois plus grand ; faisabilité à étudier dans le générateur</span>
+        </div>
+      </div>
+      <div class="sub">… puis ce qu'affiche déjà ce volet (taille, légende, détails).</div>
+    </div>
+    <p class="legend"><span class="g">Vert</span> : déplacé depuis « Réglages » (une seule place). <span class="b">Bleu</span> : options voisines proposées, à valider.</p>
+  </div>
+
+  <div class="col">
+    <h1>Ce qui reste à gauche</h1>
+    <p>« Plus d'options » garde ce qui règle la forme du plan, plus rare ; une ligne renvoie vers le nouveau bloc.</p>
+    <div class="rail old">
+      <div class="cat">Plan de pose</div>
+      <span>▸ Plus d'options <span class="sub">calcul, disposition des modules</span></span>
+      <span>Calcul : par module / toute l'usine</span>
+      <span>Liaisons : tuyaux / machines collées</span>
+      <span>Disposition des modules (liste à ordonner)</span>
+      <span class="gone">☐ Seulement des tuyaux de tier III</span>
+      <span class="gone">☐ Sans Overflow Gate</span>
+      <span class="sub">Tuyaux et Overflow Gate : volet « Ce plan » › Plan de pose.</span>
+    </div>
+  </div>
+</div>
+</body>
+</html>

@@ -2338,6 +2338,7 @@ async function schemGo(ps: NonNullable<typeof poseSchem>): Promise<void> {
 /** Partager ou modifier depuis le tableau de bord (S60) : la vue Usine se calcule d'abord si besoin. */
 async function shareGo(kind: string): Promise<void> {
   if (kind === "file") return share.openShare();
+  if (kind === "pw") return $("pw-import").click();
   if (!poseSchem) {
     if (settings.resultTab !== "pose") $("rtab-pose").click();
     await busy(t("m.schem.wait"), async () => {

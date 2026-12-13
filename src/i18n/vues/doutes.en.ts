@@ -83,4 +83,12 @@ export const doutesEn: { [K in keyof typeof doutesFr]: Msg } = {
   "eng.doubt.cppSelfLoad.known": "The guide gives {mf} MMF/s of consumption at the reference setting, idle systems included, and mentions producing caustic soda and hydrochloric acid (2 L/s each) for the polishers. The site subtracts nothing from the power.",
   "eng.doubt.cppSelfLoad.missing": "Whether that consumption is for one plant or both, and whether the polishers consume continuously.",
   "eng.doubt.cppSelfLoad.fix": "In game, measure what a running plant draws (Power Rate Calculator or the plant's panel), and say whether the polishers consume continuously. {send}",
+  // ------------------------------------------------------------ nodes imported from Industrialist Calculator (POL-16)
+  "eng.doubt.pwChem.known": "The Chemical Plant page of the Miraheze wiki (\"Modifying Settings\") gives the screen's limits: speed +5% inputs and outputs per step, up to 2× (0.5× at the lowest); efficiency down to 0.83× inputs for 2× power, or 1.25× inputs for 0.8× power. Between those limits, the imported node ({s}) follows Industrialist Calculator's rule: even 5% steps.",
+  "eng.doubt.pwChem.missing": "The screen's three numbers (Resource Input, Resource Output, Power Input) at this setting.",
+  "eng.doubt.pwChem.fix": "In game, set a Chemical Plant to {s} (speed / efficiency) and note the three numbers its screen shows. {send}",
+  "eng.doubt.pwTemp.known": "The wiki gives the {m} recipe at the default steam ({d} °C) without saying how it changes with temperature. The imported node is at {t} °C: the effect comes from Industrialist Calculator's formula, unsourced, which gives back the wiki value at {d} °C.",
+  "eng.doubt.pwTemp.missing": "How {m} changes with the steam temperature.",
+  "eng.doubt.pwTemp.fix": "In game, feed {m} steam at {t} °C and note the cycle time and quantities (Recipe Book or the machine's screen). {send}",
+  "eng.doubt.pwFarm.known": "Industrialist Calculator's Tree Farm counts one tree cut every 11 s per harvester, i.e. {n} trees per harvester over a {g} s growth, and sprinklers do not limit the trees. The Miraheze farm guide has each harvester tend 22 trees. The imported node ({s}: trees / harvesters / sprinklers) follows their rule: {h} trees cut per growth.",
 };

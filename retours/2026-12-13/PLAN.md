@@ -103,8 +103,29 @@ Cracking Plant reliés (25 liaisons au lieu de 21 ; les 4 perdues touchent le Ga
 équivalent). Au navigateur, aux vrais clics (sauf le choix du fichier, simulé) : import, rechargement,
 « Recalculer » (leurs recettes gardées, HCl 1 → 0,99, Mineshaft 7,66 → 7,66).
 
+## Lot 3 — en cours (2026-12-13)
+
+**Bouton d'import, fait.** « Importer un graphe (Industrialist Calculator) » quitte « Réglages » (volet de gauche) pour
+« Ce plan », sous « Modifier ou partager », pleine largeur (maquette `maquette/import-graphe-panneau.html`). Sur
+mobile : onglet « Bilan », même place. Le menu « Fichier » du schéma garde son import.
+
+**Doutes des nœuds importés, décrits en entier.** Sur « Contribuer › Valeurs à vérifier », chaque réglage importé a
+« Ce qu'on sait / Ce qui manque / Pour régler » (`doutes.*.ts`, familles pwChem, pwTemp, pwFarm) et une valeur
+lisible (« [object Object] » corrigé). Chemical Plant aux bornes de l'écran données par le wiki (vitesse 50 à
+200 %, efficacité 80, 100 ou 120 %) : rien à vérifier ; le HCl de Jolly à 120 % n'y figure donc plus.
+
+**Options T3 et voisines : maquette** `maquette/options-pose-panneau.html`, en attente de l'accord de l'utilisateur.
+Bloc « Construction » en tête de « Ce plan › Plan de pose » : tuyaux (le moins cher / tier III partout), Overflow Gate
+(si besoin / jamais), puis valve bypass des têtes de forage (lot 4) et « éviter les croisements » (idée à étudier).
+Notre catalogue n'a que des tuyaux de tier I et III : pas de choix « tier II ».
+
 ## Réponse au joueur (consigne de l'utilisateur, 2026-12-13)
 
 À rédiger à la fin, en anglais, jamais postée. Tenir compte du fil de discussion (ce qu'il a dit, dans quel
 ordre, sur quel ton) ; lui demander si on a bien identifié chaque problème, et sinon comment nous montrer ce
 qui le gêne (capture, fichier de graphe exporté, lien de partage du design, valeurs relevées en jeu).
+
+Ajout (2026-12-13, au lancement du lot 3) : terminer par une demande générale à tous les utilisateurs qui veulent un
+outil plus fiable : répondre aux valeurs à vérifier dans l'interface dédiée
+https://industrialist.myprisme.fr/#contribuer/verifier, en expliquant comment y accéder (la page s'ouvre par défaut
+sur l'onglet « celles du dernier calcul » : dire où trouver la liste complète).

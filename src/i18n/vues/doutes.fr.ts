@@ -94,4 +94,12 @@ export const doutesFr = {
   "eng.doubt.cppSelfLoad.known": "Le guide donne {mf} MMF/s de consommation au réglage de référence, systèmes au repos compris, et cite la production de soude et d'acide chlorhydrique (2 L/s chacun) pour les polisseurs. Le site ne retire rien de la puissance.",
   "eng.doubt.cppSelfLoad.missing": "Si cette consommation vaut pour une centrale ou pour les deux, et si les polisseurs consomment en continu.",
   "eng.doubt.cppSelfLoad.fix": "En jeu, relever ce que tire une centrale en marche (Power Rate Calculator ou panneau de la centrale), et dire si les polisseurs consomment en continu. {send}",
+  // ------------------------------------------------------------ nœuds importés d'Industrialist Calculator (POL-16)
+  "eng.doubt.pwChem.known": "La page Chemical Plant du wiki Miraheze (« Modifying Settings ») donne les bornes de l'écran : vitesse +5 % d'entrées et de sorties par cran, jusqu'à 2× (0,5× au plus bas) ; efficacité jusqu'à 0,83× d'entrées pour 2× d'énergie, ou 1,25× d'entrées pour 0,8× d'énergie. Entre ces bornes, le nœud importé ({s}) suit la règle d'Industrialist Calculator : des crans réguliers de 5 %.",
+  "eng.doubt.pwChem.missing": "Les trois nombres de l'écran (Resource Input, Resource Output, Power Input) à ce réglage.",
+  "eng.doubt.pwChem.fix": "En jeu, régler une Chemical Plant à {s} (vitesse / efficacité) et relever les trois nombres affichés par l'écran. {send}",
+  "eng.doubt.pwTemp.known": "Le wiki donne la recette de {m} à la vapeur par défaut ({d} °C) sans dire comment elle change avec la température. Le nœud importé est à {t} °C : l'effet vient de la formule d'Industrialist Calculator, non sourcée, qui redonne la valeur du wiki à {d} °C.",
+  "eng.doubt.pwTemp.missing": "Comment {m} change avec la température de la vapeur.",
+  "eng.doubt.pwTemp.fix": "En jeu, alimenter {m} en vapeur à {t} °C et relever la durée du cycle et les quantités (Recipe Book ou écran de la machine). {send}",
+  "eng.doubt.pwFarm.known": "La Tree Farm d'Industrialist Calculator compte qu'un récolteur coupe un arbre toutes les 11 s, soit {n} arbres par récolteur sur une pousse de {g} s, et que les arroseurs ne limitent pas les arbres. Le guide du wiki Miraheze fait suivre 22 arbres à chaque récolteur. Le nœud importé ({s} : arbres / récolteurs / arroseurs) suit leur règle : {h} arbres coupés par pousse.",
 } satisfies Record<string, Msg>;

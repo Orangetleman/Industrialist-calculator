@@ -13,6 +13,7 @@
 // jamais deviné.
 
 import { indexProducers, type GameData } from "../data.ts";
+import { doubtHelp } from "../doubts.ts";
 import { msg } from "../message.ts";
 import { mineshaftRecipe, ACID_IDS, HEAD_IDS, MINESHAFT_PREFIX, type AcidId, type HeadId, type MineshaftFile } from "../mineshaft.ts";
 import type { FarmRates } from "../modular-calc.ts";
@@ -187,7 +188,9 @@ const round = (x: number) => Math.round(x * 1000) / 1000;
 /** Arbres coupés d'une de leurs fermes, par pousse (leur calculateActualHarvestRate : un arbre / 11 s / récolteur). */
 const treeFarmHarvested = (trees: number, harvesters: number, growthS: number) => Math.min(trees, (harvesters * growthS) / 11);
 
-const flag = (field: string, what: string): VerifyFlag => ({ field, reason: "variable", detail: msg("pw.setting", { what }) });
+/** Doute d'un réglage importé : sa valeur, et sa description entière (ce qu'on sait, ce qui manque, quoi relever). */
+const flag = (field: string, what: string, help: VerifyFlag["help"]): VerifyFlag => ({ field, reason: "variable", detail: msg("pw.setting", { what }), help });
+const firstKey = (o: Record<string, unknown>, skip?: (k: string) => boolean) => Object.keys(o).find((k) => !skip?.(k)) ?? "";
 
 /** Variante d'une recette (identifiant « base~réglage ») ; null si l'identifiant n'en est pas une ou est illisible. */
 export function variantRecipe(data: GameData, id: string, ctx: SpecialCtx = {}): Recipe | null {
@@ -217,7 +220,7 @@ export function variantRecipe(data: GameData, id: string, ctx: SpecialCtx = {}):
     if (!base.farm) return null;
     const waterLpsPerTree = (Number(farm[3]) * rates.waterLpsPerSprinkler.value) / harvested;
     const what = `${farm[1]} / ${farm[2]} / ${farm[3]}`;
-    return { ...base, id, farm: { ...base.farm, waterLpsPerTree }, verify: [...base.verify, flag("inputs", what)] };
+    return { ...base, id, farm: { ...base.farm, waterLpsPerTree }, verify: [...base.verify, flag("parts", what, doubtHelp("farmHarvesters", { n: round(base.durationS! / 11), g: base.durationS!, s: what, h: round(harvested) }, { known: "pwFarm" }))] };
   }
   const cp = /^v([\d.]+)e([\d.]+)$/.exec(spec);
   if (cp && base.machine === "chemical-plant") {
@@ -231,7 +234,14 @@ export function variantRecipe(data: GameData, id: string, ctx: SpecialCtx = {}):
       inputs: scale(b0.inputs, f.inputs),
       outputs: scale(b0.outputs, f.outputs),
       energyMFps: b0.energyMFps === null ? null : b0.energyMFps * f.energy,
-      verify: [...base.verify.filter((v) => !(v.reason === "variable" && v.mode?.startsWith("plant_speed"))), flag("inputs", `${cp[1]} % / ${cp[2]} %`)],
+      // Bornes de l'écran données par le wiki (vitesse 50 à 200 %, efficacité 80, 100 ou 120 %) : rien à vérifier.
+      // Entre elles, les crans réguliers sont la règle de leur calculateur.
+      verify: [
+        ...base.verify.filter((v) => !(v.reason === "variable" && v.mode?.startsWith("plant_speed"))),
+        ...([80, 100, 120].includes(Number(cp[2])) && (Number(cp[1]) >= 100 || Number(cp[1]) === 50)
+          ? []
+          : [flag(`inputs.${firstKey(b0.inputs)}`, `${cp[1]} % / ${cp[2]} %`, doubtHelp("pwChem", { s: `${cp[1]} % / ${cp[2]} %` }))]),
+      ],
     };
   }
   const tm = /^t(-?[\d.]+)$/.exec(spec);
@@ -240,11 +250,12 @@ export function variantRecipe(data: GameData, id: string, ctx: SpecialCtx = {}):
     const t = Number(tm[1]);
     const k = fam.f(t) / fam.f(fam.def);
     const what = `${round(t)} °C`;
-    if (fam.kind === "cycle") return base.durationS === null ? null : { ...base, id, durationS: base.durationS * k, verify: [...base.verify, flag("durationS", what)] };
-    if (fam.kind === "outputs") return { ...base, id, outputs: scale(base.outputs, k), verify: [...base.verify, flag("outputs", what)] };
+    const help = doubtHelp("pwTemp", { m: data.machines.get(base.machine)?.name ?? base.machine, d: round(fam.def), t: round(t) });
+    if (fam.kind === "cycle") return base.durationS === null ? null : { ...base, id, durationS: base.durationS * k, verify: [...base.verify, flag("durationS", what, help)] };
+    if (fam.kind === "outputs") return { ...base, id, outputs: scale(base.outputs, k), verify: [...base.verify, flag(`outputs.${firstKey(base.outputs)}`, what, help)] };
     // Water Treatment : l'eau qui entre et l'eau distillée qui sort suivent la température, pas la vapeur.
     const steam = (x: string) => x === "steam";
-    return { ...base, id, inputs: scale(base.inputs, k, steam), outputs: scale(base.outputs, k, steam), verify: [...base.verify, flag("outputs", what)] };
+    return { ...base, id, inputs: scale(base.inputs, k, steam), outputs: scale(base.outputs, k, steam), verify: [...base.verify, flag(`outputs.${firstKey(base.outputs, steam)}`, what, help)] };
   }
   return null;
 }
