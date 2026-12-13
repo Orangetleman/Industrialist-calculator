@@ -119,6 +119,13 @@ Bloc « Construction » en tête de « Ce plan › Plan de pose » : tuyaux (le 
 (si besoin / jamais), puis valve bypass des têtes de forage (lot 4) et « éviter les croisements » (idée à étudier).
 Notre catalogue n'a que des tuyaux de tier I et III : pas de choix « tier II ».
 
+Retour de l'utilisateur (2026-12-13) sur la maquette : chiffres du plan toujours visibles en tête, explications dans
+des points ⓘ plutôt qu'en phrases ; pour les croisements, un troisième choix entre « permis » et « éviter » : la
+croisement rusty, moins cher mais en 2 × 2 et à débit plus faible. D'après nos données (`logistics.json`, wiki ;
+`ports.json`, relevé) : Rusty Pipe Intersection 2 × 2 cases, 250 $, 6/s, contre Pipe Intersection 1 case,
+4 000 $, 120/s ; versions fluide (2 × 2) et fluide + objets (3 × 3) aussi. Choix explicite, jamais par défaut (la
+règle « jamais de rusty » vaut pour les choix du site). Maquette v2 en attente d'accord.
+
 ## Réponse au joueur (consigne de l'utilisateur, 2026-12-13)
 
 À rédiger à la fin, en anglais, jamais postée. Tenir compte du fil de discussion (ce qu'il a dit, dans quel
