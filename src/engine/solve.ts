@@ -116,6 +116,8 @@ export type SolveRequest = {
   onlyRecipes?: string[];
   /** Filtre de machines du plan (S9) : écarter des machines, ou n'utiliser que certaines. */
   machines?: MachineFilter | null;
+  /** false : plan dont seul le nombre fractionnaire de machines compte (recherche) ; le solveur saute sa recherche la plus coûteuse. */
+  roundingSearch?: boolean;
 };
 
 export type Flow = { item: string; perMin: number };
@@ -525,6 +527,7 @@ function solveInner(data: GameData, player: PlayerState, req: SolveRequest, nest
       preferred,
       variants: msdVariants.length > 1 ? [msdVariants] : undefined,
       keepRecipes: !!req.onlyRecipes,
+      roundingSearch: req.roundingSearch,
       existing: new Map(Object.entries(req.existing ?? {})),
     });
   if (!noItem && req.finalMachines !== undefined) {

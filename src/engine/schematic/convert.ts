@@ -249,7 +249,8 @@ function poles(f: FactoryPlan, b: Builder) {
   const at = new Map<string, Placed>(), boxOf = new Map(f.boxes.map((x) => [x.key, x]));
   const put = (id: string, w: number, h: number, cx: number, cy: number, rad = 8): Placed | null => {
     const taken = b.taken(), x0 = Math.round(cx - w / 2), y0 = Math.round(cy - h / 2);
-    const free = (x: number, y: number) => { for (let a = 0; a < w; a++) for (let c = 0; c < h; c++) if (taken.has(`${x + a},${y + c}`)) return false; return true; };
+    // Dans le cadre de l'usine : un relais posé hors du cadre décalait tout le schéma à la relecture du .msch (retours du 2026-12-13).
+    const free = (x: number, y: number) => { if (x < 0 || y < 0 || x + w > f.W || y + h > f.H) return false; for (let a = 0; a < w; a++) for (let c = 0; c < h; c++) if (taken.has(`${x + a},${y + c}`)) return false; return true; };
     for (let r = 0; r <= rad; r++)
       for (let dx = -r; dx <= r; dx++)
         for (let dy = -r; dy <= r; dy++) if (Math.max(Math.abs(dx), Math.abs(dy)) === r && free(x0 + dx, y0 + dy)) {

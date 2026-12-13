@@ -62,7 +62,9 @@ describe("panneau d'un bloc", () => {
   });
 
   it("un craft qui consomme son propre produit : sortie nette (Sulfuric Acid)", () => {
-    expect(text(renderStepCalc(v, rc, "sulfuric-acid"))).toContain("(17 − 2) Sulfuric Acid × 60 ÷ 3 s");
+    // Depuis le lot 1 des retours du 2026-12-13, le plan du Crankshaft n'utilise plus cette recette : plan à part, recette imposée.
+    const own = solve(data, all, { item: "sulfuric-acid", ratePerMin: 60, criterion: "machines", tiers: false, forced: { "sulfuric-acid": "chemical_reactor_04" } });
+    expect(text(renderStepCalc(ctx(own), rc, "sulfuric-acid"))).toContain("(17 − 2) Sulfuric Acid × 60 ÷ 3 s");
   });
 
   it("cas particuliers : matière première, arbres, production existante", () => {
@@ -102,11 +104,12 @@ describe("panneau d'une flèche", () => {
     const e = plan.edges.find((x) => x.from === "coke-fuel" && x.to === "steel-ingot")!;
     const t = text(renderEdgeCalc(v, { ...e, loop: !!e.loop }));
     expect(t).toContain("360 × 50 ÷ 300");
-    expect(t).toContain("81,53 (Coke Fuel)");
-    expect(t).toContain("sous-produit : Light Oil, Advanced Oil Separator");
-    expect(t).toContain("82,39 /min");
-    expect(t).toContain("60 × 98,96 %");
-    expect(t).toContain("59,37 /min");
+    // Chiffres du plan trouvé depuis le lot 1 des retours du 2026-12-13 (35 machines au lieu de 38).
+    expect(t).toContain("79,19 (Coke Fuel)");
+    expect(t).toContain("sous-produit : Hydrogen Sulfide");
+    expect(t).toContain("81,58 /min");
+    expect(t).toContain("60 × 97,07 %");
+    expect(t).toContain("58,24 /min");
   });
 
   it("le calcul affiché redonne chaque flèche", () => {

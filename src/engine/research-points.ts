@@ -322,7 +322,7 @@ export function designResearch(data: GameData, player: PlayerState, p: RpParams,
   const lpUnit = new Map<string, number>();
   const unitOf = (id: string): number => {
     if (!lpUnit.has(id)) {
-      const pl = solve(data, player, { item: id, ratePerMin: 1, criterion: req.criterion, then: req.then, useUnverified: req.useUnverified, existing: req.existing, tiers: false });
+      const pl = solve(data, player, { item: id, ratePerMin: 1, criterion: req.criterion, then: req.then, useUnverified: req.useUnverified, existing: req.existing, tiers: false, roundingSearch: false });
       lpUnit.set(id, pl.status === "ok" ? metricOf(pl, { buildings: 0, cost: 0, power: 0 }) : 1e12);
     }
     return lpUnit.get(id)!;

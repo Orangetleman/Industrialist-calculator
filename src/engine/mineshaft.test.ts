@@ -136,9 +136,11 @@ describe("retour d'un joueur (2026-12-11) : « it really likes mineshaft drills 
     expect(footprint(p)).toBeLessThan(10141);
   });
 
-  it("Gasoline : des puits, mais tous à la même profondeur, et moins de place que la Quarry", () => {
+  it("Gasoline : jamais plus de place que la Quarry, et des puits tous à la même profondeur s'il y en a", () => {
     const p = solve(data, all, { ...req, item: "gasoline" });
-    expect(footprint(p)).toBeLessThan(footprint(solve(data, all, { ...req, item: "gasoline", machines: noMsd })));
-    expect(depths(p).size).toBe(1);
+    // Depuis le 2026-12-13 (coût réel de l'arrondi dans le simplexe), les deux plans tombent sur 40 774 cases.
+    expect(footprint(p)).toBeLessThanOrEqual(footprint(solve(data, all, { ...req, item: "gasoline", machines: noMsd })));
+    expect(footprint(p)).toBeLessThan(41726);
+    expect(depths(p).size).toBeLessThanOrEqual(1);
   });
 });

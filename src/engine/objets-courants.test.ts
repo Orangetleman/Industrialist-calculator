@@ -1,0 +1,51 @@
+// Objets courants avec les priorités par défaut du site (place d'abord), tout débloqué, Mineshaft Drill compris.
+// Retours de Jolly (Discord, 2026-12-13) : il passe en revue Gearbox, beaucoup de Coal, Crankshaft. Chaque cas garde
+// le total en cases au sol, machines entières, mesuré au lot 1 (retours/2026-12-13/DIAGNOSTIC.md) : un changement du
+// solveur ne doit jamais le faire monter sans qu'on le voie.
+import { describe, expect, it } from "vitest";
+import energyJson from "../../data/energy.json";
+import itemsJson from "../../data/items.json";
+import machinesJson from "../../data/machines.json";
+import mineshaftJson from "../../data/mineshaft.json";
+import overridesJson from "../../data/overrides.json";
+import recipesJson from "../../data/recipes.json";
+import researchJson from "../../data/research.json";
+import { buildGameData, type RawFiles } from "./data.ts";
+import type { MineshaftFile } from "./mineshaft.ts";
+import { solve, type Plan } from "./solve.ts";
+import type { OverridesFile } from "./types.ts";
+
+const base = { items: itemsJson, machines: machinesJson, recipes: recipesJson, research: researchJson, energy: energyJson } as unknown as RawFiles;
+const { data } = buildGameData({ ...base, mineshaft: mineshaftJson as unknown as MineshaftFile }, [overridesJson as unknown as OverridesFile]);
+const all = { unlocked: new Set(data.nodes.keys()), pollutionPct: 0 };
+/** Priorités par défaut de l'objectif « un objet » (src/ui/state.ts). */
+const THEN = ["machines", "energy", "cost", "pollution", "raw", "steps"] as const;
+const plan = (item: string, perSec: number): Plan => solve(data, all, { item, ratePerMin: perSec * 60, criterion: "area", then: [...THEN], tiers: false });
+const recipes = (p: Plan) => new Set(p.steps.map((s) => s.recipeId));
+
+describe("objets courants (priorités par défaut)", () => {
+  it("Coal 352/s : Hydrochloric Acid par électrolyse, pas par Table Salt et Sulfuric Acid", () => {
+    const p = plan("coal", 352);
+    expect(p.status).toBe("ok");
+    expect(recipes(p).has("chemical_reactor_11")).toBe(false);
+    // Avant : 8 060 cases au sol (voie de l'acide sulfurique). L'électrolyse forcée en fait 7 548.
+    expect(p.totals.footprint).toBeLessThanOrEqual(7548);
+  });
+
+  // Totaux mesurés le 2026-12-13 avant la correction (cases au sol, machines entières) : plafonds.
+  const cases: [string, number, number][] = [
+    ["gearbox", 1, 3772],
+    ["gearbox", 10, 28379],
+    ["crankshaft", 1, 2084],
+    ["crankshaft", 10, 15517],
+    ["coal", 50, 2400],
+    ["coal", 1000, 20232],
+  ];
+  for (const [item, perSec, before] of cases)
+    it(`${item} ${perSec}/s : pas plus de place qu'avant (${before} cases)`, () => {
+      const p = plan(item, perSec);
+      expect(p.status).toBe("ok");
+      expect(p.totals.footprint).toBeLessThanOrEqual(before);
+      console.log(`${item} ${perSec}/s : ${p.totals.footprint} cases (avant ${before}), ${p.totals.machines} machines, ${p.steps.length} étapes`);
+    });
+});

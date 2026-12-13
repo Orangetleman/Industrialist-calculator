@@ -37,6 +37,8 @@ export type OptimizeRequest = {
   variants?: string[][];
   /** Recettes imposées (machines fixées, graphe) : ne pas essayer de plan sans l'une d'elles (étape 5). */
   keepRecipes?: boolean;
+  /** false : sans la recherche coûteuse de l'étape 6 (calculs intermédiaires qui ne comptent que des machines fractionnaires). */
+  roundingSearch?: boolean;
 };
 
 export type OptimizeResult = {
@@ -210,9 +212,13 @@ export function optimize(model: FlowModel, req: OptimizeRequest): OptimizeResult
   const lv = levels(b, req.criterion, req.then);
   const nR = model.recipes.length;
   const hasImports = b.objectives.imports.length > 0;
-  const solveOn = (allowed: (j: number) => boolean): number[] | null => {
+  // Niveau du critère, dont les coefficients peuvent être multipliés recette par recette (étape 6).
+  const critLevel = lv.indexOf(b.objectives[req.criterion === "steps" ? "machines" : req.criterion]);
+  const solveOn = (allowed: (j: number) => boolean, scale?: Map<number, number>): number[] | null => {
     const lp: LP = { nVars: full.nVars, rows: full.rows.map((r) => ({ ...r, terms: r.terms.filter(([j]) => allowed(j)) })) };
-    const objs = lv.map((t) => t.filter(([j]) => allowed(j))).filter((t) => t.length);
+    const objs = lv
+      .map((t, i) => t.filter(([j]) => allowed(j)).map(([j, a]): Term => (i === critLevel && scale?.has(j) ? [j, a * scale.get(j)!] : [j, a])))
+      .filter((t) => t.length);
     const r = solveLexicographic(lp, objs);
     iterations += r.iterations;
     if (r.status !== "optimal") return null;
@@ -308,6 +314,11 @@ export function optimize(model: FlowModel, req: OptimizeRequest): OptimizeResult
       ...top(waste, (a, b) => a.localeCompare(b)).map((m) => (j: number) => model.recipes[j]!.eff.recipe.machine !== m),
       ...top(wasteOf, (a, b) => a - b).map((r) => (j: number) => j !== r),
     ];
+    // Recettes du modèle qui produisent chaque objet (étape 6).
+    const producersOf = new Map<string, number[]>();
+    model.recipes.forEach((p, j) => {
+      for (const [k, v] of Object.entries(p.perMin)) if (v > 0) producersOf.set(k, [...(producersOf.get(k) ?? []), j]);
+    });
     // Réglage unique : chaque réglage d'une machine du plan, seul (ex. tous les puits à la même profondeur).
     for (const group of req.variants ?? []) {
       const ids = new Set(group);
@@ -328,19 +339,92 @@ export function optimize(model: FlowModel, req: OptimizeRequest): OptimizeResult
       const pc = prune(c, allow);
       if (holds(pc) && better(pc, x)) x = pc;
     }
+    // 6. Coût réel de l'arrondi dans le simplexe lui-même : chaque recette utilisée voit son coefficient multiplié par
+    //    (total une fois arrondie) ÷ (total fractionnaire), et l'on recommence jusqu'à ce que les recettes utilisées ne
+    //    changent plus. Une étape à 0,01 machine compte alors pour une machine entière : une voie faite de petites étapes
+    //    perd sa fausse avance (Coal 352/s : électrolyse au lieu de Table Salt + Sulfuric Acid, retour du 2026-12-13).
+    //    Les recettes non utilisées gardent le dernier multiplicateur connu.
+    if (!req.keepRecipes && req.roundingSearch !== false && critLevel >= 0) {
+      const scaleOf = (v: number[], scale: Map<number, number>) =>
+        model.recipes.forEach((p, j) => {
+          const t = v[j]!;
+          if (t <= 1e-9) return;
+          const exact = p.parts ? p.parts.reduce((s, q) => s + (q.perFarm ? q.count : t * q.count) * value(q), 0) : t * value(p);
+          if (exact > 1e-12) scale.set(j, Math.max(1, rounded(p, t, value) / exact));
+        });
+      /** Rondes de mise à l'échelle sur les recettes permises ; garde le meilleur total entier dans `x`. */
+      const scaled = (allow: (j: number) => boolean, start: Map<number, number>, from: number[]) => {
+        const scale = new Map(start);
+        let cur = from;
+        const seen = new Set<string>();
+        for (let round = 0; round < 6; round++) {
+          scaleOf(cur, scale);
+          const c = solveOn((j) => j >= nR || allow(j), scale);
+          if (!c) break;
+          const support = model.recipes.map((_, j) => (c[j]! > 1e-9 ? "1" : "0")).join("");
+          if (seen.has(support)) break;
+          seen.add(support);
+          const inSupport = (j: number) => c[j]! > 1e-9;
+          for (const cand of [c, prune(c, (j) => inSupport(j) && allow(j))]) if (holds(cand) && better(cand, x!)) x = cand;
+          cur = c;
+        }
+        return scale;
+      };
+      const base = scaled(() => true, new Map(), x!);
+      // Puis sans les recettes utilisées dont les fournisseurs perdent le plus à l'arrondi (une recette remplaçable par
+      // une autre, au moins une sortie en commun), coûts réels compris : sans Table Salt + Sulfuric Acid, le simplexe
+      // non corrigé partait vers le pétrole et la liquéfaction du charbon (9 218 cases). Les quatre premières seulement :
+      // chaque essai refait plusieurs simplexes, et la recherche (objectif RP) résout des dizaines de plans.
+      const best = x!;
+      const lossOf = (v: number[], j: number) => {
+        const p = model.recipes[j]!;
+        const t = v[j]!;
+        const exact = p.parts ? p.parts.reduce((s, q) => s + (q.perFarm ? q.count : t * q.count) * value(q), 0) : t * value(p);
+        return rounded(p, t, value) - exact;
+      };
+      const upstream = new Map<number, number>();
+      model.recipes.forEach((p, j) => {
+        if (best[j]! <= 1e-9) return;
+        if (!Object.entries(p.perMin).some(([k, v]) => v > 0 && (producersOf.get(k) ?? []).some((o) => o !== j))) return;
+        let loss = 0;
+        for (const [k, v] of Object.entries(p.perMin)) if (v < 0) for (const i of producersOf.get(k) ?? []) if (i !== j && best[i]! > 1e-9) loss += lossOf(best, i);
+        if (loss > 1e-6) upstream.set(j, loss);
+      });
+      for (const j of top(upstream, (a, b) => a - b)) scaled((k) => k !== j, base, best);
+      // Et sans une machine entière (toutes ses recettes) : Gasoline sans Mineshaft Drill, place d'abord, tombait plus
+      // bas que le plan qui en avait le droit (40 774 contre 40 856 cases).
+      const byMachine = new Map<string, number>();
+      model.recipes.forEach((p, j) => {
+        if (best[j]! <= 1e-9) return;
+        const m = p.eff.recipe.machine;
+        const other = Object.entries(p.perMin).some(([k, v]) => v > 0 && (producersOf.get(k) ?? []).some((o) => model.recipes[o]!.eff.recipe.machine !== m));
+        if (other) byMachine.set(m, (byMachine.get(m) ?? 0) + lossOf(best, j) + (upstream.get(j) ?? 0));
+      });
+      // Repart d'un simplexe neuf sans la machine, comme si elle n'existait pas.
+      for (const m of top(byMachine, (a, b) => a.localeCompare(b)).slice(0, 2)) {
+        const allow = (k: number) => model.recipes[k]!.eff.recipe.machine !== m;
+        const start = solveOn((k) => k >= nR || allow(k));
+        if (!start) continue;
+        const ps = prune(start, allow);
+        if (holds(ps) && better(ps, x!)) x = ps;
+        scaled(allow, new Map(), ps);
+      }
+    }
   }
+  const sol = x; // jamais null : x n'est remplacé que par un essai réussi
+  if (!sol) return fail();
   const keep = (v: number) => v > 1e-9;
   const machines = new Map<string, number>();
   model.recipes.forEach((p, j) => {
-    if (keep(x[j]!)) machines.set(p.id, x[j]!);
+    if (keep(sol[j]!)) machines.set(p.id, sol[j]!);
   });
   const imports = new Map<string, number>();
-  for (const im of b.imports) if (keep(x[im.col]!)) imports.set(im.item, x[im.col]!);
+  for (const im of b.imports) if (keep(sol[im.col]!)) imports.set(im.item, sol[im.col]!);
   const sells = new Map<string, number>();
-  for (const s of b.sells) if (keep(x[s.col]!)) sells.set(s.item, x[s.col]!);
+  for (const s of b.sells) if (keep(sol[s.col]!)) sells.set(s.item, sol[s.col]!);
   const depots = new Map<string, number>();
-  for (const d of b.depots) if (keep(x[d.col]!)) depots.set(d.id, x[d.col]!);
+  for (const d of b.depots) if (keep(sol[d.col]!)) depots.set(d.id, sol[d.col]!);
   const supplies = new Map<string, number>();
-  for (const s of b.supplies) if (keep(x[s.col]!)) supplies.set(s.item, x[s.col]!);
-  return { status: "ok", machines, imports, energyImport: b.energyCol >= 0 && keep(x[b.energyCol]!) ? x[b.energyCol]! : 0, sells, supplies, depots, impossible, iterations };
+  for (const s of b.supplies) if (keep(sol[s.col]!)) supplies.set(s.item, sol[s.col]!);
+  return { status: "ok", machines, imports, energyImport: b.energyCol >= 0 && keep(sol[b.energyCol]!) ? sol[b.energyCol]! : 0, sells, supplies, depots, impossible, iterations };
 }
