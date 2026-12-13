@@ -62,6 +62,20 @@ export function solveFromGraph(data: GameData, player: PlayerState, g: Graph, ba
   return { ...r, request, plan: solve(data, player, request) };
 }
 
+/**
+ * Plan du graphe tel quel (graphe importé, retours du 2026-12-13) : ses recettes et ses machines exactes, sans que le
+ * solveur choisisse ni arrondisse (même partage entre deux recettes d'un même objet). `item` : l'objectif si le graphe
+ * n'a pas de cible. null si rien à calculer.
+ */
+export function exactFromGraph(data: GameData, player: PlayerState, g: Graph, base: Partial<SolveRequest> = {}, item: string | null = null): Plan | null {
+  const target = g.target?.item ?? item;
+  const exactMachines: Record<string, number> = {};
+  for (const n of g.nodes) if (data.recipes.has(n.recipeId) && n.machines > 0) exactMachines[n.recipeId] = (exactMachines[n.recipeId] ?? 0) + n.machines;
+  if (!target || !Object.keys(exactMachines).length) return null;
+  const { fixedMachines: _f, finalMachines: _m, moneyPerMin: _p, energyMFps: _e, demands: _d, ...rest } = base;
+  return solve(data, player, { ...rest, item: target, ratePerMin: 0, onlyRecipes: Object.keys(exactMachines), exactMachines });
+}
+
 export type NodeChange = { id: NodeId; recipeId: string; before: number; after: number | null; fixed: boolean };
 
 export type GraphComparison = {

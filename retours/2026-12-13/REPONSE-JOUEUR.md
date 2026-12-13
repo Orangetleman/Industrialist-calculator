@@ -41,3 +41,23 @@ bigger, and some got smaller. If you find a case that still looks wrong, send it
 them "to verify". You can help here: https://industrialist.myprisme.fr/#contribuer/verifier. The page opens on the
 "From the last plan" tab (only the values your last plan used); the **"All"** tab has the full list. Each one
 says what we know, what's missing and what to look at in game. Even one answer helps.
+
+---
+
+# Réponse 2 (à ses messages « it doesn't go exactly with the flow chart » et « 352 = 88 × 4 »)
+
+À poster par l'utilisateur après le déploiement du lot 5.
+
+---
+
+Thanks for the save file, it made this easy to track down! You were right: after an import, the Factory, dashboard and
+build plans still followed our own solver's proposal until you clicked "Recalculate", and that proposal picks its own
+recipes (hence the rock and grinders instead of your Iron Drills). Recalculate also re-optimises, so it could change
+your split between the Blast Furnace and the Blast Furnace MK2.
+
+Now an imported graph is followed as is: same recipes and same machine counts. With your 352 coal/s file: 31.8 Iron
+Drills, 0.75 Blast Furnace + 1 Blast Furnace MK2, 10.6 Ingot Molders… The banner says "Plan taken as is from your
+imported graph". "Recalculate" is still there if you want our solver to optimise it, but only when you ask.
+
+And got it for 352 = 4 × 88: the plan already splits the coal into 4 parallel collectors. Is 88/s per line what you'd
+expect in game, or would you rather have it as a setting?

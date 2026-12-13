@@ -84,7 +84,7 @@ import {
 } from "./progress.ts";
 import { PanZoom } from "./canvas.ts";
 import { GraphView, type GraphViewOptions, type GraphViewText } from "./graph-view.ts";
-import { applyComparison, balanceGraph, compareWithPlan, exportPollywrath, planToGraph, pollywrathToGraph, solveFromGraph, type Graph, type PollywrathMapFile } from "../engine/graph/index.ts";
+import { applyComparison, balanceGraph, compareWithPlan, exactFromGraph, exportPollywrath, planToGraph, pollywrathToGraph, solveFromGraph, type Graph, type PollywrathMapFile } from "../engine/graph/index.ts";
 import { graphMatchesPlan, keepLinks, linksSig, restoreLinks, loadGraphEdit, storeGraphEdit, type GraphEdit, type StoredGraphEdit } from "./graph-edit.ts";
 import { initBuildings } from "./buildings.ts";
 import { bindPrioChips, bindPrioList, focusItem, renderPrioChips, renderPrioItems } from "./prio-list.ts";
@@ -923,7 +923,8 @@ async function importPollywrath(file: File): Promise<void> {
   } catch {
     // pas de cible reconnue : le graphe s'ouvre quand même, la cible se marque à la main
   }
-  gedit = { sig: goalSig(), graph: pg.graph, solved: null, touched: true };
+  // Le plan suit le graphe importé tel quel (mêmes recettes, mêmes machines) ; « Recalculer » reste un choix (retours du 2026-12-13).
+  gedit = { sig: goalSig(), graph: pg.graph, solved: pg.graph, touched: true, exact: true };
   graphDoc = null;
   saveGraphEdit(true);
   settings.resultTab = "schema";
@@ -1200,7 +1201,7 @@ function ensurePlan(): void {
     poseSchem = null;
     const ready = pendingGraphPlan?.g === ge.solved ? pendingGraphPlan.plan : null;
     pendingGraphPlan = null;
-    const p = ready ?? solveFromGraph(pd, playerState(), ge.solved, baseRequest()).plan;
+    const p = ready ?? (ge.exact ? exactFromGraph(pd, playerState(), ge.solved, baseRequest(), settings.item) : solveFromGraph(pd, playerState(), ge.solved, baseRequest()).plan);
     if (p) {
       plan = withLineExtras(p);
       return;
@@ -1999,7 +2000,7 @@ function renderGraphBar(): void {
       cls = "due";
       html = `<p>${esc(t("gbar.due", { what: t(ge.solved ? "gbar.due.last" : "gbar.due.prop") }))}</p><span class="gbar-b">${b('data-gbar="recalc"', t("gbar.recalc"), true)}${b('data-gbar="back"', t("gbar.back"))}</span>`;
     } else if (ge.solved) {
-      html = `<p>${esc(t("gbar.solved"))}</p><span class="gbar-b">${b('data-gbar="back"', t("gbar.back"))}</span>`;
+      html = `<p>${esc(t(ge.exact ? "gbar.exact" : "gbar.solved"))}</p><span class="gbar-b">${b('data-gbar="back"', t("gbar.back"))}</span>`;
     }
   }
   const state = cls || "solved";
@@ -2121,6 +2122,7 @@ async function recalcGraph(rate?: number): Promise<void> {
   gedit = ge;
   ge.graph = next;
   ge.solved = next;
+  delete ge.exact;
   ge.touched = true;
   if (graphDoc) graphDoc.g = next;
   setGoalFromGraph(next);

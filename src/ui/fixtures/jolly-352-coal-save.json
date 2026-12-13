@@ -1,0 +1,642 @@
+{
+  "id": "save-mxl7v7ql-0",
+  "name": "352 coal/s",
+  "timestamp": 1797128430573,
+  "data": {
+    "version": 4,
+    "nodes": [
+      {
+        "id": "n-mxl7q528-0",
+        "type": "recipe",
+        "recipeId": "r_mineshaft_drill_01",
+        "machineCount": 7.66323396567299,
+        "inputOrder": [
+          1,
+          0
+        ],
+        "outputOrder": [
+          0,
+          1,
+          2
+        ],
+        "position": {
+          "x": 4541,
+          "y": 598
+        },
+        "settings": {
+          "depth": 6000,
+          "drill_head": "steel",
+          "acid_type": "hydrochloric",
+          "has_machine_oil": "No"
+        }
+      },
+      {
+        "id": "n-mxl7qa2j-1",
+        "type": "recipe",
+        "recipeId": "r_chemical_plant_15",
+        "machineCount": 1,
+        "inputOrder": [
+          3,
+          0,
+          1,
+          2
+        ],
+        "outputOrder": [
+          0
+        ],
+        "position": {
+          "x": 1178,
+          "y": 546
+        },
+        "settings": {
+          "efficiency_factor": 120
+        }
+      },
+      {
+        "id": "n-mxl7qcrn-2",
+        "type": "recipe",
+        "recipeId": "r_lathe_03",
+        "machineCount": 0.9085043231384701,
+        "inputOrder": [
+          0
+        ],
+        "outputOrder": [
+          0
+        ],
+        "position": {
+          "x": 3990,
+          "y": 845
+        },
+        "settings": {}
+      },
+      {
+        "id": "n-mxl7qwpf-8",
+        "type": "recipe",
+        "recipeId": "r_blast_furnace_MK2_04",
+        "machineCount": 1,
+        "inputOrder": [
+          1,
+          0
+        ],
+        "outputOrder": [
+          0
+        ],
+        "position": {
+          "x": 3420,
+          "y": 819
+        },
+        "settings": {}
+      },
+      {
+        "id": "n-mxl7rf0i-c",
+        "type": "recipe",
+        "recipeId": "r_ingot_molder_03",
+        "machineCount": 10.6,
+        "inputOrder": [
+          0
+        ],
+        "outputOrder": [
+          0
+        ],
+        "position": {
+          "x": 2850,
+          "y": 871
+        },
+        "settings": {}
+      },
+      {
+        "id": "n-mxl7rl03-d",
+        "type": "recipe",
+        "recipeId": "r_blast_furnace_09",
+        "machineCount": 0.7490213791026671,
+        "inputOrder": [
+          1,
+          0
+        ],
+        "outputOrder": [
+          0
+        ],
+        "position": {
+          "x": 3420,
+          "y": 1118
+        },
+        "settings": {}
+      },
+      {
+        "id": "n-mxl7ry79-f",
+        "type": "recipe",
+        "recipeId": "r_industrial_electric_furnace_08",
+        "machineCount": 10.6,
+        "inputOrder": [
+          0
+        ],
+        "outputOrder": [
+          0
+        ],
+        "position": {
+          "x": 2299,
+          "y": 871
+        },
+        "settings": {}
+      },
+      {
+        "id": "n-mxl7s02i-g",
+        "type": "recipe",
+        "recipeId": "r_chemical_reactor_14",
+        "machineCount": 0.53,
+        "inputOrder": [
+          1,
+          0
+        ],
+        "outputOrder": [
+          1,
+          0
+        ],
+        "position": {
+          "x": 1729,
+          "y": 819
+        },
+        "settings": {}
+      },
+      {
+        "id": "n-mxl7sedw-h",
+        "type": "recipe",
+        "recipeId": "r_iron_drill_01",
+        "machineCount": 31.8,
+        "inputOrder": [],
+        "outputOrder": [
+          0
+        ],
+        "position": {
+          "x": 1178,
+          "y": 949
+        },
+        "settings": {}
+      },
+      {
+        "id": "n-mxl7skxq-i",
+        "type": "recipe",
+        "recipeId": "r_blast_furnace_MK2_03",
+        "machineCount": 0.53,
+        "inputOrder": [
+          1,
+          0
+        ],
+        "outputOrder": [
+          0
+        ],
+        "position": {
+          "x": 2850,
+          "y": 1118
+        },
+        "settings": {}
+      },
+      {
+        "id": "n-mxl7t5p5-j",
+        "type": "recipe",
+        "recipeId": "r_tree_farm_01",
+        "machineCount": 1,
+        "inputOrder": [
+          0
+        ],
+        "outputOrder": [
+          0
+        ],
+        "position": {
+          "x": 2299,
+          "y": 1118
+        },
+        "settings": {
+          "tree_count": 50
+        }
+      },
+      {
+        "id": "n-mxl7tdsc-k",
+        "type": "recipe",
+        "recipeId": "r_water_pump2_01",
+        "machineCount": 3.96,
+        "inputOrder": [],
+        "outputOrder": [
+          0
+        ],
+        "position": {
+          "x": 1729,
+          "y": 1118
+        },
+        "settings": {}
+      },
+      {
+        "id": "n-mxl7tow9-l",
+        "type": "recipe",
+        "recipeId": "r_atmospheric_distillation_plant_02",
+        "machineCount": 0.49019607843137236,
+        "inputOrder": [
+          0
+        ],
+        "outputOrder": [
+          0,
+          1
+        ],
+        "position": {
+          "x": 76,
+          "y": 689
+        },
+        "settings": {}
+      },
+      {
+        "id": "n-mxl7u0tw-m",
+        "type": "recipe",
+        "recipeId": "r_vaporizer_03",
+        "machineCount": 0.18518518518518556,
+        "inputOrder": [
+          0
+        ],
+        "outputOrder": [
+          0
+        ],
+        "position": {
+          "x": 627,
+          "y": 52
+        },
+        "settings": {}
+      },
+      {
+        "id": "n-mxl7u1hh-n",
+        "type": "recipe",
+        "recipeId": "r_electrolysis_plant_02",
+        "machineCount": 8.33333333333335,
+        "inputOrder": [
+          0
+        ],
+        "outputOrder": [
+          1,
+          0
+        ],
+        "position": {
+          "x": 627,
+          "y": 299
+        },
+        "settings": {}
+      },
+      {
+        "id": "n-mxl7u68f-o",
+        "type": "recipe",
+        "recipeId": "r_electrolysis_plant_01",
+        "machineCount": 8.33333333333335,
+        "inputOrder": [
+          0
+        ],
+        "outputOrder": [
+          0,
+          1
+        ],
+        "position": {
+          "x": 627,
+          "y": 598
+        },
+        "settings": {}
+      },
+      {
+        "id": "n-mxl7ucaf-q",
+        "type": "recipe",
+        "recipeId": "r_water_pump2_01",
+        "machineCount": 2.42,
+        "inputOrder": [],
+        "outputOrder": [
+          0
+        ],
+        "position": {
+          "x": -513,
+          "y": 520
+        },
+        "settings": {}
+      },
+      {
+        "id": "n-mxl7un1e-r",
+        "type": "recipe",
+        "recipeId": "r_air_separation_unit_01",
+        "machineCount": 0.18518518518518567,
+        "inputOrder": [],
+        "outputOrder": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "position": {
+          "x": 95,
+          "y": 52
+        },
+        "settings": {}
+      }
+    ],
+    "edges": [
+      {
+        "id": "e-mxl7qa2j-0",
+        "source": "n-mxl7qa2j-1",
+        "sourceIndex": 0,
+        "target": "n-mxl7q528-0",
+        "targetIndex": 1
+      },
+      {
+        "id": "e-mxl7qcrn-1",
+        "source": "n-mxl7qcrn-2",
+        "sourceIndex": 0,
+        "target": "n-mxl7q528-0",
+        "targetIndex": 0,
+        "orthogonalTurns": [
+          {
+            "x": 4427,
+            "y": 1001
+          },
+          {
+            "x": 4427,
+            "y": 832
+          }
+        ]
+      },
+      {
+        "id": "e-mxl7qwpf-7",
+        "source": "n-mxl7qwpf-8",
+        "sourceIndex": 0,
+        "target": "n-mxl7qcrn-2",
+        "targetIndex": 0
+      },
+      {
+        "id": "e-mxl7rf0i-b",
+        "source": "n-mxl7rf0i-c",
+        "sourceIndex": 0,
+        "target": "n-mxl7qwpf-8",
+        "targetIndex": 1,
+        "orthogonalTurns": [
+          {
+            "x": 3325,
+            "y": 1027
+          },
+          {
+            "x": 3325,
+            "y": 975
+          }
+        ]
+      },
+      {
+        "id": "e-mxl7rl03-c",
+        "source": "n-mxl7rl03-d",
+        "sourceIndex": 0,
+        "target": "n-mxl7qcrn-2",
+        "targetIndex": 0,
+        "orthogonalTurns": [
+          {
+            "x": 3876,
+            "y": 1300
+          },
+          {
+            "x": 3876,
+            "y": 1001
+          }
+        ]
+      },
+      {
+        "id": "e-mxl7rqe5-d",
+        "source": "n-mxl7rf0i-c",
+        "sourceIndex": 0,
+        "target": "n-mxl7rl03-d",
+        "targetIndex": 1,
+        "orthogonalTurns": [
+          {
+            "x": 3325,
+            "y": 1027
+          },
+          {
+            "x": 3325,
+            "y": 1274
+          }
+        ]
+      },
+      {
+        "id": "e-mxl7ry79-f",
+        "source": "n-mxl7ry79-f",
+        "sourceIndex": 0,
+        "target": "n-mxl7rf0i-c",
+        "targetIndex": 0
+      },
+      {
+        "id": "e-mxl7s02i-g",
+        "source": "n-mxl7s02i-g",
+        "sourceIndex": 0,
+        "target": "n-mxl7ry79-f",
+        "targetIndex": 0
+      },
+      {
+        "id": "e-mxl7sd8y-h",
+        "source": "n-mxl7qa2j-1",
+        "sourceIndex": 0,
+        "target": "n-mxl7s02i-g",
+        "targetIndex": 1,
+        "orthogonalTurns": [
+          {
+            "x": 1634,
+            "y": 780
+          },
+          {
+            "x": 1634,
+            "y": 975
+          }
+        ]
+      },
+      {
+        "id": "e-mxl7sedw-i",
+        "source": "n-mxl7sedw-h",
+        "sourceIndex": 0,
+        "target": "n-mxl7s02i-g",
+        "targetIndex": 0,
+        "orthogonalTurns": [
+          {
+            "x": 1634,
+            "y": 1105
+          },
+          {
+            "x": 1634,
+            "y": 1027
+          }
+        ]
+      },
+      {
+        "id": "e-mxl7skxq-j",
+        "source": "n-mxl7skxq-i",
+        "sourceIndex": 0,
+        "target": "n-mxl7rl03-d",
+        "targetIndex": 0,
+        "orthogonalTurns": [
+          {
+            "x": 3344,
+            "y": 1300
+          },
+          {
+            "x": 3344,
+            "y": 1326
+          }
+        ]
+      },
+      {
+        "id": "e-mxl7sp8i-k",
+        "source": "n-mxl7skxq-i",
+        "sourceIndex": 0,
+        "target": "n-mxl7qwpf-8",
+        "targetIndex": 0,
+        "orthogonalTurns": [
+          {
+            "x": 3344,
+            "y": 1300
+          },
+          {
+            "x": 3344,
+            "y": 1027
+          }
+        ]
+      },
+      {
+        "id": "e-mxl7sr1v-l",
+        "source": "n-mxl7skxq-i",
+        "sourceIndex": 0,
+        "target": "n-mxl7skxq-i",
+        "targetIndex": 0,
+        "orthogonalTurns": [
+          {
+            "x": 3268,
+            "y": 1300
+          },
+          {
+            "x": 3268,
+            "y": 1391
+          },
+          {
+            "x": 2831,
+            "y": 1391
+          },
+          {
+            "x": 2831,
+            "y": 1326
+          }
+        ]
+      },
+      {
+        "id": "e-mxl7t5p5-m",
+        "source": "n-mxl7t5p5-j",
+        "sourceIndex": 0,
+        "target": "n-mxl7skxq-i",
+        "targetIndex": 1
+      },
+      {
+        "id": "e-mxl7tdsc-n",
+        "source": "n-mxl7tdsc-k",
+        "sourceIndex": 0,
+        "target": "n-mxl7t5p5-j",
+        "targetIndex": 0
+      },
+      {
+        "id": "e-mxl7tow9-o",
+        "source": "n-mxl7tow9-l",
+        "sourceIndex": 1,
+        "target": "n-mxl7qa2j-1",
+        "targetIndex": 2,
+        "orthogonalTurns": [
+          {
+            "x": 1083,
+            "y": 897
+          },
+          {
+            "x": 1083,
+            "y": 858
+          }
+        ]
+      },
+      {
+        "id": "e-mxl7u0tw-p",
+        "source": "n-mxl7u0tw-m",
+        "sourceIndex": 0,
+        "target": "n-mxl7qa2j-1",
+        "targetIndex": 3,
+        "orthogonalTurns": [
+          {
+            "x": 1102,
+            "y": 208
+          },
+          {
+            "x": 1102,
+            "y": 702
+          }
+        ]
+      },
+      {
+        "id": "e-mxl7u1hh-q",
+        "source": "n-mxl7u1hh-n",
+        "sourceIndex": 0,
+        "target": "n-mxl7qa2j-1",
+        "targetIndex": 0,
+        "orthogonalTurns": [
+          {
+            "x": 1083,
+            "y": 507
+          },
+          {
+            "x": 1083,
+            "y": 754
+          }
+        ]
+      },
+      {
+        "id": "e-mxl7u4ro-r",
+        "source": "n-mxl7tow9-l",
+        "sourceIndex": 0,
+        "target": "n-mxl7u1hh-n",
+        "targetIndex": 0,
+        "orthogonalTurns": [
+          {
+            "x": 513,
+            "y": 845
+          },
+          {
+            "x": 513,
+            "y": 481
+          }
+        ]
+      },
+      {
+        "id": "e-mxl7u68f-s",
+        "source": "n-mxl7u68f-o",
+        "sourceIndex": 1,
+        "target": "n-mxl7qa2j-1",
+        "targetIndex": 1
+      },
+      {
+        "id": "e-mxl7ucaf-u",
+        "source": "n-mxl7ucaf-q",
+        "sourceIndex": 0,
+        "target": "n-mxl7tow9-l",
+        "targetIndex": 0
+      },
+      {
+        "id": "e-mxl7ugun-v",
+        "source": "n-mxl7ucaf-q",
+        "sourceIndex": 0,
+        "target": "n-mxl7u68f-o",
+        "targetIndex": 0
+      },
+      {
+        "id": "e-mxl7un1e-w",
+        "source": "n-mxl7un1e-r",
+        "sourceIndex": 2,
+        "target": "n-mxl7u0tw-m",
+        "targetIndex": 0
+      }
+    ],
+    "globalSettings": {
+      "global_pollution": 2,
+      "current_month": "January",
+      "difficulty": "sandbox",
+      "oreNodesEnabled": false,
+      "showVariantLimited": false
+    }
+  }
+}

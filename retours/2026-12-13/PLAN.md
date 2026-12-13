@@ -172,3 +172,20 @@ Ajout (2026-12-13, au lancement du lot 3) : terminer par une demande générale 
 outil plus fiable : répondre aux valeurs à vérifier dans l'interface dédiée
 https://industrialist.myprisme.fr/#contribuer/verifier, en expliquant comment y accéder (la page s'ouvre par défaut
 sur l'onglet « celles du dernier calcul » : dire où trouver la liste complète).
+
+## Lot 5 — l'Usine suit le graphe importé tel quel (2026-12-13, second retour de Jolly)
+
+Retour : « it doesn't go exactly with the flow chart » ; son graphe (vrai fichier `src/ui/fixtures/jolly-352-coal-save.json`)
+prend des Iron Drill pour le fer, l'Usine passait au Rock et aux broyeurs du Mineshaft Drill. Cause : après un import, le
+tableau de bord, l'Usine et les plans de pose suivaient la proposition du solveur tant qu'on n'avait pas cliqué
+« Recalculer » ; et « Recalculer » réoptimise (ses 0,75 Blast Furnace 09 remplacés par des Blast Furnace MK2).
+
+Fait : option `exactMachines` du solveur (machines exactes par recette, sans choix ni arrondi, écart de 0,1 % toléré car
+leurs nombres sont arrondis) et `exactFromGraph`. À l'import, le graphe devient le plan suivi (`GraphEdit.exact`, gardé
+au rechargement) ; bandeau « Plan tiré tel quel de ton graphe importé » ; « Recalculer » reste l'optimisation, au choix.
+Son vrai fichier : 17 étapes, mêmes recettes et mêmes machines (31,8 Iron Drill, 0,749 Blast Furnace + 1 Blast Furnace
+MK2), 351,98 Coal/s, aucun manque (`src/engine/graph/jolly-exact.test.ts`). Son vrai fichier diffère de notre
+reconstitution par la pollution (2 % au lieu de 0) et des réglages par défaut absents (rien de perdu à l'import).
+
+Remarque du joueur : 352 = 4 × 88, « 88u/s is the new standard » (88 Coal/s pour deux Coal Power Plant, ENR-02) ; notre
+plan fait déjà 4 collecteurs de Coal en parallèle.

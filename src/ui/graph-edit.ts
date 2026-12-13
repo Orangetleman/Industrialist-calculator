@@ -14,13 +14,14 @@ import type { Plan } from "../engine/solve.ts";
  * `links` : étape du plan → nœud, tels que posés avec le plan puis gardés par les gestes (`keepLinks`) ;
  * enregistrés pour qu'au rechargement un nœud ajouté à la main ne reprenne pas l'étape de même recette.
  */
-export type GraphEdit = { sig: string; graph: Graph; solved: Graph | null; touched: boolean; links?: Record<string, NodeId>; linksFor?: string };
+/** `exact` : graphe importé, son plan le reprend tel quel (exactFromGraph) au lieu de le recalculer (retours du 2026-12-13). */
+export type GraphEdit = { sig: string; graph: Graph; solved: Graph | null; touched: boolean; exact?: boolean; links?: Record<string, NodeId>; linksFor?: string };
 
 /** Ce qui s'enregistre (localStorage, plan enregistré) : les deux documents au format du fichier. */
-export type StoredGraphEdit = { v: 1; sig: string; graph: string; solved: string | null; touched: boolean; links?: Record<string, NodeId>; linksFor?: string };
+export type StoredGraphEdit = { v: 1; sig: string; graph: string; solved: string | null; touched: boolean; exact?: boolean; links?: Record<string, NodeId>; linksFor?: string };
 
 export function storeGraphEdit(e: GraphEdit): StoredGraphEdit {
-  return { v: 1, sig: e.sig, graph: writeGraphFile(e.graph), solved: e.solved ? writeGraphFile(e.solved) : null, touched: e.touched, ...(e.links ? { links: e.links, linksFor: e.linksFor ?? "" } : {}) };
+  return { v: 1, sig: e.sig, graph: writeGraphFile(e.graph), solved: e.solved ? writeGraphFile(e.solved) : null, touched: e.touched, ...(e.exact ? { exact: true } : {}), ...(e.links ? { links: e.links, linksFor: e.linksFor ?? "" } : {}) };
 }
 
 /** Relit un état enregistré ; null si abîmé (on repart de la proposition, sans rien deviner). */
@@ -32,7 +33,7 @@ export function loadGraphEdit(raw: unknown): GraphEdit | null {
     const graph = readGraphFile(r.graph).graph;
     const solved = typeof r.solved === "string" ? readGraphFile(r.solved).graph : null;
     const links = r.links && typeof r.links === "object" ? Object.fromEntries(Object.entries(r.links).filter(([, v]) => typeof v === "string")) : undefined;
-    return { sig: r.sig, graph, solved, touched: r.touched === true || !!solved, ...(links ? { links, linksFor: typeof r.linksFor === "string" ? r.linksFor : "" } : {}) };
+    return { sig: r.sig, graph, solved, touched: r.touched === true || !!solved, ...(r.exact === true && solved ? { exact: true } : {}), ...(links ? { links, linksFor: typeof r.linksFor === "string" ? r.linksFor : "" } : {}) };
   } catch {
     return null;
   }

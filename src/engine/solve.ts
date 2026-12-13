@@ -10,7 +10,7 @@ import { isMineshaftRecipe } from "./mineshaft.ts";
 import { farmCounts } from "./build/assembly.ts";
 import { Chooser, ratePerMachine, type Candidate, type Criterion, type LeafReason } from "./choose.ts";
 import { itemName, type GameData } from "./data.ts";
-import { optimize } from "./optimize.ts";
+import { optimize, type OptimizeResult } from "./optimize.ts";
 import type { TreeGrowthResult } from "./pollution.ts";
 import { excludedMachines, excludedMessage, type MachineFilter } from "./machine-filter.ts";
 import { buildFlowModel, ENERGY, POLLUTION, type DepotSpec, type FlowModel, type RecipeProc } from "./resources.ts";
@@ -114,6 +114,12 @@ export type SolveRequest = {
   fixedMachines?: Record<string, number>;
   /** Seulement ces recettes pour les objets qu'elles produisent (les autres objets restent libres). */
   onlyRecipes?: string[];
+  /**
+   * Machines exactes par recette (graphe importé, retours du 2026-12-13) : le plan les reprend telles quelles, sans
+   * rien choisir ni arrondir ; le débit de l'objectif est ce qu'elles produisent net. Une recette absente du modèle
+   * (verrouillée, inconnue) : le calcul ordinaire, avec ces recettes seulement (onlyRecipes).
+   */
+  exactMachines?: Record<string, number>;
   /** Filtre de machines du plan (S9) : écarter des machines, ou n'utiliser que certaines. */
   machines?: MachineFilter | null;
   /** false : plan dont seul le nombre fractionnaire de machines compte (recherche) ; le solveur saute sa recherche la plus coûteuse. */
@@ -301,6 +307,7 @@ const ceilTol = (x: number) => Math.ceil(x - 1e-9);
 const fmtNum = (x: number) => Math.round(x * 100) / 100;
 
 export function solve(data: GameData, player: PlayerState, req: SolveRequest): Plan {
+  if (req.exactMachines) return solveInner(data, player, { ...req, tiers: false }, false);
   const fixed = Object.entries(req.fixedMachines ?? {}).filter(([, n]) => Number.isFinite(n) && n >= 1);
   if (fixed.length && req.demands === undefined) return solveFixed(data, player, req, fixed);
   return solveAsuAware(data, player, req);
@@ -366,6 +373,37 @@ function withoutIdleAsu(data: GameData, req: SolveRequest, plan: Plan, other: Pl
   const [mine, theirs] = [wholeCost(plan, criterion), wholeCost(other, criterion)];
   const use = plan.steps.filter((s) => s.machine === ASU).reduce((t, s) => t + s.machinesExact, 0);
   return use >= ASU_MIN_USE && mine !== null && theirs !== null && mine < theirs ? plan : other;
+}
+
+/**
+ * Résultat « comme l'optimiseur » pour des machines données (graphe importé) : ce qui manque (au-delà de 0,1 %) devient
+ * un manque, le net de l'objectif son débit. null si une recette n'est pas dans le modèle.
+ */
+function exactResult(procs: readonly RecipeProc[], wanted: Record<string, number>, item: string | null): { res: OptimizeResult; rate: number } | null {
+  const byId = new Map(procs.map((p) => [p.id, p]));
+  const machines = new Map<string, number>();
+  for (const [id, x] of Object.entries(wanted)) {
+    if (!(x > 0)) continue;
+    if (!byId.has(id)) return null;
+    machines.set(id, x);
+  }
+  if (!machines.size) return null;
+  const net = new Map<string, number>();
+  const used = new Map<string, number>();
+  for (const [id, x] of machines)
+    for (const [k, v] of Object.entries(byId.get(id)!.perMin)) {
+      net.set(k, (net.get(k) ?? 0) + v * x);
+      if (v < 0) used.set(k, (used.get(k) ?? 0) - v * x);
+    }
+  const rate = item ? Math.max(0, net.get(item) ?? 0) : 0;
+  const imports = new Map<string, number>();
+  for (const [k, v] of net) {
+    if (k === ENERGY || k === POLLUTION) continue;
+    const need = (k === item ? rate : 0) - v;
+    // Leurs nombres sont arrondis (7,66323… machines) : un écart de 0,1 % de ce qui est consommé n'est pas un manque.
+    if (need > 1e-3 * Math.max(1e-6, used.get(k) ?? 0)) imports.set(k, need);
+  }
+  return { res: { status: "ok", machines, imports, energyImport: 0, sells: new Map(), supplies: new Map(), depots: new Map(), impossible: {}, iterations: 0 }, rate };
 }
 
 /** La même demande à un autre débit, quel que soit l'objectif (objet /min, argent $/min, énergie MF/s). */
@@ -553,7 +591,9 @@ function solveInner(data: GameData, player: PlayerState, req: SolveRequest, nest
     const how = depotUnlock ? msg("plan.noDepot.how", { list: { join: depotUnlock.missingNodes.map((n) => data.nodes.get(n)?.name ?? n), by: "flèche" } }) : undefined;
     warnings.push({ code: "dépôt", message: msg("plan.noDepot", { how }) });
   }
-  let res = run(ratePerMin);
+  const exact = req.exactMachines ? exactResult(model.recipes, req.exactMachines, noItem ? null : req.item) : null;
+  if (exact) ratePerMin = exact.rate;
+  let res = exact?.res ?? run(ratePerMin);
   // Une machine qui tourne sans arrêt (VID-04) consomme aussi pendant sa part inutile : le plan doit produire ce courant.
   if (energyMode || req.selfPowered) {
     for (let i = 0; i < 6 && res.status === "ok"; i++) {
