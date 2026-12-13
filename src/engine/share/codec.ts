@@ -125,6 +125,7 @@ export const SETTINGS_V1: readonly (readonly [string, unknown])[] = [
   ["cppTurbines", "0:5"],
   // Ajout du 2026-12-13 (retours d'un joueur) : croisements entre modules des plans de pose.
   ["crossings", "intersection"],
+  ["heads", "normal"],
 ];
 
 /** Égalité en profondeur (valeurs JSON, -0 ≠ 0, ordre des clés indifférent, clé à undefined ≠ clé absente). */

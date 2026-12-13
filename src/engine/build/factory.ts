@@ -17,6 +17,7 @@ import { alternatives, designModule, passageOptions, passageText, redesign, requ
 import { planLines, type Chain } from "./lines.ts";
 import { Grid, route, type Occupant } from "./route.ts";
 import { placeRusty, type RustyCrossing } from "./rusty.ts";
+import { placeValves, type ValveBypass } from "./valves.ts";
 import { msg, type Message } from "../message.ts";
 
 // Sens en nombres pour le chercheur des liaisons (S27 bis) : 0 nord, 1 est, 2 sud, 3 ouest (pair : vertical).
@@ -75,6 +76,8 @@ export type FactoryOptions = {
   evacSides?: Record<string, EvacSide>;
   /** Croisements entre modules en Rusty Pipe Intersection là où le débit et la place le permettent (`placeRusty`). */
   rusty?: boolean;
+  /** Entrées servies par une Item Valve Control par machine au lieu d'un té (têtes de forage, `placeValves`). */
+  valves?: string[];
   /** S42 : temps de calcul visé (ms). Passé ce temps, les essais facultatifs s'arrêtent et le meilleur plan trouvé est rendu (`cut`). */
   budgetMs?: number;
 };
@@ -92,6 +95,8 @@ export type FactoryInput = {
   /** Ressources à plusieurs lignes, et l'Overflow Gate (ports relevés). */
   lines?: ItemLines[];
   gates?: GateSet;
+  /** Item Valve Control (ports relevés), si l'option `valves` est demandée. */
+  valve?: { id: string; price: number | null; entry: PortsEntry };
   /** Machines ajoutées au plan pour partager un débit (déjà dans les étapes). */
   extras?: { key: string; n: number; item: string }[];
   /** S56 : catalogue du bac à sable, pour vérifier chaque module et chaque étape collée (sans lui, rien n'est vérifié). */
@@ -163,6 +168,8 @@ export type FactoryPlan = {
     allCrossings: number;
     /** Dont croisements en Rusty (option `rusty`). */
     rusty?: number;
+    /** Item Valve Control posées (option `valves`), leur prix, et les tés de ces collecteurs restés des tés. */
+    valves?: { n: number; cost: number | null; skipped: number };
     /** Électricité consommée par toute l'usine (MF/s). */
     total: number;
     relays: number;
@@ -179,6 +186,8 @@ export type FactoryPlan = {
   };
   /** Croisements posés en Rusty (option `rusty`) : ils remplacent le croisement d'une case et les bouts de tuyau droits de leur socle. */
   rusty?: RustyCrossing[];
+  /** Item Valve Control (option `valves`) : chacune remplace un té du collecteur et les deux bouts de tuyau droits voisins. */
+  valves?: ValveBypass[];
   /** Traces de calcul (essais, passages, prises), pour la mise au point. */
   debug: { tries: string[]; passages: string[]; taps: string[] };
 };
@@ -271,6 +280,8 @@ export function factoryInput(
   const nm = (id: string) => (names[id] ??= look.name(id));
   const gates = gateSet(look.gate, look.ports, cat);
   const lines = itemLines(plan, look, cat, gates);
+  const valveEntry = options.valves?.length && cat.valve ? look.ports[cat.valve.id] : undefined;
+  const valve = valveEntry?.footprint && cat.valve ? { id: cat.valve.id, price: cat.valve.price, entry: valveEntry } : null;
   const steps = plan.steps.map((s0): FactoryStep => {
     const extra = lines.filter((l) => l.from === s0.key).reduce((t, l) => t + l.extra, 0);
     // Ce que la machine détruit seule ne demande ni collecteur ni tuyau.
@@ -279,7 +290,8 @@ export function factoryInput(
     const m = look.machine(s.machine);
     const unit = units.get(s.machine);
     const base = m ? requestFromStep(s, look.isFluid, m.cost, s.recipeId ? look.outOrder?.(s.recipeId) : undefined, unit) : null;
-    const req = base ? { ...base, priority: pose.priority, ...(pose.tier3Only ? { tier3Only: true } : {}), ...(parts ? { parts } : {}) } : null;
+    const valves = valve && base?.inputs.some((f) => options.valves!.includes(f.item)) ? { valves: { id: valve.id, entry: valve.entry, items: new Set(options.valves) } } : {};
+    const req = base ? { ...base, priority: pose.priority, ...(pose.tier3Only ? { tier3Only: true } : {}), ...(parts ? { parts } : {}), ...valves } : null;
     for (const f of [...s.inputs, ...s.byproducts]) nm(f.item);
     const reserve = req ? null : (look.reserve?.(s.key) ?? null);
     return { key: s.key, machine: s.machine, label: reserve?.label ?? `${s.machineKind === "farm" ? "≈ " : ""}${s.machines} × ${nm(s.machine)}`, sub: nm(s.item), depth: s.depth, power: Math.max(0, s.energyAvg ?? 0), req, entry: look.ports[s.machine] ?? null, size: m?.size ?? null, ...(reserve ? { reserve } : {}) };
@@ -295,7 +307,7 @@ export function factoryInput(
       .filter(({ b, left }) => left > 1e-6 && !isVoided(plan, s, b.item))
       .map(({ b, left }): FactoryEvacReq => ({ from: s.key, item: b.item, perMin: left, ...(options.evacSides?.[b.item] ? { side: options.evacSides[b.item] } : {}) })),
   );
-  return { steps, edges, evac, names, cat, plot, options, ...(lines.length ? { lines } : {}), ...(Object.keys(gates).length ? { gates } : {}), ...(plan.lineExtras?.length ? { extras: plan.lineExtras } : {}), ...(look.sb ? { sb: look.sb } : {}) };
+  return { steps, edges, evac, names, cat, plot, options, ...(lines.length ? { lines } : {}), ...(Object.keys(gates).length ? { gates } : {}), ...(valve ? { valve } : {}), ...(plan.lineExtras?.length ? { extras: plan.lineExtras } : {}), ...(look.sb ? { sb: look.sb } : {}) };
 }
 
 /** Ressources dont le débit dépasse un tuyau, une seule étape les produisant : la répartition en lignes. */
@@ -2242,9 +2254,31 @@ export function designFactory(input: FactoryInput, progress: FactoryProgress = (
         },
       })
     : [];
+  // Retours du 2026-12-13 (lot 4) : valve bypass des entrées qu'on ne préremplit pas, sur demande seulement.
+  // Usine recalculée : les collecteurs raccordés sont des tuyaux de l'usine ; ils priment sur ceux du module.
+  const valveView = (b: Box) => {
+    if (!full || !b.mod) return b;
+    const at = new Map(b.mod.pieces.map((p) => [`${p.x},${p.y}`, p]));
+    for (const [key, o] of grid.cells) {
+      if (o.kind !== "tuyau") continue;
+      const [x, y] = key.split(",").map(Number) as [number, number];
+      if (x < b.x || y < b.y || x >= b.x + b.w || y >= b.y + b.h) continue;
+      const links = [...o.links];
+      at.set(`${x - b.x},${y - b.y}`, { x: x - b.x, y: y - b.y, net: o.net, links, role: o.cross ? "croisement" : links.length >= 4 ? "croix" : links.length === 3 ? "té" : "droit", pieceId: null, ...(o.cross ? { crossNet: o.cross.net, crossLinks: [...o.cross.links] } : {}) });
+    }
+    return { ...b, mod: { ...b.mod, pieces: [...at.values()] } };
+  };
+  const netItem = (id: string) => {
+    const [k, sub] = id.split("~");
+    if (sub !== undefined) return byKey.get(k!)?.mod?.nets.find((q) => q.id === sub)?.item ?? null;
+    return (nets.find((q) => q.id === id) ?? evacs.find((q) => q.id === id))?.item ?? id.split(":").pop()!.replace(/#\d+$/, "");
+  };
+  const vb = input.valve && input.options?.valves?.length ? placeValves(boxes.map((b) => ({ ...valveView(b), itemOf: netItem })), { id: input.valve.id, entry: input.valve.entry, items: new Set(input.options.valves) }) : null;
+  const valves = vb?.valves ?? [];
   progress(1, msg("fac.step.done"));
   return {
     ...(rusty.length ? { rusty } : {}),
+    ...(valves.length ? { valves } : {}),
     ...(cut ? { cut: true as const } : {}),
     W,
     H,
@@ -2270,6 +2304,7 @@ export function designFactory(input: FactoryInput, progress: FactoryProgress = (
       crossings,
       allCrossings: pipeList.filter((o) => o.kind === "tuyau" && o.cross).length + (through ? 0 : moduleCrossings),
       ...(rusty.length ? { rusty: rusty.length } : {}),
+      ...(vb && (valves.length || vb.skipped) ? { valves: { n: valves.length, cost: input.valve!.price === null ? null : valves.length * input.valve!.price, skipped: vb.skipped } } : {}),
       total: boxes.reduce((s, b) => s + b.power, 0),
       relays: links.reduce((s, l) => s + l.relays, 0),
       upgraded,

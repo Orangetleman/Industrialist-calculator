@@ -37,6 +37,8 @@ export type ModuleSvgOptions = {
   flows?: FlowArrow[];
   /** Infobulle d'un réseau que le module ne connaît pas (tuyau de l'usine) ; null : celle du module. */
   netTip?: (net: string) => string | null;
+  /** Blocs posés par-dessus les tuyaux (Item Valve Control du lot 4), en cases du module, avec leur infobulle. */
+  overlays?: { x: number; y: number; w: number; h: number; cls: string; tip: string }[];
 };
 
 /** Rôle d'une case de tuyau tirée de la grille de l'usine (pour l'infobulle et les tés). */
@@ -138,6 +140,7 @@ export function renderModuleSvg(m: ModulePlan, name: (id: string) => string, opt
     for (const id of p.covers) for (const q of plugs.get(id) ?? []) s += `<line class="m-plug" x1="${px}" y1="${py}" x2="${ox + q.x * C}" y2="${oy + q.y * C}" marker-end="url(#mfb)"/>`;
   }
   for (const p of m.poles) s += `<g class="pole" data-tip="${esc(`${name(p.pole)}${p.covers.length ? t("mv.pole.feeds", { list: p.covers.map((c) => c.slice(1)).join(", ") }) : t("mv.pole.relay")}`)}"><rect x="${ox + p.x * C}" y="${oy + p.y * C}" width="${C * p.w}" height="${C * p.h}" rx="4"/><text x="${ox + (p.x + p.w / 2) * C}" y="${oy + (p.y + p.h / 2) * C + 4}" text-anchor="middle">P</text></g>`;
+  for (const o of opts.overlays ?? []) s += `<rect class="${esc(o.cls)}" x="${ox + o.x * C + 1}" y="${oy + o.y * C + 1}" width="${o.w * C - 2}" height="${o.h * C - 2}" data-tip="${esc(o.tip)}"/>`;
   return { svg: s + "</svg>", width: W, height: H };
 }
 

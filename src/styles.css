@@ -2245,3 +2245,5 @@ body.lecture .me-chip { background: var(--steel-soft); color: var(--steel); }
 .pose-kpi dt { color: var(--muted); }
 .pose-kpi dd { margin: 0; font-weight: 600; }
 .pose-kpi dd small { font-weight: 400; color: var(--muted); }
+/* Valve bypass (bloc « Construction », lot 4) : l'Item Valve Control posée sur le collecteur de têtes. */
+.usine .u-valve, svg.module .u-valve { fill: color-mix(in srgb, #3d6fb8 55%, transparent); stroke: #9cc0f5; stroke-width: 1; }

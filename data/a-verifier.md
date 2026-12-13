@@ -716,6 +716,20 @@ n'est pas repris : une recette ajoutée doit avoir une sortie, ce que le moteur 
   amounts » (nombre d'objets, par quoi, ou proportion) ; (c) bypass servi, l'objet suivant part-il tout droit ou la
   valve bloque-t-elle ; où s'active « integrated overflow » ; (d) prises du Mineshaft Drill (jamais relevées : le
   plan les suppose) et nombre de têtes que son entrée accepte. Rien n'est codé avant ce relevé.
+  **Relevé du 2026-12-13** (éditeur de bâtiments, export du joueur, et captures de la fenêtre « Configure Valve » et
+  de l'écran du foreur) : Item Valve Control 1 × 3 cases, entrée en bas, sortie « non-bypassed » en haut, sorties
+  « Bypassed items 1/2 et 2/2 » à gauche et à droite de la case du milieu ; réglages « Amount to bypass in % »
+  (nombre, 100 par défaut) et « Bypass flow if it cannot distribute » (OFF/ON). Selon l'utilisateur : à 75 %, 75 objets
+  sur 100 vont sur le côté et 25 tout droit ; ON laisse le flux continuer tout droit quand les côtés sont pleins (c'est
+  l'« integrated overflow » du wiki). Mineshaft Drill 14 × 14 : entrée de tête en bas case 4 (« max 1 unit »),
+  sorties en bas cases 6 à 9, acide ou eau en haut case 8, Machine Oil en haut case 7, Dynamite à gauche case 7,
+  « Unused node » fluide à gauche case 8, prise haute tension. Intégré dans `data/ports.json` et
+  `data/interfaces.json`, et l'option est codée (`src/engine/build/valves.ts`) : valve k réglée sur
+  servies ÷ (servies + restantes), soit 13, 14, 17, 20, 25, 33, 50 % pour 8 foreuses, la dernière sur la sortie
+  droite. **Reste à relever** : (e) la case accepte-t-elle les décimales (12,5 %) ou seulement des entiers ; (f) avec
+  les deux côtés branchés, le pourcentage se partage-t-il moitié-moitié entre eux ; (g) quelle sortie du foreur donne
+  quel produit selon la profondeur (le plan les prend dans l'ordre des recettes) ; (h) si « ON » perd des têtes quand
+  une foreuse est pleine (ce que le plan suppose : non).
 - **ENR-01** (2026-12-09) Retour d'un joueur sur l'énergie (source « joueur ») : moteur diesel modulaire plutôt que
   Large Diesel Engine ; Coal Power Plant par défaut, au-delà d'environ 100 MMF/s ; turbines 0 : 5 ou 1 : 5 ; moteur
   32 cylindres, réglage 14 : 59. Confirmés par Miraheze : 32 cylindres, rapport 14, accélérateur 59 % (3 MMF/s,

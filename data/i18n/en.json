@@ -95,7 +95,11 @@
     "appui (un tick de signal)": "press (one signal tick)",
     "texte affiché": "text shown",
     "« les drapeaux » ont une interface : réponse de l'utilisateur (Q5) ; le wiki n'en dit rien": "“the flags” have an interface: user's answer (Q5); the wiki says nothing about it",
-    "réglage du drapeau (à relever)": "flag setting (to be recorded)"
+    "réglage du drapeau (à relever)": "flag setting (to be recorded)",
+    "bouton « Configure Valve » qui apparaît quand on s'approche du tuyau": "“Configure Valve” button that appears when you come close to the pipe",
+    "relevé de l'utilisateur dans l'éditeur de bâtiments et capture « Modify Machine » (2026-12-13) ; comportement décrit par l'utilisateur, essai en jeu": "recorded by the user in the building editor and “Modify Machine” screenshot (2026-12-13); behaviour described by the user, tested in game",
+    "part du flux envoyée sur les côtés : à 75 %, sur 100 objets, 75 vont sur le côté (ou se partagent entre les deux côtés raccordés) et 25 tout droit": "share of the flow sent to the sides: at 75%, out of 100 items, 75 go to the side (or are shared between both connected sides) and 25 straight on",
+    "ON : quand les côtés sont pleins, le flux continue tout droit (l'« integrated overflow » du wiki) ; OFF par défaut": "ON: when the sides are full, the flow carries on straight (the wiki's “integrated overflow”); OFF by default"
   },
   "modular.json": {
     "File:Treefarmguide1.png à Treefarmguide9.png": "File:Treefarmguide1.png to Treefarmguide9.png",

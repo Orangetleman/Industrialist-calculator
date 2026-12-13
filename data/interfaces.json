@@ -245,6 +245,18 @@
    "sources": [
     { "wiki": "jeu", "fetchedAt": "2026-10-16T12:00:00.000Z", "note": "« les drapeaux » ont une interface : réponse de l'utilisateur (Q5) ; le wiki n'en dit rien" }
    ]
+  },
+  "item-valve-control": {
+   "kind": "fenêtre",
+   "where": "bouton « Configure Valve » qui apparaît quand on s'approche du tuyau",
+   "settings": [
+    { "id": "bypass", "name": "Amount to bypass in %", "number": { "default": 100, "scales": null }, "note": "part du flux envoyée sur les côtés : à 75 %, sur 100 objets, 75 vont sur le côté (ou se partagent entre les deux côtés raccordés) et 25 tout droit" },
+    { "id": "overflow", "name": "Bypass flow if it cannot distribute", "choices": [{ "label": "OFF", "recipes": [] }, { "label": "ON", "recipes": [] }], "note": "ON : quand les côtés sont pleins, le flux continue tout droit (l'« integrated overflow » du wiki) ; OFF par défaut" }
+   ],
+   "effect": "aucun sur les crafts : répartit un flux d'objets",
+   "sources": [
+    { "wiki": "saisie", "fetchedAt": "2026-12-13T20:47:05.740Z", "note": "relevé de l'utilisateur dans l'éditeur de bâtiments et capture « Modify Machine » (2026-12-13) ; comportement décrit par l'utilisateur, essai en jeu" }
+   ]
   }
  }
 }

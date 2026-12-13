@@ -11,6 +11,7 @@ import { messageKey, msg, type Message } from "../message.ts";
 import type { SbCatalog } from "../sandbox/catalog.ts";
 import type { UnitBlock } from "./composite.ts";
 import { checkModule, type Check } from "./verify.ts";
+import { placeValves, type ValveLook } from "./valves.ts";
 
 export type Flow = { item: string; perMin: number; fluid: boolean };
 
@@ -57,6 +58,11 @@ export type ModuleRequest = {
   lineBase?: Record<string, number>;
   /** Machine composée : les blocs d'un exemplaire (moteur diesel modulaire). */
   unit?: UnitBlock[];
+  /**
+   * Valve bypass (retours du 2026-12-13, lot 4) : ces entrées passent par une Item Valve Control par machine ; les
+   * dispositions où chaque té du collecteur peut en devenir une passent devant (`placeValves`).
+   */
+  valves?: ValveLook;
 };
 
 export type Passage = { row: "haut" | "bas"; after: number };
@@ -683,7 +689,9 @@ export function designModule(req: ModuleRequest, entry: PortsEntry | null, wikiS
   const errors = (p: ModulePlan) => p.problems.filter((x) => x.level === "erreur").length;
   const pieceCount = (p: ModulePlan) => p.pieces.length + p.poles.length;
   type Metrics = Record<PoseCriterion, number>;
-  const score = (prio: PoseCriterion[], p: ModulePlan, m: Metrics) => [errors(p), ...prio.map((k) => m[k])];
+  // Valve bypass : les tés qui ne peuvent pas devenir une valve comptent juste après les erreurs.
+  const valveMiss = (p: ModulePlan) => (req.valves ? placeValves([{ key: "", x: 0, y: 0, mod: p }], req.valves).skipped : 0);
+  const score = (prio: PoseCriterion[], p: ModulePlan, m: Metrics) => [errors(p), valveMiss(p), ...prio.map((k) => m[k])];
   const order = (a: number[], b: number[]) => {
     for (let i = 0; i < a.length; i++) if (a[i] !== b[i]) return a[i]! - b[i]!;
     return 0;
@@ -717,7 +725,8 @@ export function designModule(req: ModuleRequest, entry: PortsEntry | null, wikiS
     return full.get(key)!;
   };
   // Les `tries` mieux estimées ; si le bac à sable les rejette toutes, les suivantes (jusqu'à 12).
-  const best = (count: number, prio: PoseCriterion[], tries = 3): ModulePlan | null => {
+  // Valve bypass : la place d'une valve à chaque té ne se voit qu'en vrai ; on en essaie davantage.
+  const best = (count: number, prio: PoseCriterion[], tries = req.valves ? 8 : 3): ModulePlan | null => {
     const ranked = probed.map((x, k) => ({ k, s: score(prio, x.p, estimate(x, count)) })).sort((a, b) => order(a.s, b.s));
     const got: ModulePlan[] = [];
     for (let i = 0; i < ranked.length && (i < tries || (sb && i < 12 && !got.some((p) => !errors(p)))); i++) {

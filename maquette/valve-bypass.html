@@ -79,8 +79,8 @@ svg text { font: 10px sans-serif; fill: #e8e0f5; }
         <line x1="210" y1="36" x2="210" y2="70"/><line x1="290" y1="30" x2="290" y2="70"/>
       </g>
       <g fill="#3d6fb8" stroke="#9cc0f5"><rect x="35" y="24" width="30" height="12"/><rect x="115" y="24" width="30" height="12"/><rect x="195" y="24" width="30" height="12"/></g>
-      <text x="38" y="104">≤ n</text><text x="118" y="104">≤ n</text><text x="198" y="104">≤ n</text><text x="278" y="104">reste</text>
-      <text x="10" y="150">Bleu : Item Valve Control (6 × 2 studs, 5 000 $), réglée sur n.</text>
+      <text x="36" y="104">25 %</text><text x="116" y="104">33 %</text><text x="196" y="104">50 %</text><text x="278" y="104">reste</text>
+      <text x="10" y="150">Bleu : Item Valve Control (1 × 3 cases, 5 000 $), en % sur le côté.</text>
       <text x="10" y="163">Chaque foreuse reçoit sa part dès la première tête.</text>
     </svg>
     <div class="rail">
@@ -97,17 +97,17 @@ svg text { font: 10px sans-serif; fill: #e8e0f5; }
         <div class="mq-r new"><span>Têtes de forage</span><div class="mq-s"><button type="button">Entrée normale</button><button type="button" aria-pressed="true">Valve bypass</button></div><span class="mq-i" style="outline:2px solid var(--accent,#ff8a1f)">i</span></div>
         <div class="mq-t">
           <b>Entrée normale</b> : un té par foreuse ; les premières se servent d'abord, jusqu'à remplir leur stock.<br>
-          <b>Valve bypass</b> : une Item Valve Control par foreuse (sauf la dernière), réglée sur « n » : chacune reçoit sa
-          part tout de suite, sans préremplir. 7 valves ici, 35 000 $.
+          <b>Valve bypass</b> : une Item Valve Control par foreuse (sauf la dernière), réglée en % (part servie ÷ part encore à servir),
+          « Bypass flow… » sur ON : chacune reçoit sa part tout de suite. 7 valves ici, 35 000 $.
         </div>
       </div>
     </div>
-    <p class="note">Dans le plan, les valves ont leur couleur et leur bulle (« régler sur n »). Le schéma .msch les pose
+    <p class="note">Dans le plan, les valves ont leur couleur et leur bulle (« Amount to bypass in % » sur 25 %, etc.). Le schéma .msch les pose
       aussi. Le chiffre « modules » ne bouge pas ; le prix du module oui.</p>
   </div>
 
   <div class="col wide">
-    <h1>Relevé en jeu, avant de coder</h1>
+    <h1>Relevé en jeu (reçu le 2026-12-13, voir VALVE-01)</h1>
     <div class="rail q">
       <p class="note">Le wiki donne seulement : 5 000 $, 6 × 2 studs, « 40 units input / 30 output / 40 bypassed »,
         « 120 units/s input, bypassed 60 units/s output », et la phrase « Outputs the input item to the bypass output in

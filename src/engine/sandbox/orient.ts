@@ -31,8 +31,13 @@ export function orientPipes(cat: SbCatalog, layout: Layout, first: number[] = []
       const pi = pipe(b)!;
       // Le port par lequel on arrive doit être l'entrée (ou la sortie en remontant) : sinon demi-tour.
       if (pi.role === "droit" && p.d !== (fwd ? "e" : "s")) b.r = (b.r + 2) % 4;
+      // Pièce spéciale (Overflow Gate, Item Valve Control) : ses ports gardent leur sens ; on n'y passe que d'une entrée
+      // vers ses sorties, ou en remontant d'une sortie vers ses entrées (lot 4 : sinon on ressort par l'autre sortie).
+      const special = pi.role === "spécial";
+      if (special && p.d !== (fwd ? "e" : "s") && p.d !== "l") continue;
       for (const q of portsOf(b)) {
         if (laneOf(b, q) !== l || portKey(q.cells!, q.dir as Dir) === portKey(p.cells!, p.dir as Dir)) continue;
+        if (special && q.d !== (fwd ? "s" : "e") && q.d !== "l") continue;
         const n = at.get(facingKey(q));
         if (n && n.p.t === q.t && pipe(n.b)) stack.push(n);
       }

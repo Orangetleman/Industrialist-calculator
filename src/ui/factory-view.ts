@@ -207,6 +207,10 @@ export function renderFactorySvg(f: FactoryPlan, name: Name, plot: Plot, tierOf:
   for (const q of f.rusty ?? []) {
     s += `<rect class="u-xing u-rusty" x="${q.x * C + 1}" y="${q.y * C + 1}" width="${q.size * C - 2}" height="${q.size * C - 2}" data-tip="${esc(t("uf.crossing.rusty", { piece: name(q.id), s: String(q.size), a: netItem(q.nets[0]) || t("uf.manifold"), b: netItem(q.nets[1]) || t("uf.manifold") }))}"/>`;
   }
+  // Valve bypass (bloc « Construction », lot 4) : l'Item Valve Control et son réglage, à la place du té.
+  for (const v of f.valves ?? []) {
+    s += `<rect class="u-valve" x="${v.x * C + 1}" y="${v.y * C + 1}" width="${v.w * C - 2}" height="${v.h * C - 2}" data-tip="${esc(t("uf.valve", { piece: name(v.id), pct: String(v.pct), serves: String(v.serves), total: String(v.serves + v.after) }))}"/>`;
+  }
   for (const [k, o] of f.cells) {
     if (o.kind !== "tuyau" || !o.cross || rustyAt.has(k)) continue;
     const [x, y] = k.split(",").map(Number) as [number, number];
@@ -341,7 +345,7 @@ export function renderFactoryInfo(f: FactoryPlan, name: Name, plot: Plot, tierOf
   const rustyN = st.rusty ?? 0;
   const kpis = `<p class="mod-sum"><b>${t("uf.k.title")}</b></p><dl class="pose-kpi">${[
     kpi("uf.k.size", t("uf.k.size.v", { w: String(f.W), h: String(f.H) })),
-    kpi("uf.k.mods", String(f.boxes.length), f.glued.length ? t("uf.n.contacts", { n: f.glued.length }).replace(/^, /, "") : ""),
+    kpi("uf.k.mods", String(f.boxes.length), [f.glued.length ? t("uf.n.contacts", { n: f.glued.length }).replace(/^, /, "") : "", st.valves?.n ? t("uf.k.valves", { n: st.valves.n, cost: st.valves.cost === null ? "?" : fmtMoney(st.valves.cost) }) : "", st.valves?.skipped ? t("uf.k.valves.skip", { n: st.valves.skipped }) : ""].filter(Boolean).join(semi())),
     kpi("uf.k.pipes", `${esc(fmt(st.allPipeCells, 0))} · ${st.allCrossings}`, [f.full ? "" : t("uf.k.pipes.inter", { a: fmt(st.pipeCells, 0) }), rustyN ? t("uf.k.rusty", { n: rustyN }) : ""].filter(Boolean).join(semi())),
     kpi("uf.k.power", `${esc(fmtMF(st.total))} · ${t("uf.n.poles", { n: String(f.poleNodes.length) })}`, (st.relays ? t("uf.relays", { n: String(st.relays) }) : "") + (st.transformers ? t("uf.transformers", { n: String(st.transformers) }) : "") + (st.upgraded ? t("uf.upgraded", { n: String(st.upgraded) }) : "") + ` ${esc(fmtMoney(st.polesCost))}`),
   ].join("")}</dl>`;
@@ -437,7 +441,8 @@ export function renderFactoryModule(
     if (!c) return null;
     return t("uf.mtip.manifold", { item: name(c.item), role: t(c.role === "entrée" ? "mv.net.in" : "mv.net.out"), owner: owner!.sub, r: fmt(c.perSec, 2), pipe: c.pipe ? t("mv.net.pipe", { t: c.pipe.tier === 1 ? "I" : "III", f: String(c.pipe.flowPerSec) }) : "" });
   };
-  const svg = renderModuleSvg(m, name, { pieces, flows: mine, item: itemOf, wide, color: (net) => color.get(itemOf(net)) ?? "#9aa7b4", netTip });
+  const overlays = (f.valves ?? []).filter((v) => v.box === key).map((v) => ({ x: v.x - b.x, y: v.y - b.y, w: v.w, h: v.h, cls: "u-valve", tip: t("uf.valve", { piece: name(v.id), pct: String(v.pct), serves: String(v.serves), total: String(v.serves + v.after) }) }));
+  const svg = renderModuleSvg(m, name, { pieces, flows: mine, item: itemOf, wide, color: (net) => color.get(itemOf(net)) ?? "#9aa7b4", netTip, overlays });
   // S26 : l'ordre de pose dans le sens où le module est posé dans l'usine, replié (le dessin suffit souvent).
   const info = renderModuleInfo(m, name, undefined, null, b.rot);
   const ins = f.nets.filter((n) => n.to.includes(key));
@@ -448,6 +453,7 @@ export function renderFactoryModule(
     <p class="mod-other">${t("uf.mod.version", { how: t(f.full ? "uf.mod.full" : "uf.mod.alone"), turn: turn ? t("uf.mod.turn", { turn }) : "", passage: passage ? ` ${txtHtml(passage.text)}.` : "" })}</p>
     ${ins.length ? `<p class="mod-other">${t("uf.mod.gets", { list: ins.map((n) => `${esc(name(n.item))} <span class="muted">${esc(t("uf.mod.from", { m: sub(n.from) }))}</span>`).join(", ") })}</p>` : ""}
     ${outs.length ? `<p class="mod-other">${t("uf.mod.sends", { list: outs.map((n) => `${esc(name(n.item))} ${esc(fmt(n.perMin, 0))}/min <span class="muted">${esc(t("uf.mod.to", { list: n.to.map(sub).join(and()) }))}</span>`).join(", ") })}</p>` : ""}
+    ${(f.valves ?? []).some((v) => v.box === key) ? `<p class="mod-other">${esc(t("uf.mod.valves", { list: (f.valves ?? []).filter((v) => v.box === key).map((v) => `${v.pct} %`).join(", ") }))}</p>` : ""}
     ${m.problems.length ? `<ul class="notices">${m.problems.map((p) => `<li${p.level === "erreur" ? ' class="bad"' : ""}>${txtHtml(p.message)}</li>`).join("")}</ul>` : ""}`;
   const items = [...new Set(m.nets.map((n) => n.item))];
   const legend = `<ul class="mod-legend">${items.map((it) => `<li><i style="background:${color.get(it) ?? "#9aa7b4"}"></i>${esc(name(it))}</li>`).join("")}<li><i class="sw-plug"></i>${t("mv.lg.plug")}</li>${m.poles.length ? `<li><i class="sw-pole"></i>${t("mv.lg.pole")}</li>` : ""}<li><i class="sw-flow"></i>${t("uf.lg.flow")}</li></ul>`;

@@ -15,6 +15,9 @@ import type { AddedItem, AddedRecipe, OverrideEntry, OverridesFile, Source } fro
 /** Croisements de tuyaux entre modules dans les plans de pose. */
 export const CROSSINGS = ["intersection", "rusty"] as const;
 export type Crossings = (typeof CROSSINGS)[number];
+/** Têtes de forage (bloc « Construction », lot 4) : un té par machine, ou une Item Valve Control. */
+export const HEAD_FEEDS = ["normal", "valve"] as const;
+export type HeadFeed = (typeof HEAD_FEEDS)[number];
 
 export type Goal = "objet" | "argent" | "énergie" | "recherche";
 export const GOALS: Goal[] = ["objet", "énergie", "recherche", "argent"];
@@ -149,6 +152,7 @@ export type Settings = {
    * Rusty Pipe Intersection (2 × 2, moins chère, 6/s) là où le débit et la place le permettent ; ou les éviter.
    */
   crossings: Crossings;
+  heads: HeadFeed;
   /** Plans de pose : ordre des critères qui départagent les dispositions. */
   posePriority: PoseCriterion[];
   /** Toute l'usine (S4) : calcul, liaisons collées, affichage (intérieur des modules, électricité, câbles vers les machines, vecteurs des liaisons). */
@@ -211,6 +215,7 @@ export const DEFAULT_SETTINGS: Settings = {
   energySource: "auto",
   cppTurbines: "0:5",
   crossings: "intersection",
+  heads: "normal",
 };
 
 const KEY_SETTINGS = "ind-calc:v1:settings";
@@ -268,6 +273,7 @@ export function cleanSettings(s: Partial<Settings>): Settings {
   if (out.distanceTiles !== null && !(out.distanceTiles >= 0)) out.distanceTiles = null;
   out.tier3Only = out.tier3Only === true;
   if (!(CROSSINGS as readonly unknown[]).includes(out.crossings)) out.crossings = DEFAULT_SETTINGS.crossings;
+  if (!(HEAD_FEEDS as readonly unknown[]).includes(out.heads)) out.heads = DEFAULT_SETTINGS.heads;
   out.posePriority = normalPriority(Array.isArray(out.posePriority) ? out.posePriority : undefined);
   const u = out.usine && typeof out.usine === "object" ? (out.usine as Partial<UsineView>) : {};
   out.usine = Object.fromEntries(Object.entries(DEFAULT_SETTINGS.usine).map(([k, v]) => [k, typeof u[k as keyof UsineView] === "boolean" ? u[k as keyof UsineView] : v])) as UsineView;

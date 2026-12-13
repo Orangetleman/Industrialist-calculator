@@ -49,6 +49,8 @@ class Builder {
   /** Pièce de tuyau de chaque case ; celles remplacées sont écartées à la fin (`list`), sans renuméroter à chaque fois. */
   at = new Map<string, Placed>();
   removed = new Set<Placed>();
+  /** Cases dont la pièce de tuyau est remplacée par un bloc posé à part (Item Valve Control d'un collecteur). */
+  skip = new Set<string>();
   sb: SbCatalog;
   /** Paires à relier par câble (bâtiments gardés par référence : les numéros changent quand une pièce est remplacée). */
   elec: [Placed, Placed][] = [];
@@ -72,6 +74,7 @@ class Builder {
    */
   piece(id: string | null, x: number, y: number, links: Dir[], crossLinks?: Dir[], fluidLinks?: Dir[]) {
     const k = `${x},${y}`;
+    if (this.skip.has(k)) return;
     const old = this.at.get(k);
     if (old) { this.removed.add(old); this.at.delete(k); }
     if (!id) { this.skipped.push("?"); return; }
@@ -213,7 +216,10 @@ export function layoutFromModule(m: ModulePlan, sb: SbCatalog): Converted {
  */
 export function layoutFromFactory(f: FactoryPlan, sb: SbCatalog, cat: Catalog, isFluid: (item: string) => boolean, tier3Only = false): Converted {
   const b = new Builder(sb);
+  // Valve bypass (option du bloc Construction) : la valve remplace le té du collecteur et ses deux voisins droits.
+  for (const v of f.valves ?? []) for (const c of v.cells) b.skip.add(c);
   for (const box of f.boxes) if (box.mod) b.module(box.mod, box.x, box.y, box.key, false);
+  for (const v of f.valves ?? []) b.add({ id: v.id, x: v.x, y: v.y, r: v.r });
   const setOf = (net: string) => {
     const [key, sub] = net.split("~");
     if (sub !== undefined) return f.boxes.find((x) => x.key === key)?.mod?.nets.find((n) => n.id === sub)?.pipe ?? null;

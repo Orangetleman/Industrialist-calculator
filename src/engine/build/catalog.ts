@@ -24,6 +24,11 @@ export type Catalog = {
   rusty: { objet: Piece | null; fluide: Piece | null; mixte: Piece | null };
   /** Overflow Gate : sert d'abord sa sortie principale, le surplus part sur les côtés. */
   gates: { objet: Piece | null; fluide: Piece | null };
+  /**
+   * Item Valve Control (retours du 2026-12-13, lot 4) : envoie un pourcentage réglé du flux sur ses côtés (« bypass »),
+   * le reste tout droit ; « Bypass flow if it cannot distribute » laisse passer tout droit quand les côtés sont pleins.
+   */
+  valve?: Piece | null;
   /** Portée en tuiles (unité du wiki) et en cases : relevé en jeu, une tuile = deux cases. */
   poles: { id: string; name: string; /** Poteau HV : relié au réseau normal par un HV Transformer (description du jeu). */ hv: boolean; perNodeMFps: number; nodes: number; /** Capacité du poteau : la somme de ses nœuds (relevé du 2026-10-13 : on compte le poteau comme si tous ses nœuds étaient reliés). */ capacityMFps: number; rangeTiles: number; rangeCells: number; size: { w: number; h: number }; price: number | null }[];
   /** HV Transformer : passe du réseau normal aux poteaux HV (et inversement). */
@@ -83,6 +88,7 @@ export function buildCatalog(logistics: LogisticsFile, power: PowerFile, poleRan
     crossings: { objet: piece("pipe-intersection"), fluide: piece("fluid-pipe-intersection"), mixte: piece("fluid-pipe-and-item-intersection") },
     rusty: { objet: piece("rusty-pipe-intersection"), fluide: piece("rusty-fluid-pipe-intersection"), mixte: piece("rusty-fluid-pipe-and-item-intersection") },
     gates: { objet: piece("item-overflow-gate"), fluide: piece("overflow-gate") },
+    valve: piece("item-valve-control"),
     poles,
     transformer: ((t) => (t ? { id: t.id, name: t.name, price: t.cost ?? null, flowPerSec: null } : null))(power.entries.find((e) => e.id === HV_TRANSFORMER)),
     // Relevés de l'utilisateur (2026-10-13) : Junction = 3 voies, Section = 4 voies ; un croisement de

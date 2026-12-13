@@ -171,6 +171,7 @@ import {
   planKey,
   planMachines,
   type Crossings,
+  type HeadFeed,
   type Goal,
   type PlanMachines,
   type ResultTab,
@@ -3494,8 +3495,8 @@ function showPoseSvg(f: { svg: string; width: number; height: number }, k: strin
 }
 
 /** Croisements entre modules (bloc « Construction ») : « Rusty 2×2 » seulement sans « Tier III » (raccord non relevé). */
-function crossOptions(): { rusty?: true } {
-  return settings.crossings === "rusty" && !settings.tier3Only ? { rusty: true } : {};
+function crossOptions(): { rusty?: true; valves?: string[] } {
+  return { ...(settings.crossings === "rusty" && !settings.tier3Only ? { rusty: true as const } : {}), ...(settings.heads === "valve" ? { valves: MINESHAFT.durability.heads.map((h) => h.item) } : {}) };
 }
 
 /**
@@ -3514,14 +3515,14 @@ function setPoseHead(html: string): void {
 
 /** Boutons du bloc « Construction » : l'état des réglages. */
 function renderPoseBuild(): void {
-  const on: Record<string, string> = { pipes: settings.tier3Only ? "1" : "0", gate: settings.usine.noGate ? "0" : "1", cross: settings.crossings, heads: "0" };
+  const on: Record<string, string> = { pipes: settings.tier3Only ? "1" : "0", gate: settings.usine.noGate ? "0" : "1", cross: settings.crossings, heads: settings.heads };
   for (const b of $("pose-build").querySelectorAll<HTMLButtonElement>("button[data-cb]")) b.setAttribute("aria-checked", String(on[b.dataset.cb!] === b.dataset.v));
 }
 
 /** Clé du calcul de toute l'usine : il est refait quand l'un de ces réglages change. */
 function factoryKey(v = settings.usine, sig = signature): string {
   const plot = plotOf(player);
-  return `${sig}|${settings.tier3Only}|${settings.crossings}|${JSON.stringify(gateAllowed())}|${settings.posePriority.join(",")}|${currentPorts().sig}|${plot ? `${plot.w}x${plot.h}` : ""}|${JSON.stringify(evacNow())}|${v.full ? "full" : v.glue ? "glue" : "mod"}`;
+  return `${sig}|${settings.tier3Only}|${settings.crossings}|${settings.heads}|${JSON.stringify(gateAllowed())}|${settings.posePriority.join(",")}|${currentPorts().sig}|${plot ? `${plot.w}x${plot.h}` : ""}|${JSON.stringify(evacNow())}|${v.full ? "full" : v.glue ? "glue" : "mod"}`;
 }
 /** Bords choisis pour les produits à évacuer de ce plan (S27). */
 const evacNow = () => settings.evacSides[planKey(settings.goal, settings.item) ?? ""] ?? {};
@@ -5242,6 +5243,10 @@ function bindPlan(): void {
       update(); // le plan peut avoir une machine de plus ou de moins
     } else if (b.dataset.cb === "cross") {
       settings.crossings = v as Crossings;
+      saveSettings(settings);
+      renderPose();
+    } else if (b.dataset.cb === "heads") {
+      settings.heads = v as HeadFeed;
       saveSettings(settings);
       renderPose();
     }
