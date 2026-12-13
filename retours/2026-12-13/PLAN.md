@@ -74,3 +74,37 @@ qui ouvre Toute l'usine ; ✕ revient au plan du solveur (retenu pour ces régla
 Mesuré dans le navigateur (réglages de pose du navigateur de test) :
 - Coal 352/s : 157 × 116, 302 × 66, 307 × 79 → le plan du solveur reste (électrolyse).
 - Gearbox 1/s : 109 × 116, 86 × 142, 137 × 97 → le deuxième est gardé (12 212 contre 12 644 cases).
+
+## Lot 2 — fait (2026-12-13)
+
+**Recettes spéciales (`src/engine/graph/pollywrath-special.ts`).** Chez eux, Chemical Plant, Mineshaft Drill, Tree
+Farm, Air Separation Unit, Alloyer, Boiler… sont des recettes « spéciales » : la sauvegarde ne garde que leur
+identifiant et les réglages du nœud. Leur code (commit 4d14532) a été lu comme du texte, jamais exécuté. Chaque nœud
+réglé devient une variante de notre recette, dont l'identifiant porte le réglage : `chemical_plant_15~v100e120`,
+`mineshaft_drill@6000~steel.hydrochloric.0`, `tree_01~f50h2s24`, `alloyer_01~t250`. Les quantités de base restent
+celles du wiki ; l'effet du réglage vient de nos écrans (Chemical Plant), de notre modèle (Mineshaft Drill) ou, à
+défaut, de leur code, marqué à vérifier (températures, règle des récolteurs : POL-16). Firebox : leur procédé et
+leur combustible donnent notre recette. Réglages qu'on ne sait pas calculer (échangeurs, Steam Condenser, Boiler,
+arbres autres que Tree) : gardés sur le nœud, listés dans la fenêtre d'import.
+
+**Liaisons.** Celles d'une recette spéciale se résolvent par produit (leur ordre de prises n'est pas le nôtre).
+La boucle d'un nœud sur lui-même (Coke Production qui reprend son Coke Fuel) est déjà dans notre recette nette :
+absorbée à l'import, recréée à l'export. Export : leurs réglages et leur ordre de prises
+(`pollywrath-map.json`, « special »), nombre de machines rendu (Tree Farm : nos arbres ÷ ceux d'une ferme).
+
+**Garde-fou.** Une variante ne sert qu'au plan qui l'impose (graphe ou plan importé), jamais à une proposition
+(`Chooser`, option `variants`). Dans la bulle du nœud, la variante se lit « réglage importé 100 % / 120 % ».
+
+**Graphe de Jolly** (`src/ui/fixtures/pollywrath-jolly-coal.json`, reconstruit d'après `5.webp`) : 18 nœuds, 0
+inconnu, 0 liaison perdue. Débits retrouvés : HCl réglé à 120 % d'efficacité (16,67 argon, chlore, hydrogène,
+8,33 eau distillée pour 10 HCl), Mineshaft Drill 6000 m 352 Coal/s sur 7,66 machines, Tree Farm de 50 arbres
+23,76 eau/s et 0,2757 bûche/s. Aller-retour export → import : même graphe. Tutoriel « Gearbox » : Boiler et Steam
+Cracking Plant reliés (25 liaisons au lieu de 21 ; les 4 perdues touchent le Gas Burner et le Van Depot, sans
+équivalent). Au navigateur, aux vrais clics (sauf le choix du fichier, simulé) : import, rechargement,
+« Recalculer » (leurs recettes gardées, HCl 1 → 0,99, Mineshaft 7,66 → 7,66).
+
+## Réponse au joueur (consigne de l'utilisateur, 2026-12-13)
+
+À rédiger à la fin, en anglais, jamais postée. Tenir compte du fil de discussion (ce qu'il a dit, dans quel
+ordre, sur quel ton) ; lui demander si on a bien identifié chaque problème, et sinon comment nous montrer ce
+qui le gêne (capture, fichier de graphe exporté, lien de partage du design, valeurs relevées en jeu).

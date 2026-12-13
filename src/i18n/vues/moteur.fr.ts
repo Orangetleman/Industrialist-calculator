@@ -256,6 +256,7 @@ export const moteurFr = {
   "eng.msd.energy": "Moyenne sur le cycle : 3,1 MMF/s en extraction (wiki), 0,1 MMF/s au changement de tête ; trajet compté 3,1 MMF/s faute de source (Industrialist Calculator : 2 / 0,5 / 0,1 MMF/s, MSD-04). Courant HV obligatoire.",
   "eng.msd.acid": "Acide compté pendant l'extraction seulement, comme Industrialist Calculator (MSD-05).",
   "eng.msd.note": "{head} · {acid}{oil} : une tête dure {extract} s d'extraction ; cycle {cycle} s ({pct} % du temps à extraire).",
+  "eng.pw.setting": "Réglage du nœud importé d'Industrialist Calculator ({what}) : effet calculé comme sur leur site ; le wiki ne le chiffre pas (POL-16), à vérifier en jeu.",
   "eng.msd.noAcid": "sans acide",
   // ------------------------------------------------------------ doutes décrits en entier (2026-12-09)
   ...doutesFr,

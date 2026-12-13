@@ -252,6 +252,7 @@ export const moteurEn: { [K in keyof typeof moteurFr]: Msg } = {
   "eng.msd.energy": "Average over the cycle: 3.1 MMF/s while extracting (wiki), 0.1 MMF/s while swapping heads; travel counted at 3.1 MMF/s for lack of a source (Industrialist Calculator: 2 / 0.5 / 0.1 MMF/s, MSD-04). Needs HV power.",
   "eng.msd.acid": "Acid counted only while extracting, as in Industrialist Calculator (MSD-05).",
   "eng.msd.note": "{head} · {acid}{oil}: one head lasts {extract} s of extraction; cycle {cycle} s ({pct}% of the time extracting).",
+  "eng.pw.setting": "Setting of the node imported from Industrialist Calculator ({what}): effect computed as on their site; the wiki does not give it (POL-16), to be checked in game.",
   "eng.msd.noAcid": "no acid",
   ...doutesEn,
 };

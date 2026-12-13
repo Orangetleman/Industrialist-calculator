@@ -27,6 +27,7 @@ import {
   liveGroups,
   membersOf,
   pollywrathToGraph,
+  SPECIAL_IDS,
   proxyMember,
   readGraphFile,
   writeGraphFile,
@@ -129,13 +130,18 @@ describe("Industrialist Calculator depuis l'éditeur", () => {
 
   it("leur graphe devient notre document : nœuds, positions, liaisons, cible ; sans équivalent : signalé", () => {
     expect(imp.name).toBe("Gearbox Tutorial");
-    const known = gearbox.data.nodes.filter((n) => map.recipes[n.recipeId] && data.recipes.has(map.recipes[n.recipeId]!));
+    // Recettes ordinaires (table) et spéciales reliées (Steam Cracking Plant, Boiler : retours du 2026-12-13).
+    const known = gearbox.data.nodes.filter((n) => (map.recipes[n.recipeId] && data.recipes.has(map.recipes[n.recipeId]!)) || SPECIAL_IDS.includes(n.recipeId));
     expect(imp.graph.nodes).toHaveLength(known.length);
     expect(imp.unknown.reduce((s, u) => s + u.nodes, 0)).toBe(gearbox.data.nodes.length - known.length);
     for (const u of imp.unknown) expect(map.recipes[u.id]).toBeUndefined();
-    // 21 arêtes sur 30 entre recettes connues (data/a-verifier.md, GRA-01), les autres comptées.
-    expect(imp.graph.edges).toHaveLength(21);
-    expect(imp.droppedEdges).toBe(9);
+    // Avant le 2026-12-13 : 21 arêtes sur 30 (les recettes spéciales laissées de côté). Les autres restent comptées.
+    // Toutes celles entre nœuds gardés passent ; la boucle du Boiler sur lui-même (eau rendue à sa propre entrée) est
+    // dans le nœud (nos recettes sont nettes) ; les 4 écartées touchent le Gas Burner ou le Van Depot (sans équivalent).
+    const left = new Set(gearbox.data.nodes.filter((n) => imp.unknown.some((u) => u.id === n.recipeId)).map((n) => n.id));
+    expect(imp.graph.edges).toHaveLength(25);
+    expect(imp.droppedEdges).toBe(gearbox.data.edges.filter((e) => left.has(e.source) || left.has(e.target)).length);
+    expect(imp.droppedEdges).toBe(4);
     expect(imp.graph.target?.item).toBe("gearbox");
     expect(imp.graph.rate).toBeGreaterThan(0);
     expect(imp.targetLost).toBe(false);

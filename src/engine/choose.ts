@@ -26,6 +26,8 @@ export type ChoiceOptions = {
   igloo?: boolean;
   /** Filtre de machines du plan (S9) : les recettes des machines écartées ne sont plus candidates. */
   machines?: MachineFilter | null;
+  /** Variantes réglées d'un graphe importé (« base~réglage », pollywrath-special.ts) permises ; les autres sont écartées. */
+  variants?: ReadonlySet<string> | null;
 };
 
 /** Recette évaluée dans le contexte du joueur (durée des arbres selon la pollution…). */
@@ -224,6 +226,8 @@ export class Chooser {
 
   /** Recette permise par le filtre de machines du plan (S9). */
   allowedRecipe(recipe: Recipe): boolean {
+    // Une variante réglée ne sert qu'au plan qui l'impose (graphe importé), jamais à une proposition.
+    if (recipe.id.includes("~") && !this.opts.variants?.has(recipe.id)) return false;
     return recipeAllowed(this.allowed, recipe);
   }
 

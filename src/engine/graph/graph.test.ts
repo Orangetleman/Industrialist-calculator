@@ -21,6 +21,7 @@ import {
   compareWithPlan,
   emptyGraph,
   exportPollywrath,
+  specialFor,
   GraphError,
   GraphHistory,
   graphToRequest,
@@ -344,15 +345,18 @@ describe("export Industrialist Calculator", () => {
   });
 
   it("arêtes : rang de la prise dans la recette, chaque bout retombe sur le bon produit", () => {
-    const inv = new Map(ex.save.data.nodes.flatMap((n) => (n.type === "recipe" ? [[n.id, data.recipes.get(map.recipes[n.recipeId]!)!] as const] : [])));
-    expect(ex.save.data.edges.length + ex.droppedEdges).toBe(graph.edges.length);
-    for (const e of ex.save.data.edges) expect(Object.keys(inv.get(e.source)!.outputs)[e.sourceIndex]).toBe(Object.keys(inv.get(e.target)!.inputs)[e.targetIndex]);
+    // Recettes ordinaires seulement (les spéciales suivent leur ordre de prises : pollywrath-jolly.test.ts).
+    const inv = new Map(ex.save.data.nodes.flatMap((n) => (n.type === "recipe" && map.recipes[n.recipeId] ? [[n.id, data.recipes.get(map.recipes[n.recipeId]!)!] as const] : [])));
+    // Les boucles d'un nœud sur lui-même (recette qui reprend son produit) s'ajoutent à nos liaisons.
+    const loops = ex.save.data.edges.filter((e) => e.source === e.target);
+    expect(ex.save.data.edges.length - loops.length + ex.droppedEdges).toBe(graph.edges.length);
+    for (const e of ex.save.data.edges) if (inv.has(e.source) && inv.has(e.target)) expect(Object.keys(inv.get(e.source)!.outputs)[e.sourceIndex]).toBe(Object.keys(inv.get(e.target)!.inputs)[e.targetIndex]);
     expect(ex.save.data.nodes.filter((n) => n.type === "recipe" && n.isTarget)).toHaveLength(1);
   });
 
   it("une recette sans équivalent chez eux n'est jamais remplacée", () => {
     const ours = new Set(Object.values(map.recipes));
-    const lonely = [...data.recipes.keys()].find((id) => !ours.has(id) && recipePorts(data, id).outs.length)!;
+    const lonely = [...data.recipes.keys()].find((id) => !ours.has(id) && !specialFor(id) && !(id === "tree_01") && recipePorts(data, id).outs.length)!;
     const g = applyCommand(graph, { type: "addNode", node: { recipeId: lonely, machines: 1, x: 0, y: 0 } }, data, world);
     const ex2 = exportPollywrath(g, data, map, { now: 1 });
     expect(ex2.missing.map((m) => m.recipeId)).toContain(lonely);

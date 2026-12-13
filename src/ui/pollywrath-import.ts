@@ -5,6 +5,9 @@
 // nous sont signalées, jamais inventées. Correspondance : data/pollywrath-map.json.
 
 import type { GameData } from "../engine/data.ts";
+import { importSpecial, withVariants } from "../engine/graph/pollywrath-special.ts";
+import type { MineshaftFile } from "../engine/mineshaft.ts";
+import type { FarmRates } from "../engine/modular-calc.ts";
 import { t } from "../i18n/i18n.ts";
 
 export type PollywrathMap = { recipes: Record<string, string>; missing: Record<string, string> };
@@ -22,40 +25,43 @@ export type ImportedGraph = {
 
 export type ImportResult = { item: string; ratePerMin: number; graph: ImportedGraph };
 
-type Node = { type?: string; recipeId?: unknown; machineCount?: unknown; isTarget?: unknown };
+type Node = { type?: string; recipeId?: unknown; machineCount?: unknown; isTarget?: unknown; settings?: unknown };
 
 /** Lit le fichier ; lève une Error au message traduit si rien n'est utilisable. */
-export function parsePollywrathSave(raw: unknown, data: GameData, map: PollywrathMap, fileName = ""): ImportResult {
+export function parsePollywrathSave(raw: unknown, base: GameData, map: PollywrathMap, fileName = "", ctx: { mineshaft?: MineshaftFile | null; farm?: FarmRates | null } = {}): ImportResult {
   const r = (raw && typeof raw === "object" ? raw : {}) as { name?: unknown; data?: { nodes?: unknown }; nodes?: unknown };
   const nodes = Array.isArray(r.data?.nodes) ? r.data!.nodes : Array.isArray(r.nodes) ? r.nodes : null;
   if (!nodes) throw new Error(t("pw.err.format"));
   const recipeNodes = (nodes as Node[]).filter((n) => n && typeof n === "object" && (n.type === undefined || n.type === "recipe") && typeof n.recipeId === "string");
   if (!recipeNodes.length) throw new Error(t("pw.err.empty"));
 
-  const ours = (theirId: string): string | null => {
-    const id = map.recipes[theirId];
+  // Recettes spéciales (Chemical Plant, Mineshaft Drill, Tree Farm…) : notre variante réglée, comme dans le graphe.
+  const special = new Map(recipeNodes.map((n) => [n, map.recipes[n.recipeId as string] ? null : importSpecial(n.recipeId as string, (n.settings && typeof n.settings === "object" ? n.settings : {}) as Record<string, unknown>, base, ctx)]));
+  const data = withVariants(base, [...special.values()].flatMap((x) => (x ? [x.recipeId] : [])), ctx);
+  const oursOf = (n: Node): string | null => {
+    const id = special.get(n)?.recipeId ?? map.recipes[n.recipeId as string];
     return id && data.recipes.has(id) ? id : null;
   };
   const theirs: Record<string, number> = {};
   const unknown: Record<string, string> = {};
   for (const n of recipeNodes) {
     const id = n.recipeId as string;
-    const mine = ours(id);
+    const mine = oursOf(n);
     if (!mine) {
       unknown[id] = map.missing[id] ?? id;
       continue;
     }
-    const count = typeof n.machineCount === "number" && Number.isFinite(n.machineCount) && n.machineCount > 0 ? n.machineCount : 0;
+    const count = (typeof n.machineCount === "number" && Number.isFinite(n.machineCount) && n.machineCount > 0 ? n.machineCount : 0) * (special.get(n)?.machinesFactor ?? 1);
     theirs[mine] = (theirs[mine] ?? 0) + count;
   }
 
   const target = recipeNodes.find((n) => n.isTarget === true);
   if (!target) throw new Error(t("pw.err.noTarget"));
   const tid = target.recipeId as string;
-  const tr = ours(tid) ? data.recipes.get(ours(tid)!)! : null;
+  const tr = oursOf(target) ? data.recipes.get(oursOf(target)!)! : null;
   if (!tr) throw new Error(t("pw.err.targetUnknown", { id: unknown[tid] ?? tid }));
   const out = Object.entries(tr.outputs).find(([, q]) => typeof q === "number" && q > 0);
-  const count = typeof target.machineCount === "number" && target.machineCount > 0 ? target.machineCount : 0;
+  const count = (typeof target.machineCount === "number" && target.machineCount > 0 ? target.machineCount : 0) * (special.get(target)?.machinesFactor ?? 1);
   if (!out || !tr.durationS || !count) throw new Error(t("pw.err.targetRate"));
   const ratePerMin = Math.round(((count * (out[1] as number)) / tr.durationS) * 60 * 1000) / 1000;
 

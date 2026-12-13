@@ -38,7 +38,9 @@ describe("import d'un graphe Industrialist Calculator", () => {
   });
 
   it("recettes sans équivalent signalées par leur identifiant, jamais inventées", () => {
-    expect(Object.keys(res.graph.unknown).sort()).toEqual(["r_boiler_01", "r_gas_burner_01", "r_steam_cracking_plant_01", "r_van_depot_01"]);
+    // Boiler et Steam Cracking Plant (recettes spéciales chez eux) sont reliés depuis le 2026-12-13.
+    expect(Object.keys(res.graph.unknown).sort()).toEqual(["r_gas_burner_01", "r_van_depot_01"]);
+    expect(res.graph.recipes).toEqual(expect.arrayContaining(["boiler_01", "steam_cracking_plant_01"]));
     expect(res.graph.unknown.r_van_depot_01).toBe("r_van_depot_01");
   });
 

@@ -52,6 +52,7 @@ import {
   type NodeId,
   type PortRef,
 } from "../engine/graph/index.ts";
+import { variantSetting } from "../engine/graph/pollywrath-special.ts";
 import { ENERGY } from "../engine/resources.ts";
 import { t } from "../i18n/i18n.ts";
 import { PanZoom, type Box } from "./canvas.ts";
@@ -1457,7 +1458,7 @@ export class GraphView {
       const opt = (rid: string) => {
         const x = data.recipes.get(rid)!;
         const ins = Object.keys(x.inputs).filter((k) => k !== ENERGY).map((k) => T.item(k));
-        return `<option value="${esc(rid)}"${rid === n.recipeId ? " selected" : ""}>${esc([T.machine(x.machine), x.durationS ? T.cycle(x.durationS) : "", ins.join(" + ")].filter(Boolean).join(" · "))}</option>`;
+        return `<option value="${esc(rid)}"${rid === n.recipeId ? " selected" : ""}>${esc([T.machine(x.machine), x.durationS ? T.cycle(x.durationS) : "", ins.join(" + "), variantSetting(rid) ? t("gv.b.variant", { s: variantSetting(rid)! }) : ""].filter(Boolean).join(" · "))}</option>`;
       };
       this.bub.innerHTML = `<header><b data-b-title></b><button type="button" data-b="close" title="${esc(t("gv.close"))}" aria-label="${esc(t("gv.close"))}">${icon("close")}</button></header>
         <div class="gv-brow"><span>${esc(t("gv.b.machines"))}</span><span class="gv-cnt"><button type="button" data-b="less" title="${esc(t("gv.b.less"))}" aria-label="${esc(t("gv.b.less"))}">−</button><input data-b="n" inputmode="decimal" aria-label="${esc(t("gv.b.machines"))}" title="${esc(t("gv.b.n.tip"))}"><button type="button" data-b="more" title="${esc(t("gv.b.more"))}" aria-label="${esc(t("gv.b.more"))}">+</button></span></div>

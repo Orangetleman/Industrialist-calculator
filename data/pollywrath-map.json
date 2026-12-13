@@ -5,7 +5,9 @@
   "commit": "1c9ff48b31d0a871bf9e37f63475ebc6ca4b2b25",
   "generatedAt": "2026-11-16",
   "method": "même machine et mêmes produits en entrée et en sortie (identifiants p_/m_ convertis : préfixe ôté, _ → -) ; une seule recette chez nous, sinon absente",
-  "note": "Recettes spéciales de leur dépôt (src/data/special_recipes : boiler, gas_burner…) absentes de cette table : signalées par leur identifiant."
+  "note": "Recettes spéciales de leur dépôt (src/data/special_recipes : boiler, gas_burner…) absentes de cette table : signalées par leur identifiant.",
+  "specialCommit": "4d145325f4b778088a10974081685c38fc96087d",
+  "specialNote": "special : ordre des prises de leurs recettes spéciales (src/data/special_recipes), lu dans leur code le 2026-12-13 ; les entrées du Mineshaft Drill suivent ses réglages (tête, acide, huile)."
  },
  "recipes": {
   "r_large_pumpjack_01": "large_pumpjack_01",
@@ -416,5 +418,929 @@
   "r_industrial_press_02": "Plank Doubling (Industrial Press)",
   "r_industrial_press_05": "Iron Plate Doubling (Industrial Press)",
   "r_satellite_dish_01": "Satellite Dish (Satellite Dish)"
+ },
+ "special": {
+  "r_air_separation_unit_01": {
+   "ins": [],
+   "outs": [
+    "liquid-nitrogen",
+    "liquid-oxygen",
+    "liquid-argon",
+    "residue"
+   ]
+  },
+  "r_alloyer_01": {
+   "ins": [
+    "iron-ingot",
+    "aluminium-ingot",
+    "steam"
+   ],
+   "outs": [
+    "molten-ferroaluminium-alloy"
+   ]
+  },
+  "r_alloyer_02": {
+   "ins": [
+    "gold-ingot",
+    "aluminium-ingot",
+    "steam"
+   ],
+   "outs": [
+    "molten-purple-gold"
+   ]
+  },
+  "r_alloyer_03": {
+   "ins": [
+    "copper-ingot",
+    "zinc",
+    "steam"
+   ],
+   "outs": [
+    "liquid-brass"
+   ]
+  },
+  "r_big_liquid_burner_01": {
+   "ins": [],
+   "outs": []
+  },
+  "r_boiler_01": {
+   "ins": [
+    "water"
+   ],
+   "outs": [
+    "steam"
+   ]
+  },
+  "r_chemical_plant_01": {
+   "ins": [
+    "hydrogen",
+    "nitrogen"
+   ],
+   "outs": [
+    "ammonia"
+   ]
+  },
+  "r_chemical_plant_02": {
+   "ins": [
+    "ammonia",
+    "naphtha"
+   ],
+   "outs": [
+    "hardened-plastic-pellets"
+   ]
+  },
+  "r_chemical_plant_03": {
+   "ins": [
+    "steam",
+    "refined-gas"
+   ],
+   "outs": [
+    "hydrogen"
+   ]
+  },
+  "r_chemical_plant_04": {
+   "ins": [
+    "yellowcake",
+    "hydrofluoric-acid"
+   ],
+   "outs": [
+    "unenriched-uf6-gas"
+   ]
+  },
+  "r_chemical_plant_05": {
+   "ins": [
+    "mixed-fissile-oxides",
+    "hydrochloric-acid",
+    "sodium-hydroxide-solution",
+    "argon"
+   ],
+   "outs": [
+    "residue",
+    "reprocessed-uranium",
+    "plutonium-oxide-pellets"
+   ]
+  },
+  "r_chemical_plant_06": {
+   "ins": [
+    "deep-earth-fragment",
+    "sulfuric-acid"
+   ],
+   "outs": [
+    "hydrofluoric-acid",
+    "residue"
+   ]
+  },
+  "r_chemical_plant_07": {
+   "ins": [
+    "reprocessed-uranium",
+    "hydrofluoric-acid"
+   ],
+   "outs": [
+    "slightly-enriched-uf6-gas"
+   ]
+  },
+  "r_chemical_plant_08": {
+   "ins": [
+    "impure-boron",
+    "hydrochloric-acid"
+   ],
+   "outs": [
+    "boric-acid",
+    "residue"
+   ]
+  },
+  "r_chemical_plant_09": {
+   "ins": [
+    "impure-boron",
+    "sulfuric-acid"
+   ],
+   "outs": [
+    "boric-acid",
+    "residue"
+   ]
+  },
+  "r_chemical_plant_10": {
+   "ins": [
+    "shallow-earth-fragment",
+    "hydrochloric-acid"
+   ],
+   "outs": [
+    "phosphorus-oxychloride",
+    "residue"
+   ]
+  },
+  "r_chemical_plant_11": {
+   "ins": [
+    "phosphorus-oxychloride",
+    "ethanol",
+    "steam"
+   ],
+   "outs": [
+    "tributyl-phosphate",
+    "hydrochloric-acid"
+   ]
+  },
+  "r_chemical_plant_12": {
+   "ins": [
+    "enriched-uf6-gas",
+    "steam",
+    "tributyl-phosphate"
+   ],
+   "outs": [
+    "enriched-uo2-pellets",
+    "residue"
+   ]
+  },
+  "r_chemical_plant_13": {
+   "ins": [
+    "enriched-uf6-gas",
+    "steam",
+    "hydrogen"
+   ],
+   "outs": [
+    "enriched-uo2-pellets",
+    "residue"
+   ]
+  },
+  "r_chemical_plant_14": {
+   "ins": [
+    "sulfur-trioxide",
+    "distilled-water",
+    "argon"
+   ],
+   "outs": [
+    "sulfuric-acid",
+    "residue"
+   ]
+  },
+  "r_chemical_plant_15": {
+   "ins": [
+    "chlorine",
+    "hydrogen",
+    "distilled-water",
+    "argon"
+   ],
+   "outs": [
+    "hydrochloric-acid"
+   ]
+  },
+  "r_coal_liquefaction_plant_01": {
+   "ins": [
+    "coal",
+    "crude-oil",
+    "steam"
+   ],
+   "outs": [
+    "residue",
+    "heavy-oil",
+    "light-oil"
+   ]
+  },
+  "r_coal_power_plant_01": {
+   "ins": [
+    "coal",
+    "distilled-water"
+   ],
+   "outs": [
+    "distilled-water",
+    "exhaust"
+   ]
+  },
+  "r_cooling_tower_01": {
+   "ins": [
+    "distilled-water"
+   ],
+   "outs": [
+    "distilled-water"
+   ]
+  },
+  "r_dev_solar_panel_01": {
+   "ins": [],
+   "outs": []
+  },
+  "r_electric_water_heater_01": {
+   "ins": [
+    "water"
+   ],
+   "outs": [
+    "water"
+   ]
+  },
+  "r_electric_water_heater_02": {
+   "ins": [
+    "filtered-water"
+   ],
+   "outs": [
+    "filtered-water"
+   ]
+  },
+  "r_electric_water_heater_03": {
+   "ins": [
+    "distilled-water"
+   ],
+   "outs": [
+    "distilled-water"
+   ]
+  },
+  "r_festive_coal_power_plant_01": {
+   "ins": [
+    "coal",
+    "distilled-water"
+   ],
+   "outs": [
+    "distilled-water",
+    "exhaust"
+   ]
+  },
+  "r_festive_cooling_tower_01": {
+   "ins": [
+    "distilled-water"
+   ],
+   "outs": [
+    "distilled-water"
+   ]
+  },
+  "r_fluid_spawner_01": {
+   "ins": [],
+   "outs": []
+  },
+  "r_footstep_power_generator_01": {
+   "ins": [],
+   "outs": []
+  },
+  "r_fort_tech_heavy_cannon_mk2_01": {
+   "ins": [
+    "water"
+   ],
+   "outs": [
+    "water"
+   ]
+  },
+  "r_fort_tech_heavy_cannon_mk2_02": {
+   "ins": [],
+   "outs": []
+  },
+  "r_geothermal_well_01": {
+   "ins": [
+    "water"
+   ],
+   "outs": [
+    "water"
+   ]
+  },
+  "r_geothermal_well_02": {
+   "ins": [
+    "filtered-water"
+   ],
+   "outs": [
+    "filtered-water"
+   ]
+  },
+  "r_geothermal_well_03": {
+   "ins": [
+    "distilled-water"
+   ],
+   "outs": [
+    "distilled-water"
+   ]
+  },
+  "r_hand_crank_mk2_01": {
+   "ins": [],
+   "outs": []
+  },
+  "r_heat_exchanger_01": {
+   "ins": [
+    "distilled-water"
+   ],
+   "outs": [
+    "distilled-water",
+    "high-pressure-steam"
+   ]
+  },
+  "r_heat_exchanger_02": {
+   "ins": [
+    "distilled-water",
+    "contaminated-water"
+   ],
+   "outs": [
+    "contaminated-water",
+    "high-pressure-steam"
+   ]
+  },
+  "r_huge_truck_depot_01": {
+   "ins": [],
+   "outs": []
+  },
+  "r_hv_transformer_01": {
+   "ins": [],
+   "outs": []
+  },
+  "r_hyper_depot_01": {
+   "ins": [],
+   "outs": []
+  },
+  "r_incinerator_01": {
+   "ins": [],
+   "outs": []
+  },
+  "r_industrial_drill_01": {
+   "ins": [
+    "steam"
+   ],
+   "outs": [
+    "raw-iron"
+   ]
+  },
+  "r_industrial_drill_02": {
+   "ins": [
+    "steam"
+   ],
+   "outs": [
+    "raw-copper"
+   ]
+  },
+  "r_industrial_drill_03": {
+   "ins": [
+    "steam"
+   ],
+   "outs": [
+    "bauxite-residue"
+   ]
+  },
+  "r_industrial_firebox_01": {
+   "ins": [
+    "liquid-sulfur"
+   ],
+   "outs": [
+    "sulfur-dioxide"
+   ]
+  },
+  "r_industrial_firebox_02": {
+   "ins": [
+    "boric-acid"
+   ],
+   "outs": [
+    "boron"
+   ]
+  },
+  "r_industrial_firebox_03": {
+   "ins": [
+    "water"
+   ],
+   "outs": [
+    "water"
+   ]
+  },
+  "r_industrial_firebox_04": {
+   "ins": [
+    "filtered-water"
+   ],
+   "outs": [
+    "filtered-water"
+   ]
+  },
+  "r_industrial_firebox_05": {
+   "ins": [
+    "distilled-water"
+   ],
+   "outs": [
+    "distilled-water"
+   ]
+  },
+  "r_industrial_firebox_06": {
+   "ins": [
+    "concentrated-salt-solution"
+   ],
+   "outs": [
+    "water",
+    "table-salt"
+   ]
+  },
+  "r_industrial_firebox_07": {
+   "ins": [
+    "water",
+    "oak-log"
+   ],
+   "outs": [
+    "water",
+    "sodium-carbonate"
+   ]
+  },
+  "r_item_dump_01": {
+   "ins": [],
+   "outs": []
+  },
+  "r_item_spawner_01": {
+   "ins": [],
+   "outs": []
+  },
+  "r_large_liquid_truck_depot_01": {
+   "ins": [],
+   "outs": []
+  },
+  "r_large_turbine_01": {
+   "ins": [
+    "steam"
+   ],
+   "outs": [
+    "water"
+   ]
+  },
+  "r_lightning_rod_01": {
+   "ins": [],
+   "outs": []
+  },
+  "r_liquid_burner_01": {
+   "ins": [],
+   "outs": []
+  },
+  "r_liquid_dump_01": {
+   "ins": [],
+   "outs": []
+  },
+  "r_liquid_truck_depot_01": {
+   "ins": [],
+   "outs": []
+  },
+  "r_logic_assembler_01": {
+   "ins": [],
+   "outs": []
+  },
+  "r_mineshaft_drill_01": {
+   "ins": [],
+   "outs": [],
+   "depthOutputs": {
+    "100": [
+     "sand",
+     "gravel",
+     "soil",
+     "rich-soil"
+    ],
+    "300": [
+     "sand",
+     "gravel",
+     "soil",
+     "rich-soil"
+    ],
+    "900": [
+     "coal",
+     "gravel",
+     "raw-iron",
+     "raw-copper"
+    ],
+    "1200": [
+     "coal",
+     "gravel",
+     "raw-iron",
+     "shallow-earth-fragment"
+    ],
+    "1500": [
+     "raw-lead",
+     "gravel",
+     "raw-iron",
+     "shallow-earth-fragment"
+    ],
+    "1800": [
+     "raw-lead",
+     "rock",
+     "medium-earth-fragment",
+     "shallow-earth-fragment"
+    ],
+    "2000": [
+     "raw-lead",
+     "medium-earth-fragment",
+     "rock"
+    ],
+    "2200": [
+     "raw-iron",
+     "shallow-earth-fragment",
+     "raw-lead",
+     "medium-earth-fragment"
+    ],
+    "2400": [
+     "medium-earth-fragment",
+     "rock"
+    ],
+    "2600": [
+     "medium-earth-fragment",
+     "rock"
+    ],
+    "2800": [
+     "gravel",
+     "raw-iron",
+     "shallow-earth-fragment",
+     "raw-lead"
+    ],
+    "3000": [
+     "shallow-earth-fragment",
+     "raw-lead",
+     "rock"
+    ],
+    "3200": [
+     "rock",
+     "medium-earth-fragment",
+     "raw-lead",
+     "raw-iron"
+    ],
+    "3400": [
+     "raw-iron",
+     "raw-lead",
+     "rock"
+    ],
+    "3600": [
+     "medium-earth-fragment",
+     "raw-lead",
+     "rock"
+    ],
+    "3800": [
+     "medium-earth-fragment",
+     "rock",
+     "raw-lead",
+     "coal"
+    ],
+    "4000": [
+     "table-salt",
+     "medium-earth-fragment",
+     "rock",
+     "raw-lead"
+    ],
+    "4200": [
+     "medium-earth-fragment",
+     "rock",
+     "raw-lead",
+     "coal"
+    ],
+    "4400": [
+     "rock",
+     "coal"
+    ],
+    "4600": [
+     "raw-zinc",
+     "bauxite-residue",
+     "rock"
+    ],
+    "4800": [
+     "medium-earth-fragment",
+     "raw-zinc",
+     "bauxite-residue",
+     "rock"
+    ],
+    "5000": [
+     "medium-earth-fragment",
+     "raw-zinc",
+     "bauxite-residue",
+     "rock"
+    ],
+    "5200": [
+     "raw-iron",
+     "rock",
+     "deep-earth-fragment",
+     "raw-lead"
+    ],
+    "5400": [
+     "medium-earth-fragment",
+     "bauxite-residue",
+     "rock"
+    ],
+    "5600": [
+     "rock",
+     "raw-lead",
+     "raw-copper",
+     "bauxite-residue"
+    ],
+    "5800": [
+     "medium-earth-fragment",
+     "raw-lead"
+    ],
+    "6000": [
+     "coal",
+     "raw-lead",
+     "rock"
+    ],
+    "6200": [
+     "raw-copper",
+     "deep-earth-fragment",
+     "bauxite-residue",
+     "rock"
+    ],
+    "6400": [
+     "bauxite-residue",
+     "deep-earth-fragment",
+     "rock"
+    ],
+    "6600": [
+     "rock",
+     "deep-earth-fragment",
+     "bauxite-residue"
+    ],
+    "6800": [
+     "raw-copper",
+     "bauxite-residue",
+     "deep-earth-fragment",
+     "rock"
+    ],
+    "7000": [
+     "raw-lead",
+     "deep-earth-fragment",
+     "rock",
+     "bauxite-residue"
+    ],
+    "7200": [
+     "raw-lead",
+     "bauxite-residue",
+     "deep-earth-fragment",
+     "rock"
+    ],
+    "7400": [
+     "raw-copper",
+     "bauxite-residue",
+     "deep-earth-fragment",
+     "rock"
+    ],
+    "7600": [
+     "deep-earth-fragment",
+     "bauxite-residue",
+     "rock"
+    ],
+    "7800": [
+     "medium-earth-fragment",
+     "bauxite-residue",
+     "deep-earth-fragment"
+    ],
+    "8000": [
+     "bauxite-residue",
+     "rock",
+     "deep-earth-fragment"
+    ],
+    "8200": [
+     "raw-zirconium",
+     "rock",
+     "deep-earth-fragment"
+    ],
+    "8400": [
+     "raw-zirconium",
+     "raw-uranium",
+     "deep-earth-fragment"
+    ],
+    "8600": [
+     "raw-zirconium",
+     "raw-uranium",
+     "raw-iron"
+    ],
+    "8800": [
+     "deep-earth-fragment",
+     "raw-uranium",
+     "raw-iron"
+    ],
+    "9000": [
+     "raw-lead",
+     "raw-zirconium",
+     "raw-iron"
+    ]
+   }
+  },
+  "r_modular_diesel_engine_01": {
+   "ins": [],
+   "outs": []
+  },
+  "r_modular_turbine_01": {
+   "ins": [
+    "high-pressure-steam"
+   ],
+   "outs": [
+    "low-pressure-steam"
+   ]
+  },
+  "r_nuclear_power_plant_01": {
+   "ins": [],
+   "outs": []
+  },
+  "r_polisher_01": {
+   "ins": [
+    "condensate",
+    "hydrochloric-acid",
+    "sodium-hydroxide-solution"
+   ],
+   "outs": [
+    "distilled-water"
+   ]
+  },
+  "r_research_station2_01": {
+   "ins": [],
+   "outs": []
+  },
+  "r_research_station3_01": {
+   "ins": [],
+   "outs": []
+  },
+  "r_satellite_dish_controller_01": {
+   "ins": [],
+   "outs": []
+  },
+  "r_sleigh_depot_01": {
+   "ins": [],
+   "outs": []
+  },
+  "r_small_turbine_01": {
+   "ins": [
+    "steam"
+   ],
+   "outs": [
+    "water"
+   ]
+  },
+  "r_solar_heater_01": {
+   "ins": [
+    "water"
+   ],
+   "outs": [
+    "water"
+   ]
+  },
+  "r_steam_condenser_01": {
+   "ins": [
+    "distilled-water",
+    "low-pressure-steam"
+   ],
+   "outs": [
+    "distilled-water",
+    "condensate"
+   ]
+  },
+  "r_steam_cracking_plant_01": {
+   "ins": [
+    "crude-oil",
+    "steam"
+   ],
+   "outs": [
+    "paraxylene",
+    "ethylene"
+   ]
+  },
+  "r_steam_cracking_plant_02": {
+   "ins": [
+    "light-oil",
+    "steam"
+   ],
+   "outs": [
+    "crude-diesel",
+    "residue"
+   ]
+  },
+  "r_steam_cracking_plant_03": {
+   "ins": [
+    "heavy-oil",
+    "steam"
+   ],
+   "outs": [
+    "light-oil",
+    "residue"
+   ]
+  },
+  "r_steam_cracking_plant_04": {
+   "ins": [
+    "heavy-oil",
+    "hydrogen"
+   ],
+   "outs": [
+    "naphtha",
+    "residue"
+   ]
+  },
+  "r_steam_cracking_plant_05": {
+   "ins": [
+    "naphtha",
+    "hydrogen"
+   ],
+   "outs": [
+    "light-oil",
+    "residue"
+   ]
+  },
+  "r_steam_turbine_01": {
+   "ins": [
+    "steam"
+   ],
+   "outs": [
+    "water"
+   ]
+  },
+  "r_tree_farm_01": {
+   "ins": [
+    "water"
+   ],
+   "outs": [
+    "oak-log"
+   ]
+  },
+  "r_tree_scrubber_01": {
+   "ins": [
+    "water"
+   ],
+   "outs": [
+    "residue"
+   ]
+  },
+  "r_truck_depot_01": {
+   "ins": [],
+   "outs": []
+  },
+  "r_underground_waste_facility_01": {
+   "ins": [
+    "concrete-block",
+    "lead-ingot"
+   ],
+   "outs": []
+  },
+  "r_van_depot_01": {
+   "ins": [],
+   "outs": []
+  },
+  "r_vertical_heat_exchanger_01": {
+   "ins": [
+    "distilled-water"
+   ],
+   "outs": [
+    "distilled-water",
+    "high-pressure-steam"
+   ]
+  },
+  "r_vertical_heat_exchanger_02": {
+   "ins": [
+    "distilled-water",
+    "contaminated-water"
+   ],
+   "outs": [
+    "contaminated-water",
+    "high-pressure-steam"
+   ]
+  },
+  "r_water_treatment_plant_01": {
+   "ins": [
+    "water",
+    "steam"
+   ],
+   "outs": [
+    "distilled-water"
+   ]
+  },
+  "r_water_treatment_plant_02": {
+   "ins": [
+    "condensate",
+    "steam"
+   ],
+   "outs": [
+    "distilled-water"
+   ]
+  },
+  "r_water_treatment_plant_03": {
+   "ins": [
+    "contaminated-water",
+    "steam"
+   ],
+   "outs": [
+    "distilled-water"
+   ]
+  }
  }
 }

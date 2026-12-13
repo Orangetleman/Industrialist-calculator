@@ -684,6 +684,18 @@ n'est pas repris : une recette ajoutée doit avoir une sortie, ce que le moteur 
 - **POL-13** (S50, 2026-11-06) Tree Scrubber : retrait selon la pollution pris chez Industrialist Calculator, qui le dit supposé (« only assumptions ») ; le wiki donne seulement −3,88 %/h à 0 %, « plus efficace que le Scrubber au-dessus de 0 % » et moins en pollution négative. Choix de l'utilisateur : la courbe, marquée. À relever en jeu. Ports non relevés.
 - **POL-14** (S50, réglé en partie le 2026-11-06) Air Separation Unit : sortie de « valeurs à vérifier ». Le plan la garde si elle est seule source, ou si elle est strictement meilleure en machines entières et employée à 10 % au moins (seuil choisi par le site et validé par l'utilisateur le 2026-11-07, pas une valeur du jeu). Reste : ports de l'ASU non relevés (absente de `data/ports.json`) ; sur une très grosse usine avec ASU (8x Microchip 60/min forcé), le réseau électrique se coupe en 7 groupes de poteaux (charge de 15 MMF/s sur un poteau, au-delà du HMVT à 6 MMF/s) ; le plan par défaut l'évite grâce au seuil.
 - **POL-15** (S50, 2026-11-06) Igloo Farm Controller : l'interrupteur applique le +50 % de bûches, mais le plan dessine et compte un Tree Farm Controller (l'Igloo coûte 1 500 $, 4 × 4 ; absent de nos machines). Candy Cane Tree (sans bonus) non modélisé.
+- **POL-16** (2026-12-13, retours de Jolly) Import d'un graphe d'Industrialist Calculator « exactement comme sur leur
+  site » (choix de l'utilisateur) : leurs recettes spéciales deviennent nos variantes réglées
+  (`src/engine/graph/pollywrath-special.ts`, leur code lu comme texte au commit 4d14532). Quantités de base : les
+  nôtres (wiki). Effet des réglages : Chemical Plant (vitesse, efficacité) = nos multiplicateurs de l'écran
+  (`interfaces.json`) ; Mineshaft Drill = notre modèle (`mineshaft.json`) ; **pris chez eux, non sourcés par le wiki,
+  marqués à vérifier sur la recette** : température de la vapeur (Alloyer, Coal Liquefaction, Steam Cracking,
+  Industrial Drill, Water Treatment ; à la température par défaut chacune redonne la valeur du wiki) et Tree Farm (un
+  récolteur coupe un arbre toutes les 11 s, les arroseurs ne limitent pas les arbres ; chez nous 22 arbres par
+  récolteur d'après le guide, MOD-09). Non repris (signalés à l'import) : réglages des échangeurs de chaleur, du
+  Steam Condenser et du Boiler, arbres autres que Tree, contrôleur Igloo. Liaisons de leurs recettes spéciales :
+  résolues par produit (leur ordre de prises diffère du nôtre) ; l'export suit leur ordre (`pollywrath-map.json`,
+  « special »). Boucle d'un nœud sur lui-même (Coke Production) : absorbée, nos recettes sont nettes.
 - **ENR-01** (2026-12-09) Retour d'un joueur sur l'énergie (source « joueur ») : moteur diesel modulaire plutôt que
   Large Diesel Engine ; Coal Power Plant par défaut, au-delà d'environ 100 MMF/s ; turbines 0 : 5 ou 1 : 5 ; moteur
   32 cylindres, réglage 14 : 59. Confirmés par Miraheze : 32 cylindres, rapport 14, accélérateur 59 % (3 MMF/s,

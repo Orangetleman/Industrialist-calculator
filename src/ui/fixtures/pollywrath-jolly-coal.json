@@ -1,0 +1,507 @@
+{
+ "id": "jolly-coal",
+ "name": "Coal 352 (Jolly, 5.webp)",
+ "timestamp": 1765584000000,
+ "data": {
+  "version": 2,
+  "nodes": [
+   {
+    "id": "pumpA",
+    "type": "recipe",
+    "recipeId": "r_water_pump2_01",
+    "machineCount": 2.42,
+    "inputOrder": [],
+    "outputOrder": [
+     0
+    ],
+    "position": {
+     "x": 200,
+     "y": 1900
+    },
+    "settings": {}
+   },
+   {
+    "id": "asu",
+    "type": "recipe",
+    "recipeId": "r_air_separation_unit_01",
+    "machineCount": 0.19,
+    "inputOrder": [],
+    "outputOrder": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "position": {
+     "x": 2400,
+     "y": 200
+    },
+    "settings": {}
+   },
+   {
+    "id": "vapo",
+    "type": "recipe",
+    "recipeId": "r_vaporizer_03",
+    "machineCount": 0.19,
+    "inputOrder": [
+     0
+    ],
+    "outputOrder": [
+     0
+    ],
+    "position": {
+     "x": 4300,
+     "y": 200
+    },
+    "settings": {}
+   },
+   {
+    "id": "saltEl",
+    "type": "recipe",
+    "recipeId": "r_electrolysis_plant_02",
+    "machineCount": 8.33,
+    "inputOrder": [
+     0
+    ],
+    "outputOrder": [
+     0,
+     1
+    ],
+    "position": {
+     "x": 4300,
+     "y": 1100
+    },
+    "settings": {}
+   },
+   {
+    "id": "distil",
+    "type": "recipe",
+    "recipeId": "r_atmospheric_distillation_plant_02",
+    "machineCount": 0.49,
+    "inputOrder": [
+     0
+    ],
+    "outputOrder": [
+     0,
+     1
+    ],
+    "position": {
+     "x": 2300,
+     "y": 2500
+    },
+    "settings": {}
+   },
+   {
+    "id": "waterEl",
+    "type": "recipe",
+    "recipeId": "r_electrolysis_plant_01",
+    "machineCount": 8.33,
+    "inputOrder": [
+     0
+    ],
+    "outputOrder": [
+     0,
+     1
+    ],
+    "position": {
+     "x": 4300,
+     "y": 2200
+    },
+    "settings": {}
+   },
+   {
+    "id": "hcl",
+    "type": "recipe",
+    "recipeId": "r_chemical_plant_15",
+    "machineCount": 1,
+    "inputOrder": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "outputOrder": [
+     0
+    ],
+    "position": {
+     "x": 6300,
+     "y": 2000
+    },
+    "settings": {
+     "speed_factor": 100,
+     "efficiency_factor": 120
+    }
+   },
+   {
+    "id": "ironDrill",
+    "type": "recipe",
+    "recipeId": "r_iron_drill_01",
+    "machineCount": 31.8,
+    "inputOrder": [],
+    "outputOrder": [
+     0
+    ],
+    "position": {
+     "x": 6300,
+     "y": 3450
+    },
+    "settings": {}
+   },
+   {
+    "id": "treat",
+    "type": "recipe",
+    "recipeId": "r_chemical_reactor_14",
+    "machineCount": 0.53,
+    "inputOrder": [
+     0,
+     1
+    ],
+    "outputOrder": [
+     0,
+     1
+    ],
+    "position": {
+     "x": 8300,
+     "y": 3000
+    },
+    "settings": {}
+   },
+   {
+    "id": "pumpB",
+    "type": "recipe",
+    "recipeId": "r_water_pump2_01",
+    "machineCount": 3.96,
+    "inputOrder": [],
+    "outputOrder": [
+     0
+    ],
+    "position": {
+     "x": 8300,
+     "y": 4050
+    },
+    "settings": {}
+   },
+   {
+    "id": "farm",
+    "type": "recipe",
+    "recipeId": "r_tree_farm_01",
+    "machineCount": 1,
+    "inputOrder": [
+     0
+    ],
+    "outputOrder": [
+     0
+    ],
+    "position": {
+     "x": 10350,
+     "y": 4050
+    },
+    "settings": {
+     "controller_id": "m_tree_farm_controller",
+     "tree_id": "m_tree",
+     "tree_count": 50,
+     "harvester_count": 2,
+     "sprinkler_count": 24,
+     "outputs_count": 1
+    }
+   },
+   {
+    "id": "smelt",
+    "type": "recipe",
+    "recipeId": "r_industrial_electric_furnace_08",
+    "machineCount": 10.6,
+    "inputOrder": [
+     0
+    ],
+    "outputOrder": [
+     0
+    ],
+    "position": {
+     "x": 10350,
+     "y": 3200
+    },
+    "settings": {}
+   },
+   {
+    "id": "cast",
+    "type": "recipe",
+    "recipeId": "r_ingot_molder_03",
+    "machineCount": 10.6,
+    "inputOrder": [
+     0
+    ],
+    "outputOrder": [
+     0
+    ],
+    "position": {
+     "x": 12350,
+     "y": 3200
+    },
+    "settings": {}
+   },
+   {
+    "id": "coke",
+    "type": "recipe",
+    "recipeId": "r_blast_furnace_MK2_03",
+    "machineCount": 0.53,
+    "inputOrder": [
+     0,
+     1
+    ],
+    "outputOrder": [
+     0
+    ],
+    "position": {
+     "x": 12350,
+     "y": 4050
+    },
+    "settings": {}
+   },
+   {
+    "id": "steelMk2",
+    "type": "recipe",
+    "recipeId": "r_blast_furnace_MK2_04",
+    "machineCount": 1,
+    "inputOrder": [
+     0,
+     1
+    ],
+    "outputOrder": [
+     0
+    ],
+    "position": {
+     "x": 14400,
+     "y": 3000
+    },
+    "settings": {}
+   },
+   {
+    "id": "steelBf",
+    "type": "recipe",
+    "recipeId": "r_blast_furnace_09",
+    "machineCount": 0.75,
+    "inputOrder": [
+     0,
+     1
+    ],
+    "outputOrder": [
+     0
+    ],
+    "position": {
+     "x": 14400,
+     "y": 4050
+    },
+    "settings": {}
+   },
+   {
+    "id": "lathe",
+    "type": "recipe",
+    "recipeId": "r_lathe_03",
+    "machineCount": 0.91,
+    "inputOrder": [
+     0
+    ],
+    "outputOrder": [
+     0
+    ],
+    "position": {
+     "x": 16450,
+     "y": 3100
+    },
+    "settings": {}
+   },
+   {
+    "id": "msd",
+    "type": "recipe",
+    "recipeId": "r_mineshaft_drill_01",
+    "machineCount": 7.66,
+    "inputOrder": [
+     0,
+     1
+    ],
+    "outputOrder": [
+     0,
+     1,
+     2
+    ],
+    "position": {
+     "x": 18450,
+     "y": 2200
+    },
+    "settings": {
+     "depth": 6000,
+     "drill_head": "steel",
+     "acid_type": "hydrochloric",
+     "has_machine_oil": "No"
+    },
+    "isTarget": true
+   }
+  ],
+  "edges": [
+   {
+    "id": "e0",
+    "source": "pumpA",
+    "sourceIndex": 0,
+    "target": "distil",
+    "targetIndex": 0
+   },
+   {
+    "id": "e1",
+    "source": "pumpA",
+    "sourceIndex": 0,
+    "target": "waterEl",
+    "targetIndex": 0
+   },
+   {
+    "id": "e2",
+    "source": "asu",
+    "sourceIndex": 2,
+    "target": "vapo",
+    "targetIndex": 0
+   },
+   {
+    "id": "e3",
+    "source": "vapo",
+    "sourceIndex": 0,
+    "target": "hcl",
+    "targetIndex": 3
+   },
+   {
+    "id": "e4",
+    "source": "distil",
+    "sourceIndex": 0,
+    "target": "saltEl",
+    "targetIndex": 0
+   },
+   {
+    "id": "e5",
+    "source": "distil",
+    "sourceIndex": 1,
+    "target": "hcl",
+    "targetIndex": 2
+   },
+   {
+    "id": "e6",
+    "source": "saltEl",
+    "sourceIndex": 0,
+    "target": "hcl",
+    "targetIndex": 0
+   },
+   {
+    "id": "e7",
+    "source": "waterEl",
+    "sourceIndex": 1,
+    "target": "hcl",
+    "targetIndex": 1
+   },
+   {
+    "id": "e8",
+    "source": "hcl",
+    "sourceIndex": 0,
+    "target": "treat",
+    "targetIndex": 1
+   },
+   {
+    "id": "e9",
+    "source": "hcl",
+    "sourceIndex": 0,
+    "target": "msd",
+    "targetIndex": 1
+   },
+   {
+    "id": "e10",
+    "source": "ironDrill",
+    "sourceIndex": 0,
+    "target": "treat",
+    "targetIndex": 0
+   },
+   {
+    "id": "e11",
+    "source": "treat",
+    "sourceIndex": 0,
+    "target": "smelt",
+    "targetIndex": 0
+   },
+   {
+    "id": "e12",
+    "source": "smelt",
+    "sourceIndex": 0,
+    "target": "cast",
+    "targetIndex": 0
+   },
+   {
+    "id": "e13",
+    "source": "cast",
+    "sourceIndex": 0,
+    "target": "steelMk2",
+    "targetIndex": 1
+   },
+   {
+    "id": "e14",
+    "source": "cast",
+    "sourceIndex": 0,
+    "target": "steelBf",
+    "targetIndex": 1
+   },
+   {
+    "id": "e15",
+    "source": "pumpB",
+    "sourceIndex": 0,
+    "target": "farm",
+    "targetIndex": 0
+   },
+   {
+    "id": "e16",
+    "source": "farm",
+    "sourceIndex": 0,
+    "target": "coke",
+    "targetIndex": 1
+   },
+   {
+    "id": "e17",
+    "source": "coke",
+    "sourceIndex": 0,
+    "target": "steelMk2",
+    "targetIndex": 0
+   },
+   {
+    "id": "e18",
+    "source": "coke",
+    "sourceIndex": 0,
+    "target": "steelBf",
+    "targetIndex": 0
+   },
+   {
+    "id": "e19",
+    "source": "coke",
+    "sourceIndex": 0,
+    "target": "coke",
+    "targetIndex": 0
+   },
+   {
+    "id": "e20",
+    "source": "steelMk2",
+    "sourceIndex": 0,
+    "target": "lathe",
+    "targetIndex": 0
+   },
+   {
+    "id": "e21",
+    "source": "steelBf",
+    "sourceIndex": 0,
+    "target": "lathe",
+    "targetIndex": 0
+   },
+   {
+    "id": "e22",
+    "source": "lathe",
+    "sourceIndex": 0,
+    "target": "msd",
+    "targetIndex": 0
+   }
+  ],
+  "globalSettings": {
+   "global_pollution": 0
+  }
+ }
+}

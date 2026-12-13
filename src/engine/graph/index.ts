@@ -9,3 +9,4 @@ export { writeGraphFile, readGraphFile, GRAPH_FORMAT, GRAPH_VERSION, type FileWa
 export { exportPollywrath, invertPollywrathMap, type PollywrathExport, type PollywrathSave, type PollywrathMapFile } from "./pollywrath-export.ts";
 export { groupCommand, groupPorts, proxyMember, collapsedOwners, liveGroups, membersOf, nextGroupId, type ProxyPort } from "./groups.ts";
 export { pollywrathToGraph, type PollywrathGraph } from "./pollywrath-graph.ts";
+export { chemicalPlantFactors, importSpecial, specialFor, SPECIAL_IDS, variantRecipe, withVariants } from "./pollywrath-special.ts";

@@ -462,6 +462,7 @@ function solveInner(data: GameData, player: PlayerState, req: SolveRequest, nest
     month: player.month ?? null,
     igloo: !!player.igloo,
     machines: req.machines,
+    variants: req.onlyRecipes ? new Set(req.onlyRecipes.filter((id) => id.includes("~"))) : null,
   });
   const name = (id: string) => (id === ENERGY ? "Énergie" : itemName(data, id));
   const warnings: Warning[] = [];

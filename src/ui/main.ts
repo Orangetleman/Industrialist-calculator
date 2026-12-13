@@ -29,7 +29,7 @@ import type { Step } from "../engine/solve.ts";
 import { renderModuleInfo, renderModuleSvg, renderPassagePick } from "./module-view.ts";
 import { composite, type Composite } from "../engine/build/composite.ts";
 import { designDiesel, DIESEL_IDS, designFarm, farmPipes, turnFarm, type DieselPlan, type FarmSet } from "../engine/build/assembly.ts";
-import { dieselConfigs, type DieselConfig, type DieselReading } from "../engine/modular-calc.ts";
+import { farmRates, dieselConfigs, type DieselConfig, type DieselReading } from "../engine/modular-calc.ts";
 import { DEFAULT_DIESEL, dieselRecipeFor, loadDieselReadings, renderDieselHud, saveDieselReadings, type DieselChoice } from "./diesel.ts";
 import { rangesButton, renderDieselInfo, renderDieselSvg, renderFarmInfo, renderFarmSvg } from "./assembly-view.ts";
 import { factoryFrameClasses, incompleteMachines, linksButton, renderFactoryBar, renderFactoryInfo, renderFactoryEvac, renderFactoryModule, renderFactoryModules, renderFactoryMore, renderFactorySvg, setDrawnInside, turnText } from "./factory-view.ts";
@@ -44,6 +44,7 @@ import interfacesJson from "../../data/interfaces.json";
 import modularJson from "../../data/modular.json";
 import { voidedOutputs } from "../engine/voids.ts";
 import mineshaftJson from "../../data/mineshaft.json";
+import { withVariants } from "../engine/graph/pollywrath-special.ts";
 import { DEFAULT_MINESHAFT, sameMineshaft, withMineshaft, type MineshaftChoice, type MineshaftFile } from "../engine/mineshaft.ts";
 import { mineshaftPatch, renderMineshaftHud, type MineshaftView } from "./mineshaft-view.ts";
 import type { ModularFile } from "../engine/modular.ts";
@@ -217,6 +218,8 @@ const REPO_IFACES = interfacesJson as unknown as InterfacesFile;
 // Machines modulaires (S13) : la ferme d'arbres et les moteurs diesel relevés entrent dans le calcul.
 const REPO_MODULAR = modularJson as unknown as ModularFile;
 const MINESHAFT = mineshaftJson as unknown as MineshaftFile;
+/** Taux de la ferme d'arbres (Tree Farm importée d'Industrialist Calculator). */
+const REPO_FARM = farmRates(REPO_MODULAR);
 const files = { items: itemsJson, machines: machinesJson, recipes: recipesJson, research: researchJson, energy: energyJson, interfaces: REPO_IFACES, modular: REPO_MODULAR, mineshaft: MINESHAFT } as unknown as RawFiles;
 /** Poteaux de transport d'énergie (réseau de l'objectif énergie). */
 const POLES = (powerJson as unknown as PowerFile).entries
@@ -893,11 +896,13 @@ async function importPollywrath(file: File): Promise<void> {
   } catch {
     return void (await ask(t("m.importFailed"), `<p>${esc(t("gv.f.imp.bad"))}</p>`, close));
   }
-  const pg = pollywrathToGraph(raw, planData(), pwMap as unknown as PollywrathMapFile, { world: gameView(), fileName: file.name });
+  // Recettes spéciales (Mineshaft Drill, Tree Farm) : notre modèle du puits et nos taux de ferme.
+  const special = { mineshaft: MINESHAFT, farm: REPO_FARM };
+  const pg = pollywrathToGraph(raw, planData(), pwMap as unknown as PollywrathMapFile, { world: gameView(), fileName: file.name, ...special });
   if (!pg || !pg.graph.nodes.length) {
     let msg = t("gv.f.imp.bad");
     try {
-      parsePollywrathSave(raw, planData(), pwMap as unknown as PollywrathMap, file.name);
+      parsePollywrathSave(raw, planData(), pwMap as unknown as PollywrathMap, file.name, special);
     } catch (err) {
       msg = (err as Error).message;
     }
@@ -905,7 +910,7 @@ async function importPollywrath(file: File): Promise<void> {
   }
   // Objectif tiré de leur cible (si elle est reconnue) ; sinon l'objectif ne change pas.
   try {
-    const res = parsePollywrathSave(raw, planData(), pwMap as unknown as PollywrathMap, file.name);
+    const res = parsePollywrathSave(raw, planData(), pwMap as unknown as PollywrathMap, file.name, special);
     settings.goal = "objet";
     if (!settings.entered.includes("objet")) settings.entered = [...settings.entered, "objet"];
     settings.item = res.item;
@@ -926,6 +931,7 @@ async function importPollywrath(file: File): Promise<void> {
   const html =
     `<p>${esc(t("gv.f.imp.ok"))}</p>` +
     (pg.unknown.length ? `<p>${esc(t("gv.f.imp.unknown"))}</p><ul>${pg.unknown.map((u) => label(u.nodes > 1 ? `${u.label} ×${u.nodes}` : u.label)).join("")}</ul>` : "") +
+    (pg.lostSettings.length ? `<p>${esc(t("gv.f.imp.lost"))}</p><ul>${pg.lostSettings.map((l) => label(`${l.label} : ${l.settings.join(", ")}`)).join("")}</ul>` : "") +
     (pg.droppedEdges ? `<p class="hint">${esc(t("gv.f.imp.edges", { n: pg.droppedEdges }))}</p>` : "") +
     (pg.targetLost || !pg.graph.target ? `<p class="hint">${esc(t("gv.f.imp.target"))}</p>` : "") +
     `<p class="hint"><a href="https://industrialist-calculator.pages.dev" target="_blank" rel="noopener">${esc(t("pw.credit"))}</a></p>`;
@@ -942,7 +948,7 @@ async function exportGraphPollywrath(): Promise<void> {
   const pd = planData();
   const close = [{ value: "", label: t("m.close"), primary: true }];
   const name = g.target ? itemName(g.target.item) : "Industrialist";
-  const ex = exportPollywrath(g, pd, pwMap as unknown as PollywrathMapFile, { name, pollutionPct: gameView().pollutionPct ?? null });
+  const ex = exportPollywrath(g, pd, pwMap as unknown as PollywrathMapFile, { name, pollutionPct: gameView().pollutionPct ?? null, mineshaft: MINESHAFT, farm: REPO_FARM });
   if (!ex.save.data.nodes.length) return void (await ask(t("gv.f.exp.title"), `<p>${esc(t("gv.f.exp.empty"))}</p>`, close));
   const recipeLabel = (id: string) => {
     const r = pd.recipes.get(id);
@@ -1115,10 +1121,13 @@ function planData(): GameData {
   const ms = msettingsNow();
   const all = currentInterfaces();
   const msd = mineshaftNow().choice;
-  const sig = `${JSON.stringify(ms)}|${all.sig}|${JSON.stringify(msd)}`;
+  // Variantes réglées des nœuds importés d'Industrialist Calculator (« base~réglage », pollywrath-special.ts).
+  const variants = [...new Set([...(gedit?.graph.nodes ?? []).map((n) => n.recipeId), ...(importNow()?.recipes ?? [])].filter((id) => id.includes("~")))].sort();
+  const sig = `${JSON.stringify(ms)}|${all.sig}|${JSON.stringify(msd)}|${variants.join(",")}`;
   if (!planDataCache || planDataCache.base !== data || planDataCache.sig !== sig) {
     const applied = applyMachineSettings(data, all.all, ms);
-    planDataCache = { base: data, sig, data: sameMineshaft(msd, DEFAULT_MINESHAFT) ? applied : withMineshaft(applied, MINESHAFT, msd) };
+    const withMsd = sameMineshaft(msd, DEFAULT_MINESHAFT) ? applied : withMineshaft(applied, MINESHAFT, msd);
+    planDataCache = { base: data, sig, data: withVariants(withMsd, variants, { mineshaft: MINESHAFT, farm: REPO_FARM }) };
   }
   return planDataCache.data;
 }
