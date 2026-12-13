@@ -73,11 +73,6 @@ export type FactoryOptions = {
   widen?: boolean;
   /** Bord choisi pour chaque produit à évacuer (objet → bord) ; sinon le bord le plus proche. */
   evacSides?: Record<string, EvacSide>;
-  /**
-   * Coût d'un croisement de tuyaux entre modules, en cases de détour (8 par défaut). « Éviter les croisements »
-   * (retours du 2026-12-13) le relève : choix du site, pas une valeur du jeu.
-   */
-  crossCost?: number;
   /** Croisements entre modules en Rusty Pipe Intersection là où le débit et la place le permettent (`placeRusty`). */
   rusty?: boolean;
   /** S42 : temps de calcul visé (ms). Passé ce temps, les essais facultatifs s'arrêtent et le meilleur plan trouvé est rendu (`cut`). */
@@ -387,7 +382,6 @@ export function designFactory(input: FactoryInput, progress: FactoryProgress = (
   const { cat, plot: PLOT } = input;
   const { glue = false, globalPoles = false, full = false, room = 0, widen = false } = input.options ?? {};
   // S42 : limite de temps facultative ; sans elle, rien ne change.
-  const CROSS = input.options?.crossCost ?? 8;
   const deadline = input.options?.budgetMs ? performance.now() + input.options.budgetMs : Infinity;
   let cut = false;
   const late = () => performance.now() > deadline && (cut = true);
@@ -963,7 +957,7 @@ export function designFactory(input: FactoryInput, progress: FactoryProgress = (
           if (!(v & (d % 2 ? CROSS_EW : CROSS_NS))) continue;
           crossing = true;
         }
-        const gg = cg + stepCost(v) + turn + (crossing ? CROSS : 0);
+        const gg = cg + stepCost(v) + turn + (crossing ? 8 : 0);
         const s = i * 8 + d * 2 + (crossing ? 1 : 0);
         if (stateSeen[s] === gen && stateBest[s]! <= gg) continue;
         stateSeen[s] = gen;
@@ -1146,7 +1140,7 @@ export function designFactory(input: FactoryInput, progress: FactoryProgress = (
         if (!t.at) return through && t.cells.size && goal.size ? connect(p.id, t.cells, goal, bounds) : null;
         const g0 = pt([...goal][0]!);
         const trace: Pt[] = [];
-        return limited(p.id, goal, () => route(grid, p.id, t.at!, t.d!, bounds, (q) => (goal.size === 1 ? Math.abs(q.x - g0.x) + Math.abs(q.y - g0.y) : 0), trace, CROSS)) ? trace.map(ck) : null;
+        return limited(p.id, goal, () => route(grid, p.id, t.at!, t.d!, bounds, (q) => (goal.size === 1 ? Math.abs(q.x - g0.x) + Math.abs(q.y - g0.y) : 0), trace)) ? trace.map(ck) : null;
       };
       // Tuyaux entiers d'abord : sortie et arrivée connues.
       for (const p of [...[...early].flatMap((id) => all.filter((q) => q.id === id)), ...all.filter((q) => !early.has(q.id))]) {
@@ -1233,7 +1227,7 @@ export function designFactory(input: FactoryInput, progress: FactoryProgress = (
                 grid.reserve(sd.c, q.id);
                 const tr: Pt[] = [];
                 const goal = pt([...entry][0]!);
-                if (!limited(q.id, entry, () => route(grid, q.id, sd.c, back, bounds, () => 0 * goal.x, tr, CROSS))) {
+                if (!limited(q.id, entry, () => route(grid, q.id, sd.c, back, bounds, () => 0 * goal.x, tr))) {
                   grid.cells.delete(sk);
                   undo();
                   continue;

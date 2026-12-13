@@ -31,7 +31,7 @@ function factory(item: string, perMin: number, options: FactoryOptions) {
   return designFactory(factoryInput(plan, { name, isFluid: fluid, machine: (id) => data.machines.get(id) ?? null, ports: files.ports.machines, sb, outOrder }, cat, { w: 100000, h: 100000 }, { priority: ["place", "forme", "prix", "pieces"] }, { glue: false, ...options }));
 }
 
-describe("croisements rusty et croisements évités (retours du 2026-12-13)", () => {
+describe("croisements rusty (retours du 2026-12-13)", () => {
   it("catalogue : Rusty Pipe Intersection 2 × 2, 250 $, 6/s ; fluide + objets 3 × 3", () => {
     expect(cat.rusty.objet).toMatchObject({ id: "rusty-pipe-intersection", price: 250, flowPerSec: 6, cells: 2 });
     expect(cat.rusty.fluide).toMatchObject({ id: "rusty-fluid-pipe-intersection", cells: 2 });
@@ -57,12 +57,5 @@ describe("croisements rusty et croisements évités (retours du 2026-12-13)", ()
     const R0 = computeSandbox(sb, layoutFromFactory(base, sb, cat, fluid).layout), R = computeSandbox(sb, L);
     const kinds = (r: typeof R) => r.alerts.map((a) => a.a.k).sort();
     expect(kinds(R)).toEqual(kinds(R0));
-  }, 180_000);
-
-  it("« Éviter » : moins de croisements entre modules", () => {
-    const base = factory("8x-microchip", 8, {});
-    const f = factory("8x-microchip", 8, { crossCost: 40 });
-    expect(f.stats.crossings).toBeLessThanOrEqual(base.stats.crossings);
-    console.log("croisements", base.stats.crossings, "→", f.stats.crossings, "cases", base.stats.pipeCells, "→", f.stats.pipeCells);
   }, 180_000);
 });

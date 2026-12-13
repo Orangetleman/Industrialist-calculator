@@ -103,7 +103,7 @@ Cracking Plant reliés (25 liaisons au lieu de 21 ; les 4 perdues touchent le Ga
 équivalent). Au navigateur, aux vrais clics (sauf le choix du fichier, simulé) : import, rechargement,
 « Recalculer » (leurs recettes gardées, HCl 1 → 0,99, Mineshaft 7,66 → 7,66).
 
-## Lot 3 — en cours (2026-12-13)
+## Lot 3 — fait (2026-12-13)
 
 **Bouton d'import, fait.** « Importer un graphe (Industrialist Calculator) » quitte « Réglages » (volet de gauche) pour
 « Ce plan », sous « Modifier ou partager », pleine largeur (maquette `maquette/import-graphe-panneau.html`). Sur
@@ -125,6 +125,20 @@ croisement rusty, moins cher mais en 2 × 2 et à débit plus faible. D'après n
 `ports.json`, relevé) : Rusty Pipe Intersection 2 × 2 cases, 250 $, 6/s, contre Pipe Intersection 1 case,
 4 000 $, 120/s ; versions fluide (2 × 2) et fluide + objets (3 × 3) aussi. Choix explicite, jamais par défaut (la
 règle « jamais de rusty » vaut pour les choix du site). Maquette v2 en attente d'accord.
+
+**Bloc « Construction », fait** (maquette v2 acceptée : « Oui, code-la »). En tête de « Ce plan › Plan de pose » :
+les chiffres du plan en lignes (taille, modules, tuyaux · croisements, électricité), puis une ligne par option avec
+son « i » : Tuyaux (le moins cher / Tier III), Overflow Gate (si besoin / jamais), Croisements (Intersection /
+Rusty 2×2), Têtes de forage (grisé, lot 4). Les deux cases de « Plus d'options » sont parties (une ligne y renvoie).
+Rusty 2×2 : après le tracé, un croisement entre modules devient une Rusty Pipe Intersection si les deux tuyaux
+passent au plus 6/s, que les cases de ses bras sont des tuyaux droits et que ses coins sont libres ; le plan garde sa
+taille (`src/engine/build/rusty.ts`, pièce posée aussi dans le schéma .msch). Pas avec « Tier III » (raccord non
+relevé, POS-RUSTY dans `data/a-verifier.md`). Mesures : 8x Microchip, 18 Rusty sur 89 croisements entre modules ;
+plan Coal de Jolly, 3 sur 54.
+**« Éviter les croisements » : essayé puis retiré.** Relever le coût d'un croisement (8 → 40 → 400 cases) et le
+compter dans le choix de la disposition ne change rien en « module par module » (8x Microchip : 89 croisements dans
+tous les cas) ; en « toute l'usine », 151 → 143 croisements pour 2 883 → 3 141 cases de tuyau, et pire à 400. Les
+croisements viennent de l'ordre des modules, pas du tracé : il faudrait revoir la disposition (chantier à part).
 
 ## Réponse au joueur (consigne de l'utilisateur, 2026-12-13)
 

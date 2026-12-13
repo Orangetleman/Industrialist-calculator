@@ -13,7 +13,7 @@ import { cleanImportedGraph, type ImportedGraph } from "./pollywrath-import.ts";
 import type { AddedItem, AddedRecipe, OverrideEntry, OverridesFile, Source } from "../engine/types.ts";
 
 /** Croisements de tuyaux entre modules dans les plans de pose. */
-export const CROSSINGS = ["intersection", "rusty", "eviter"] as const;
+export const CROSSINGS = ["intersection", "rusty"] as const;
 export type Crossings = (typeof CROSSINGS)[number];
 
 export type Goal = "objet" | "argent" | "énergie" | "recherche";

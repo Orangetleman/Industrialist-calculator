@@ -2466,7 +2466,7 @@ function renderFrozen(): boolean {
   const f = frozenSvg(frozen.layout, { cat: sandboxCatalog(), img: (kind, id) => pictureOf(kind, id)?.src ?? null, itemName });
   if (f.unknown) bar.firstElementChild!.textContent += ` ${t("frz.unknown", { n: f.unknown })}`;
   $("pose-busy").hidden = $("pose-cut").hidden = $("cat-cut").hidden = true;
-  $("pose-head").innerHTML = $("pose-legend").innerHTML = $("pose-details").innerHTML = $("pose-links").innerHTML = $("pose-mods").innerHTML = $("pose-bar").innerHTML = $("pose-more-usine").innerHTML = "";
+  $("pose-kpi").innerHTML = $("pose-head").innerHTML = $("pose-legend").innerHTML = $("pose-details").innerHTML = $("pose-links").innerHTML = $("pose-mods").innerHTML = $("pose-bar").innerHTML = $("pose-more-usine").innerHTML = "";
   showFocus(null);
   const layout = frozen.layout;
   poseSchem = { name: t("m.schem.factory"), conv: () => ({ width: 0, height: 0, layout: structuredClone(layout) }) as Converted };
@@ -3277,7 +3277,7 @@ function renderPose(): void {
   const { mods, asms } = fillPoseSteps();
   if (renderFrozen()) return;
   if (!mods.length && !asms.length) {
-    $("pose-head").innerHTML = `<p class="muted">${t("m.pose.none")}</p>`;
+    setPoseHead(`<p class="muted">${t("m.pose.none")}</p>`);
     $("pose-frame").hidden = true;
     $("pose-legend").innerHTML = $("pose-details").innerHTML = $("pose-links").innerHTML = "";
     // S37 : la liste des modules du plan précédent (l'exemple de la visite…) ne doit pas rester affichée.
@@ -3300,14 +3300,14 @@ function renderPose(): void {
     const a = assemblyOf(poseStep);
     $("pose-frame").hidden = !a;
     if (a) return renderAssembly(poseStep, a);
-    $("pose-head").innerHTML = `<p class="muted">${t("m.pose.noAsm")}</p>`;
+    setPoseHead(`<p class="muted">${t("m.pose.noAsm")}</p>`);
     $("pose-links").innerHTML = $("pose-legend").innerHTML = $("pose-details").innerHTML = $("pose-bar").innerHTML = "";
     return;
   }
   const base = moduleOf(poseStep);
   $("pose-frame").hidden = !base;
   if (!base) {
-    $("pose-head").innerHTML = `<p class="muted">${t("m.pose.noStep")}</p>`;
+    setPoseHead(`<p class="muted">${t("m.pose.noStep")}</p>`);
     $("pose-links").innerHTML = "";
     return;
   }
@@ -3328,7 +3328,7 @@ function renderPose(): void {
   poseSchem = { name: anyName(m.machine), conv: () => layoutFromModule(m, sandboxCatalog()) };
   $("pose-links").innerHTML = `<p class="pose-actions">${schemButtons()} · <button type="button" class="link" data-flow="${esc(poseStep)}">${t("m.pose.toFlow")}</button> · <button type="button" class="link" data-edit="${esc(surveyed)}">${esc(anyName(surveyed))}${colon()}${surveyText} ${icon("edit")}</button></p><p class="pose-actions">${factoryLine}</p>${renderStepLinks(viewCtx(), poseStep)}`;
   $("pose-bar").innerHTML = `<div class="u-bar">${linksButton(settings.usine.links)}<span class="hint">${t(settings.usine.links ? "m.pose.links.on" : "m.pose.links.off")}</span></div>`;
-  $("pose-head").innerHTML = info.head + (engine?.head ?? "") + stepSettingLine(poseStep) + renderPassagePick(base, vias, chosen ? viaKey(chosen) : "", anyName, advisedPassages(poseStep));
+  setPoseHead(info.head + (engine?.head ?? "") + stepSettingLine(poseStep) + renderPassagePick(base, vias, chosen ? viaKey(chosen) : "", anyName, advisedPassages(poseStep)));
   $("pose-legend").innerHTML = info.legend + (engine?.legend ?? "");
   $("pose-details").innerHTML = info.details + (engine?.details ?? "");
   showPoseSvg(renderModuleSvg(m, anyName), `${signature}|${poseStep}|${settings.tier3Only}|${settings.posePriority.join(",")}`);
@@ -3444,7 +3444,7 @@ function renderAssembly(key: string, a: Assembly): void {
   const v = assemblyView(key, a);
   $("pose-links").innerHTML = `<p class="pose-actions"><button type="button" class="link" data-flow="${esc(key)}">${t("m.pose.toFlow")}</button> · <button type="button" class="link" data-focus="${esc(key)}">${t("m.asm.seeInFactory")}</button></p>${renderStepLinks(viewCtx(), key)}`;
   $("pose-bar").innerHTML = v.bar;
-  $("pose-head").innerHTML = v.head;
+  setPoseHead(v.head);
   $("pose-legend").innerHTML = v.legend;
   $("pose-details").innerHTML = v.details;
   showPoseSvg(v.svg, `${signature}|${key}|${asmPole.get(key) ?? ""}`, true);
@@ -3493,16 +3493,24 @@ function showPoseSvg(f: { svg: string; width: number; height: number }, k: strin
   applySel($("pose-frame"), poseSel, "pose-pick");
 }
 
-/**
- * Croisements entre modules (bloc « Construction ») : « Éviter » relève le coût d'un croisement pour le traceur
- * (40 cases de détour au lieu de 8, choix du site) ; « Rusty 2×2 » seulement sans « Tier III » (raccord non relevé).
- */
-function crossOptions(): { crossCost?: number; rusty?: true } {
-  if (settings.crossings === "eviter") return { crossCost: CROSS_AVOID };
-  if (settings.crossings === "rusty" && !settings.tier3Only) return { rusty: true };
-  return {};
+/** Croisements entre modules (bloc « Construction ») : « Rusty 2×2 » seulement sans « Tier III » (raccord non relevé). */
+function crossOptions(): { rusty?: true } {
+  return settings.crossings === "rusty" && !settings.tier3Only ? { rusty: true } : {};
 }
-const CROSS_AVOID = 40;
+
+/**
+ * En-tête du volet « Plan de pose » : ses chiffres principaux (le résumé `mod-sum` du début, et les lignes
+ * `pose-kpi` de l'usine) vont dans #pose-kpi, au-dessus du bloc « Construction » ; le reste (avis, notes) dessous.
+ */
+function setPoseHead(html: string): void {
+  let cut = 0;
+  if (html.startsWith('<p class="mod-sum">')) {
+    cut = html.indexOf("</p>") + 4;
+    if (html.startsWith('<dl class="pose-kpi">', cut)) cut = html.indexOf("</dl>", cut) + 5;
+  }
+  $("pose-kpi").innerHTML = html.slice(0, cut);
+  $("pose-head").innerHTML = html.slice(cut);
+}
 
 /** Boutons du bloc « Construction » : l'état des réglages. */
 function renderPoseBuild(): void {
@@ -3687,7 +3695,7 @@ function renderFactory(): void {
       $("pose-canvas").innerHTML = "";
     }
     $("pose-cut").hidden = $("cat-cut").hidden = true;
-    $("pose-head").innerHTML = "";
+    setPoseHead("");
     return;
   }
   $("pose-busy").hidden = true;
@@ -3700,7 +3708,7 @@ function renderFactory(): void {
   cut.innerHTML = st.plan.cut ? `<span class="u-cut-t"><b>${t("uf.cut.title")}</b> <span>${t("uf.cut", { s: fmt(st.ms / 1000, 0) })}</span></span> <button type="button" class="primary" data-usine="complete">${icon("rotate")} ${t("uf.cut.more")}</button>` : "";
   const plot = plotOf(player);
   const info = renderFactoryInfo(st.plan, anyName, plot, tierOf, st.ms, !settings.usine.full && settings.usine.glue, st.cached);
-  $("pose-head").innerHTML = info.head;
+  setPoseHead(info.head);
   $("pose-legend").innerHTML = info.legend;
   $("pose-details").innerHTML = info.details;
   // Le panneau d'abord : il change la largeur du cadre de l'usine.

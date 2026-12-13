@@ -352,7 +352,7 @@
         <section class="cmd-pane sub" data-pane="pose" id="plan-pose-info" aria-labelledby="plan-pose-h">
           <h2 class="cmd-ph" id="plan-pose-h"><button type="button" class="cmd-back" data-back data-i18n-attr="title=plan.back;aria-label=plan.back"><span data-ic="chevL"></span></button><span data-i18n="plan.set.pose">Plan de pose</span></h2>
           <div class="cmd-pb">
-            <div id="pose-head"></div>
+            <div id="pose-kpi"></div>
             <!-- Retours du 2026-12-13 (maquette/options-pose-panneau.html) : options de construction, une ligne chacune, l'explication dans « i ». -->
             <div class="pose-build" id="pose-build">
               <h3 data-i18n="cb.title">Construction</h3>
@@ -360,11 +360,12 @@
               <p class="cb-tip" id="cb-pipes-t" data-i18n="cb.pipes.tip" hidden></p>
               <div class="cb-row"><span class="cb-l" id="cb-gate-l" data-i18n="cb.gate">Overflow Gate</span><span class="seg cb-seg" role="radiogroup" aria-labelledby="cb-gate-l"><button type="button" role="radio" data-cb="gate" data-v="1" data-i18n="cb.gate.yes">Si besoin</button><button type="button" role="radio" data-cb="gate" data-v="0" data-i18n="cb.gate.no">Jamais</button></span><button type="button" class="cb-i" aria-expanded="false" aria-controls="cb-gate-t" data-i18n-attr="title=cb.info;aria-label=cb.info" title="Explication" aria-label="Explication">i</button></div>
               <p class="cb-tip" id="cb-gate-t" data-i18n="cb.gate.tip" hidden></p>
-              <div class="cb-row"><span class="cb-l" id="cb-cross-l" data-i18n="cb.cross">Croisements</span><span class="seg cb-seg" role="radiogroup" aria-labelledby="cb-cross-l"><button type="button" role="radio" data-cb="cross" data-v="intersection" data-i18n="cb.cross.intersection">Intersection</button><button type="button" role="radio" data-cb="cross" data-v="rusty" data-i18n="cb.cross.rusty">Rusty 2×2</button><button type="button" role="radio" data-cb="cross" data-v="eviter" data-i18n="cb.cross.eviter">Éviter</button></span><button type="button" class="cb-i" aria-expanded="false" aria-controls="cb-cross-t" data-i18n-attr="title=cb.info;aria-label=cb.info" title="Explication" aria-label="Explication">i</button></div>
+              <div class="cb-row"><span class="cb-l" id="cb-cross-l" data-i18n="cb.cross">Croisements</span><span class="seg cb-seg" role="radiogroup" aria-labelledby="cb-cross-l"><button type="button" role="radio" data-cb="cross" data-v="intersection" data-i18n="cb.cross.intersection">Intersection</button><button type="button" role="radio" data-cb="cross" data-v="rusty" data-i18n="cb.cross.rusty">Rusty 2×2</button></span><button type="button" class="cb-i" aria-expanded="false" aria-controls="cb-cross-t" data-i18n-attr="title=cb.info;aria-label=cb.info" title="Explication" aria-label="Explication">i</button></div>
               <p class="cb-tip" id="cb-cross-t" data-i18n-html="cb.cross.tip.html" hidden></p>
               <div class="cb-row cb-soon"><span class="cb-l" id="cb-heads-l" data-i18n="cb.heads">Têtes de forage</span><span class="seg cb-seg" role="radiogroup" aria-labelledby="cb-heads-l"><button type="button" role="radio" disabled data-cb="heads" data-v="0" data-i18n="cb.heads.normal">Entrée normale</button><button type="button" role="radio" disabled data-cb="heads" data-v="1" data-i18n="cb.heads.valve">Valve bypass</button></span><button type="button" class="cb-i" aria-expanded="false" aria-controls="cb-heads-t" data-i18n-attr="title=cb.info;aria-label=cb.info" title="Explication" aria-label="Explication">i</button></div>
               <p class="cb-tip" id="cb-heads-t" data-i18n="cb.heads.tip" hidden></p>
             </div>
+            <div id="pose-head"></div>
             <div id="pose-legend"></div>
             <div id="pose-details"></div>
           </div>

@@ -61,8 +61,7 @@ export class Grid {
  * traversent qu'à angle droit, sur un tuyau droit (croisement). Renvoie false sans rien poser si
  * aucun chemin n'existe dans `bounds`.
  */
-/** `cross` : coût d'un croisement, en cases de détour (8 par défaut ; « éviter les croisements » le relève). */
-export function route(grid: Grid, net: string, start: Cell, toPort: Dir, bounds: Bounds, h: (c: Cell) => number, trace?: Cell[], cross: number = COST.cross): boolean {
+export function route(grid: Grid, net: string, start: Cell, toPort: Dir, bounds: Bounds, h: (c: Cell) => number, trace?: Cell[]): boolean {
   const so = grid.get(start);
   // Collecteur de la même ressource collé au port : il l'alimente directement (té).
   if (so?.kind === "tuyau" && (so.net === net || so.cross?.net === net)) {
@@ -77,7 +76,7 @@ export function route(grid: Grid, net: string, start: Cell, toPort: Dir, bounds:
   if (so && !(so.kind === "réservé" && so.net === net) && !startCross) return false;
   type Node = { c: Cell; d: Dir | null; g: number; f: number; prev: Node | null; crossing: boolean };
   const open = new Heap<Node>();
-  open.push({ c: start, d: startCross ? away : null, g: startCross ? cross : 0, f: h(start), prev: null, crossing: startCross });
+  open.push({ c: start, d: startCross ? away : null, g: startCross ? COST.cross : 0, f: h(start), prev: null, crossing: startCross });
   const best = new Map<number, number>();
   let found: Node | null = null;
   let guard = 0;
@@ -103,14 +102,14 @@ export function route(grid: Grid, net: string, start: Cell, toPort: Dir, bounds:
         const vertical = d === "N" || d === "S";
         const straightOther = o.net !== net && !o.cross && o.links.size === 2 && (vertical ? o.links.has("E") && o.links.has("W") : o.links.has("N") && o.links.has("S"));
         if (!straightOther) continue;
-        const g = cur.g + COST.step + cross + turnCost;
+        const g = cur.g + COST.step + COST.cross + turnCost;
         push(open, best, { c: n, d, g, f: g + h(n), prev: cur, crossing: true });
         continue;
       }
       // Case d'un port d'un autre réseau, traversée en travers du port : elle deviendra un croisement collé
       // au port (en jeu, les deux tuyaux du croisement se relient à la machine).
       if (o?.kind === "réservé" && o.net !== net && o.facing && (o.facing === "N" || o.facing === "S") !== (d === "N" || d === "S")) {
-        const g = cur.g + COST.step + cross + turnCost;
+        const g = cur.g + COST.step + COST.cross + turnCost;
         push(open, best, { c: n, d, g, f: g + h(n), prev: cur, crossing: true });
         continue;
       }

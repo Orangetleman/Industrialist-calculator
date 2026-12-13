@@ -703,8 +703,9 @@ n'est pas repris : une recette ajoutée doit avoir une sortie, ce que le moteur 
   la question du 2026-10-13 sur la « case décentrée »). **À confirmer en jeu** : (a) les deux voies vont tout droit
   (nord-sud, est-ouest) comme la Pipe Intersection ; (b) une pièce rusty se raccorde aux tuyaux de tier I (supposé,
   comme toute pièce d'objet) ; (c) raccord à un tuyau de tier III : non relevé, donc l'option ne s'applique pas
-  avec « Tier III ». Le choix « Éviter » relève le coût d'un croisement pour le traceur (40 cases de détour au lieu
-  de 8) : choix du site, pas une valeur du jeu.
+  avec « Tier III ». Un choix « Éviter les croisements » a été essayé puis retiré : le traceur ne sort pas du cadre
+  de l'usine, les croisements viennent de l'ordre des modules (8x Microchip : 89 croisements entre modules quel que
+  soit leur coût) ; il faudrait revoir la disposition des modules.
 - **ENR-01** (2026-12-09) Retour d'un joueur sur l'énergie (source « joueur ») : moteur diesel modulaire plutôt que
   Large Diesel Engine ; Coal Power Plant par défaut, au-delà d'environ 100 MMF/s ; turbines 0 : 5 ou 1 : 5 ; moteur
   32 cylindres, réglage 14 : 59. Confirmés par Miraheze : 32 cylindres, rapport 14, accélérateur 59 % (3 MMF/s,
