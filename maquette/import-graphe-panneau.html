@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maquette — bouton d'import dans « Ce plan » (retour Jolly, 2026-12-13)</title>
+<link rel="stylesheet" href="../src/styles.css">
+<style>
+body { padding: 16px; }
+.mq { display: flex; gap: 28px; flex-wrap: wrap; align-items: flex-start; }
+.col { width: 300px; display: flex; flex-direction: column; gap: 8px; }
+.col > h1 { font-size: 1rem; margin: 0; }
+.col > p { margin: 0; font-size: .85rem; opacity: .8; }
+.rail { border: 1px solid var(--line, #3a3056); padding: 10px; display: flex; flex-direction: column; gap: 6px; }
+.row { display: flex; justify-content: space-between; font-size: .85rem; border-bottom: 1px solid var(--line, #3a3056); padding: 3px 0; }
+.row b { font-variant-numeric: tabular-nums; }
+.cat { display: flex; justify-content: space-between; padding: 6px 0; border-bottom: 1px solid var(--line, #3a3056); font-size: .85rem; color: var(--accent, #ff8a1f); text-transform: uppercase; letter-spacing: .04em; }
+.new { outline: 2px dashed #57d39b; outline-offset: 3px; }
+.pw { width: 100%; display: flex; flex-direction: column; align-items: center; gap: 1px; }
+.pw small { opacity: .75; font-size: .72rem; }
+.legend { font-size: .8rem; color: #57d39b; }
+</style>
+</head>
+<body>
+<div class="mq">
+  <div class="col">
+    <h1>Aujourd'hui</h1>
+    <p>Le bouton d'import est caché dans « Réglages » (volet de gauche, tout en bas).</p>
+    <div class="rail">
+      <div class="cat">› Ce plan</div>
+      <div class="row"><span>cases au sol</span><b>8 060</b></div>
+      <div class="row"><span>machines</span><b>83</b></div>
+      <div class="row"><span>énergie</span><b>51,26 MMF/s</b></div>
+      <div class="row"><span>prix des machines</span><b>42,8 M$</b></div>
+      <div class="cat"><span>Entrées / sorties</span><span>›</span></div>
+      <div class="cat"><span>Notes</span><span>›</span></div>
+      <div class="cat"><span>À régler</span><span>›</span></div>
+      <div class="cat"><span>Ton plan</span><span>›</span></div>
+      <section class="cmd-share">
+        <h2 class="cmd-h">Modifier ou partager</h2>
+        <div class="cmd-share-b">
+          <button type="button" class="primary">✎ Bac à sable</button>
+          <button type="button">⤓ Fichier</button>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <div class="col">
+    <h1>Proposition</h1>
+    <p>Une ligne de plus sous « Modifier ou partager », pleine largeur, en bouton secondaire. Elle ouvre le choix du fichier « …_save.json ».</p>
+    <div class="rail">
+      <div class="cat">› Ce plan</div>
+      <div class="row"><span>cases au sol</span><b>8 060</b></div>
+      <div class="row"><span>machines</span><b>83</b></div>
+      <div class="row"><span>énergie</span><b>51,26 MMF/s</b></div>
+      <div class="row"><span>prix des machines</span><b>42,8 M$</b></div>
+      <div class="cat"><span>Entrées / sorties</span><span>›</span></div>
+      <div class="cat"><span>Notes</span><span>›</span></div>
+      <div class="cat"><span>À régler</span><span>›</span></div>
+      <div class="cat"><span>Ton plan</span><span>›</span></div>
+      <section class="cmd-share">
+        <h2 class="cmd-h">Modifier ou partager</h2>
+        <div class="cmd-share-b">
+          <button type="button" class="primary">✎ Bac à sable</button>
+          <button type="button">⤓ Fichier</button>
+        </div>
+        <button type="button" class="pw new" title="Fichier « …_save.json » du panneau Saves d'Industrialist Calculator. Le graphe s'ouvre dans l'onglet Schéma.">⤒ Importer un graphe <small>(Industrialist Calculator)</small></button>
+      </section>
+    </div>
+    <p class="legend">En pointillés vert : le seul ajout. Le bouton quitte « Réglages » (une seule place).</p>
+  </div>
+
+  <div class="col">
+    <h1>Volet replié (bande étroite)</h1>
+    <p>La bande garde ses trois raccourcis ; l'import n'y est pas ajouté pour ne pas la surcharger.</p>
+    <div class="rail" style="width:64px">
+      <div class="cat" style="flex-direction:column;align-items:center;gap:8px;text-transform:none">
+        <span>▤<br><small>Plan</small></span><span>✎<br><small>Bac</small></span><span>⤓<br><small>Fichier</small></span>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>
