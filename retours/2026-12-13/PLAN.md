@@ -140,6 +140,16 @@ compter dans le choix de la disposition ne change rien en « module par module �
 tous les cas) ; en « toute l'usine », 151 → 143 croisements pour 2 883 → 3 141 cases de tuyau, et pire à 400. Les
 croisements viennent de l'ordre des modules, pas du tracé : il faudrait revoir la disposition (chantier à part).
 
+## Lot 4 — en attente du relevé en jeu (2026-12-13)
+
+Le wiki ne dit ni où sont les prises de l'Item Valve Control, ni ce que règle « set amounts » (Miraheze, page
+« Pipes » seulement ; pas de page à elle). Les prises du Mineshaft Drill ne sont pas relevées non plus : le plan
+les suppose (entrées à gauche, sorties à droite). Maquette `maquette/valve-bypass.html` : aujourd'hui un té par
+foreuse (la première prend la moitié des têtes jusqu'à remplir son stock) ; avec « Valve bypass », une Item Valve
+Control par foreuse sauf la dernière, réglée sur « n » (plan Coal de Jolly : 8 foreuses, 7 valves, 35 000 $ ; une
+tête Steel tous les 28 min environ par foreuse à 6 000 m, d'après notre modèle). Questions du relevé : VALVE-01
+dans `data/a-verifier.md`. La génération se code après le relevé.
+
 ## Réponse au joueur (consigne de l'utilisateur, 2026-12-13)
 
 À rédiger à la fin, en anglais, jamais postée. Tenir compte du fil de discussion (ce qu'il a dit, dans quel

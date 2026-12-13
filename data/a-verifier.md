@@ -706,6 +706,16 @@ n'est pas repris : une recette ajoutée doit avoir une sortie, ce que le moteur 
   avec « Tier III ». Un choix « Éviter les croisements » a été essayé puis retiré : le traceur ne sort pas du cadre
   de l'usine, les croisements viennent de l'ordre des modules (8x Microchip : 89 croisements entre modules quel que
   soit leur coût) ; il faudrait revoir la disposition des modules.
+- **VALVE-01** (2026-12-13, retours de Jolly, lot 4) Option « Têtes de forage : Valve bypass » (maquette
+  `maquette/valve-bypass.html`) : une Item Valve Control par Mineshaft Drill sur le collecteur de têtes, au lieu d'un
+  té. Le wiki (Miraheze, page « Pipes », rév. 44868 ; pas de page « Item Valve Control », Fandom illisible) donne
+  seulement 5 000 $, 6 × 2 studs, « 40 units input/30 units output/40 units bypassed », « 120 units/s input,
+  bypassed 60 units/s output » et « Outputs the input item to the bypass output in the set amounts. If integrated
+  overflow is enabled it will overflow, preferably into the straight direction. » **À relever en jeu** : (a) ses
+  prises (entrée, sortie droite, sortie bypass) et sa taille en cases (3 × 1 attendu) ; (b) ce que règle « set
+  amounts » (nombre d'objets, par quoi, ou proportion) ; (c) bypass servi, l'objet suivant part-il tout droit ou la
+  valve bloque-t-elle ; où s'active « integrated overflow » ; (d) prises du Mineshaft Drill (jamais relevées : le
+  plan les suppose) et nombre de têtes que son entrée accepte. Rien n'est codé avant ce relevé.
 - **ENR-01** (2026-12-09) Retour d'un joueur sur l'énergie (source « joueur ») : moteur diesel modulaire plutôt que
   Large Diesel Engine ; Coal Power Plant par défaut, au-delà d'environ 100 MMF/s ; turbines 0 : 5 ou 1 : 5 ; moteur
   32 cylindres, réglage 14 : 59. Confirmés par Miraheze : 32 cylindres, rapport 14, accélérateur 59 % (3 MMF/s,
