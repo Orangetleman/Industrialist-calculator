@@ -221,8 +221,11 @@ export function layoutFromFactory(f: FactoryPlan, sb: SbCatalog, cat: Catalog, i
     const n = f.nets.find((x) => x.id === net) ?? f.evacs.find((x) => x.id === net);
     return n ? pipeFor(cat, isFluid(n.item) ? "fluide" : "objet", n.perMin / 60, tier3Only) : null;
   };
+  // Croisements rusty (option du bloc Construction) : leur socle remplace le croisement et les bouts de tuyau droits.
+  const underRusty = new Set((f.rusty ?? []).flatMap((q) => q.cells));
+  for (const q of f.rusty ?? []) b.add({ id: q.id, x: q.x, y: q.y, r: q.r });
   for (const [k, o] of f.cells) {
-    if (o.kind !== "tuyau") continue;
+    if (o.kind !== "tuyau" || underRusty.has(k)) continue;
     const [x, y] = k.split(",").map(Number) as [number, number];
     if (o.cross) {
       const kinds = new Set([setOf(o.net)?.kind, setOf(o.cross.net)?.kind]);

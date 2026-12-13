@@ -16,6 +16,7 @@ import { allKnown, checkCatalog, checkLayout, feedsOf, runFor } from "./verify.t
 import { alternatives, designModule, passageOptions, passageText, redesign, requestFromStep, withoutNet, withPieces, type ModulePlan, type ModuleRequest, type Namer, type Passage, type PoseCriterion } from "./module.ts";
 import { planLines, type Chain } from "./lines.ts";
 import { Grid, route, type Occupant } from "./route.ts";
+import { placeRusty, type RustyCrossing } from "./rusty.ts";
 import { msg, type Message } from "../message.ts";
 
 // Sens en nombres pour le chercheur des liaisons (S27 bis) : 0 nord, 1 est, 2 sud, 3 ouest (pair : vertical).
@@ -72,6 +73,13 @@ export type FactoryOptions = {
   widen?: boolean;
   /** Bord choisi pour chaque produit à évacuer (objet → bord) ; sinon le bord le plus proche. */
   evacSides?: Record<string, EvacSide>;
+  /**
+   * Coût d'un croisement de tuyaux entre modules, en cases de détour (8 par défaut). « Éviter les croisements »
+   * (retours du 2026-12-13) le relève : choix du site, pas une valeur du jeu.
+   */
+  crossCost?: number;
+  /** Croisements entre modules en Rusty Pipe Intersection là où le débit et la place le permettent (`placeRusty`). */
+  rusty?: boolean;
   /** S42 : temps de calcul visé (ms). Passé ce temps, les essais facultatifs s'arrêtent et le meilleur plan trouvé est rendu (`cut`). */
   budgetMs?: number;
 };
@@ -158,6 +166,8 @@ export type FactoryPlan = {
     /** Croisements des tuyaux entre modules. */
     crossings: number;
     allCrossings: number;
+    /** Dont croisements en Rusty (option `rusty`). */
+    rusty?: number;
     /** Électricité consommée par toute l'usine (MF/s). */
     total: number;
     relays: number;
@@ -172,6 +182,8 @@ export type FactoryPlan = {
     /** HV Transformers à l'arrivée (un par branche HV), comptés dans `polesCost`. */
     transformers: number;
   };
+  /** Croisements posés en Rusty (option `rusty`) : ils remplacent le croisement d'une case et les bouts de tuyau droits de leur socle. */
+  rusty?: RustyCrossing[];
   /** Traces de calcul (essais, passages, prises), pour la mise au point. */
   debug: { tries: string[]; passages: string[]; taps: string[] };
 };
@@ -375,6 +387,7 @@ export function designFactory(input: FactoryInput, progress: FactoryProgress = (
   const { cat, plot: PLOT } = input;
   const { glue = false, globalPoles = false, full = false, room = 0, widen = false } = input.options ?? {};
   // S42 : limite de temps facultative ; sans elle, rien ne change.
+  const CROSS = input.options?.crossCost ?? 8;
   const deadline = input.options?.budgetMs ? performance.now() + input.options.budgetMs : Infinity;
   let cut = false;
   const late = () => performance.now() > deadline && (cut = true);
@@ -950,7 +963,7 @@ export function designFactory(input: FactoryInput, progress: FactoryProgress = (
           if (!(v & (d % 2 ? CROSS_EW : CROSS_NS))) continue;
           crossing = true;
         }
-        const gg = cg + stepCost(v) + turn + (crossing ? 8 : 0);
+        const gg = cg + stepCost(v) + turn + (crossing ? CROSS : 0);
         const s = i * 8 + d * 2 + (crossing ? 1 : 0);
         if (stateSeen[s] === gen && stateBest[s]! <= gg) continue;
         stateSeen[s] = gen;
@@ -1133,7 +1146,7 @@ export function designFactory(input: FactoryInput, progress: FactoryProgress = (
         if (!t.at) return through && t.cells.size && goal.size ? connect(p.id, t.cells, goal, bounds) : null;
         const g0 = pt([...goal][0]!);
         const trace: Pt[] = [];
-        return limited(p.id, goal, () => route(grid, p.id, t.at!, t.d!, bounds, (q) => (goal.size === 1 ? Math.abs(q.x - g0.x) + Math.abs(q.y - g0.y) : 0), trace)) ? trace.map(ck) : null;
+        return limited(p.id, goal, () => route(grid, p.id, t.at!, t.d!, bounds, (q) => (goal.size === 1 ? Math.abs(q.x - g0.x) + Math.abs(q.y - g0.y) : 0), trace, CROSS)) ? trace.map(ck) : null;
       };
       // Tuyaux entiers d'abord : sortie et arrivée connues.
       for (const p of [...[...early].flatMap((id) => all.filter((q) => q.id === id)), ...all.filter((q) => !early.has(q.id))]) {
@@ -1220,7 +1233,7 @@ export function designFactory(input: FactoryInput, progress: FactoryProgress = (
                 grid.reserve(sd.c, q.id);
                 const tr: Pt[] = [];
                 const goal = pt([...entry][0]!);
-                if (!limited(q.id, entry, () => route(grid, q.id, sd.c, back, bounds, () => 0 * goal.x, tr))) {
+                if (!limited(q.id, entry, () => route(grid, q.id, sd.c, back, bounds, () => 0 * goal.x, tr, CROSS))) {
                   grid.cells.delete(sk);
                   undo();
                   continue;
@@ -2218,8 +2231,26 @@ export function designFactory(input: FactoryInput, progress: FactoryProgress = (
     const tr = a === "feed" && p.type.hv;
     links.push({ from: nodeById.get(a)!, to: p, d, relays: r.n, relayType: r.type, load: sub.get(p.id)!, lines: Math.max(1, Math.ceil(sub.get(p.id)! / strongestOf(p.type.hv).capacityMFps - 1e-9)), internal, ...(tr ? { transformer: true } : {}) });
   }
+  // Retours du 2026-12-13 : croisements rusty, sur demande seulement.
+  const rusty = input.options?.rusty
+    ? placeRusty(grid.cells, cat, {
+        W,
+        H,
+        blocked: [...boxes.map((b) => ({ x: b.x, y: b.y, w: b.w, h: b.h })), ...gates.map((g) => ({ x: g.x, y: g.y, w: g.w, h: g.h })), ...poleNodes.map((p) => ({ x: Math.floor(p.x - p.type.size.w / 2), y: Math.floor(p.y - p.type.size.h / 2), w: Math.ceil(p.type.size.w) + 1, h: Math.ceil(p.type.size.h) + 1 }))],
+        net: (id) => {
+          const [k, sub] = id.split("~");
+          if (sub !== undefined) {
+            const m = byKey.get(k!)?.mod?.nets.find((q) => q.id === sub);
+            return m ? { perSec: m.perSec, kind: m.kind } : null;
+          }
+          const n = nets.find((q) => q.id === id) ?? evacs.find((q) => q.id === id);
+          return n ? { perSec: n.perMin / 60, kind: input.steps.some((q) => [...(q.req?.inputs ?? []), ...(q.req?.outputs ?? [])].some((f) => f.item === n.item && f.fluid)) ? "fluide" : "objet" } : null;
+        },
+      })
+    : [];
   progress(1, msg("fac.step.done"));
   return {
+    ...(rusty.length ? { rusty } : {}),
     ...(cut ? { cut: true as const } : {}),
     W,
     H,
@@ -2244,6 +2275,7 @@ export function designFactory(input: FactoryInput, progress: FactoryProgress = (
       allPipeCells,
       crossings,
       allCrossings: pipeList.filter((o) => o.kind === "tuyau" && o.cross).length + (through ? 0 : moduleCrossings),
+      ...(rusty.length ? { rusty: rusty.length } : {}),
       total: boxes.reduce((s, b) => s + b.power, 0),
       relays: links.reduce((s, l) => s + l.relays, 0),
       upgraded,

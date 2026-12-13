@@ -123,6 +123,8 @@ export const SETTINGS_V1: readonly (readonly [string, unknown])[] = [
   // lecture ils restent absents, et le site prend son défaut.
   ["energySource", "auto"],
   ["cppTurbines", "0:5"],
+  // Ajout du 2026-12-13 (retours d'un joueur) : croisements entre modules des plans de pose.
+  ["crossings", "intersection"],
 ];
 
 /** Égalité en profondeur (valeurs JSON, -0 ≠ 0, ordre des clés indifférent, clé à undefined ≠ clé absente). */

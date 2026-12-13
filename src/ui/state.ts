@@ -12,6 +12,10 @@ import type { MachineSettings } from "../engine/interfaces.ts";
 import { cleanImportedGraph, type ImportedGraph } from "./pollywrath-import.ts";
 import type { AddedItem, AddedRecipe, OverrideEntry, OverridesFile, Source } from "../engine/types.ts";
 
+/** Croisements de tuyaux entre modules dans les plans de pose. */
+export const CROSSINGS = ["intersection", "rusty", "eviter"] as const;
+export type Crossings = (typeof CROSSINGS)[number];
+
 export type Goal = "objet" | "argent" | "énergie" | "recherche";
 export const GOALS: Goal[] = ["objet", "énergie", "recherche", "argent"];
 
@@ -140,6 +144,11 @@ export type Settings = {
   distanceTiles: number | null;
   /** Plans de pose : seulement des tuyaux de tier III. */
   tier3Only: boolean;
+  /**
+   * Plans de pose, croisements de tuyaux entre modules (retours du 2026-12-13) : Pipe Intersection (1 case) ;
+   * Rusty Pipe Intersection (2 × 2, moins chère, 6/s) là où le débit et la place le permettent ; ou les éviter.
+   */
+  crossings: Crossings;
   /** Plans de pose : ordre des critères qui départagent les dispositions. */
   posePriority: PoseCriterion[];
   /** Toute l'usine (S4) : calcul, liaisons collées, affichage (intérieur des modules, électricité, câbles vers les machines, vecteurs des liaisons). */
@@ -201,6 +210,7 @@ export const DEFAULT_SETTINGS: Settings = {
   rpCurrent: true,
   energySource: "auto",
   cppTurbines: "0:5",
+  crossings: "intersection",
 };
 
 const KEY_SETTINGS = "ind-calc:v1:settings";
@@ -257,6 +267,7 @@ export function cleanSettings(s: Partial<Settings>): Settings {
   if (!(CPP_TURBINES as readonly unknown[]).includes(out.cppTurbines)) out.cppTurbines = DEFAULT_SETTINGS.cppTurbines;
   if (out.distanceTiles !== null && !(out.distanceTiles >= 0)) out.distanceTiles = null;
   out.tier3Only = out.tier3Only === true;
+  if (!(CROSSINGS as readonly unknown[]).includes(out.crossings)) out.crossings = DEFAULT_SETTINGS.crossings;
   out.posePriority = normalPriority(Array.isArray(out.posePriority) ? out.posePriority : undefined);
   const u = out.usine && typeof out.usine === "object" ? (out.usine as Partial<UsineView>) : {};
   out.usine = Object.fromEntries(Object.entries(DEFAULT_SETTINGS.usine).map(([k, v]) => [k, typeof u[k as keyof UsineView] === "boolean" ? u[k as keyof UsineView] : v])) as UsineView;

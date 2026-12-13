@@ -14,7 +14,7 @@ import type { PlacedPiece } from "../engine/build/module.ts";
 import { colon, esc, fmt, fmtMF, fmtMoney, semi } from "./format.ts";
 import { unitSvg } from "./assembly-view.ts";
 import { icon, withIcons } from "./icons.ts";
-import { t } from "../i18n/i18n.ts";
+import { t, type Key } from "../i18n/i18n.ts";
 import { pieceRole, renderModuleInfo, renderModuleSvg } from "./module-view.ts";
 import type { UsineView } from "./state.ts";
 import { say, txt, txtHtml } from "./engine-text.ts";
@@ -202,8 +202,13 @@ export function renderFactorySvg(f: FactoryPlan, name: Name, plot: Plot, tierOf:
   }
   s += evacSvg(f, name, color);
   const netItem = (id: string) => name(f.nets.find((n) => n.id === id)?.item ?? f.evacs?.find((e) => e.id === id)?.item ?? "");
+  // Croisements rusty (bloc « Construction ») : leur socle, à la place du carré d'une case.
+  const rustyAt = new Set((f.rusty ?? []).map((q) => q.at));
+  for (const q of f.rusty ?? []) {
+    s += `<rect class="u-xing u-rusty" x="${q.x * C + 1}" y="${q.y * C + 1}" width="${q.size * C - 2}" height="${q.size * C - 2}" data-tip="${esc(t("uf.crossing.rusty", { piece: name(q.id), s: String(q.size), a: netItem(q.nets[0]) || t("uf.manifold"), b: netItem(q.nets[1]) || t("uf.manifold") }))}"/>`;
+  }
   for (const [k, o] of f.cells) {
-    if (o.kind !== "tuyau" || !o.cross) continue;
+    if (o.kind !== "tuyau" || !o.cross || rustyAt.has(k)) continue;
     const [x, y] = k.split(",").map(Number) as [number, number];
     s += `<rect class="u-xing" x="${(x + 0.5) * C - 4}" y="${(y + 0.5) * C - 4}" width="8" height="8" rx="1.5" data-tip="${esc(t("uf.crossing", { a: netItem(o.net) || t("uf.manifold"), b: netItem(o.cross.net) || t("uf.manifold") }))}"/>`;
   }
@@ -331,24 +336,19 @@ export function renderFactoryInfo(f: FactoryPlan, name: Name, plot: Plot, tierOf
   const gatesText = (f.gates ?? []).length ? `<p class="mod-other">${esc(t("uf.gates", { n: String(f.gates.length), gate: name(f.gates[0]!.id) }))}</p>` : "";
   const extrasText = (f.extras ?? []).length ? `<ul class="notices"><li>${esc(t("uf.extras", { list: f.extras.map((x) => t("uf.extra.one", { n: String(x.n), m: name(f.boxes.find((b) => b.key === x.key)?.machine ?? x.key), item: name(x.item) })).join(semi()) }))}</li></ul>` : "";
   const missing = incompleteMachines(f);
-  const pipes = f.full ? t("uf.pipes.full", { n: fmt(st.allPipeCells, 0) }) : t("uf.pipes.mod", { a: fmt(st.pipeCells, 0), b: fmt(st.allPipeCells, 0) });
-  const sum = t("uf.sum.html", {
-    w: String(f.W),
-    h: String(f.H),
-    mods: t("uf.n.modules", { n: f.boxes.length }),
-    pipes,
-    xings: t("uf.n.crossings", { n: st.allCrossings }),
-    contacts: f.glued.length ? t("uf.n.contacts", { n: f.glued.length }) : "",
-    power: esc(fmtMF(st.total)),
-    poles: t("uf.n.poles", { n: String(f.poleNodes.length) }),
-    relays: (st.relays ? t("uf.relays", { n: String(st.relays) }) : "") + (st.transformers ? t("uf.transformers", { n: String(st.transformers) }) : ""),
-    upgraded: st.upgraded ? t("uf.upgraded", { n: String(st.upgraded) }) : "",
-    cost: esc(fmtMoney(st.polesCost)),
-  });
+  // Retours du 2026-12-13 : les chiffres principaux en lignes courtes, toujours en tête du volet.
+  const kpi = (k: Key, v: string, more = "") => `<dt>${t(k)}</dt><dd>${v}${more ? ` <small>${more}</small>` : ""}</dd>`;
+  const rustyN = st.rusty ?? 0;
+  const kpis = `<p class="mod-sum"><b>${t("uf.k.title")}</b></p><dl class="pose-kpi">${[
+    kpi("uf.k.size", t("uf.k.size.v", { w: String(f.W), h: String(f.H) })),
+    kpi("uf.k.mods", String(f.boxes.length), f.glued.length ? t("uf.n.contacts", { n: f.glued.length }).replace(/^, /, "") : ""),
+    kpi("uf.k.pipes", `${esc(fmt(st.allPipeCells, 0))} · ${st.allCrossings}`, [f.full ? "" : t("uf.k.pipes.inter", { a: fmt(st.pipeCells, 0) }), rustyN ? t("uf.k.rusty", { n: rustyN }) : ""].filter(Boolean).join(semi())),
+    kpi("uf.k.power", `${esc(fmtMF(st.total))} · ${t("uf.n.poles", { n: String(f.poleNodes.length) })}`, (st.relays ? t("uf.relays", { n: String(st.relays) }) : "") + (st.transformers ? t("uf.transformers", { n: String(st.transformers) }) : "") + (st.upgraded ? t("uf.upgraded", { n: String(st.upgraded) }) : "") + ` ${esc(fmtMoney(st.polesCost))}`),
+  ].join("")}</dl>`;
   const mode = f.full
     ? t("uf.mode.full", { pruned: st.pruned ? t("uf.pruned", { n: st.pruned }) : "" })
     : t("uf.mode.mod", { glue: glue ? t("uf.mode.glue", { none: f.glued.length ? "" : t("uf.mode.noGlue") }) : "" });
-  const head = `<p class="mod-sum">${sum}</p>${plotText}${gatesText}${extrasText}${unlinked(f, name, sub)}${st.overloaded ? `<ul class="notices"><li>${t("uf.overloaded", { n: String(st.overloaded) })}</li></ul>` : ""}${
+  const head = `${kpis}${plotText}${gatesText}${extrasText}${unlinked(f, name, sub)}${st.overloaded ? `<ul class="notices"><li>${t("uf.overloaded", { n: String(st.overloaded) })}</li></ul>` : ""}${
     missing.length ? `<p class="mod-other warn-text">${t("uf.incomplete", { n: missing.length })}</p>` : ""
   }<p class="mod-other">${mode}${t("uf.time", { s: fmt(ms / 1000, 1), cached: cached ? t("uf.cached") : "" })}</p>${
     f.cut ? `<p class="mod-other warn-text">${t("uf.cut", { s: fmt(ms / 1000, 0) })} <button type="button" class="small" data-usine="complete">${t("uf.cut.more")}</button></p>` : ""

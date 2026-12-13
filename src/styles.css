@@ -562,6 +562,7 @@ ul.mod-legend i.sw-todo { width: 12px; height: 10px; border: 2px dashed #e3b25a;
 .usine .u-hit { fill: none; stroke: transparent; stroke-width: 16; cursor: help; }
 .usine .u-net:hover .u-line { stroke-width: 7; }
 .usine .u-xing { fill: var(--cv-bg); stroke: var(--cv-ink); stroke-width: 1.4; }
+.usine .u-xing.u-rusty { fill: color-mix(in srgb, #b5651d 22%, transparent); stroke: #b5651d; stroke-dasharray: 3 2; }
 .usine .u-cable-line { stroke: #ffd54a; stroke-width: 2; stroke-dasharray: 7 5; pointer-events: none; }
 .usine .u-cable-hit { stroke: transparent; stroke-width: 14; cursor: help; }
 .usine .u-cable:hover .u-cable-line { stroke-width: 4; }
@@ -2226,3 +2227,21 @@ body.lecture .me-chip { background: var(--steel-soft); color: var(--steel); }
 }
 
 .pal-x { display: none; } /* fermeture au doigt (mobile.css) ; sur PC, Échap ou un clic à côté */
+
+/* Bloc « Construction » de « Ce plan › Plan de pose » (retours du 2026-12-13) : à plat, une ligne par option,
+   l'explication dépliée par « i ». */
+.pose-build { margin: 10px 0; padding-top: 8px; border-top: 1px solid var(--line); }
+.pose-build h3 { margin: 0 0 6px; font-size: .78rem; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
+.cb-row { display: grid; grid-template-columns: minmax(6.5em, auto) 1fr auto; align-items: center; gap: 6px; margin: 4px 0; }
+.cb-l { font-size: .85rem; }
+.cb-seg { border-radius: 0; flex-wrap: wrap; justify-self: start; }
+.cb-seg button { padding: 3px 8px; font-size: .8rem; }
+.cb-seg button:disabled { cursor: default; color: var(--muted); }
+.cb-i { width: 1.45em; height: 1.45em; padding: 0; border: 1px solid var(--line); border-radius: 50%; background: none; color: var(--muted); font: italic 700 .78rem/1 Georgia, serif; }
+.cb-i[aria-expanded="true"] { border-color: var(--accent); color: var(--ink); }
+.cb-tip { margin: 2px 0 8px; padding: 6px 8px; font-size: .8rem; line-height: 1.4; background: var(--panel2); border-left: 2px solid var(--accent); }
+.cb-soon .cb-l { color: var(--muted); }
+.pose-kpi { display: grid; grid-template-columns: auto 1fr; gap: 2px 10px; margin: 4px 0 8px; font-size: .85rem; }
+.pose-kpi dt { color: var(--muted); }
+.pose-kpi dd { margin: 0; font-weight: 600; }
+.pose-kpi dd small { font-weight: 400; color: var(--muted); }

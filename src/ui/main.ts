@@ -170,6 +170,7 @@ import {
   engineFilter,
   planKey,
   planMachines,
+  type Crossings,
   type Goal,
   type PlanMachines,
   type ResultTab,
@@ -3286,13 +3287,12 @@ function renderPose(): void {
   if (!poseStep) return;
   $("pose-mods").innerHTML = "";
   $("pose-more-usine").innerHTML = "";
-  input("pose-tier3").checked = settings.tier3Only;
-  input("pose-nogate").checked = !!settings.usine.noGate;
+  renderPoseBuild();
   renderPriority();
   // Priorités et tuyaux de tier III : seulement pour les modules et l'usine (rien à départager dans un ensemble).
   const curAsm = poseStep !== USINE && asms.some((s) => s.key === poseStep && assemblyKind(s) === "ferme");
   $("pose-priority").closest<HTMLElement>(".pose-prio")!.hidden = curAsm;
-  input("pose-tier3").closest<HTMLElement>("label")!.hidden = curAsm;
+  $("pose-build").hidden = curAsm;
   $("pose-more").hidden = curAsm;
   if (poseStep === USINE) return renderFactory();
   showFocus(null);
@@ -3493,10 +3493,27 @@ function showPoseSvg(f: { svg: string; width: number; height: number }, k: strin
   applySel($("pose-frame"), poseSel, "pose-pick");
 }
 
+/**
+ * Croisements entre modules (bloc « Construction ») : « Éviter » relève le coût d'un croisement pour le traceur
+ * (40 cases de détour au lieu de 8, choix du site) ; « Rusty 2×2 » seulement sans « Tier III » (raccord non relevé).
+ */
+function crossOptions(): { crossCost?: number; rusty?: true } {
+  if (settings.crossings === "eviter") return { crossCost: CROSS_AVOID };
+  if (settings.crossings === "rusty" && !settings.tier3Only) return { rusty: true };
+  return {};
+}
+const CROSS_AVOID = 40;
+
+/** Boutons du bloc « Construction » : l'état des réglages. */
+function renderPoseBuild(): void {
+  const on: Record<string, string> = { pipes: settings.tier3Only ? "1" : "0", gate: settings.usine.noGate ? "0" : "1", cross: settings.crossings, heads: "0" };
+  for (const b of $("pose-build").querySelectorAll<HTMLButtonElement>("button[data-cb]")) b.setAttribute("aria-checked", String(on[b.dataset.cb!] === b.dataset.v));
+}
+
 /** Clé du calcul de toute l'usine : il est refait quand l'un de ces réglages change. */
 function factoryKey(v = settings.usine, sig = signature): string {
   const plot = plotOf(player);
-  return `${sig}|${settings.tier3Only}|${JSON.stringify(gateAllowed())}|${settings.posePriority.join(",")}|${currentPorts().sig}|${plot ? `${plot.w}x${plot.h}` : ""}|${JSON.stringify(evacNow())}|${v.full ? "full" : v.glue ? "glue" : "mod"}`;
+  return `${sig}|${settings.tier3Only}|${settings.crossings}|${JSON.stringify(gateAllowed())}|${settings.posePriority.join(",")}|${currentPorts().sig}|${plot ? `${plot.w}x${plot.h}` : ""}|${JSON.stringify(evacNow())}|${v.full ? "full" : v.glue ? "glue" : "mod"}`;
 }
 /** Bords choisis pour les produits à évacuer de ce plan (S27). */
 const evacNow = () => settings.evacSides[planKey(settings.goal, settings.item) ?? ""] ?? {};
@@ -3593,7 +3610,7 @@ function factoryInputFor(p: Plan, sig: string, complete = false): FactoryInput {
     CATALOG,
     plot,
     { priority: settings.posePriority, tier3Only: settings.tier3Only },
-    { ...(v.full ? { full: true } : { glue: v.glue }), evacSides: evacNow(), ...(complete ? {} : { budgetMs: FACTORY_BUDGET_MS }) },
+    { ...(v.full ? { full: true } : { glue: v.glue }), evacSides: evacNow(), ...(complete ? {} : { budgetMs: FACTORY_BUDGET_MS }), ...crossOptions() },
   );
 }
 
@@ -5194,15 +5211,32 @@ function bindPlan(): void {
   });
   // Liste des priorités : ↑ ↓, ou glisser une ligne.
   bindPrioList($("pose-priority"), () => settings.posePriority, setPriority);
-  $("pose-tier3").addEventListener("change", (e) => {
-    settings.tier3Only = (e.target as HTMLInputElement).checked;
-    saveSettings(settings);
-    renderPose();
-  });
-  $("pose-nogate").addEventListener("change", (e) => {
-    const { noGate: _, ...usine } = settings.usine;
-    settings.usine = (e.target as HTMLInputElement).checked ? { ...usine, noGate: true } : usine;
-    update(); // le plan peut avoir une machine de plus ou de moins
+  // Bloc « Construction » (retours du 2026-12-13) : un choix par ligne ; « i » déplie l'explication.
+  $("pose-build").addEventListener("click", (e) => {
+    const el = e.target as HTMLElement;
+    const info = el.closest<HTMLButtonElement>(".cb-i");
+    if (info) {
+      const tip = $(info.getAttribute("aria-controls")!);
+      tip.hidden = !tip.hidden;
+      info.setAttribute("aria-expanded", String(!tip.hidden));
+      return;
+    }
+    const b = el.closest<HTMLButtonElement>("button[data-cb]");
+    if (!b || b.disabled || b.getAttribute("aria-checked") === "true") return;
+    const v = b.dataset.v!;
+    if (b.dataset.cb === "pipes") {
+      settings.tier3Only = v === "1";
+      saveSettings(settings);
+      renderPose();
+    } else if (b.dataset.cb === "gate") {
+      const { noGate: _, ...usine } = settings.usine;
+      settings.usine = v === "0" ? { ...usine, noGate: true } : usine;
+      update(); // le plan peut avoir une machine de plus ou de moins
+    } else if (b.dataset.cb === "cross") {
+      settings.crossings = v as Crossings;
+      saveSettings(settings);
+      renderPose();
+    }
   });
   // Tiroir des réglages (S60, maquette S58) : tout à plat ; R l'ouvre, Échap le ferme. Un lien qui ouvre une
   // rubrique (barre « Ton plan », visite…) ouvre le tiroir avec elle.

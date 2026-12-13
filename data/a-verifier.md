@@ -696,6 +696,15 @@ n'est pas repris : une recette ajoutée doit avoir une sortie, ce que le moteur 
   Steam Condenser et du Boiler, arbres autres que Tree, contrôleur Igloo. Liaisons de leurs recettes spéciales :
   résolues par produit (leur ordre de prises diffère du nôtre) ; l'export suit leur ordre (`pollywrath-map.json`,
   « special »). Boucle d'un nœud sur lui-même (Coke Production) : absorbée, nos recettes sont nettes.
+- **POS-RUSTY** (2026-12-13, retours de Jolly) Option « Croisements : Rusty 2×2 » des plans de pose (jamais par
+  défaut). Sources : socle, prix et débit dans `logistics.json` (wiki : 4 × 4 studs = 2 × 2 cases, 250 $, 6/s ;
+  fluide + objets 6 × 6 studs = 3 × 3) ; ports relevés dans l'éditeur (`ports.json`, export du 2026-10-18) : un
+  port à la case 2 de chaque côté, donc les deux tuyaux se croisent sur la case d'indice 1 du socle (ce qui répond à
+  la question du 2026-10-13 sur la « case décentrée »). **À confirmer en jeu** : (a) les deux voies vont tout droit
+  (nord-sud, est-ouest) comme la Pipe Intersection ; (b) une pièce rusty se raccorde aux tuyaux de tier I (supposé,
+  comme toute pièce d'objet) ; (c) raccord à un tuyau de tier III : non relevé, donc l'option ne s'applique pas
+  avec « Tier III ». Le choix « Éviter » relève le coût d'un croisement pour le traceur (40 cases de détour au lieu
+  de 8) : choix du site, pas une valeur du jeu.
 - **ENR-01** (2026-12-09) Retour d'un joueur sur l'énergie (source « joueur ») : moteur diesel modulaire plutôt que
   Large Diesel Engine ; Coal Power Plant par défaut, au-delà d'environ 100 MMF/s ; turbines 0 : 5 ou 1 : 5 ; moteur
   32 cylindres, réglage 14 : 59. Confirmés par Miraheze : 32 cylindres, rapport 14, accélérateur 59 % (3 MMF/s,

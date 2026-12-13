@@ -9,13 +9,19 @@ export type PipeTier = 1 | 3;
 /** Rôle d'une pièce dans un tracé : droite, coude, embranchement à 3 ou 4 voies, croisement de deux lignes. */
 export type PieceRole = "droit" | "coude" | "té" | "croix" | "croisement";
 
-export type Piece = { id: string; name: string; price: number | null; flowPerSec: number | null };
+export type Piece = { id: string; name: string; price: number | null; flowPerSec: number | null; /** Côté du socle en cases (logistics.json, 2 studs = 1 case), pour les pièces de plus d'une case. */ cells?: number };
 export type PipeSet = { kind: PipeKind; tier: PipeTier; flowPerSec: number; pieces: Record<Exclude<PieceRole, "croisement">, Piece> };
 
 export type Catalog = {
   pipes: PipeSet[];
   /** Croisement d'une case (deux lignes qui se croisent sans se mélanger), par paire de types. */
   crossings: { objet: Piece | null; fluide: Piece | null; mixte: Piece | null };
+  /**
+   * Croisements rusty (retours du 2026-12-13, sur demande seulement) : socle de 2 × 2 cases (3 × 3 pour fluide +
+   * objets), 250 $, 6/s (logistics.json) ; les deux tuyaux s'y croisent sur la case d'indice 1 (ports relevés à la
+   * case 2 de chaque côté, ports.json, export du 2026-10-18).
+   */
+  rusty: { objet: Piece | null; fluide: Piece | null; mixte: Piece | null };
   /** Overflow Gate : sert d'abord sa sortie principale, le surplus part sur les côtés. */
   gates: { objet: Piece | null; fluide: Piece | null };
   /** Portée en tuiles (unité du wiki) et en cases : relevé en jeu, une tuile = deux cases. */
@@ -48,7 +54,7 @@ export function buildCatalog(logistics: LogisticsFile, power: PowerFile, poleRan
   const byId = new Map(logistics.pipes.map((p) => [p.id, p]));
   const piece = (id: string): Piece | null => {
     const p = byId.get(id);
-    return p ? { id, name: p.name, price: p.price ?? null, flowPerSec: p.flowPerSec ?? null } : null;
+    return p ? { id, name: p.name, price: p.price ?? null, flowPerSec: p.flowPerSec ?? null, ...(p.sizeStuds && p.sizeStuds.w > 2 ? { cells: p.sizeStuds.w / 2 } : {}) } : null;
   };
   const pipes: PipeSet[] = [];
   for (const s of SETS) {
@@ -75,6 +81,7 @@ export function buildCatalog(logistics: LogisticsFile, power: PowerFile, poleRan
   return {
     pipes,
     crossings: { objet: piece("pipe-intersection"), fluide: piece("fluid-pipe-intersection"), mixte: piece("fluid-pipe-and-item-intersection") },
+    rusty: { objet: piece("rusty-pipe-intersection"), fluide: piece("rusty-fluid-pipe-intersection"), mixte: piece("rusty-fluid-pipe-and-item-intersection") },
     gates: { objet: piece("item-overflow-gate"), fluide: piece("overflow-gate") },
     poles,
     transformer: ((t) => (t ? { id: t.id, name: t.name, price: t.cost ?? null, flowPerSec: null } : null))(power.entries.find((e) => e.id === HV_TRANSFORMER)),
