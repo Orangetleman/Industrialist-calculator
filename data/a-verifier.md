@@ -725,11 +725,14 @@ n'est pas repris : une recette ajoutée doit avoir une sortie, ce que le moteur 
   sorties en bas cases 6 à 9, acide ou eau en haut case 8, Machine Oil en haut case 7, Dynamite à gauche case 7,
   « Unused node » fluide à gauche case 8, prise haute tension. Intégré dans `data/ports.json` et
   `data/interfaces.json`, et l'option est codée (`src/engine/build/valves.ts`) : valve k réglée sur
-  servies ÷ (servies + restantes), soit 13, 14, 17, 20, 25, 33, 50 % pour 8 foreuses, la dernière sur la sortie
-  droite. **Reste à relever** : (e) la case accepte-t-elle les décimales (12,5 %) ou seulement des entiers ; (f) avec
-  les deux côtés branchés, le pourcentage se partage-t-il moitié-moitié entre eux ; (g) quelle sortie du foreur donne
-  quel produit selon la profondeur (le plan les prend dans l'ordre des recettes) ; (h) si « ON » perd des têtes quand
-  une foreuse est pleine (ce que le plan suppose : non).
+  servies ÷ (servies + restantes), au centième : 12,5, 14,29, 16,67, 20, 25, 33,33, 50 % pour 8 foreuses, la
+  dernière sur la sortie droite. **Réponses du 2026-12-13** : (e) décimales acceptées (l'utilisateur a tapé 66.66) ;
+  (f) avec les deux côtés raccordés, la part se partage à égalité (66.66 : un tiers par sortie) ; (g) le wiki
+  (Mineshaft Drill, rév. du 2026-11-23) donne quatre sorties d'objets et, par profondeur, quatre produits dans un ordre
+  fixe, sans dire quelle case sort lequel : le plan suit l'ordre du tableau (cases 6 à 9), et le foreur détruit ce qui
+  bouche une sortie (« void clogged outputs ») ; **reste ouvert** : la case de chaque produit ; (h) rien dans le wiki
+  sur une perte de têtes ; la page « Pipes » dit seulement que l'« integrated overflow » déborde de préférence tout
+  droit : **reste ouvert**, supposé non (consigne de l'utilisateur).
 - **ENR-01** (2026-12-09) Retour d'un joueur sur l'énergie (source « joueur ») : moteur diesel modulaire plutôt que
   Large Diesel Engine ; Coal Power Plant par défaut, au-delà d'environ 100 MMF/s ; turbines 0 : 5 ou 1 : 5 ; moteur
   32 cylindres, réglage 14 : 59. Confirmés par Miraheze : 32 cylindres, rapport 14, accélérateur 59 % (3 MMF/s,

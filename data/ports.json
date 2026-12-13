@@ -1047,7 +1047,7 @@
     { "type": "fluide", "direction": "entrée", "side": "haut", "cell": 7, "items": ["machine-oil"], "tip": "Input for Machine Oil" },
     { "type": "énergie", "direction": "entrée", "side": "dessus", "cell": [1.5, 1.5], "shown": "prise haute tension, en hauteur" }
    ],
-   "notes": "Une seule tête à la fois (« max 1 unit »). Sorties : l'utilisateur a coché tous les produits sur les quatre ports, sans savoir lequel sort où selon la profondeur (non testé : foreuse pas encore alimentée) ; elles prennent donc les ports dans l'ordre de la recette. Objets des entrées : d'après les info-bulles (toutes les têtes, « Any Acid or Water ») ; le relevé n'avait coché que la tête Steel et le HCl, ceux du plan en cours. Prise : haute tension (VID-08).",
+   "notes": "Une seule tête à la fois (« max 1 unit »). Sorties : l'utilisateur a coché tous les produits sur les quatre ports, sans savoir lequel sort où selon la profondeur (non testé : foreuse pas encore alimentée). Le wiki (Miraheze, Mineshaft Drill, rév. du 2026-11-23) donne quatre sorties d'objets et quatre produits par profondeur dans un ordre fixe, sans dire quelle case sort quel produit : elles prennent les ports dans l'ordre de son tableau (celui de la recette). Le foreur détruit ce qui bouche une sortie (« void clogged outputs »), une sortie inutilisée ne l'arrête pas. Objets des entrées : d'après les info-bulles (toutes les têtes, « Any Acid or Water ») ; le relevé n'avait coché que la tête Steel et le HCl, ceux du plan en cours. Prise : haute tension (VID-08).",
    "source": { "wiki": "saisie", "fetchedAt": "2026-12-13T21:18:33.648Z", "note": "relevé de l'utilisateur dans l'éditeur de bâtiments (export du 2026-12-13, retours de Jolly, lot 4) et capture de l'écran de la foreuse" }
   }
  }

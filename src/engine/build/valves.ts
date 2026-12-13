@@ -27,6 +27,7 @@ export type ValveBypass = {
   at: string;
   cells: string[];
   /** « Amount to bypass in % », arrondi à l'unité. */
+  /** « Amount to bypass in % » : la case accepte les décimales (relevé du 2026-12-13), arrondi au centième. */
   pct: number;
   /** Machines servies par les côtés, et par la suite du collecteur. */
   serves: number;
@@ -151,7 +152,7 @@ export function placeValves(boxes: readonly BoxLike[], look: ValveLook): { valve
           continue;
         }
         for (const q of [c, prev, next]) used.add(k(q));
-        valves.push({ id: look.id, x: x0, y: y0, w: hit.p.w, h: hit.p.h, r: hit.r, box: b.key, net: n.id, item: n.item, at: k(cells[1]!), cells: cells.map(k), pct: Math.round((100 * serves) / (serves + after)), serves, after });
+        valves.push({ id: look.id, x: x0, y: y0, w: hit.p.w, h: hit.p.h, r: hit.r, box: b.key, net: n.id, item: n.item, at: k(cells[1]!), cells: cells.map(k), pct: Math.round((10000 * serves) / (serves + after)) / 100, serves, after });
       }
     }
   }

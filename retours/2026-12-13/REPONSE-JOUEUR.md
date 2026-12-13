@@ -26,8 +26,8 @@ your "total area" point: the site now also lays out its 2–3 best plans in the 
 by width × height, because, like you said, the extra steps add modules and pipes that floor cells don't count.
 
 **4. Valve bypass for drill heads**: done. In This plan › Build plan › Construction, "Drill heads: Valve bypass"
-replaces each tee on the drill-head line with an Item Valve Control, already set: "Amount to bypass in %" (13, 14,
-17, 20, 25, 33, 50 % for 8 drills, from the inlet to the end) and "Bypass flow if it cannot distribute" ON. The last
+replaces each tee on the drill-head line with an Item Valve Control, already set: "Amount to bypass in %" (12.5,
+14.29, 16.67, 20, 25, 33.33, 50 % for 8 drills, from the inlet to the end) and "Bypass flow if it cannot distribute" ON. The last
 drill sits at the end of the line, with no valve. Each valve shows its setting when you tap it, and the .msch
 schematic places them too. Is this how you'd build it in game?
 

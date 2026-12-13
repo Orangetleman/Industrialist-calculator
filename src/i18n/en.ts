@@ -663,7 +663,7 @@ export const en: { [K in keyof typeof fr]: Msg } = {
   "cb.heads": "Drill heads",
   "cb.heads.normal": "Normal input",
   "cb.heads.valve": "Valve bypass",
-  "cb.heads.tip.html": "The Mineshaft Drill takes one head at a time, and prefilling pipes with heads costs too much.<br><b>Normal input</b>: one junction per drill; the first one takes half the heads, the last ones wait.<br><b>Valve bypass</b>: one Item Valve Control (1 × 3 cells, $5,000) per drill, except the last; each gets its share from the first head on. Each valve's setting is in its tooltip and under the module drawing.",
+  "cb.heads.tip.html": "The Mineshaft Drill takes one head at a time, and prefilling pipes with heads costs too much.<br><b>Normal input</b>: one junction per drill; the first one takes half the heads, the last ones wait.<br><b>Valve bypass</b>: one Item Valve Control (1 × 3 cells, $5,000) per drill, except the last; each gets its share from the first head on. Each valve's setting (to the hundredth) is in its tooltip and under the module drawing.",
   "cb.info": "Explanation",
   "pose.proposal.html": "<b>This is a suggestion.</b> Use it as a base to build, then improve it as you like: the game often allows better than an automatic plan.",
   "pose.hint": "One module per step, machines in one or two rows (or in stacked blocks), one manifold per resource. Buildings not yet surveyed have assumed ports.",

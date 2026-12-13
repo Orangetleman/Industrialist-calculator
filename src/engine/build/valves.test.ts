@@ -47,7 +47,7 @@ describe("valve bypass des têtes de forage (retours du 2026-12-13, lot 4)", () 
       expect(steps.map((s) => s.machines)).toEqual([8]);
       const f = factory({ full, valves: HEADS });
       expect(f.stats.valves).toEqual({ n: 7, cost: 35000, skipped: 0 });
-      expect(f.valves!.map((v) => v.pct).sort((a, b) => a - b)).toEqual([13, 14, 17, 20, 25, 33, 50]);
+      expect(f.valves!.map((v) => v.pct).sort((a, b) => a - b)).toEqual([12.5, 14.29, 16.67, 20, 25, 33.33, 50]);
       for (const v of f.valves!) expect(v.cells).toHaveLength(3);
       const L = layoutFromFactory(f, sb, cat, fluid).layout;
       const seen = new Map<string, string>();

@@ -250,12 +250,12 @@
    "kind": "fenêtre",
    "where": "bouton « Configure Valve » qui apparaît quand on s'approche du tuyau",
    "settings": [
-    { "id": "bypass", "name": "Amount to bypass in %", "number": { "default": 100, "scales": null }, "note": "part du flux envoyée sur les côtés : à 75 %, sur 100 objets, 75 vont sur le côté (ou se partagent entre les deux côtés raccordés) et 25 tout droit" },
+    { "id": "bypass", "name": "Amount to bypass in %", "number": { "default": 100, "scales": null }, "note": "part du flux envoyée sur les côtés, décimales acceptées : à 75 %, sur 100 objets, 75 vont sur le côté et 25 tout droit ; avec les deux côtés raccordés, la part se partage à égalité (66.66 : un tiers par sortie)" },
     { "id": "overflow", "name": "Bypass flow if it cannot distribute", "choices": [{ "label": "OFF", "recipes": [] }, { "label": "ON", "recipes": [] }], "note": "ON : quand les côtés sont pleins, le flux continue tout droit (l'« integrated overflow » du wiki) ; OFF par défaut" }
    ],
    "effect": "aucun sur les crafts : répartit un flux d'objets",
    "sources": [
-    { "wiki": "saisie", "fetchedAt": "2026-12-13T20:47:05.740Z", "note": "relevé de l'utilisateur dans l'éditeur de bâtiments et capture « Modify Machine » (2026-12-13) ; comportement décrit par l'utilisateur, essai en jeu" }
+    { "wiki": "saisie", "fetchedAt": "2026-12-13T20:47:05.740Z", "note": "relevé de l'utilisateur dans l'éditeur de bâtiments et capture « Modify Machine » (2026-12-13) ; comportement décrit par l'utilisateur, essai en jeu (décimales et partage entre deux côtés : 66.66 réparti à égalité sur les trois sorties)" }
    ]
   }
  }

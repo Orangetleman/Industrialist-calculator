@@ -158,7 +158,7 @@ tournée dans le bon sens, réglée en % (servies ÷ (servies + restantes)), « 
 ON ; le plan d'un module préfère une disposition où chaque té peut devenir une valve. Valves dessinées dans l'Usine
 et dans le module (bleu, bulle avec le réglage), listées sous le dessin du module, comptées dans « modules » ; le
 .msch les pose. Le bac à sable ne traverse plus une valve ou une Overflow Gate d'une sortie à l'autre
-(`src/engine/sandbox/orient.ts`). Plan Coal de Jolly : 7 valves (13, 14, 17, 20, 25, 33, 50 %), 35 000 $, aucun té
+(`src/engine/sandbox/orient.ts`). Plan Coal de Jolly : 7 valves (12,5, 14,29, 16,67, 20, 25, 33,33, 50 % : décimales acceptées en jeu), 35 000 $, aucun té
 refusé ; tests `src/engine/build/valves.test.ts`. Testé aux vrais clics (mobile). Reste à relever : VALVE-01 (e) à
 (h).
 

@@ -670,7 +670,7 @@ export const fr = {
   "cb.heads": "Têtes de forage",
   "cb.heads.normal": "Entrée normale",
   "cb.heads.valve": "Valve bypass",
-  "cb.heads.tip.html": "Le Mineshaft Drill prend une tête à la fois, et préremplir les tuyaux de têtes coûte trop cher.<br><b>Entrée normale</b> : un té par foreuse ; la première prend la moitié des têtes, les dernières attendent.<br><b>Valve bypass</b> : une Item Valve Control (1 × 3 cases, 5 000 $) par foreuse, sauf la dernière ; chacune reçoit sa part dès la première tête. Le réglage de chaque valve est dans sa bulle et sous le dessin du module.",
+  "cb.heads.tip.html": "Le Mineshaft Drill prend une tête à la fois, et préremplir les tuyaux de têtes coûte trop cher.<br><b>Entrée normale</b> : un té par foreuse ; la première prend la moitié des têtes, les dernières attendent.<br><b>Valve bypass</b> : une Item Valve Control (1 × 3 cases, 5 000 $) par foreuse, sauf la dernière ; chacune reçoit sa part dès la première tête. Le réglage de chaque valve (au centième) est dans sa bulle et sous le dessin du module.",
   "cb.info": "Explication",
   "pose.proposal.html": "<b>C'est une proposition.</b> Sers-t'en comme base pour construire, puis optimise-la comme tu le souhaites : le jeu permet souvent mieux qu'un calcul automatique.",
   "pose.hint": "Un module par étape, machines en une ou deux rangées (ou en blocs empilés), un collecteur par ressource. Les bâtiments non relevés ont des ports supposés.",
