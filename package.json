@@ -1,7 +1,7 @@
 {
   "name": "industrialist-calculateur",
   "private": true,
-  "version": "0.1.30",
+  "version": "0.1.31",
   "type": "module",
   "description": "Calculateur de production local pour le jeu Roblox Industrialist",
   "scripts": {
