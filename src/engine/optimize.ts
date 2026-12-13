@@ -54,6 +54,11 @@ export type OptimizeResult = {
   /** Contraintes impossibles à tenir sans manque supplémentaire ; le plan est calculé sans elles. */
   impossible: { pollution?: number; budget?: number };
   iterations: number;
+  /**
+   * Critère « place » : les deux meilleurs autres plans essayés (recettes utilisées, total entier du critère), à 20 %
+   * au plus du plan retenu. Le site dessine leur plan de pose pour comparer la surface réelle (retours du 2026-12-13).
+   */
+  alternatives?: { recipes: string[]; value: number }[];
 };
 
 const TARGET_PENALTY = 1000;
@@ -256,11 +261,27 @@ export function optimize(model: FlowModel, req: OptimizeRequest): OptimizeResult
     });
     return [v, used];
   };
+  // Plans essayés, par ensemble de recettes utilisées (critère « place » : plans de rechange).
+  const wantAlt = req.criterion === "area" && !req.keepRecipes && req.roundingSearch !== false;
+  const pool = new Map<string, { x: number[]; v: number }>();
+  const supportOf = (v: number[]) => model.recipes.map((_, j) => (v[j]! > 1e-9 ? "1" : "0")).join("");
   const better = (a: number[], c: number[]) => {
     const [va, ua] = real(a);
+    if (wantAlt) {
+      const k = supportOf(a);
+      if (!pool.has(k) || pool.get(k)!.v > va) pool.set(k, { x: a, v: va });
+    }
     const [vc, uc] = real(c);
     return va < vc - 1e-9 * Math.max(1, Math.abs(vc)) || (Math.abs(va - vc) <= 1e-9 * Math.max(1, Math.abs(vc)) && ua < uc);
   };
+  // Un essai n'est gardé que s'il tient toutes les contraintes : un dépôt de très grande capacité peut, par arrondi
+  // numérique, sortir à 0 alors que le plan vend (il compterait alors 0 machine).
+  const holds = (v: number[]) =>
+    full.rows.every((r) => {
+      const sum = r.terms.reduce((t, [j, a]) => t + a * v[j]!, 0);
+      const tol = 1e-6 * Math.max(1, Math.abs(r.rhs), ...r.terms.map(([j, a]) => Math.abs(a * v[j]!)));
+      return r.op === ">=" ? sum >= r.rhs - tol : r.op === "<=" ? sum <= r.rhs + tol : Math.abs(sum - r.rhs) <= tol;
+    });
   let x = solveOn(() => true);
   if (!x) return fail();
   if (req.criterion === "machines" || req.criterion === "cost" || req.criterion === "pollution" || req.criterion === "area") {
@@ -325,14 +346,6 @@ export function optimize(model: FlowModel, req: OptimizeRequest): OptimizeResult
       if (!model.recipes.some((p, j) => ids.has(p.id) && x![j]! > 1e-9)) continue;
       for (const id of group) if (model.recipes.some((p) => p.id === id)) tries.push((j) => !ids.has(model.recipes[j]!.id) || model.recipes[j]!.id === id);
     }
-    // Un essai n'est gardé que s'il tient toutes les contraintes : un dépôt de très grande capacité peut, par arrondi
-    // numérique, sortir à 0 alors que le plan vend (il compterait alors 0 machine).
-    const holds = (v: number[]) =>
-      full.rows.every((r) => {
-        const sum = r.terms.reduce((t, [j, a]) => t + a * v[j]!, 0);
-        const tol = 1e-6 * Math.max(1, Math.abs(r.rhs), ...r.terms.map(([j, a]) => Math.abs(a * v[j]!)));
-        return r.op === ">=" ? sum >= r.rhs - tol : r.op === "<=" ? sum <= r.rhs + tol : Math.abs(sum - r.rhs) <= tol;
-      });
     for (const allow of req.keepRecipes ? [] : tries) {
       const c = solveOn((j) => j >= nR || allow(j));
       if (!c) continue;
@@ -426,5 +439,15 @@ export function optimize(model: FlowModel, req: OptimizeRequest): OptimizeResult
   for (const d of b.depots) if (keep(sol[d.col]!)) depots.set(d.id, sol[d.col]!);
   const supplies = new Map<string, number>();
   for (const s of b.supplies) if (keep(sol[s.col]!)) supplies.set(s.item, sol[s.col]!);
-  return { status: "ok", machines, imports, energyImport: b.energyCol >= 0 && keep(sol[b.energyCol]!) ? sol[b.energyCol]! : 0, sells, supplies, depots, impossible, iterations };
+  let alternatives: OptimizeResult["alternatives"];
+  if (wantAlt) {
+    const mine = supportOf(sol);
+    const v0 = real(sol)[0];
+    alternatives = [...pool]
+      .filter(([k, c]) => k !== mine && c.v <= v0 * 1.2 + 1e-9 && holds(c.x))
+      .sort((a, b) => a[1].v - b[1].v)
+      .slice(0, 2)
+      .map(([, c]) => ({ recipes: model.recipes.filter((_, j) => c.x[j]! > 1e-9).map((p) => p.id), value: c.v }));
+  }
+  return { status: "ok", machines, imports, energyImport: b.energyCol >= 0 && keep(sol[b.energyCol]!) ? sol[b.energyCol]! : 0, sells, supplies, depots, impossible, iterations, ...(alternatives?.length ? { alternatives } : {}) };
 }

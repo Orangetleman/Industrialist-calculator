@@ -271,6 +271,11 @@ export type Plan = {
   fixed?: FixedResult;
   /** Machines ajoutées pour partager un débit entre plusieurs tuyaux (étape, nombre, ressource). */
   lineExtras?: { key: string; n: number; item: string }[];
+  /**
+   * Priorité « place » : autres plans presque aussi petits en cases au sol (recettes à imposer par `onlyRecipes`, cases
+   * au sol en machines entières). Le site compare leur surface une fois posés (retours du 2026-12-13).
+   */
+  alternatives?: { recipes: string[]; footprint: number }[];
 };
 
 /** Une étape au nombre de machines fixé : `exact` machines suffiraient, `planMachines` sans réglage. */
@@ -942,6 +947,7 @@ function solveInner(data: GameData, player: PlayerState, req: SolveRequest, nest
     warnings,
     economy,
     tiers: [],
+    ...(res.alternatives?.length && !req.onlyRecipes ? { alternatives: res.alternatives.map((a) => ({ recipes: a.recipes, footprint: a.value })) } : {}),
   };
   if (!nested && req.tiers !== false && status !== "impossible") plan.tiers = roundTiers(plan);
   return plan;

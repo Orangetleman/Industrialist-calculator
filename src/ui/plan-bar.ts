@@ -82,6 +82,8 @@ export type PlanBarInput = {
   mineshaft?: MineshaftView | null;
   /** Graphe importé (Industrialist Calculator) pour ce plan. */
   imported?: ImportedGraph | null;
+  /** Plan gardé pour sa surface une fois posé (place d'abord, retours du 2026-12-13), et celle du plan du solveur. */
+  posed?: { w: number; h: number; bw: number; bh: number } | null;
   /** Options avancées activées. */
   advanced: number;
 };
@@ -179,6 +181,10 @@ export function renderPlanBar(v: Pick<Ctx, "data" | "plan">, b: PlanBarInput): s
   if (b.imported) {
     const miss = Object.keys(b.imported.unknown).length;
     chips.push(chipHtml({ label: t("pb.pw", { name: b.imported.name, n: String(b.imported.recipes.length), miss: miss ? t("pb.pw.miss", { n: String(miss) }) : "" }), open: `data-pb="pw"`, title: t("pb.pw.title"), set: true, cancel: { attr: `data-pb-x="pw"`, title: t("pb.pw.clear") } }));
+  }
+  if (b.posed) {
+    const f = (x: number) => String(Math.round(x));
+    chips.push(chipHtml({ label: t("pb.posed", { w: f(b.posed.w), h: f(b.posed.h), bw: f(b.posed.bw), bh: f(b.posed.bh) }), open: `data-pb="usine"`, title: t("pb.posed.title"), set: true, cancel: { attr: `data-pb-x="posed"`, title: t("pb.posed.clear") } }));
   }
   if (b.advanced) chips.push(chipHtml({ label: t("pb.advanced", { n: String(b.advanced) }), open: `data-pb="advanced"`, title: t("pb.advanced.title"), set: true }));
   return `<div class="plan-bar" role="group" aria-label="${esc(t("pb.aria"))}"><b class="pb-title">${t("pb.title")}</b>${chips.join("")}${verifyMenu(v)}</div>`;

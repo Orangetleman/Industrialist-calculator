@@ -37,3 +37,40 @@ Coal 352/s, notre plan de pose, Overflow Gate permise :
 Même sens que les mesures du joueur (30 282 contre 19 008). La multiplication est instantanée ; c'est
 d'obtenir la largeur et la longueur (placer les modules, tracer les tuyaux) qui prend 8 à 28 s par plan,
 alors que le solveur compare des dizaines de variantes.
+
+Décision (2026-12-13) : **l'hybride**. Le solveur choisit en cases au sol (machines entières), puis le plan de
+pose dessine en arrière-plan ses deux ou trois meilleurs plans et garde le plus petit en largeur × hauteur.
+
+## Lot 1 — fait (2026-12-13)
+
+**Calcul (`src/engine/optimize.ts`, commit `99b1045`).** Le simplexe compte des machines fractionnaires ;
+une voie faite de petites étapes y gagne, puis perd une fois chaque étape arrondie. Nouvelle étape : chaque
+recette utilisée voit son coefficient multiplié par (total arrondi ÷ total fractionnaire), et l'on recommence
+jusqu'à ce que les recettes utilisées ne changent plus ; puis la même chose sans les quatre recettes dont les
+fournisseurs perdent le plus à l'arrondi, et sans les deux machines qui perdent le plus.
+
+| Cas (place d'abord, tout débloqué) | avant | après |
+|---|---|---|
+| Coal 352/s | 8 060 (Table Salt + Sulfuric Acid) | 7 548 (électrolyse) |
+| Gearbox 1/s | 3 772 | 3 772 |
+| Gearbox 10/s | 28 379 | 28 379 |
+| Crankshaft 1/s | 2 084 | 2 020 |
+| Crankshaft 10/s | 15 517 | 15 152 |
+| Coal 50/s | 2 400 | 2 400 |
+| Coal 1000/s | 20 232 | 19 936 |
+
+Aucun cas ne prend plus de place (`src/engine/objets-courants.test.ts`). Gasoline 120/s : avec ou sans
+Mineshaft Drill, 40 774 cases ; le test dit maintenant « jamais plus que la Quarry » au lieu de « moins ».
+Recherche (objectif RP) : ses calculs unitaires sautent cette étape (`roundingSearch: false`), environ
++15 à +25 % de temps. En passant : un relais électrique posé hors du cadre (x = −4) décalait tout le .msch relu.
+
+**Hybride (interface).** Le solveur rend ses deux meilleurs autres plans (à 20 % au plus en cases au sol, choix
+du site). Une seconde après le calcul, le site les pose un par un dans le Web Worker, avec les réglages de pose
+en cours, et garde le plus petit en largeur × hauteur (résultats en cache : « Toute l'usine » s'ouvre ensuite
+sans attendre). Chiffre « cases au sol » : « posé : L × H », « en calcul… » pendant la comparaison, et dans sa
+bulle les tailles comparées. Barre « Ton plan » : « Plus petit une fois posé : 86 × 142 (au lieu de 109 × 116) »,
+qui ouvre Toute l'usine ; ✕ revient au plan du solveur (retenu pour ces réglages).
+
+Mesuré dans le navigateur (réglages de pose du navigateur de test) :
+- Coal 352/s : 157 × 116, 302 × 66, 307 × 79 → le plan du solveur reste (électrolyse).
+- Gearbox 1/s : 109 × 116, 86 × 142, 137 × 97 → le deuxième est gardé (12 212 contre 12 644 cases).

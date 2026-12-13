@@ -27,7 +27,7 @@ import { txt, txtHtml } from "./engine-text.ts";
 /** `fresh` : rien n'est encore renseigné dans Mon usine (partie neuve supposée). */
 /** `plot` : la parcelle du joueur (cases), si renseignée. */
 /** `ifaces`, `msettings` : interfaces des machines et réglages chiffrés du plan (S10). */
-export type ViewCtx = Ctx & { goal: Goal; research?: ResearchView | null; fresh?: boolean; plot?: { w: number; h: number } | null; ifaces?: Interfaces; msettings?: MachineSettings; /** Moteur diesel du plan (S18) : configurations connues et choix. */ diesel?: { configs: DieselConfig[]; choice: DieselChoice }; /** Mineshaft Drill du plan (remarque n°16) : données et réglage. */ mineshaft?: MineshaftView; /** Réglages de partie (S50), pour les pastilles de rappel. */ game?: GameView };
+export type ViewCtx = Ctx & { goal: Goal; research?: ResearchView | null; fresh?: boolean; plot?: { w: number; h: number } | null; ifaces?: Interfaces; msettings?: MachineSettings; /** Moteur diesel du plan (S18) : configurations connues et choix. */ diesel?: { configs: DieselConfig[]; choice: DieselChoice }; /** Mineshaft Drill du plan (remarque n°16) : données et réglage. */ mineshaft?: MineshaftView; /** Réglages de partie (S50), pour les pastilles de rappel. */ game?: GameView; /** Surface du plan une fois posé (place d'abord, retours du 2026-12-13) ; « calcul » pendant la comparaison. */ posed?: ({ w: number; h: number; pick: boolean; tried: { w: number; h: number }[] }) | "calcul" | null };
 
 // ---------------------------------------------------------------- priorité
 
@@ -173,9 +173,11 @@ function kpis(v: ViewCtx): [string, string, string?][] {
   ];
   // Surface des machines seules (sans tuyaux ni poteaux) : si elle dépasse la parcelle, rien ne tiendra.
   const plotArea = v.plot ? v.plot.w * v.plot.h : null;
-  const area: [string, string] = [
+  const area: [string, string, string] = [
     `${fmt(tt.footprint, 0)}${unk(tt.footprintUnknownSteps)}`,
-    plotArea === null ? t("kpi.area") : t(tt.footprint > plotArea ? "kpi.area.over" : "kpi.area.fits", { x: fmt(plotArea, 0) }),
+    (plotArea === null ? t("kpi.area") : t(tt.footprint > plotArea ? "kpi.area.over" : "kpi.area.fits", { x: fmt(plotArea, 0) })) +
+      (v.posed === "calcul" ? t("kpi.area.posing") : v.posed ? t("kpi.area.posed", { w: fmt(v.posed.w, 0), h: fmt(v.posed.h, 0) }) : ""),
+    t("kpi.area.title") + (v.posed && v.posed !== "calcul" && v.posed.tried.length > 1 ? t("kpi.area.tried", { list: v.posed.tried.map((x) => `${fmt(x.w, 0)} × ${fmt(x.h, 0)}`).join(", ") }) : ""),
   ];
   if (v.goal === "recherche" && v.research?.best) {
     const d = v.research.best.design;

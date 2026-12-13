@@ -1173,12 +1173,14 @@ function ensurePlan(): void {
   planDirty = false;
   planBuiltFrom = pd;
   const goal = settings.goal;
+  posedBase = null;
+  posedUsing = false;
   rpView = goal === "recherche" ? computeResearch() : null;
   if (goal === "recherche") {
     plan = rpView?.best?.plan ?? solve(pd, playerState(), { item: "", demands: {}, tiers: false });
     return;
   }
-  const request = (target: Partial<Parameters<typeof solve>[2]>) => solve(pd, playerState(), { item: settings.item, ...target, ...baseRequest() });
+  const request = (target: Partial<Parameters<typeof solve>[2]>, extra: Partial<SolveRequest> = {}) => solve(pd, playerState(), { item: settings.item, ...target, ...baseRequest(), ...extra });
   // Graphe édité puis recalculé (G4) : le plan vient de lui (recettes posées, nœuds fixés, cible et
   // débit), plus de la proposition brute. Le solveur ne tourne ici que parce qu'un réglage a changé ;
   // juste après « Appliquer », c'est le plan montré dans l'aperçu.
@@ -1194,24 +1196,168 @@ function ensurePlan(): void {
     }
   }
   poseSchem = null; // le schéma à exporter suit le nouveau plan
-  plan = request(
+  let target: Partial<SolveRequest> =
     goal === "argent"
       ? { moneyPerMin: settings.money }
       : goal === "énergie"
         ? { energyMFps: settings.energyMFps, guaranteedEnergy: settings.energyGuaranteed, noFuel: settings.energyNoFuel, energySource: settings.energySource, cppTurbines: settings.cppTurbines }
         : settings.mode === "rate"
           ? { ratePerMin: settings.rate }
-          : { finalMachines: settings.machines },
-  );
+          : { finalMachines: settings.machines };
+  plan = request(target);
   // N machines finales impossibles à convertir (aucune recette utilisable) : on calcule au débit
   // pour pouvoir dire ce qui manque, plutôt qu'un message technique.
-  if (goal === "objet" && settings.mode === "machines" && plan.warnings.some((w) => w.code === "machines-finales")) plan = request({ ratePerMin: settings.rate });
+  if (goal === "objet" && settings.mode === "machines" && plan.warnings.some((w) => w.code === "machines-finales")) plan = request((target = { ratePerMin: settings.rate }));
   plan = withLineExtras(plan);
+  // Place d'abord : le plan retenu pour sa surface une fois posé, s'il a été comparé (retours du 2026-12-13).
+  if (plan.alternatives?.length && plan.status !== "impossible" && goal === "objet" && !importNow()) {
+    posedBase = { plan, sig: posedSigOf(plan) };
+    const pick = posedPicks[posedBase.sig];
+    if (pick?.recipes && !pick.reverted) {
+      const alt = request(target, { onlyRecipes: pick.recipes });
+      if (alt.status === "ok") {
+        plan = withLineExtras(alt);
+        posedUsing = true;
+      }
+    }
+    if (!pick && !posedFailed.has(posedBase.sig) && !probing) schedulePosed(posedBase.sig);
+  }
+  if (posedRun && posedRun.sig !== posedBase?.sig && !probing) {
+    posedRun.cancel();
+    posedRun = null;
+  }
+}
+
+// ---------------------------------------------------------------- surface posée (retours du 2026-12-13)
+// Place d'abord : le solveur compte les cases au sol des machines entières ; le plan de pose dit la surface réelle
+// (largeur × hauteur, tuyaux et poteaux compris). En arrière-plan, les deux autres plans les plus petits du solveur
+// sont posés comme le plan proposé ; le plus petit une fois posé est gardé, et la barre « Ton plan » permet de revenir.
+const KEY_POSED = "ind-calc:v1:surface-posee";
+type Wh = { w: number; h: number };
+/** Résultat d'une comparaison : recettes du plan gardé (null : celui du solveur), surfaces, retour demandé. */
+type PosedPick = { recipes: string[] | null; chosen: Wh; base: Wh; tried?: Wh[]; reverted?: boolean };
+const posedPicks: Record<string, PosedPick> = (() => {
+  try {
+    return JSON.parse(localStorage.getItem(KEY_POSED) ?? "{}") as Record<string, PosedPick>;
+  } catch {
+    return {};
+  }
+})();
+function savePosed(): void {
+  const keys = Object.keys(posedPicks);
+  for (const k of keys.slice(0, Math.max(0, keys.length - 40))) delete posedPicks[k];
+  try {
+    localStorage.setItem(KEY_POSED, JSON.stringify(posedPicks));
+  } catch {
+    /* stockage plein ou refusé : la comparaison sera refaite */
+  }
+}
+/** Plan du solveur (avec ses plans de rechange) et clé de sa comparaison ; posedUsing : le plan affiché est le plan gardé. */
+let posedBase: { plan: Plan; sig: string } | null = null;
+let posedUsing = false;
+let posedRun: { sig: string; cancel: () => void } | null = null;
+/** Comparaisons qui n'ont pas pu poser le plan du solveur : pas refaites à chaque rendu. */
+const posedFailed = new Set<string>();
+/** Vrai pendant l'essai d'un design reçu (probeNow) : pas de comparaison lancée pour lui. */
+let probing = false;
+/** Clé d'une comparaison : celle du calcul de l'usine du plan du solveur (mêmes réglages de pose), raccourcie. */
+function posedSigOf(p: Plan): string {
+  const k = `${factoryKey(settings.usine, signatureOf(p))}|${(p.alternatives ?? []).map((a) => a.recipes.join(",")).join(";")}`;
+  let h1 = 0x811c9dc5, h2 = 0;
+  for (let i = 0; i < k.length; i++) {
+    h1 = Math.imul(h1 ^ k.charCodeAt(i), 16777619);
+    h2 = (Math.imul(h2, 31) + k.charCodeAt(i)) | 0;
+  }
+  return `${(h1 >>> 0).toString(36)}${(h2 >>> 0).toString(36)}`;
+}
+const signatureOf = (p: Plan) => buildSignature(settings.goal, buildRows(ctxFor(p)));
+/** Surface posée du plan affiché (null : pas de comparaison) ; « calcul » pendant qu'elle tourne. */
+function posedShown(): (Wh & { pick: boolean; tried: Wh[] }) | "calcul" | null {
+  if (!posedBase) return null;
+  const e = posedPicks[posedBase.sig];
+  if (!e) return posedRun?.sig === posedBase.sig ? "calcul" : null;
+  return posedUsing ? { ...e.chosen, pick: true, tried: e.tried ?? [] } : { ...e.base, pick: false, tried: e.tried ?? [] };
+}
+/** Pastille « Ton plan » du plan gardé pour sa surface posée. */
+function posedChip(): { w: number; h: number; bw: number; bh: number } | null {
+  const e = posedUsing && posedBase ? posedPicks[posedBase.sig] : null;
+  return e ? { ...e.chosen, bw: e.base.w, bh: e.base.h } : null;
+}
+function schedulePosed(sig: string): void {
+  if (posedRun?.sig === sig) return;
+  posedRun?.cancel();
+  let stopped = false;
+  let job: FactoryJob | null = null;
+  const timer = window.setTimeout(() => void comparePosed(), 1200);
+  posedRun = {
+    sig,
+    cancel: () => {
+      stopped = true;
+      clearTimeout(timer);
+      job?.cancel();
+    },
+  };
+  const alive = () => !stopped && posedBase?.sig === sig;
+  const layout = (key: string, input: FactoryInput) =>
+    new Promise<Wh | null>((resolve) => {
+      void loadFactory(key).then((hit) => {
+        if (hit) return resolve({ w: hit.plan.W, h: hit.plan.H });
+        if (!alive()) return resolve(null);
+        job = runFactory(input, {
+          progress: () => {},
+          done: (fp, ms) => {
+            job = null;
+            void saveFactory(key, fp, ms);
+            resolve({ w: fp.W, h: fp.H });
+          },
+          error: () => resolve(null),
+        });
+      });
+    });
+  async function comparePosed(): Promise<void> {
+    const base = posedBase;
+    if (!base || !alive()) return;
+    const ps = playerState();
+    const pd = planData();
+    const target: Partial<SolveRequest> = settings.mode === "rate" ? { ratePerMin: settings.rate } : { finalMachines: settings.machines };
+    const found: { recipes: string[] | null; wh: Wh }[] = [];
+    const cands: (string[] | null)[] = [null, ...(base.plan.alternatives ?? []).map((a) => a.recipes)];
+    for (const recipes of cands) {
+      // Un plan à la fois, la page reste utilisable entre deux.
+      await new Promise((r) => setTimeout(r, 0));
+      if (!alive()) return;
+      let p = base.plan;
+      if (recipes) {
+        const alt = solve(pd, ps, { item: settings.item, ...target, ...baseRequest(), onlyRecipes: recipes });
+        if (alt.status !== "ok") continue;
+        p = withLineExtras(alt);
+      }
+      const sig = signatureOf(p);
+      const wh = await layout(factoryKey(settings.usine, sig), factoryInputFor(p, sig));
+      if (!alive()) return;
+      if (wh) found.push({ recipes, wh });
+    }
+    if (posedRun?.sig === sig) posedRun = null;
+    const mine = found.find((x) => !x.recipes);
+    if (!mine) {
+      posedFailed.add(sig);
+      return render();
+    }
+    const best = found.reduce((a, b) => (b.wh.w * b.wh.h < a.wh.w * a.wh.h ? b : a), mine);
+    posedPicks[sig] = { recipes: best.recipes, chosen: best.wh, base: mine.wh, tried: found.map((x) => x.wh) };
+    savePosed();
+    planDirty = true;
+    render();
+  }
 }
 
 function viewCtx(): ViewCtx {
   ensurePlan();
-  return { data: planData(), plan: plan!, settings, corrections, goal: settings.goal, research: rpView, fresh: isFresh(), plot: plotOf(player), ifaces: currentInterfaces().all, msettings: msettingsNow(), diesel: dieselNow(), mineshaft: mineshaftNow(), game: gameView() };
+  return { ...ctxFor(plan!), research: rpView, posed: posedShown() };
+}
+/** Contexte d'affichage d'un plan quelconque (sans recalcul). */
+function ctxFor(p: Plan): ViewCtx {
+  return { data: planData(), plan: p, settings, corrections, goal: settings.goal, research: rpView, fresh: isFresh(), plot: plotOf(player), ifaces: currentInterfaces().all, msettings: msettingsNow(), diesel: dieselNow(), mineshaft: mineshaftNow(), game: gameView() };
 }
 
 /** Un réglage, la progression, « Mon usine » ou les données ont changé : recalcul puis affichage. */
@@ -1528,6 +1674,7 @@ function planBarInput(advanced: number): PlanBarInput {
     diesel: (key && settings.dieselChoice[key]) || null,
     mineshaft: goal === "recherche" ? null : mineshaftNow(),
     imported: importNow(),
+    posed: posedChip(),
     advanced,
   };
 }
@@ -2899,11 +3046,12 @@ function probeDesign(d: Design): { print: Promise<string | undefined>; cancel: (
 }
 function probeNow(d: Design): ReturnType<typeof probeDesign> {
   // Avec un profil, l'essai se fait avec lui (c'est la session de lecture qui s'ouvrira) : le nôtre revient aussitôt.
-  const keep = { corrections, dieselReadings, player, journal, data, dataErrors, prog, simulated, settings, gedit, plan, rpView, planDirty, planBuiltFrom, rows, signature, poseSchem, pendingGraphPlan, planDataCache };
+  const keep = { corrections, dieselReadings, player, journal, data, dataErrors, prog, simulated, settings, gedit, plan, rpView, planDirty, planBuiltFrom, rows, signature, poseSchem, pendingGraphPlan, planDataCache, posedBase, posedUsing };
   let job: FactoryJob | null = null;
   let stopped = false;
   let todo: { plan: Plan; key: string; input: FactoryInput } | null = null;
   let empty: string | undefined;
+  probing = true;
   try {
     if (d.profile) readProfile();
     settings = cleanSettings(designSettings(structuredClone(d)));
@@ -2919,13 +3067,14 @@ function probeNow(d: Design): ReturnType<typeof probeDesign> {
   } catch {
     todo = null; // design illisible pour ce moteur : « pas pu être comparée »
   } finally {
-    ({ corrections, dieselReadings, player, journal, data, dataErrors, prog, simulated, settings, gedit, plan, rpView, planDirty, planBuiltFrom, rows, signature, poseSchem, pendingGraphPlan, planDataCache } = keep);
+    ({ corrections, dieselReadings, player, journal, data, dataErrors, prog, simulated, settings, gedit, plan, rpView, planDirty, planBuiltFrom, rows, signature, poseSchem, pendingGraphPlan, planDataCache, posedBase, posedUsing } = keep);
     (files as RawFiles).dieselReadings = dieselReadings;
     if (d.profile) {
       layouts.clear();
       rcEntries = null;
       modulesFor = "";
     }
+    probing = false;
     saveSettings(settings); // le calcul a pu annuler un réglage périmé du design reçu et l'enregistrer
   }
   const run = async (): Promise<string | undefined> => {
@@ -3189,11 +3338,11 @@ const asmCache = new Map<string, Assembly | null>();
 // R15 : un ensemble dont on sait dessiner l'intérieur n'est plus « une place seulement réservée ».
 setDrawnInside((k) => !!assemblyOf(k));
 
-function assemblyOf(key: string): Assembly | null {
-  const st = plan?.steps.find((s) => s.key === key);
+function assemblyOf(key: string, p: Plan | undefined = plan, sig = signature): Assembly | null {
+  const st = p?.steps.find((s) => s.key === key);
   const kind = st ? assemblyKind(st) : null;
   if (!st || !kind) return null;
-  const k = `${signature}|${currentPorts().sig}|${key}|${asmPole.get(key) ?? ""}`;
+  const k = `${sig}|${currentPorts().sig}|${key}|${asmPole.get(key) ?? ""}`;
   if (asmCache.has(k)) return asmCache.get(k)!;
   if (asmCache.size > 40) asmCache.clear();
   const r = data.recipes.get(st.recipeId);
@@ -3335,9 +3484,9 @@ function showPoseSvg(f: { svg: string; width: number; height: number }, k: strin
 }
 
 /** Clé du calcul de toute l'usine : il est refait quand l'un de ces réglages change. */
-function factoryKey(v = settings.usine): string {
+function factoryKey(v = settings.usine, sig = signature): string {
   const plot = plotOf(player);
-  return `${signature}|${settings.tier3Only}|${JSON.stringify(gateAllowed())}|${settings.posePriority.join(",")}|${currentPorts().sig}|${plot ? `${plot.w}x${plot.h}` : ""}|${JSON.stringify(evacNow())}|${v.full ? "full" : v.glue ? "glue" : "mod"}`;
+  return `${sig}|${settings.tier3Only}|${JSON.stringify(gateAllowed())}|${settings.posePriority.join(",")}|${currentPorts().sig}|${plot ? `${plot.w}x${plot.h}` : ""}|${JSON.stringify(evacNow())}|${v.full ? "full" : v.glue ? "glue" : "mod"}`;
 }
 /** Bords choisis pour les produits à évacuer de ce plan (S27). */
 const evacNow = () => settings.evacSides[planKey(settings.goal, settings.item) ?? ""] ?? {};
@@ -3399,12 +3548,16 @@ function startFactory(complete = false): void {
 
 /** Entrée du calcul de l'usine pour le plan et les réglages en cours. */
 function factoryInputNow(complete = false): FactoryInput {
+  return factoryInputFor(plan!, signature, complete);
+}
+/** Entrée du calcul de l'usine pour un plan donné (plans comparés par leur surface posée), réglages en cours. */
+function factoryInputFor(p: Plan, sig: string, complete = false): FactoryInput {
   const pts = currentPorts();
   const v = settings.usine;
   // Sans parcelle renseignée, le placement n'a pas de limite (seulement la place la plus petite).
   const plot = plotOf(player) ?? { w: 100_000, h: 100_000 };
   return factoryInput(
-    plan!,
+    p,
     {
       name: anyName,
       isFluid: (id) => !!data.items.get(id)?.isFluid,
@@ -3412,17 +3565,17 @@ function factoryInputNow(complete = false): FactoryInput {
       ports: pts.machines,
       // Ensembles modulaires (S14) : leur place réservée a la taille de leur plan de pose.
       reserve: (key) => {
-        const a = assemblyOf(key);
+        const a = assemblyOf(key, p, sig);
         if (!a) return null;
         const base = { w: a.width, h: a.height, label: a.label };
         if (a.kind !== "ferme") return base; // moteur : une machine composée (`unit`), jamais une place réservée
-        const item = plan!.steps.find((s) => s.key === key)!.item;
+        const item = p.steps.find((s) => s.key === key)!.item;
         const ends: AsmEnd[] = [];
         if (a.farm.exit) ends.push({ item, role: "sortie", x: a.farm.exit.x, y: a.farm.exit.y, dir: "E" });
         if (a.farm.entry) ends.push({ item: a.water, role: "entrée", x: a.farm.entry.x, y: a.farm.entry.y, dir: "W" });
         return { ...base, ends, pipes: a.pipes.count, pipesCost: a.pipes.cost };
       },
-      unit: unitOf,
+      unit: (key) => unitOf(key, p),
       sb: sandboxCatalog(),
       outOrder,
       gate: gateAllowed(),
@@ -5379,6 +5532,7 @@ function bindShared(): void {
     const pb = t.closest<HTMLElement>("[data-pb]")?.dataset.pb;
     if (pb === "criteria" || pb === "mfilter" || pb === "advanced") return openSetting(pb);
     if (pb === "pw") return void showImported();
+    if (pb === "usine") return go({ page: "plan", goal: settings.goal, tab: "pose", step: USINE });
     if (pb === "details" || pb === "schema") return go({ page: "plan", goal: settings.goal, tab: pb });
     const pbx = t.closest<HTMLElement>("[data-pb-x]");
     if (pbx) {
@@ -5396,6 +5550,15 @@ function bindShared(): void {
         return update();
       }
       if (what === "mineshaft") return setMineshaftChoice({ ...DEFAULT_MINESHAFT });
+      if (what === "posed") {
+        const e = posedBase && posedPicks[posedBase.sig];
+        if (e) {
+          e.reverted = true;
+          savePosed();
+        }
+        planDirty = true;
+        return render();
+      }
       if (what === "diesel") {
         const key = planKey(settings.goal, settings.item);
         if (key) {
