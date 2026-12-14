@@ -263,6 +263,7 @@ export const usineEn: { [K in keyof typeof usineFr]: Msg } = {
   "mv.ports.assumed": "Assumed ports: this building hasn't been recorded yet.",
   "mv.ports.local": "Ports from your local record (in this browser, not sent yet).",
   "mv.other": { one: "With “{c}” first: {layout} of {w} × {h} cells, {cost}, {p} pieces to place including {n} crossing.", other: "With “{c}” first: {layout} of {w} × {h} cells, {cost}, {p} pieces to place including {n} crossings." },
+  "mv.big": "From {n} machines on, a compact shape comes before floor space: a single strip would be {w} × {h} cells.",
   "mv.other.btn": "put it first",
   "mv.lg.in": "in",
   "mv.lg.out": "out",

@@ -47,7 +47,9 @@ it("toute l'usine : mêmes plans qu'avant S42", () => {
 // gardent maintenant leur vraie rotation).
 // Usine compacte (2026-11-01) : relevées de nouveau, volontairement (écart de 1 entre modules essayé, bord de 2 cases
 // au lieu de 3, longues bandes écartées, tuyaux redressés).
-const EXPECTED = ["crankshaft/place=1171f8db0a22dff2", "crankshaft/forme=cf1c811da9ab4e8a"];
+// Gros modules (BIG_MODULE, 2026-12-14) : la place d'abord relevée de nouveau, volontairement (les 60 Iron Drill
+// repliés au lieu d'une longue bande) ; la forme d'abord n'a pas bougé.
+const EXPECTED = ["crankshaft/place=504424f420cd882c", "crankshaft/forme=cf1c811da9ab4e8a"];
 
 it("S42 : avec une limite de temps dépassée, un plan complet est quand même rendu, marqué « abrégé »", () => {
   const plan = solve(data, { unlocked: new Set(data.nodes.keys()) }, { item: "crankshaft", ratePerMin: 60, criterion: "energy", tiers: false });

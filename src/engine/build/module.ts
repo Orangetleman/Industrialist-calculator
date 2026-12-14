@@ -74,6 +74,20 @@ type FlatConfig = { assign: Assign[]; double: boolean; rot: Rot; sides: Record<s
 export type PoseCriterion = "place" | "forme" | "prix" | "pieces";
 export const POSE_CRITERIA: PoseCriterion[] = ["place", "forme", "prix", "pieces"];
 
+/**
+ * Gros module : à partir de ce nombre de machines, quand la place au sol départage d'abord, la forme
+ * ramassée passe devant. Une seule longue bande prend un peu moins de place qu'un bloc replié (les tuyaux
+ * principaux), mais devient vite 10 à 20 fois plus longue que large (retour de Jolly du 2026-12-14 :
+ * « above 50 machines… a really long line and not a square »). Choix de l'outil, pas une valeur du jeu.
+ */
+export const BIG_MODULE = 50;
+
+/** L'ordre des critères appliqué à un module de `count` machines (voir `BIG_MODULE`). */
+export function priorityFor(p: PoseCriterion[] | undefined, count: number): PoseCriterion[] {
+  const prio = normalPriority(p);
+  return count >= BIG_MODULE && prio[0] === "place" ? ["forme", ...prio.filter((k) => k !== "forme")] : prio;
+}
+
 export type Net = {
   /** Identifiant du réseau : la ressource, suivie de « #n » quand plusieurs collecteurs la portent. */
   id: string;
@@ -127,6 +141,8 @@ export type ModulePlan = {
   config?: FlatConfig;
   /** Ordre des critères qui a choisi ce module, et ce que donnerait le 2e critère mis en premier. */
   priority: PoseCriterion[];
+  /** Gros module (`BIG_MODULE`) : la forme ramassée est passée devant la place au sol ; `other` est alors la longue bande. */
+  big?: true;
   /** S56 : vérifié par le moteur du bac à sable (true : chaque machine reçoit tout ; null : pas vérifiable). */
   checked?: boolean | null;
   /** Machine composée : les blocs d'un exemplaire, à dessiner et à poser à sa place. */
@@ -778,7 +794,7 @@ export function designModule(req: ModuleRequest, entry: PortsEntry | null, wikiS
     return out;
   };
   const pick = (prio: PoseCriterion[]) => candidates(prio).sort((a, b) => order(score(prio, a, metrics(a)), score(prio, b, metrics(b))))[0] ?? null;
-  const priority = normalPriority(req.priority);
+  const priority = priorityFor(req.priority, req.count);
   const chosen = pick(priority);
   // L'autre choix : le 2e critère passé en premier.
   const swapped = [priority[1]!, priority[0]!, ...priority.slice(2)];
@@ -790,6 +806,8 @@ export function designModule(req: ModuleRequest, entry: PortsEntry | null, wikiS
       alt && (alt.width !== chosen.width || alt.height !== chosen.height || Math.round(alt.cost) !== Math.round(chosen.cost)) && !errors(alt)
         ? { first: swapped[0]!, width: alt.width, height: alt.height, cost: alt.cost, pieces: pieceCount(alt), crossings: crossings(alt), template: alt.template, folds: alt.folds }
         : null;
+    // La longue bande n'est l'autre choix que si un bloc replié a passé la vérification (sinon, rien n'a changé).
+    if (priority[0] !== normalPriority(req.priority)[0] && chosen.other?.first === "place") chosen.big = true;
   }
   return (
     chosen ?? {
@@ -984,6 +1002,7 @@ export function redesign(plan: ModulePlan, req: ModuleRequest, entry: PortsEntry
   if (out) {
     out.priority = plan.priority;
     out.other = plan.other;
+    if (plan.big) out.big = true;
   }
   return out;
 }
@@ -1014,6 +1033,7 @@ export function alternatives(plan: ModulePlan, req: ModuleRequest, entry: PortsE
           p.config = { assign, double: c.double, rot, sides, hug, extra: c.extra };
           p.priority = plan.priority;
           p.other = plan.other;
+          if (plan.big) p.big = true;
           out.push(p);
         }
   return out;

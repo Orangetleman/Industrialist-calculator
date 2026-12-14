@@ -66,7 +66,10 @@ expect in game, or would you rather have it as a setting?
 
 # Réponse 3 (à « above 50 machines it makes a really long line and not a square »)
 
-À poster par l'utilisateur, s'il le souhaite. Elle s'appuie sur ce qui existe déjà, sans changement du site.
+**NE PAS POSTER telle quelle (2026-12-14).** Vérifié ensuite dans le navigateur : sur le site, chaque essai passe par
+le simulateur du bac à sable, et il refuse tous les blocs repliés (60 Iron Drill : « ne reçoit pas assez de Raw Iron »,
+la sortie reste bouchée). La longue bande revient donc même avec « Compact shape » en premier. Les chiffres ci-dessous
+viennent des tests sans simulateur. À réécrire une fois le repli corrigé.
 
 ---
 

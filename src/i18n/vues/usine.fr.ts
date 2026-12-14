@@ -262,6 +262,7 @@ export const usineFr = {
   "mv.ports.assumed": "Ports supposés : ce bâtiment n'est pas encore relevé.",
   "mv.ports.local": "Ports d'après ton relevé local (dans ce navigateur, pas encore envoyé).",
   "mv.other": { one: "Avec « {c} » en premier : {layout} de {w} × {h} cases, {cost}, {p} pièces à poser dont {n} croisement.", other: "Avec « {c} » en premier : {layout} de {w} × {h} cases, {cost}, {p} pièces à poser dont {n} croisements." },
+  "mv.big": "À partir de {n} machines, la forme ramassée passe devant la place au sol : une seule bande ferait {w} × {h} cases.",
   "mv.other.btn": "le mettre en premier",
   "mv.lg.in": "entre",
   "mv.lg.out": "sort",

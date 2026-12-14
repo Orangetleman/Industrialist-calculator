@@ -82,21 +82,22 @@ describe("toute l'usine", () => {
       }
     }
     // Passages du collecteur central gardés (bilan de S2) : vers les voisins, sans élargir le module. Depuis l'usine
-    // compacte (2026-11-01), ce plan n'en garde plus ; le même avec la place d'abord en garde un.
+    // compacte (2026-11-01), ce plan n'en garde plus ; le même avec la place d'abord en gardait un, sur la longue bande
+    // des 60 Iron Drill. Depuis les gros modules (BIG_MODULE, 2026-12-14), cette bande est repliée et un module replié
+    // n'a pas de collecteur central : plus aucun passage gardé, quel que soit l'ordre.
     expect([...f.passagesKept.values()].map((p) => p.wider)).not.toContain(true);
     const inputP = factoryInput(plan, look, cat, PLOT, { priority: ["place", "forme", "prix", "pieces"] }, { full: true });
     const fp = designFactory(inputP);
     expect([...fp.passagesKept.values()].map((p) => p.wider)).not.toContain(true);
-    expect(fp.passagesKept.size).toBeGreaterThan(0);
-    // Le site : le passage gardé est conseillé dans le plan de pose du module (« vers les voisins »).
-    const [key, kept] = [...fp.passagesKept][0]!;
-    const st = inputP.steps.find((s) => s.key === key)!;
+    // Le site : un passage conseillé est marqué dans le plan de pose du module (« vers les voisins »).
+    const st = inputP.steps.find((s) => s.req && passageOptions(designModule(s.req, s.entry, s.size, cat, name), s.req, s.entry, s.size, cat, name).length)!;
     const base = designModule(st.req!, st.entry, st.size, cat, name);
-    const advised = kept.choices.map((c) => `${c.item}|${c.passage.row}|${c.passage.after}`);
-    const pick = renderPassagePick(base, passageOptions(base, st.req!, st.entry, st.size, cat, name), "", name, advised);
+    const opts = passageOptions(base, st.req!, st.entry, st.size, cat, name);
+    const advised = [`${opts[0]!.item}|${opts[0]!.passage.row}|${opts[0]!.passage.after}`];
+    const pick = renderPassagePick(base, opts, "", name, advised);
     expect(pick).toContain("★ ");
     expect(pick).toContain("vers les modules voisins");
-    expect(renderPassagePick(base, passageOptions(base, st.req!, st.entry, st.size, cat, name), "", name, null)).toContain('data-usine="open"');
+    expect(renderPassagePick(base, opts, "", name, null)).toContain('data-usine="open"');
     const tierOf = () => 1 as const;
     expect(renderFactoryInfo(f, name, PLOT, tierOf, ms).head).toContain("proposition");
     expect(renderFactoryInfo(f, name, PLOT, tierOf, ms).head).toContain("Tient sur ta parcelle");

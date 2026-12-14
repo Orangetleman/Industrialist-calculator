@@ -642,7 +642,7 @@ export const en: { [K in keyof typeof fr]: Msg } = {
   "pose.more.hint": "calculation, module layout",
   "pose.moved": "Pipes, Overflow Gate and crossings: in “This plan” › Build plan.",
   "pose.prio": "Module layout",
-  "pose.prio.hint": "the first one decides first; drag a row or use {i:up} {i:down} to change the order",
+  "pose.prio.hint": "the first one decides first (from 50 machines on, a compact shape comes before floor space); drag a row or use {i:up} {i:down} to change the order",
   "pose.prio.aria": "Module layout: priorities, in order",
   "pose.tier3": "Tier III pipes only",
   "pose.nogate": "No Overflow Gate",

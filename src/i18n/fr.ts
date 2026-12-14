@@ -648,7 +648,7 @@ export const fr = {
   "pose.more.hint": "calcul, disposition des modules",
   "pose.moved": "Tuyaux, Overflow Gate et croisements : dans « Ce plan » › Plan de pose.",
   "pose.prio": "Disposition des modules",
-  "pose.prio.hint": "la première départage d'abord ; glisse une ligne ou utilise {i:up} {i:down} pour changer l'ordre",
+  "pose.prio.hint": "la première départage d'abord (à partir de 50 machines, la forme ramassée passe devant la place) ; glisse une ligne ou utilise {i:up} {i:down} pour changer l'ordre",
   "pose.prio.aria": "Disposition des modules : priorités, dans l'ordre",
   "pose.tier3": "Seulement des tuyaux de tier III",
   "pose.nogate": "Sans Overflow Gate",

@@ -16,7 +16,7 @@ import type { OverridesFile } from "../types.ts";
 import { solve } from "../solve.ts";
 import { buildCatalog, pipeFor } from "./catalog.ts";
 import { add, key, OPPOSITE, place, rotateCell, rotatePoint, type Dir } from "./geometry.ts";
-import { alternatives, designModule, normalPriority, passageOptions, portAssignments, redesign, type ModulePlan, type ModuleRequest, type PoseCriterion } from "./module.ts";
+import { alternatives, BIG_MODULE, designModule, normalPriority, priorityFor, passageOptions, portAssignments, redesign, type ModulePlan, type ModuleRequest, type PoseCriterion } from "./module.ts";
 import { Grid, route } from "./route.ts";
 import { say } from "../../ui/engine-text.ts";
 
@@ -264,12 +264,14 @@ describe("module d'une étape (chaîne du Crankshaft, 60/min)", () => {
     const { req, mod: flat } = moduleFor("raw-iron", PLACE);
     const { mod } = moduleFor("raw-iron", ["forme", "place", "prix", "pieces"]);
     expect(mod.folds).toBeGreaterThan(1);
-    expect(Math.max(mod.width, mod.height)).toBeLessThan(Math.max(flat.width, flat.height));
+    // Plus de BIG_MODULE machines : même avec la place d'abord, le plan est replié ; la longue bande est l'autre choix.
+    expect(req.count).toBeGreaterThanOrEqual(BIG_MODULE);
+    expect(flat.big).toBe(true);
+    expect(flat.other).toMatchObject({ first: "place" });
+    expect(Math.max(mod.width, mod.height)).toBeLessThan(Math.max(flat.other!.width, flat.other!.height));
     checkModule(mod, req, "raw-iron replié");
     // Une arrivée ou un départ par ressource, par le haut.
     expect(mod.nets.every((n) => n.end?.dir === "N" && n.end.y === 0)).toBe(true);
-    // Le plan le plus compact annonce la version repliée (2e critère : la forme).
-    expect(flat.other).toMatchObject({ first: "forme" });
   });
 
   it("bouts des collecteurs au choix (redesign) : même disposition, sorties et entrées tournées", () => {
@@ -381,6 +383,21 @@ describe("module d'une étape (chaîne du Crankshaft, 60/min)", () => {
     expect(out.map((n) => n.line)).toEqual([1, 2]);
     for (const n of out) expect(n.perSec).toBeLessThanOrEqual(n.pipe!.flowPerSec);
     expect(mod.problems.filter((p) => p.level === "erreur")).toEqual([]);
+  });
+
+  it("gros module (BIG_MODULE) : la forme ramassée passe devant la place, la longue bande reste l'autre choix", () => {
+    expect(priorityFor(PLACE, BIG_MODULE - 1)).toEqual(PLACE);
+    expect(priorityFor(PLACE, BIG_MODULE)).toEqual(["forme", "place", "prix", "pieces"]);
+    expect(priorityFor(PRIX, 200)).toEqual(PRIX);
+    const { req } = moduleFor("steel-rod");
+    const scaled = (n: number): ModuleRequest => ({ ...req, count: n, inputs: req.inputs.map((f) => ({ ...f, perMin: (f.perMin * n) / req.count })), outputs: req.outputs.map((f) => ({ ...f, perMin: (f.perMin * n) / req.count })) });
+    const big = designModule(scaled(60), PORTS["roller"]!, null, cat);
+    expect(big.big).toBe(true);
+    expect(big.priority[0]).toBe("forme");
+    expect(Math.max(big.width, big.height)).toBeLessThanOrEqual(2 * Math.min(big.width, big.height));
+    expect(big.other?.first).toBe("place");
+    expect(Math.max(big.other!.width, big.other!.height)).toBeGreaterThan(3 * Math.max(big.width, big.height));
+    expect(designModule(scaled(20), PORTS["roller"]!, null, cat).big).toBeUndefined();
   });
 
   it("bâtiment non relevé : ports supposés, et le plan le dit", () => {

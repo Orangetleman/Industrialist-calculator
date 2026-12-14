@@ -2,7 +2,7 @@
 // ordre de pose. Fonctions pures (chaînes HTML/SVG) ; main.ts gère le choix de l'étape et le cadre.
 // S4 : vecteurs des liaisons (« Afficher les liaisons »), machines cliquables, version « dans l'usine ».
 
-import { passageWhere, tplMsg, type ModulePlan, type PassageOption, type PlacedPiece, type PoseCriterion } from "../engine/build/module.ts";
+import { BIG_MODULE, passageWhere, tplMsg, type ModulePlan, type PassageOption, type PlacedPiece, type PoseCriterion } from "../engine/build/module.ts";
 import { moduleFlows, type FlowArrow } from "../engine/build/flow.ts";
 import { STEP, type Dir } from "../engine/build/geometry.ts";
 import { unitSvg } from "./assembly-view.ts";
@@ -151,7 +151,7 @@ function plotLine(m: ModulePlan, plot: { w: number; h: number } | null): string 
   const size = t("mv.plot.size", { w: String(plot.w), h: String(plot.h) });
   if (fit === "oui") return `<p class="mod-fit ok-text">${t("mv.plot.fits", { size })}</p>`;
   if (fit === "tourné") return `<p class="mod-fit ok-text">${t("mv.plot.turned", { size })}</p>`;
-  const alt = m.other && fitsPlot(m.other.width, m.other.height, plot) !== "non" ? t("mv.plot.other", { c: esc(critName(m.other.first)) }) : "";
+  const alt = m.other && !m.big && fitsPlot(m.other.width, m.other.height, plot) !== "non" ? t("mv.plot.other", { c: esc(critName(m.other.first)) }) : "";
   return `<p class="mod-fit warn-text">${t("mv.plot.no", { size, w: String(m.width), h: String(m.height), alt })}</p>`;
 }
 
@@ -234,7 +234,9 @@ export function renderModuleInfo(m: ModulePlan, name: (id: string) => string, su
         ? ` <span class="muted">${t("mv.ports.local")}</span>`
         : ""
   }</p>${plotLine(m, plot)}${
-    m.other
+    m.other && m.big
+      ? `<p class="mod-other">${esc(t("mv.big", { n: String(BIG_MODULE), w: String(m.other.width), h: String(m.other.height) }))}</p>`
+      : m.other
       ? `<p class="mod-other">${esc(t("mv.other", { c: critName(m.other.first), layout: layoutName(m.other), w: String(m.other.width), h: String(m.other.height), cost: fmtMoney(m.other.cost), p: String(m.other.pieces), n: m.other.crossings }))} <button type="button" class="link small" data-first="${m.other.first}">${t("mv.other.btn")}</button></p>`
       : ""
   }${
