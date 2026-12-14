@@ -915,9 +915,9 @@ export function initMobile(title: () => string, sandbox: MobileBac, tour: Pick<C
   }).observe(bb, { attributes: true, attributeFilter: ["hidden"] });
   // MB6 : barre d'étape à jour avec la liste des étapes.
   new MutationObserver(() => on && drawSteps()).observe($("plan-steps"), { childList: true });
-  // Calcul de l'usine : la grille animée suit le bandeau d'avancement.
+  // Calcul de l'usine : la grille animée suit le bandeau d'avancement (sur PC aussi, quand le dessin de l'Usine se voit).
   const gen = createGen($("pose-frame"), $("pose-busy"));
-  const genSync = () => gen.sync(on && page === "plan" && view === "pose");
+  const genSync = () => gen.sync(on ? page === "plan" && view === "pose" : $("pose-frame").offsetParent !== null);
   new MutationObserver(genSync).observe($("pose-busy"), { attributes: true, attributeFilter: ["hidden"], childList: true, subtree: true });
   new MutationObserver(genSync).observe(document.body, { attributes: true, attributeFilter: ["data-mview", "data-mpage"] });
   genSync();

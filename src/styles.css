@@ -102,6 +102,9 @@ body.wide .top-in, body.wide main { max-width: 1480px; }
 #rpanel-pose.computing #pose-canvas, #rpanel-pose.computing #pose-mods, #rpanel-pose.computing #pose-legend { opacity: .4; pointer-events: none; transition: opacity .2s; }
 .u-busy { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 3; width: min(420px, 90%); background: var(--surface); border: 1px solid var(--accent); border-radius: 0; padding: 8px 12px; box-shadow: none; }
 .u-busy p { margin: 0 0 6px; }
+/* Calcul de l'usine sur PC : la même grille animée que sur téléphone (mobile-gen.ts), sous le bandeau d'avancement. */
+body:not(.mob) .m-gen:not([hidden]) { display: block; position: absolute; z-index: 2; inset: 0; width: 100%; height: 100%; pointer-events: none; opacity: 1; transition: opacity .55s ease-out; }
+body:not(.mob) .m-gen.out { opacity: 0; }
 .u-cut { position: absolute; left: 0; right: 0; bottom: 0; z-index: 4; background: var(--surface); border-top: 1px solid var(--line); padding: 4px 10px; font-size: .82rem; display: flex; gap: 4px 10px; align-items: center; flex-wrap: wrap; }
 /* Plan abrégé : la relance du calcul est l'action mise en avant de l'onglet Usine. */
 #pose-cut { padding: 10px 12px; border-top: 2px solid var(--accent); color: var(--ink); justify-content: space-between; flex-wrap: nowrap; gap: 14px; }
