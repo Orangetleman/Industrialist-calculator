@@ -61,3 +61,16 @@ imported graph". "Recalculate" is still there if you want our solver to optimise
 
 And got it for 352 = 4 × 88: the plan already splits the coal into 4 parallel collectors. Is 88/s per line what you'd
 expect in game, or would you rather have it as a setting?
+
+---
+
+# Réponse 3 (à « above 50 machines it makes a really long line and not a square »)
+
+À poster par l'utilisateur, s'il le souhaite. Elle s'appuie sur ce qui existe déjà, sans changement du site.
+
+---
+
+That one is a setting: by default, module layout ranks "Floor space" first, and a single long strip uses the least
+floor area, so it wins. If you put "Compact shape" first (Build plan > More options > Module layout, drag it to the
+top), the same modules fold into 2 to 4 stacked rows fed by main pipes. For example, 60 Ingot Molders go from 122×10
+to 45×39, and 60 Blast Furnaces from 242×25 to 87×75. It applies to the Factory too.
