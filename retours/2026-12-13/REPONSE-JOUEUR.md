@@ -66,14 +66,14 @@ expect in game, or would you rather have it as a setting?
 
 # Réponse 3 (à « above 50 machines it makes a really long line and not a square »)
 
-**NE PAS POSTER telle quelle (2026-12-14).** Vérifié ensuite dans le navigateur : sur le site, chaque essai passe par
-le simulateur du bac à sable, et il refuse tous les blocs repliés (60 Iron Drill : « ne reçoit pas assez de Raw Iron »,
-la sortie reste bouchée). La longue bande revient donc même avec « Compact shape » en premier. Les chiffres ci-dessous
-viennent des tests sans simulateur. À réécrire une fois le repli corrigé.
+À poster par l'utilisateur **après le déploiement** de la correction du 2026-12-15 (la version en ligne 0.1.32 ne l'a pas).
 
 ---
 
-That one is a setting: by default, module layout ranks "Floor space" first, and a single long strip uses the least
-floor area, so it wins. If you put "Compact shape" first (Build plan > More options > Module layout, drag it to the
-top), the same modules fold into 2 to 4 stacked rows fed by main pipes. For example, 60 Ingot Molders go from 122×10
-to 45×39, and 60 Blast Furnaces from 242×25 to 87×75. It applies to the Factory too.
+Found it, and it was a bug on our side, not just the scoring. The generator already knew how to fold a long row into
+stacked blocks, but our simulator checks every layout before showing it, and it was rejecting every folded one: one
+straight pipe on the main output line was placed backwards, which cut off a whole block. So you always got the long line.
+
+That's fixed, and from 50 machines on, a compact shape now comes before floor space by default. For example, 60 Iron
+Drills go from 61×15 to 34×30, 60 Ingot Molders from 240×8 to 45×39, and 60 Blast Furnaces (steel) from 482×13 to 87×75.
+If you still get a long line somewhere, send me the save and I'll look at it!

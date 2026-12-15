@@ -114,8 +114,11 @@ export function orientPipes(cat: SbCatalog, layout: Layout, first: number[] = []
       if (ps.length !== 2) continue;
       const me = id.get(`${b.u}:0`)!, A = side(me, via.get(`${b.u}|${idx(b, ps[0]!)}`)!), B = side(me, via.get(`${b.u}|${idx(b, ps[1]!)}`)!);
       if (!A || !B) continue;
+      // Des sorties de machine des deux côtés et aucune entrée (tuyau principal de sortie d'un module replié) : le flux
+      // va vers le seul côté qui a un bout ouvert, l'autre n'a pas d'issue (2026-12-15).
+      const out = A.src && B.src && !A.snk && !B.snk && !A.open !== !B.open ? !A.open : null;
       // Vrai : le flux vient du côté A (le port 0 doit être l'entrée).
-      const fromA = A.src && !B.src ? true : B.src && !A.src ? false : B.snk && !A.snk ? true : A.snk && !B.snk ? false : !A.src && !B.src && A.open && !B.open ? true : !A.src && !B.src && B.open && !A.open ? false : null;
+      const fromA = A.src && !B.src ? true : B.src && !A.src ? false : B.snk && !A.snk ? true : A.snk && !B.snk ? false : !A.src && !B.src && A.open && !B.open ? true : !A.src && !B.src && B.open && !A.open ? false : out;
       if (fromA === null) continue;
       if ((ps[0]!.d === "e") !== fromA) b.r = (b.r + 2) % 4;
     }

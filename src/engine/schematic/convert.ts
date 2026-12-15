@@ -275,9 +275,39 @@ function poles(f: FactoryPlan, b: Builder) {
     if (mb) for (const q of m.power) plugOf.set(`${box.x + q.x},${box.y + q.y}`, mb);
   }
   b.list(); // numéros à jour pour les clés des paires
+  // Chaque câble (prise à prise) tient dans la portée du poteau d'où il part, pas seulement la paire la plus proche.
+  const fits = (a: Placed, c: Placed) => {
+    const L = { blocks: [a, c], wires: [] }, r = powerWires(b.sb, L, a.u, c.u);
+    if (!r || !("wires" in r)) return false;
+    return r.wires.every((w) => {
+      const A = w.a === a.u ? a : c, B = w.b === a.u ? a : c, R = b.sb.blocks.get(A.id)?.elec?.range;
+      const pa = geo(b.sb.blocks.get(A.id)!, A)!.ports[w.ia]!, pb = geo(b.sb.blocks.get(B.id)!, B)!.ports[w.ib]!;
+      return R == null || Math.hypot(pa.px! - pb.px!, pa.py! - pb.py!) <= R;
+    });
+  };
   for (const p of f.poleNodes) {
-    const pb = put(p.type.id, p.type.size.w, p.type.size.h, p.x, p.y);
+    let pb = put(p.type.id, p.type.size.w, p.type.size.h, p.x, p.y);
     if (!pb) continue;
+    // Le plan mesure la portée depuis le centre du poteau, le bac à sable depuis la prise utilisée : au bord de la portée,
+    // un câble dépasse d'une fraction de case. Le poteau se décale alors de 1 ou 2 cases, là où toutes ses prises tiennent.
+    const served = [...new Set(p.plugs.flatMap((q) => plugOf.get(`${q.x},${q.y}`) ?? []))];
+    const reach = (q: Placed) => served.every((m) => fits(q, m));
+    if (!reach(pb)) {
+      const { w, h } = p.type.size, home = { x: pb.x + w / 2, y: pb.y + h / 2 };
+      const steps: [number, number][] = [];
+      for (let dx = -2; dx <= 2; dx++) for (let dy = -2; dy <= 2; dy++) if (dx || dy) steps.push([dx, dy]);
+      steps.sort((m, n) => Math.hypot(...m) - Math.hypot(...n));
+      b.drop(pb);
+      let moved: Placed | null = null;
+      for (const [dx, dy] of steps) {
+        const c = put(p.type.id, w, h, home.x + dx, home.y + dy, 0);
+        if (!c) continue;
+        if (reach(c)) { moved = c; break; }
+        b.drop(c);
+      }
+      pb = moved ?? put(p.type.id, w, h, home.x, home.y, 0);
+      if (!pb) continue;
+    }
     at.set(p.id, pb);
     // Prise → la machine qui la porte (les prises du plan sont celles des machines).
     for (const plug of p.plugs) {
@@ -289,16 +319,6 @@ function poles(f: FactoryPlan, b: Builder) {
   // poteau suivant est trop loin, un relais est posé sur la ligne, au plus loin que la portée permet, à la case libre
   // la plus proche (le plan compte ses relais avec sa propre mesure ; ici, on garantit que chaque câble tient).
   const mid = (q: Placed) => { const [w, h] = dims(b.sb.blocks.get(q.id)!, q.r); return { x: q.x + w / 2, y: q.y + h / 2 }; };
-  // Chaque câble (prise à prise) tient dans la portée du poteau d'où il part, pas seulement la paire la plus proche.
-  const fits = (a: Placed, c: Placed) => {
-    const L = { blocks: [a, c], wires: [] }, r = powerWires(b.sb, L, a.u, c.u);
-    if (!r || !("wires" in r)) return false;
-    return r.wires.every((w) => {
-      const A = w.a === a.u ? a : c, B = w.b === a.u ? a : c, R = b.sb.blocks.get(A.id)?.elec?.range;
-      const pa = geo(b.sb.blocks.get(A.id)!, A)!.ports[w.ia]!, pb = geo(b.sb.blocks.get(B.id)!, B)!.ports[w.ib]!;
-      return R == null || Math.hypot(pa.px! - pb.px!, pa.py! - pb.py!) <= R;
-    });
-  };
   // Les branches qui partent de l'arrivée électrique sont reliées entre elles : un seul réseau à brancher sur ses générateurs.
   // Les câbles HV n'y sont pas tracés : ni le HV Pole ni le HV Transformer n'ont de ports relevés (VID-05).
   const roots = f.links.filter((l) => l.from.id === "feed" && !l.to.type.hv).map((l) => l.to);

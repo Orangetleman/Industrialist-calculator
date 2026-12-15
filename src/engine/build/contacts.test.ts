@@ -184,21 +184,28 @@ describe("S56 : modules générés et vérifiés", () => {
     }
   });
 
-  it("Chemical Reactor (Gunpowder) : le Sulfur n'a pas de port à lui, il entre par le croisement collé au port d'une autre ressource, et le bac à sable le confirme", () => {
+  it("Chemical Reactor (Gunpowder) : chaque ressource a son port, sans partage (tuyau de sortie dans le bon sens, 2026-12-15)", () => {
     const { req, entry, size } = stepReq("gunpowder", 60, "chemical-reactor");
+    const mod = designModule(req, entry, size, cat, (x) => x, sb);
+    expect(mod.checked).toBe(true);
+    expect(mod.config!.assign.some((a) => a.shared)).toBe(false);
+  });
+
+  it("Chemical Reactor (Zinc Sulfate, 300/min) : le Sulfuric Acid n'a pas de port à lui, il entre par le croisement collé au port d'une autre ressource, et le bac à sable le confirme", () => {
+    const { req, entry, size } = stepReq("zinc-sulfate", 300, "chemical-reactor");
     const mod = designModule(req, entry, size, cat, (x) => x, sb);
     expect(mod.checked).toBe(true);
     expect(mod.problems.filter((p) => p.level === "erreur")).toEqual([]);
     const shared = mod.config!.assign.find((a) => a.shared)!;
-    expect(shared.item).toBe("sulfur");
+    expect(shared.item).toBe("sulfuric-acid");
     const host = mod.config!.assign.find((a) => !a.shared && a.port === shared.port)!;
-    expect(host.item).not.toBe("sulfur");
-    // À chaque machine, un croisement collé au port hôte : la ressource du port dans une voie, le Sulfur dans l'autre.
+    expect(host.item).not.toBe("sulfuric-acid");
+    // À chaque machine, un croisement collé au port hôte : la ressource du port dans une voie, l'acide dans l'autre.
     for (const m of mod.machines) {
       const port = m.ports.find((p) => p.index === shared.port)!;
       const x = mod.pieces.find((p) => p.x === port.cell.x && p.y === port.cell.y)!;
       expect(x.role).toBe("croisement");
-      expect([x.net, x.crossNet]).toContain("sulfur");
+      expect([x.net, x.crossNet]).toContain("sulfuric-acid");
     }
     expect(checkModule(mod, req, sb)!.ok).toBe(true);
   });

@@ -189,3 +189,17 @@ reconstitution par la pollution (2 % au lieu de 0) et des réglages par défaut 
 
 Remarque du joueur : 352 = 4 × 88, « 88u/s is the new standard » (88 Coal/s pour deux Coal Power Plant, ENR-02) ; notre
 plan fait déjà 4 collecteurs de Coal en parallèle.
+
+## Lot 6 : gros modules en longue bande (2026-12-15)
+
+- Retour : « above 50 machines… a really long line and not a square ».
+- Cause : le repli existait (`foldModule`), mais le simulateur refusait tous les blocs repliés du site. Sur le tuyau
+  principal de sortie, il y a des machines des deux côtés et une seule issue ; `orientPipes` ne prévoyait pas ce cas et
+  laissait un tuyau droit à l'envers. Les tests ne passaient pas par le simulateur, ils ne le voyaient pas.
+- Corrigé dans `src/engine/sandbox/orient.ts` : le flux va vers le seul côté qui a un bout ouvert. Sur 87 modules essayés
+  (60 et 300/min), les refus passent de 15 à 6, aucun nouveau.
+- `BIG_MODULE` = 50 (choix de l'utilisateur, pas une valeur du jeu) : la forme ramassée passe devant la place au sol.
+- Schéma du bac à sable : un poteau dont une prise dépasse la portée se décale de 1 ou 2 cases.
+- Reste : 6 modules encore refusés à 300/min (MEG, Copper Mix, Treated Raw Iron, Treated Raw Copper, Galvanized Steel,
+  Paraxylene), et un câble trop long dans les usines Crankshaft et Gearbox. Ils l'étaient déjà avant.
+- Test : `src/engine/build/fold.test.ts` (modules repliés jugés par le simulateur, comme sur le site).

@@ -122,7 +122,14 @@ describe("plan du site → schéma", () => {
       const A = byU.get(w.a)!, B = byU.get(w.b)!, pa = geo(sb.blocks.get(A.id)!, A)!.ports[w.ia]!, pb = geo(sb.blocks.get(B.id)!, B)!.ports[w.ib]!, Rg = sb.blocks.get(A.id)!.elec?.range;
       if (Rg != null) expect(Math.hypot(pa.px! - pb.px!, pa.py! - pb.py!)).toBeLessThanOrEqual(Rg + 1e-9);
     }
-    expect(R.power.length).toBe(1);
+    // (Un poteau a plusieurs nœuds : des câbles en parallèle comptent pour plusieurs réseaux sur les mêmes poteaux.)
+    const groups: Set<number>[] = [];
+    for (const n of R.power) {
+      const hit = groups.filter((g) => n.us.some((u) => g.has(u)));
+      for (const g of hit) groups.splice(groups.indexOf(g), 1);
+      groups.push(new Set<number>([...n.us, ...hit.flatMap((g) => [...g])]));
+    }
+    expect(groups.length).toBe(1);
   }, 180_000);
   it("Mineshaft Drill (VID-08) : HV Poles et HV Transformer, comme l'ASU", () => {
     const m = designModule({ machine: "mineshaft-drill", count: 2, inputs: [], outputs: [{ item: "sand", perMin: 60, fluid: false }], powerMFps: 3_100_000, machineCost: data.machines.get("mineshaft-drill")!.cost }, files.ports.machines["mineshaft-drill"] ?? null, data.machines.get("mineshaft-drill")!.size, cat);
