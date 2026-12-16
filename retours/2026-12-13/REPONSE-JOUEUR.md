@@ -77,3 +77,18 @@ straight pipe on the main output line was placed backwards, which cut off a whol
 That's fixed, and from 50 machines on, a compact shape now comes before floor space by default. For example, 60 Iron
 Drills go from 61×15 to 34×30, 60 Ingot Molders from 240×8 to 45×39, and 60 Blast Furnaces (steel) from 482×13 to 87×75.
 If you still get a long line somewhere, send me the save and I'll look at it!
+
+---
+
+# Réponse 4 (à « it keeps doing sulf acid + table salt », « its also bigger », « i did 176 »)
+
+À poster par l'utilisateur **après le déploiement** de la correction du 2026-12-16 (la version en ligne 0.1.33 ne l'a pas).
+
+---
+
+Thanks, 176 helped a lot: you were right, and it was a bug. The solver only tried a few recipe swaps and stopped too
+early, so it missed the electrolysis route. At 176 coal/s with floor space first, it now picks electrolysis by itself:
+about 4,220 tiles of machines instead of 4,420. A few other items got smaller plans too (gasoline about 9% smaller).
+
+Forcing the Chemical Plant recipe for hydrochloric acid also works now. Before, it gave you hundreds of Coal Drills.
+If you still see a plan you can beat, send me the Share link!

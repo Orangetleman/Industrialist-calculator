@@ -32,6 +32,27 @@ describe("objets courants (priorités par défaut)", () => {
     expect(p.totals.footprint).toBeLessThanOrEqual(7548);
   });
 
+  // Retour de Jolly (Discord, 2026-12-16) : à 176/s le site gardait Sulfuric Acid + Table Salt (4 424 cases au sol).
+  it("Coal 176/s : l'électrolyse, plus petite, est trouvée sans la forcer", () => {
+    const p = plan("coal", 176);
+    expect(p.status).toBe("ok");
+    expect(recipes(p).has("chemical_reactor_11")).toBe(false);
+    expect(p.totals.footprint).toBeLessThanOrEqual(4220);
+  });
+
+  // L'Argon du Chemical Plant vient de l'Air Separation Unit : le plan calculé d'abord sans elle abandonnait les
+  // Mineshaft Drill pour des centaines de Coal Drill.
+  it("Coal : Hydrochloric Acid du Chemical Plant, imposé ou permis par l'option « à vérifier »", () => {
+    const req = { item: "coal", criterion: "area" as const, then: [...THEN], tiers: false };
+    const forced = solve(data, all, { ...req, ratePerMin: 176 * 60, forced: { "hydrochloric-acid": "chemical_plant_15" } });
+    expect(recipes(forced).has("chemical_plant_15")).toBe(true);
+    expect(recipes(forced).has("coal_drill_01")).toBe(false);
+    expect(forced.totals.footprint).toBeLessThanOrEqual(4316);
+    const free = solve(data, all, { ...req, ratePerMin: 352 * 60, useUnverified: true });
+    expect(recipes(free).has("chemical_plant_15")).toBe(true);
+    expect(free.totals.footprint).toBeLessThanOrEqual(7080);
+  });
+
   // Totaux mesurés le 2026-12-13 avant la correction (cases au sol, machines entières) : plafonds.
   const cases: [string, number, number][] = [
     ["gearbox", 1, 3772],

@@ -39,6 +39,8 @@ export type OptimizeRequest = {
   keepRecipes?: boolean;
   /** false : sans la recherche coûteuse de l'étape 6 (calculs intermédiaires qui ne comptent que des machines fractionnaires). */
   roundingSearch?: boolean;
+  /** false : sans la recherche de proche en proche de l'étape 7 (objectif recherche : beaucoup de plans à comparer). */
+  localSearch?: boolean;
 };
 
 export type OptimizeResult = {
@@ -63,6 +65,11 @@ export type OptimizeResult = {
 
 const TARGET_PENALTY = 1000;
 const ENERGY_PENALTY = 1e-3; // par MF/s manquant
+// Étape 7, choix du site (mesurés sur 17 objets et 3 critères le 2026-12-16 : environ 0,15 s de plus par plan) : nombre
+// d'essais, rondes par essai, et écart au meilleur plan (5 %) sous lequel un essai mérite l'élagage.
+const LOCAL_TRIES = 40;
+const LOCAL_ROUNDS = 2;
+const LOCAL_NEAR = 1.05;
 const UNKNOWN_AREA = 1e4; // surface d'une machine de taille inconnue : départage en dernier
 
 type Built = {
@@ -366,11 +373,11 @@ export function optimize(model: FlowModel, req: OptimizeRequest): OptimizeResult
           if (exact > 1e-12) scale.set(j, Math.max(1, rounded(p, t, value) / exact));
         });
       /** Rondes de mise à l'échelle sur les recettes permises ; garde le meilleur total entier dans `x`. */
-      const scaled = (allow: (j: number) => boolean, start: Map<number, number>, from: number[]) => {
+      const scaled = (allow: (j: number) => boolean, start: Map<number, number>, from: number[], rounds = 6, near = Infinity) => {
         const scale = new Map(start);
         let cur = from;
         const seen = new Set<string>();
-        for (let round = 0; round < 6; round++) {
+        for (let round = 0; round < rounds; round++) {
           scaleOf(cur, scale);
           const c = solveOn((j) => j >= nR || allow(j), scale);
           if (!c) break;
@@ -378,7 +385,12 @@ export function optimize(model: FlowModel, req: OptimizeRequest): OptimizeResult
           if (seen.has(support)) break;
           seen.add(support);
           const inSupport = (j: number) => c[j]! > 1e-9;
-          for (const cand of [c, prune(c, (j) => inSupport(j) && allow(j))]) if (holds(cand) && better(cand, x!)) x = cand;
+          if (holds(c) && better(c, x!)) x = c;
+          // L'élagage refait jusqu'à une vingtaine de simplexes : dans la recherche de proche en proche, seulement près du but.
+          if (real(c)[0] <= real(x!)[0] * near || near === Infinity) {
+            const pc = prune(c, (j) => inSupport(j) && allow(j));
+            if (holds(pc) && better(pc, x!)) x = pc;
+          }
           cur = c;
         }
         return scale;
@@ -421,6 +433,49 @@ export function optimize(model: FlowModel, req: OptimizeRequest): OptimizeResult
         const ps = prune(start, allow);
         if (holds(ps) && better(ps, x!)) x = ps;
         scaled(allow, new Map(), ps);
+      }
+      // 7. Recherche de proche en proche : chaque recette du plan à son tour est écartée, ou l'une de ses rivales imposée
+      //    pour le même objet, et l'on repart du nouveau plan dès qu'un essai fait mieux. Les étapes 5 et 6 n'essaient
+      //    que les quatre pires pertes, une fois (Coal 176/s : électrolyse ratée, 4 424 cases au lieu de 4 220 ;
+      //    retour du 2026-12-16). Le nombre d'essais est borné : ce calcul se refait à chaque réglage.
+      //    Les réglages d'une même machine (profondeurs du Mineshaft Drill) sont déjà essayés à l'étape 5.
+      const settings = new Set((req.variants ?? []).flat());
+      let left = req.localSearch === false ? 0 : LOCAL_TRIES;
+      const done = new Set<string>();
+      for (let moved = true; moved && left > 0; ) {
+        moved = false;
+        const cur = x!;
+        const scale = new Map<number, number>();
+        scaleOf(cur, scale);
+        const used = model.recipes.map((_, j) => j).filter((j) => cur[j]! > 1e-9);
+        // Plan sans cette machine : les étapes 5 et 6 l'ont déjà écartée, les essais n'y reviennent pas.
+        const noSettings = !used.some((j) => settings.has(model.recipes[j]!.id));
+        const consumed = new Set(used.flatMap((j) => Object.entries(model.recipes[j]!.perMin).flatMap(([k, v]) => (v < 0 ? [k] : []))));
+        for (const k of req.demand.keys()) consumed.add(k);
+        const moves: { key: string; loss: number; allow: (j: number) => boolean }[] = [];
+        for (const j of used) {
+          const loss = lossOf(cur, j);
+          for (const [k, v] of Object.entries(model.recipes[j]!.perMin)) {
+            if (!(v > 0) || !consumed.has(k)) continue;
+            const rivals = (producersOf.get(k) ?? []).filter((o) => o !== j);
+            if (!rivals.length) continue;
+            moves.push({ key: `-${j}`, loss: loss + 1e9, allow: (q) => q !== j });
+            for (const o of rivals) if (cur[o]! <= 1e-9 && !settings.has(model.recipes[o]!.id)) moves.push({ key: `${k}=${o}`, loss, allow: (q) => q === o || !(model.recipes[q]!.perMin[k]! > 0) });
+          }
+        }
+        moves.sort((a, b) => b.loss - a.loss || a.key.localeCompare(b.key));
+        for (const m of moves) {
+          const id = `${supportOf(cur)}|${m.key}`;
+          if (done.has(id)) continue;
+          done.add(id);
+          if (left-- <= 0) break;
+          const before: number[] | null = x;
+          scaled((j) => m.allow(j) && !(noSettings && settings.has(model.recipes[j]!.id)), scale, cur, LOCAL_ROUNDS, LOCAL_NEAR);
+          if (x !== before) {
+            moved = true;
+            break;
+          }
+        }
       }
     }
   }

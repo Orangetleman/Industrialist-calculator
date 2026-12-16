@@ -386,6 +386,7 @@ export function designResearch(data: GameData, player: PlayerState, p: RpParams,
       existing: req.existing,
       extraLoadMFps: design.powerMFps,
       tiers: false,
+      localSearch: false,
     } satisfies SolveRequest);
     const buildings = design.buildings.reduce((s, b) => s + b.count, 0);
     // Score réel : machines arrondies, prix et énergie de la chaîne, plus ceux des stations.

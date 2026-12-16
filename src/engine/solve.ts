@@ -124,6 +124,8 @@ export type SolveRequest = {
   machines?: MachineFilter | null;
   /** false : plan dont seul le nombre fractionnaire de machines compte (recherche) ; le solveur saute sa recherche la plus coûteuse. */
   roundingSearch?: boolean;
+  /** false : sans la recherche de proche en proche (objectif recherche : beaucoup de plans à comparer). */
+  localSearch?: boolean;
 };
 
 export type Flow = { item: string; perMin: number };
@@ -362,15 +364,24 @@ function solveAsuAware(data: GameData, player: PlayerState, req: SolveRequest): 
   const other = solveInner(data, player, { ...req, machines }, false);
   const items = asuItems(data);
   const touches = other.steps.some((s) => items.has(s.item) || s.inputs.some((i) => items.has(i.item))) || other.unresolved.some((u) => items.has(u.item));
-  if (!touches) return other;
+  // Le plan sans ASU peut aussi contourner une recette qui en a besoin, et ne toucher à rien d'elle : recette imposée
+  // (Hydrochloric Acid du Chemical Plant, qui veut de l'Argon : 704 Coal Drill), ou rivale permise d'une étape du plan
+  // (Coal 352/s avec les valeurs « à vérifier » : 7 548 cases au lieu de 7 080). Retour du 2026-12-16.
+  const needsAsu = (r: { inputs: Record<string, number | null> } | undefined) => !!r && Object.keys(r.inputs).some((i) => items.has(i));
+  const made = new Set(other.steps.map((s) => s.item));
+  // Seulement avec l'option « à vérifier » : sinon presque chaque plan serait calculé deux fois, pour un gain rare.
+  const rival = () =>
+    !!req.useUnverified && [...data.recipes.values()].some((r) => needsAsu(r) && Object.keys(r.outputs).some((o) => made.has(o)) && machineAccess(data, player, r.machine).available);
+  if (!touches && !Object.values(req.forced ?? {}).some((id) => needsAsu(data.recipes.get(id))) && !rival()) return other;
   return withoutIdleAsu(data, req, solveInner(data, player, req, false), other);
 }
 
 function withoutIdleAsu(data: GameData, req: SolveRequest, plan: Plan, other: Plan): Plan {
-  if (!plan.steps.some((s) => s.machine === ASU)) return plan;
   if (other.unresolved.length > plan.unresolved.length) return plan;
   const criterion = req.criterion ?? "machines";
   const [mine, theirs] = [wholeCost(plan, criterion), wholeCost(other, criterion)];
+  // Sans ASU dans aucun des deux : la recherche a pu finir moins bien avec plus de recettes, on garde le meilleur.
+  if (!plan.steps.some((s) => s.machine === ASU)) return other.status === plan.status && other.unresolved.length === plan.unresolved.length && mine !== null && theirs !== null && theirs < mine ? other : plan;
   const use = plan.steps.filter((s) => s.machine === ASU).reduce((t, s) => t + s.machinesExact, 0);
   return use >= ASU_MIN_USE && mine !== null && theirs !== null && mine < theirs ? plan : other;
 }
@@ -572,6 +583,7 @@ function solveInner(data: GameData, player: PlayerState, req: SolveRequest, nest
       variants: msdVariants.length > 1 ? [msdVariants] : undefined,
       keepRecipes: !!req.onlyRecipes,
       roundingSearch: req.roundingSearch,
+      localSearch: req.localSearch,
       existing: new Map(Object.entries(req.existing ?? {})),
     });
   if (!noItem && req.finalMachines !== undefined) {

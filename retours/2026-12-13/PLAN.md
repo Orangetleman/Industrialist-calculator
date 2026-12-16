@@ -203,3 +203,16 @@ plan fait déjà 4 collecteurs de Coal en parallèle.
 - Reste : 6 modules encore refusés à 300/min (MEG, Copper Mix, Treated Raw Iron, Treated Raw Copper, Galvanized Steel,
   Paraxylene), et un câble trop long dans les usines Crankshaft et Gearbox. Ils l'étaient déjà avant.
 - Test : `src/engine/build/fold.test.ts` (modules repliés jugés par le simulateur, comme sur le site).
+
+## Lot 7 : voie de l'Hydrochloric Acid (2026-12-16)
+
+- Retour : « it keeps doing sulf acid + table salt… it's also bigger », à 176 Coal/s.
+- Reproduit, place d'abord : 4 424 cases au sol, alors que l'électrolyse en prend 4 220. La recherche n'essayait que les
+  quatre pires pertes, une seule fois.
+- Corrigé dans `src/engine/optimize.ts`, étape 7 : chaque recette du plan est écartée ou remplacée par une rivale, et l'on
+  repart du meilleur plan (40 essais au plus). Sur 17 objets et 3 critères, 8 plans sont meilleurs, aucun moins bon
+  (Gasoline 5 128 → 4 654 cases) ; environ 0,15 s de plus par plan. L'objectif recherche s'en passe (`localSearch: false`).
+- Recette du Chemical Plant (Argon) imposée : 704 Coal Drill, parce que le plan était calculé sans Air Separation Unit.
+  Corrigé dans `solve.ts` : 4 316 cases. Avec l'option « à vérifier » à 352/s : 7 080 au lieu de 7 548.
+- Recherche bornée : elle ne garantit pas le meilleur plan possible (Gasoline descend à 4 490 avec dix fois plus d'essais).
+- Tests : `src/engine/objets-courants.test.ts`.
