@@ -29,6 +29,38 @@ export function pinchStep(a0: Pt, b0: Pt, a1: Pt, b1: Pt): { factor: number; fro
   return { factor: d0 > 0 && d1 > 0 ? d1 / d0 : 1, from, dx: (a1.x + b1.x) / 2 - from.x, dy: (a1.y + b1.y) / 2 - from.y };
 }
 
+/** Marge peinte de chaque côté du cadre, en part de sa taille. */
+const MARGIN = 0.5;
+
+/** Partie du contenu à peindre pour une vue : la vue et sa marge (`mx`, `my` en pixels entiers, pour un dessin net). */
+export function paintedArea(view: Box, width: number, height: number): { box: Box; mx: number; my: number } {
+  const [mx, my] = [Math.round(MARGIN * width), Math.round(MARGIN * height)];
+  const u = view.w / Math.max(1, width);
+  return { box: { x: view.x - mx * u, y: view.y - my * u, w: (width + 2 * mx) * u, h: (height + 2 * my) * u }, mx, my };
+}
+
+/**
+ * Le dessin peint suffit-il à montrer la vue ? Non si une partie du contenu y manque, ou s'il serait trop agrandi
+ * (flou) ou trop réduit. `ratio` : unités par pixel de la vue, rapportées à celles du dessin peint.
+ */
+export function coversView(painted: Box, view: Box, content: Box, ratio: number): boolean {
+  if (ratio < 0.4 || ratio > 4) return false;
+  const pad = 40; // flèches et étiquettes qui débordent un peu du contenu
+  const inside = (a: number, b: number, pa: number, pb: number, ca: number, cb: number) => {
+    const [lo, hi] = [Math.max(a, ca - pad), Math.min(b, cb + pad)];
+    return lo >= hi || (lo >= pa - 1e-6 && hi <= pb + 1e-6);
+  };
+  // Vue entièrement hors du contenu sur un axe : rien à montrer.
+  if (view.x > content.x + content.w + pad || view.x + view.w < content.x - pad || view.y > content.y + content.h + pad || view.y + view.h < content.y - pad) return true;
+  return inside(view.x, view.x + view.w, painted.x, painted.x + painted.w, content.x, content.x + content.w) && inside(view.y, view.y + view.h, painted.y, painted.y + painted.h, content.y, content.y + content.h);
+}
+
+/** Transformation (pixels) du SVG peint à l'échelle `k`, posé avec sa marge, pour montrer `view` dans un cadre large de `w` pixels. */
+export function slideMatrix(painted: Box, k: number, mx: number, my: number, view: Box, w: number): { x: number; y: number; s: number } {
+  const now = w / view.w;
+  return { x: (painted.x - view.x) * now + mx, y: (painted.y - view.y) * now + my, s: now / k };
+}
+
 /** Le déplacement d'un cadre, pour qui n'en est pas propriétaire (panneaux mobiles). */
 const frames = new WeakMap<HTMLElement, PanZoom>();
 export const panZoomOf = (frame: HTMLElement): PanZoom | undefined => frames.get(frame);
@@ -49,6 +81,14 @@ export class PanZoom {
   /** Vrai juste après un glisser : le clic qui suit ne doit pas sélectionner un nœud. */
   suppressClick = false;
   private measuredWidth = 0;
+  /**
+   * Partie du contenu peinte dans le SVG, et échelle à laquelle elle l'a été. Pendant un geste, le SVG déjà peint est
+   * déplacé par une transformation (l'écran s'en charge, rien n'est redessiné) ; il est repeint à l'arrêt du geste,
+   * ou dès que la marge autour du cadre est dépassée.
+   */
+  private painted: { box: Box; k: number; w: number; h: number; mx: number; my: number } | null = null;
+  private frameReq = 0;
+  private settle: ReturnType<typeof setTimeout> | undefined;
   /** Doigts posés sur le cadre. */
   private readonly touches = new Map<number, Pt>();
   private pinching = false;
@@ -81,6 +121,7 @@ export class PanZoom {
   /** Branche un nouveau SVG ; `keepView` conserve la position actuelle (re-rendu après un clic). */
   attach(svg: SVGSVGElement, width: number, height: number, keepView: boolean, home?: { x: number; y: number }): void {
     this.svg = svg;
+    this.painted = null;
     this.world = null;
     this.home = home ?? null;
     const changed = this.content.w !== width || this.content.h !== height;
@@ -96,6 +137,7 @@ export class PanZoom {
   attachWorld(world: HTMLElement, box: Box, keepView: boolean): void {
     this.world = world;
     this.svg = null;
+    this.painted = null;
     this.home = null;
     this.content = { ...box };
     if (!keepView) this.reset();
@@ -165,7 +207,7 @@ export class PanZoom {
     this.apply();
   }
 
-  zoom(factor: number, clientX?: number, clientY?: number): void {
+  zoom(factor: number, clientX?: number, clientY?: number, gesture = false): void {
     const r = this.frame.getBoundingClientRect();
     const cx = clientX ?? r.left + r.width / 2;
     const cy = clientY ?? r.top + r.height / 2;
@@ -177,7 +219,7 @@ export class PanZoom {
     const w = Math.min(maxW, Math.max(minW, this.vb.w / factor));
     const k = w / this.vb.w;
     this.vb = { x: px - (px - this.vb.x) * k, y: py - (py - this.vb.y) * k, w, h: this.vb.h * k };
-    this.apply();
+    this.apply(gesture);
   }
 
   /** Glisse le dessin de `dx`, `dy` pixels d'écran. */
@@ -201,24 +243,89 @@ export class PanZoom {
     }
   }
 
-  private apply(): void {
+  /** `gesture` : un geste est en cours ; l'affichage suit une fois par image, en glissant ce qui est déjà peint. */
+  private apply(gesture = false): void {
     if (!this.svg && !this.world) return;
     const r = this.frame.getBoundingClientRect();
     // Garde le rapport du cadre pour que 1 unité = 1 pixel au zoom 100 %.
     if (r.width && r.height) this.vb.h = this.vb.w * (r.height / r.width);
-    if (this.svg) this.svg.setAttribute("viewBox", `${this.vb.x} ${this.vb.y} ${this.vb.w} ${this.vb.h}`);
-    else if (r.width) {
-      const k = r.width / this.vb.w;
-      this.world!.style.transform = `translate(${-this.vb.x * k}px, ${-this.vb.y * k}px) scale(${k})`;
+    if (gesture && r.width) {
+      // Deux doigts donnent deux événements par image : une seule mise à jour.
+      this.frameReq ||= requestAnimationFrame(() => this.slide());
+      clearTimeout(this.settle);
+      this.settle = setTimeout(() => this.rest(), 140);
+      return;
     }
-    this.frame.dataset.zoom = String(Math.round((r.width / this.vb.w) * 100));
-    if (r.width) this.opts.onView?.(r.width / this.vb.w);
+    cancelAnimationFrame(this.frameReq);
+    this.frameReq = 0;
+    clearTimeout(this.settle);
+    if (this.svg) this.paint(r);
+    else if (r.width) this.moveWorld(r.width, false);
+    this.notify(r.width);
+  }
+
+  private notify(width: number): void {
+    const zoom = String(Math.round((width / this.vb.w) * 100));
+    if (this.frame.dataset.zoom !== zoom) this.frame.dataset.zoom = zoom;
+    if (width) this.opts.onView?.(width / this.vb.w);
+  }
+
+  /** Place le monde HTML. Pendant un geste (`live`), l'écran l'agrandit tel quel ; il est repeint net à l'arrêt. */
+  private moveWorld(width: number, live: boolean): void {
+    const k = width / this.vb.w;
+    const s = this.world!.style;
+    s.willChange = live ? "transform" : "";
+    s.transform = `translate(${-this.vb.x * k}px, ${-this.vb.y * k}px) scale(${k})`;
+  }
+
+  /** Peint le SVG à la vue courante, avec une marge autour du cadre pour les gestes à venir. */
+  private paint(r: { width: number; height: number }): void {
+    const svg = this.svg!;
+    const { box, mx, my } = paintedArea(this.vb, r.width, r.height);
+    svg.setAttribute("viewBox", `${box.x} ${box.y} ${box.w} ${box.h}`);
+    Object.assign(svg.style, { position: "absolute", left: `${-mx}px`, top: `${-my}px`, width: `${r.width + 2 * mx}px`, height: `${r.height + 2 * my}px`, maxWidth: "none", transformOrigin: "0 0", transform: "none", willChange: "transform" });
+    this.painted = r.width ? { box, k: r.width / this.vb.w, w: r.width, h: r.height, mx, my } : null;
+  }
+
+  /** Une image d'un geste : glisse et agrandit le dessin déjà peint ; le repeint s'il ne suffit plus à la vue. */
+  private slide(): void {
+    this.frameReq = 0;
+    const r = this.frame.getBoundingClientRect();
+    if (!r.width) return;
+    if (this.world) this.moveWorld(r.width, true);
+    else if (this.svg) {
+      const p = this.painted;
+      if (!p || p.w !== r.width || p.h !== r.height || !coversView(p.box, this.vb, this.content, (this.vb.w / p.w) * p.k)) this.paint(r);
+      else {
+        const m = slideMatrix(p.box, p.k, p.mx, p.my, this.vb, p.w);
+        // Au pixel de l'écran près : le dessin glissé reste aussi net que le dessin peint.
+        const px = (v: number) => Math.round(v * devicePixelRatio) / devicePixelRatio;
+        this.svg.style.transform = `translate(${px(m.x)}px, ${px(m.y)}px) scale(${m.s})`;
+      }
+    }
+    this.notify(r.width);
+  }
+
+  /** Geste arrêté : dessin repeint net, sauf s'il l'est déjà et qu'il reste de la marge pour le geste suivant. */
+  private rest(): void {
+    if (this.frameReq) {
+      cancelAnimationFrame(this.frameReq);
+      this.slide();
+    }
+    const p = this.painted;
+    if (this.svg && p) {
+      const { x, y, w, h } = this.vb;
+      const wide = { x: x - w * 0.2, y: y - h * 0.2, w: w * 1.4, h: h * 1.4 };
+      const sharp = Math.abs(p.w / w / p.k - 1) < 1e-3;
+      if (sharp && coversView(p.box, wide, this.content, 1)) return;
+    }
+    this.apply();
   }
 
   private onWheel(e: WheelEvent): void {
     if (this.paused) return;
     e.preventDefault();
-    this.zoom(e.deltaY < 0 ? 1.15 : 1 / 1.15, e.clientX, e.clientY);
+    this.zoom(e.deltaY < 0 ? 1.15 : 1 / 1.15, e.clientX, e.clientY, true);
   }
 
   private touchDown(e: PointerEvent): void {
@@ -256,10 +363,10 @@ export class PanZoom {
     if (this.touches.size < 2 || !ids.includes(e.pointerId)) return;
     const other = this.touches.get(ids.find((i) => i !== e.pointerId)!)!;
     const s = pinchStep(old, other, now, other);
-    this.zoom(s.factor, s.from.x, s.from.y);
+    this.zoom(s.factor, s.from.x, s.from.y, true);
     const u = this.scale();
     this.vb = { ...this.vb, x: this.vb.x - s.dx * u, y: this.vb.y - s.dy * u };
-    this.apply();
+    this.apply(true);
   }
 
   private touchUp(e: PointerEvent): void {
@@ -290,12 +397,13 @@ export class PanZoom {
       this.frame.setPointerCapture(e.pointerId);
       this.frame.classList.add("dragging");
       // Pas de texte sélectionné pendant le glisser, même si le pointeur sort du cadre.
-      document.body.classList.add("panning");
+      // Au doigt, rien ne se sélectionne : la classe, posée sur la page entière, ferait recalculer tous ses styles.
+      if (e.pointerType !== "touch") document.body.classList.add("panning");
       window.getSelection()?.removeAllRanges();
     }
     const s = this.scale();
     this.vb = { ...this.vb, x: d.vb.x - dx * s, y: d.vb.y - dy * s };
-    this.apply();
+    this.apply(true);
   }
 
   private onUp(e: PointerEvent): void {

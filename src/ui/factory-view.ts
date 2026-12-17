@@ -17,6 +17,7 @@ import { icon, withIcons } from "./icons.ts";
 import { t, type Key } from "../i18n/i18n.ts";
 import { pieceRole, renderModuleInfo, renderModuleSvg } from "./module-view.ts";
 import type { UsineView } from "./state.ts";
+import { Arrows, roundSquare, RunGroups, Runs } from "./strokes.ts";
 import { say, txt, txtHtml } from "./engine-text.ts";
 
 const C = 10; // unités SVG par case
@@ -42,15 +43,16 @@ const and = () => t("uf.and");
 function evacSvg(f: FactoryPlan, name: Name, color: Map<string, string>): string {
   let s = "";
   for (const ev of f.evacs ?? []) {
-    let d = "";
+    const runs = new Runs();
     for (const k of ev.cells) {
       const o = f.cells.get(k);
       if (o?.kind !== "tuyau") continue;
       const [x, y] = k.split(",").map(Number) as [number, number];
       const [cx, cy] = [(x + 0.5) * C, (y + 0.5) * C];
       const links = o.net === ev.id ? o.links : o.cross?.net === ev.id ? o.cross.links : null;
-      for (const dd of links ?? []) d += `M${cx},${cy} L${cx + (STEP[dd].x * C) / 2},${cy + (STEP[dd].y * C) / 2} `;
+      for (const dd of links ?? []) runs.add(cx, cy, cx + (STEP[dd].x * C) / 2, cy + (STEP[dd].y * C) / 2);
     }
+    const d = runs.d();
     const c = color.get(ev.item) ?? "#9aa7b4";
     const tip = t("uf.evac.tip", { item: name(ev.item), r: fmt(ev.perMin, 1), side: sideWord(ev.side), ko: ev.ok ? "" : t("uf.evac.ko") });
     s += `<g class="u-net u-evac" data-item="${esc(ev.item)}" data-tip="${esc(tip)}"><path class="u-hit" d="${d}"/><path class="u-line" d="${d}" stroke="${c}" stroke-width="2.6"/>`;
@@ -161,12 +163,14 @@ export function renderFactorySvg(f: FactoryPlan, name: Name, plot: Plot, tierOf:
       else for (const m of b.mod.machines) s += `<rect x="${(b.x + m.x) * C + 1}" y="${(b.y + m.y) * C + 1}" width="${m.w * C - 2}" height="${m.h * C - 2}" rx="2" class="u-mach"/>`;
       const item = (net: string) => b.mod!.nets.find((n) => n.id === net)?.item ?? "";
       const wide = (net: string) => b.mod!.nets.find((n) => n.id === net)?.pipe?.tier === 3;
+      const pipes = new RunGroups();
       for (const p of b.mod.pieces) {
         const cx = (b.x + p.x + 0.5) * C;
         const cy = (b.y + p.y + 0.5) * C;
         for (const [net, links] of [[p.net, p.links], ...(p.crossNet ? [[p.crossNet, p.crossLinks ?? []]] : [])] as [string, Dir[]][])
-          for (const d of links) s += `<line x1="${cx}" y1="${cy}" x2="${cx + (STEP[d].x * C) / 2}" y2="${cy + (STEP[d].y * C) / 2}" stroke="${color.get(item(net)) ?? "#9aa7b4"}" stroke-width="${wide(net) ? 4 : 2.2}"/>`;
+          for (const d of links) pipes.add(`stroke="${color.get(item(net)) ?? "#9aa7b4"}" stroke-width="${wide(net) ? 4 : 2.2}"`, cx, cy, cx + (STEP[d].x * C) / 2, cy + (STEP[d].y * C) / 2);
       }
+      s += pipes.map((k, d) => `<path fill="none" ${k} d="${d}"/>`);
       s += `</g>`;
     } else {
       const v = inner?.(b.key, b.rot);
@@ -178,16 +182,14 @@ export function renderFactorySvg(f: FactoryPlan, name: Name, plot: Plot, tierOf:
     s += `<g class="u-lbl"><text x="${cx}" y="${cy - fs * 0.25}" font-size="${fs.toFixed(1)}" class="u-t1">${esc(b.sub)}</text><text x="${cx}" y="${cy + fs * 0.95}" font-size="${(fs * 0.62).toFixed(1)}" class="u-t2">${esc(b.label)}</text></g></g>`;
   }
   // Tuyaux entre modules, groupés par liaison (en mode recalculé, les collecteurs raccordés en font partie).
-  const byNet = new Map<string, string>();
+  const byNet = new RunGroups();
   for (const [k, o] of f.cells) {
     if (o.kind !== "tuyau") continue;
     const [x, y] = k.split(",").map(Number) as [number, number];
     const cx = (x + 0.5) * C;
     const cy = (y + 0.5) * C;
     for (const [net, links] of [[o.net, o.links], ...(o.cross ? [[o.cross.net, o.cross.links]] : [])] as [string, Set<Dir>][]) {
-      let path = byNet.get(net) ?? "";
-      for (const d of links) path += `M${cx},${cy} L${cx + (STEP[d].x * C) / 2},${cy + (STEP[d].y * C) / 2} `;
-      byNet.set(net, path);
+      for (const d of links) byNet.add(net, cx, cy, cx + (STEP[d].x * C) / 2, cy + (STEP[d].y * C) / 2);
     }
   }
   for (const n of f.nets) {
@@ -198,7 +200,8 @@ export function renderFactorySvg(f: FactoryPlan, name: Name, plot: Plot, tierOf:
     const shade = same.length > 1 ? same.indexOf(n) % 3 : 0;
     const stroke = n.over ? "#ff3b3b" : shade === 1 ? `color-mix(in srgb, ${color.get(n.item)}, #fff 55%)` : shade === 2 ? `color-mix(in srgb, ${color.get(n.item)}, #000 45%)` : color.get(n.item);
     const flow = n.cap ? `\n${t("uf.net.flow", { r: fmt(n.perMin / 60, 1), cap: fmt(n.cap, 0) })}${n.over ? ` — ${t("uf.net.over")}` : ""}` : "";
-    s += `<g class="u-net${n.over ? " over" : ""}" data-sel="n:${esc(n.id)}" data-item="${esc(n.item)}" data-tip="${esc(`${tip}${flow}\n${t("uf.net.click")}`)}"><path class="u-hit" d="${byNet.get(n.id) ?? ""}"/><path class="u-line" d="${byNet.get(n.id) ?? ""}" stroke="${stroke}" stroke-width="${tier === 3 ? 4.6 : 2.6}"/></g>`;
+    const d = byNet.get(n.id);
+    s += `<g class="u-net${n.over ? " over" : ""}" data-sel="n:${esc(n.id)}" data-item="${esc(n.item)}" data-tip="${esc(`${tip}${flow}\n${t("uf.net.click")}`)}"><path class="u-hit" d="${d}"/><path class="u-line" d="${d}" stroke="${stroke}" stroke-width="${tier === 3 ? 4.6 : 2.6}"/></g>`;
   }
   s += evacSvg(f, name, color);
   const netItem = (id: string) => name(f.nets.find((n) => n.id === id)?.item ?? f.evacs?.find((e) => e.id === id)?.item ?? "");
@@ -211,11 +214,15 @@ export function renderFactorySvg(f: FactoryPlan, name: Name, plot: Plot, tierOf:
   for (const v of f.valves ?? []) {
     s += `<rect class="u-valve" x="${v.x * C + 1}" y="${v.y * C + 1}" width="${v.w * C - 2}" height="${v.h * C - 2}" data-tip="${esc(t("uf.valve", { piece: name(v.id), pct: fmt(v.pct, 2), serves: String(v.serves), total: String(v.serves + v.after) }))}"/>`;
   }
+  // Un chemin par paire de ressources croisées : les carrés d'une même paire ont la même infobulle.
+  const xings = new Map<string, string>();
   for (const [k, o] of f.cells) {
     if (o.kind !== "tuyau" || !o.cross || rustyAt.has(k)) continue;
     const [x, y] = k.split(",").map(Number) as [number, number];
-    s += `<rect class="u-xing" x="${(x + 0.5) * C - 4}" y="${(y + 0.5) * C - 4}" width="8" height="8" rx="1.5" data-tip="${esc(t("uf.crossing", { a: netItem(o.net) || t("uf.manifold"), b: netItem(o.cross.net) || t("uf.manifold") }))}"/>`;
+    const tip = t("uf.crossing", { a: netItem(o.net) || t("uf.manifold"), b: netItem(o.cross.net) || t("uf.manifold") });
+    xings.set(tip, (xings.get(tip) ?? "") + roundSquare((x + 0.5) * C, (y + 0.5) * C, 8, 1.5));
   }
+  for (const [tip, d] of xings) s += `<path class="u-xing" d="${d}" data-tip="${esc(tip)}"/>`;
   for (const g of f.gates ?? []) {
     const item = f.nets.find((n) => n.id === g.net)?.item ?? "";
     s += `<g class="u-gate" data-tip="${esc(t("uf.gate.tip", { gate: name(g.id), r: fmt(g.perSec, 1) }))}"><rect x="${g.x * C + 0.5}" y="${g.y * C + 0.5}" width="${g.w * C - 1}" height="${g.h * C - 1}" rx="2" fill="${color.get(item) ?? "#9aa7b4"}"/><text x="${(g.x + g.w / 2) * C}" y="${(g.y + g.h / 2) * C + 3}" font-size="8" text-anchor="middle">OG</text></g>`;
@@ -223,14 +230,14 @@ export function renderFactorySvg(f: FactoryPlan, name: Name, plot: Plot, tierOf:
   s += contacts(f, name, color);
   // Vecteurs des liaisons, par ressource : de 15 % à 85 % du trajet, pour qu'ils se suivent comme une chaîne.
   // Ceux de l'intérieur des modules (module par module) suivent « Tout afficher ».
-  const groups = new Map<string, string>();
+  const groups = new Map<string, Arrows>();
   for (const a of flows) {
-    const at = (t: number) => [(a.x1 + (a.x2 - a.x1) * t) * C, (a.y1 + (a.y2 - a.y1) * t) * C].map((v) => v.toFixed(1));
-    const [[x1, y1], [x2, y2]] = [at(0.15), at(0.85)] as [string[], string[]];
+    const at = (t: number) => [(a.x1 + (a.x2 - a.x1) * t) * C, (a.y1 + (a.y2 - a.y1) * t) * C] as [number, number];
     const k = `${a.item}|${!f.full && a.net.includes("~") ? "in" : "out"}`;
-    groups.set(k, (groups.get(k) ?? "") + `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" marker-end="url(#uf)"/>`);
+    if (!groups.has(k)) groups.set(k, new Arrows(1.3)); // épaisseur de .u-flow (styles.css)
+    groups.get(k)!.add(...at(0.15), ...at(0.85));
   }
-  s += `<g class="u-flows">${[...groups].map(([k, l]) => `<g class="u-flow${k.endsWith("|in") ? " u-detail" : ""}" data-item="${esc(k.slice(0, k.lastIndexOf("|")))}">${l}</g>`).join("")}</g>`;
+  s += `<g class="u-flows">${[...groups].map(([k, l]) => `<g class="u-flow${k.endsWith("|in") ? " u-detail" : ""}" data-item="${esc(k.slice(0, k.lastIndexOf("|")))}">${l.svg("#fff")}</g>`).join("")}</g>`;
   // Réseau électrique : câbles poteau → prise de chaque machine, câbles entre poteaux (ceux d'un même module à
   // part), poteaux, arrivée. Chaque câble garde sa flèche (sens du courant, depuis l'arrivée).
   s += `<g class="u-power">`;

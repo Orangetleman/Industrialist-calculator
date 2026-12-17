@@ -1103,9 +1103,9 @@ export class GraphView {
     this.k = k;
     const v = this.pz.view();
     const s = this.frame.style;
-    s.setProperty("--gv-cs", `${GRID * k}px`);
-    s.setProperty("--gv-cx", `${-v.x * k}px`);
-    s.setProperty("--gv-cy", `${-v.y * k}px`);
+    // Écrit sur le cadre, pas en variables CSS : héritées, elles feraient recalculer le style de tout le graphe.
+    s.backgroundSize = `${GRID * k}px ${GRID * k}px`;
+    s.backgroundPosition = `${-v.x * k}px ${-v.y * k}px`;
     const far = k < FAR_ZOOM;
     if (far !== this.far) {
       this.far = far;

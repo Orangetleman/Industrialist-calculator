@@ -10,6 +10,7 @@ import type { SurveyState } from "./buildings-model.ts";
 import { colon, esc, fmt, fmtMoney, semi } from "./format.ts";
 import { t, type Key } from "../i18n/i18n.ts";
 import { fitsPlot } from "./progress.ts";
+import { Arrows, disc, roundSquare, RunGroups } from "./strokes.ts";
 import type { Message } from "../engine/message.ts";
 import { orderPhase, say, turnMessage, txtHtml } from "./engine-text.ts";
 
@@ -67,12 +68,13 @@ export function renderModuleSvg(m: ModulePlan, name: (id: string) => string, opt
   const cx = (x: number) => ox + x * C + C / 2;
   const cy = (y: number) => oy + y * C + C / 2;
   let s = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" class="module" role="img" aria-label="${esc(t("mv.svg.aria", { n: String(m.count), m: name(m.machine) }))}">`;
-  s += `<defs><marker id="mfa" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="4" markerHeight="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#fff"/></marker><marker id="mfb" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="4" markerHeight="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#ffd54a"/></marker></defs>`;
+  s += `<defs><marker id="mfb" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="4" markerHeight="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#ffd54a"/></marker></defs>`;
   // Grille légère (une case = un Short Pipe).
   s += `<g class="mg">`;
-  for (let x = 0; x <= m.width; x++) s += `<line x1="${ox + x * C}" y1="${oy}" x2="${ox + x * C}" y2="${oy + m.height * C}"/>`;
-  for (let y = 0; y <= m.height; y++) s += `<line x1="${ox}" y1="${oy + y * C}" x2="${ox + m.width * C}" y2="${oy + y * C}"/>`;
-  s += `</g>`;
+  s += `<path d="`;
+  for (let x = 0; x <= m.width; x++) s += `M${ox + x * C} ${oy}V${oy + m.height * C}`;
+  for (let y = 0; y <= m.height; y++) s += `M${ox} ${oy + y * C}H${ox + m.width * C}`;
+  s += `"/></g>`;
   // Machines : un clic ouvre la fiche de la machine. Infobulles en `data-tip` (la bulle du cadre, au survol et au clic).
   for (const mm of m.machines) {
     s += `<g class="mm" data-machine="${esc(m.machine)}" data-tip="${esc(t("mv.machine.tip", { m: name(m.machine), n: mm.id.slice(1) }))}"><rect x="${ox + mm.x * C}" y="${oy + mm.y * C}" width="${mm.w * C}" height="${mm.h * C}" rx="3"/>`;
@@ -83,9 +85,6 @@ export function renderModuleSvg(m: ModulePlan, name: (id: string) => string, opt
     for (const p of mm.power) s += `<circle class="plug" cx="${ox + p.x * C}" cy="${oy + p.y * C}" r="3.5" data-tip="${esc(t("mv.plug.tip", { n: mm.id.slice(1) }))}"/>`;
     s += `</g>`;
   }
-  // Tuyaux : un trait du centre de la case vers chaque liaison ; croisement : le second réseau passe dessus.
-  const seg = (x: number, y: number, d: Dir, col: string, w: boolean, bridge = false) =>
-    `<line class="${bridge ? "pp bridge" : "pp"}" x1="${cx(x)}" y1="${cy(y)}" x2="${cx(x) + (STEP[d].x * C) / 2}" y2="${cy(y) + (STEP[d].y * C) / 2}" stroke="${col}" stroke-width="${w ? 5 : 3}"/>`;
   const res = (net: string) => name(itemOf(net));
   // Ce qu'on sait d'un réseau : collecteur du module (rôle, débit, tuyau), ou ce que l'usine en dit (opts.netTip).
   const netTip = (net: string): string => {
@@ -97,16 +96,32 @@ export function renderModuleSvg(m: ModulePlan, name: (id: string) => string, opt
   };
   const PIECES = ["droit", "coude", "té", "croix", "croisement", "bout"];
   const piece = (role: string) => (PIECES.includes(role) ? t(`mv.piece.${role}` as Key) : role);
+  // Tuyaux : un trait du centre de la case vers chaque liaison ; croisement : le second réseau passe dessus. Les cases
+  // qui disent la même chose (même ressource, même infobulle) font un seul groupe, donc quelques éléments par réseau.
+  type Group = { head: string; under: RunGroups; bridge: RunGroups; dots: Map<string, string>; xing: string };
+  const groups = new Map<string, Group>();
   for (const p of opts.pieces ?? m.pieces) {
     const tip =
       p.role === "croisement"
         ? `${t("mv.crossing.tip")}\n${netTip(p.net)}\n${netTip(p.crossNet ?? "")}`
         : `${netTip(p.net)}\n${t("mv.piece.tip", { p: piece(p.role) })}`;
-    s += `<g class="m-pipe" data-item="${esc(itemOf(p.net))}" data-tip="${esc(`${tip}\n${t("mv.pipe.click")}`)}">`;
-    for (const d of p.links) s += seg(p.x, p.y, d, color(p.net), wide(p.net));
-    if (p.crossNet) for (const d of p.crossLinks ?? []) s += seg(p.x, p.y, d, color(p.crossNet), wide(p.crossNet), true);
-    if (p.role === "té" || p.role === "croix") s += `<circle cx="${cx(p.x)}" cy="${cy(p.y)}" r="3.2" fill="${color(p.net)}"/>`;
-    if (p.role === "croisement") s += `<rect class="xing" x="${cx(p.x) - 5}" y="${cy(p.y) - 5}" width="10" height="10" rx="2"/>`;
+    const head = `<g class="m-pipe" data-item="${esc(itemOf(p.net))}" data-tip="${esc(`${tip}\n${t("mv.pipe.click")}`)}">`;
+    let g = groups.get(head);
+    if (!g) groups.set(head, (g = { head, under: new RunGroups(), bridge: new RunGroups(), dots: new Map(), xing: "" }));
+    const [x, y] = [cx(p.x), cy(p.y)];
+    const seg = (to: RunGroups, net: string, d: Dir) => to.add(`stroke="${color(net)}" stroke-width="${wide(net) ? 5 : 3}"`, x, y, x + (STEP[d].x * C) / 2, y + (STEP[d].y * C) / 2);
+    for (const d of p.links) seg(g.under, p.net, d);
+    if (p.crossNet) for (const d of p.crossLinks ?? []) seg(g.bridge, p.crossNet, d);
+    if (p.role === "té" || p.role === "croix") g.dots.set(color(p.net), (g.dots.get(color(p.net)) ?? "") + disc(x, y, 3.2));
+    if (p.role === "croisement") g.xing += roundSquare(x, y, 10, 2);
+  }
+  // Les croisements en dernier : le liseré sombre du tuyau du dessus se voit sur celui du dessous.
+  for (const g of [...groups.values()].sort((a, b) => Number(!!a.xing) - Number(!!b.xing))) {
+    s += g.head;
+    s += g.under.map((k, d) => `<path class="pp" ${k} d="${d}"/>`);
+    s += g.bridge.map((k, d) => `<path class="pp-edge${k.endsWith('"5"') ? " wide" : ""}" d="${d}"/><path class="pp" ${k} d="${d}"/>`);
+    for (const [c, d] of g.dots) s += `<path fill="${c}" d="${d}"/>`;
+    if (g.xing) s += `<path class="xing" d="${g.xing}"/>`;
     s += `</g>`;
   }
   // Arrivées et départs du module seul (dans l'usine, les tuyaux vers les voisins les remplacent).
@@ -125,14 +140,14 @@ export function renderModuleSvg(m: ModulePlan, name: (id: string) => string, opt
       s += `<g class="end" data-tip="${esc(t(n.role === "entrée" ? "mv.end.in" : "mv.end.out", { item: name(n.item), r: fmt(n.perSec, 2) }))}"><path d="M${pts} z" fill="${color(n.id)}"/></g>`;
     }
   // Vecteurs des liaisons, par ressource : de 12 % à 88 % du trajet, pour qu'ils se suivent comme une chaîne.
-  const byItem = new Map<string, string>();
+  const byItem = new Map<string, Arrows>();
   for (const a of opts.flows ?? moduleFlows(m)) {
-    const at = (t: number) => [ox + (a.x1 + (a.x2 - a.x1) * t) * C, oy + (a.y1 + (a.y2 - a.y1) * t) * C].map((v) => v.toFixed(1));
-    const [[x1, y1], [x2, y2]] = [at(0.12), at(0.88)] as [string[], string[]];
+    const at = (t: number) => [ox + (a.x1 + (a.x2 - a.x1) * t) * C, oy + (a.y1 + (a.y2 - a.y1) * t) * C] as [number, number];
     const it = itemOf(a.net);
-    byItem.set(it, (byItem.get(it) ?? "") + `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" marker-end="url(#mfa)"/>`);
+    if (!byItem.has(it)) byItem.set(it, new Arrows(1.6)); // épaisseur de .m-flow (styles.css)
+    byItem.get(it)!.add(...at(0.12), ...at(0.88));
   }
-  s += `<g class="m-flows">${[...byItem].map(([it, l]) => `<g class="m-flow" data-item="${esc(it)}">${l}</g>`).join("")}</g>`;
+  s += `<g class="m-flows">${[...byItem].map(([it, l]) => `<g class="m-flow" data-item="${esc(it)}">${l.svg("#fff")}</g>`).join("")}</g>`;
   // Câbles de chaque poteau vers les prises des machines qu'il alimente, puis les poteaux.
   const plugs = new Map(m.machines.map((q) => [q.id, q.power.filter((p) => p.direction !== "sortie")]));
   for (const p of m.poles) {

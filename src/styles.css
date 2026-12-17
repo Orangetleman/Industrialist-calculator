@@ -355,9 +355,10 @@ button.link.have:hover { color: var(--steel); }
 .btn-stop:hover { background: var(--bad-soft); }
 .long-tip { font-size: .86rem; color: var(--ink); border-left: 3px solid var(--steel); padding: 4px 10px; margin-top: 8px; background: var(--steel-soft); border-radius: 0; display: flex; gap: 6px 10px; align-items: center; flex-wrap: wrap; }
 
-/* Schéma : cadre sombre navigable, comme l'arbre de recherche */
-.flow-frame { position: relative; height: 420px; border-radius: 12px; border: 1px solid var(--line); background: var(--cv-bg); overflow: hidden; touch-action: none; cursor: grab; }
-.flow-frame.dragging { cursor: grabbing; }
+/* Schéma : cadre sombre navigable, comme l'arbre de recherche. `clip` : le dessin déborde du cadre (canvas.ts), qui ne doit jamais défiler quand un élément prend le focus. */
+.flow-frame { position: relative; height: 420px; border-radius: 12px; border: 1px solid var(--line); background: var(--cv-bg); overflow: hidden; overflow: clip; touch-action: none; cursor: grab; }
+/* Seulement à la souris : un curseur hérité fait recalculer le style de tout le dessin. */
+@media (hover: hover) { .flow-frame.dragging, .rs-frame.dragging, .bld-frame.dragging { cursor: grabbing; } }
 /* Glisser un cadre ne sélectionne plus de texte (même solution que le graphe du site de philosophie de l'utilisateur). */
 .flow-frame, .rs-frame, .bld-frame { -webkit-user-select: none; user-select: none; }
 body.panning { -webkit-user-select: none; user-select: none; }
@@ -515,12 +516,14 @@ button.chip.add { cursor: pointer; border-style: dashed; color: var(--steel); fo
 .pose-via { margin: 8px 0; }
 .pose-via .hint { margin: 3px 0 0; }
 .check-line { font-size: .88rem; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
-.mg line { stroke: var(--cv-panel); stroke-width: 1; }
+.mg :is(line, path) { fill: none; stroke: var(--cv-panel); stroke-width: 1; }
 .mm rect { fill: var(--cv-raised); stroke: var(--cv-steel); stroke-width: 1.2; }
 .mm text { fill: var(--cv-ink); font: 600 11px var(--f-body); pointer-events: none; }
 .mm .plug { fill: #f2d21b; stroke: var(--cv-bg); stroke-width: 1; }
-.pp { stroke-linecap: round; }
-.pp.bridge { filter: drop-shadow(0 0 1.5px #000); }
+.pp { fill: none; stroke-linecap: round; }
+/* Liseré sombre du tuyau qui passe dessus : un trait plus large, pas une ombre (`filter` coûte un rendu à part par élément). */
+.pp-edge { fill: none; stroke: #000; stroke-opacity: .55; stroke-width: 5; pointer-events: none; }
+.pp-edge.wide { stroke-width: 7; }
 .xing { fill: var(--cv-bg); stroke: var(--cv-ink); stroke-width: 1; opacity: .85; }
 .pole rect { fill: var(--cv-acc-soft); stroke: var(--cv-acc); stroke-width: 1.2; }
 .pole text { fill: var(--cv-acc-ink); font: 700 11px var(--f-mono); pointer-events: none; }
@@ -562,12 +565,13 @@ ul.mod-legend i.sw-todo { width: 12px; height: 10px; border: 2px dashed #e3b25a;
 .usine .u-t1 { fill: var(--cv-ink); font-weight: 600; }
 .usine .u-t2 { fill: var(--cv-muted); }
 .usine .u-line { fill: none; stroke-linecap: round; pointer-events: none; }
-.usine .u-hit { fill: none; stroke: transparent; stroke-width: 16; cursor: help; }
+/* Zone de clic : rien à peindre (`stroke: none`), mais elle répond sur toute la largeur du trait. */
+.usine .u-hit { fill: none; stroke: none; stroke-width: 16; pointer-events: stroke; cursor: help; }
 .usine .u-net:hover .u-line { stroke-width: 7; }
 .usine .u-xing { fill: var(--cv-bg); stroke: var(--cv-ink); stroke-width: 1.4; }
 .usine .u-xing.u-rusty { fill: color-mix(in srgb, #b5651d 22%, transparent); stroke: #b5651d; stroke-dasharray: 3 2; }
 .usine .u-cable-line { stroke: #ffd54a; stroke-width: 2; stroke-dasharray: 7 5; pointer-events: none; }
-.usine .u-cable-hit { stroke: transparent; stroke-width: 14; cursor: help; }
+.usine .u-cable-hit { stroke: none; stroke-width: 14; pointer-events: stroke; cursor: help; }
 .usine .u-cable:hover .u-cable-line { stroke-width: 4; }
 .usine .u-cable.over .u-cable-line { stroke: #ff8a80; }
 .usine .u-pole { fill: #5a4320; stroke: #ffd54a; stroke-width: 1.2; }
@@ -721,9 +725,8 @@ details.fold > summary { cursor: pointer; }
   --rs-done: #3fae45; --rs-done-ink: #0b1f0c; --rs-avail: #f2f4f6; --rs-avail-ink: var(--cv-bg2);
   --rs-exp: #a9b0b8; --rs-exp-ink: var(--cv-bg2); --rs-lock: var(--cv-line2); --rs-lock-ink: var(--cv-muted); --rs-sel: #2ec4c9;
   position: relative; height: min(68vh, 620px); min-height: 340px; border-radius: 12px; border: 1px solid var(--line);
-  background: var(--rs-bg); overflow: hidden; touch-action: none; cursor: grab; margin-top: 8px;
+  background: var(--rs-bg); overflow: hidden; overflow: clip; touch-action: none; cursor: grab; margin-top: 8px;
 }
-.rs-frame.dragging { cursor: grabbing; }
 .rs-frame:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 #rs-canvas, #rs-canvas svg { width: 100%; height: 100%; display: block; }
 .rs-edge { fill: none; stroke: var(--rs-line); stroke-width: 2.5; }
@@ -885,10 +888,9 @@ ul.corrections { margin: 0; padding-left: 18px; font-size: .85rem; display: flex
 .bld-dirlabel { font-size: .78rem; color: var(--muted); margin-right: 2px; }
 .bld-check { flex-direction: row !important; align-items: center; gap: 6px !important; font-size: .86rem !important; color: var(--ink) !important; padding-bottom: 6px; }
 /* Grille : se manipule comme l'arbre de recherche (glisser, molette). */
-.bld-frame { position: relative; height: min(62vh, 560px); min-height: 300px; border-radius: 10px; border: 1px solid var(--line); background: var(--cv-bg); overflow: hidden; touch-action: none; cursor: crosshair; }
+.bld-frame { position: relative; height: min(62vh, 560px); min-height: 300px; border-radius: 10px; border: 1px solid var(--line); background: var(--cv-bg); overflow: hidden; overflow: clip; touch-action: none; cursor: crosshair; }
 .bld-frame.mode-capture { cursor: move; }
 .bld-frame.mode-coins { cursor: cell; }
-.bld-frame.dragging { cursor: grabbing; }
 .bld-frame:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 #bld-canvas, #bld-canvas svg:not(.ic) { width: 100%; height: 100%; display: block; }
 .bld-help { position: absolute; left: 12px; right: 56px; top: 8px; margin: 0; font-size: .78rem; color: var(--cv-ink); text-align: center; pointer-events: none; text-shadow: 0 1px 2px #000, 0 0 6px #000; }
@@ -1556,7 +1558,7 @@ table.rh-log td.num { white-space: nowrap; }
   .cmd-right .plan-bar { border: 0; background: none; padding: 0; }
 }
 /* Aucune écriture parasite sous le plan : l'aide passe dans la pastille « ? », l'export dans « Modifier ou partager ». */
-#page-plan :is(.u-hint, .flow-help, #pose-links, .callout-lite, #rpanel-pose > p.hint, #rpanel-schema > p.hint) { display: none; }
+#page-plan :is(.u-hint, #pose-bar .hint, .flow-help, #pose-links, .callout-lite, #rpanel-pose > p.hint, #rpanel-schema > p.hint) { display: none; }
 .cmd-help, .prio-why { display: inline-grid; place-items: center; flex: none; width: 18px; height: 18px; border: 1px solid var(--line); border-radius: 50%; font: 700 .7rem var(--f-mono); color: var(--muted); cursor: help; }
 .cmd-help:hover, .cmd-help:focus-visible, .prio-why:hover, .prio-why:focus-visible { color: var(--accent); border-color: var(--accent); }
 .cmd-help { margin-left: auto; }
@@ -1912,7 +1914,7 @@ table.me-ex tr.me-v1 th, table.me-ex tr.me-v1 td { color: var(--muted); border-t
 /* Volet à plat : pas d'arrondi ; fond charbon profond semé de croix qui suivent le déplacement et le zoom. */
 .flow-frame.gv { border-radius: 0; background-color: var(--gv-bg); cursor: default;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28'%3E%3Cpath d='M14 10.5v7M10.5 14h7' stroke='%232b2440' stroke-width='1.2'/%3E%3C/svg%3E");
-  background-size: var(--gv-cs, 28px) var(--gv-cs, 28px); background-position: var(--gv-cx, 0) var(--gv-cy, 0); }
+  background-size: 28px 28px; }
 .flow-frame.gv.dragging { cursor: grabbing; }
 .flow-frame.gv .flow-help { display: none; }
 .gv #flow-canvas { position: absolute; inset: 0; width: auto; height: auto; }
