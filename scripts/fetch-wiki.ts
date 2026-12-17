@@ -13,6 +13,7 @@
 import { mkdirSync, readFileSync, writeFileSync, existsSync } from "node:fs";
 import { join } from "node:path";
 import { extractModuleTable } from "./lib/lua-literal.ts";
+import { withGameTree } from "./lib/game-tree.ts";
 import { researchNodes } from "./lib/wiki-extract.ts";
 import { WIKIS, cacheFileName, type CachedPage, type WikiId } from "./lib/wiki-config.ts";
 
@@ -194,7 +195,7 @@ function buildingsFromResearch(): string[] {
   const page = readCached("miraheze", "Module:RS/Data");
   if (!page) return [];
   try {
-    return [...new Set(researchNodes(extractModuleTable(page.content, "p")).flatMap((n) => n.buildings))];
+    return [...new Set(withGameTree(researchNodes(extractModuleTable(page.content, "p"))).nodes.flatMap((n) => n.buildings))];
   } catch {
     return [];
   }
@@ -265,7 +266,7 @@ async function main(): Promise<void> {
     report("modules de recettes", await fetchPages("miraheze", modules));
     report("arbre de recherche", await fetchPages("miraheze", ["Module:RS/Data", "Research System"]));
     // Extension (énergie, logistique, RP) : pages de référence générales.
-    report("pages de référence", await fetchPages("miraheze", ["Pipes", "Weather & Time", "Logic", "RP Making", "Pollution", "Money Making", "Steam"]));
+    report("pages de référence", await fetchPages("miraheze", ["Pipes", "Weather & Time", "Logic", "RP Making", "Pollution", "Money Making", "Steam", "Gas Turbine", "Modular Turbine"]));
     machineNames.push(...modules.map((t) => t.replace("Module:Recipes/", "")));
     report("pages machines", await fetchPages("miraheze", [...machineNames, "Tree"]));
     report("pages des autres bâtiments de l'arbre", await fetchPages("miraheze", buildingsFromResearch().filter((b) => !machineNames.includes(b))));

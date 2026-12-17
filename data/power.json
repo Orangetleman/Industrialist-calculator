@@ -1,9 +1,9 @@
 {
  "meta": {
-  "generatedAt": "2026-10-12T07:24:12.835Z",
+  "generatedAt": "2026-12-17T19:50:59.412Z",
   "primary": "miraheze",
   "counts": {
-   "entries": 76
+   "entries": 87
   }
  },
  "entries": [
@@ -37,8 +37,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Advanced_MV_Pole",
      "page": "Advanced MV Pole",
-     "revisionId": 40685,
-     "fetchedAt": "2026-10-11T02:15:44.582Z"
+     "revisionId": 44584,
+     "fetchedAt": "2026-12-10T19:48:36.767Z"
     },
     {
      "wiki": "jeu",
@@ -72,8 +72,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Boiler",
      "page": "Boiler",
-     "revisionId": 43471,
-     "fetchedAt": "2026-10-12T07:24:05.178Z"
+     "revisionId": 46416,
+     "fetchedAt": "2026-12-17T19:46:24.469Z"
     }
    ],
    "verify": []
@@ -105,8 +105,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Breaker",
      "page": "Breaker",
-     "revisionId": 42087,
-     "fetchedAt": "2026-10-11T02:15:44.584Z"
+     "revisionId": 46360,
+     "fetchedAt": "2026-12-17T19:46:35.117Z"
     }
    ],
    "verify": []
@@ -138,8 +138,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Breaker_Box",
      "page": "Breaker Box",
-     "revisionId": 42082,
-     "fetchedAt": "2026-10-11T02:15:44.585Z"
+     "revisionId": 44602,
+     "fetchedAt": "2026-12-10T19:48:36.769Z"
     }
    ],
    "verify": []
@@ -171,8 +171,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Coal_Generator",
      "page": "Coal Generator",
-     "revisionId": 43058,
-     "fetchedAt": "2026-10-11T01:03:29.675Z"
+     "revisionId": 44610,
+     "fetchedAt": "2026-12-10T19:48:22.589Z"
     }
    ],
    "verify": []
@@ -201,8 +201,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Coal_Power_Plant",
      "page": "Coal Power Plant",
-     "revisionId": 43417,
-     "fetchedAt": "2026-10-11T02:15:44.586Z"
+     "revisionId": 46254,
+     "fetchedAt": "2026-12-17T19:46:35.118Z"
     }
    ],
    "verify": [
@@ -240,8 +240,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Compact_Coal_Power_Plant",
      "page": "Compact Coal Power Plant",
-     "revisionId": 39868,
-     "fetchedAt": "2026-10-11T01:03:29.679Z"
+     "revisionId": 45971,
+     "fetchedAt": "2026-12-17T19:46:24.476Z"
     }
    ],
    "verify": []
@@ -270,8 +270,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Cooling_Tower",
      "page": "Cooling Tower",
-     "revisionId": 43164,
-     "fetchedAt": "2026-10-11T02:15:44.588Z"
+     "revisionId": 44619,
+     "fetchedAt": "2026-12-10T19:48:36.772Z"
     }
    ],
    "verify": []
@@ -300,8 +300,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Diesel_Engine_Air_Input",
      "page": "Diesel Engine Air Input",
-     "revisionId": 42830,
-     "fetchedAt": "2026-10-11T02:15:44.590Z"
+     "revisionId": 44554,
+     "fetchedAt": "2026-12-10T19:48:36.774Z"
     }
    ],
    "verify": []
@@ -330,8 +330,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Diesel_Engine_Controller",
      "page": "Diesel Engine Controller",
-     "revisionId": 42737,
-     "fetchedAt": "2026-10-11T02:15:44.590Z"
+     "revisionId": 46024,
+     "fetchedAt": "2026-12-17T19:46:35.119Z"
     }
    ],
    "verify": []
@@ -361,7 +361,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Diesel_Engine_Crankshaft",
      "page": "Diesel Engine Crankshaft",
      "revisionId": 42239,
-     "fetchedAt": "2026-10-11T02:15:44.591Z"
+     "fetchedAt": "2026-12-10T19:48:36.777Z"
     }
    ],
    "verify": []
@@ -390,8 +390,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Diesel_Engine_Crankshaft_Sideways",
      "page": "Diesel Engine Crankshaft Sideways",
-     "revisionId": 40915,
-     "fetchedAt": "2026-10-11T02:15:44.592Z"
+     "revisionId": 44507,
+     "fetchedAt": "2026-12-10T19:48:36.778Z"
     }
    ],
    "verify": []
@@ -421,7 +421,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Diesel_Engine_Cylinder",
      "page": "Diesel Engine Cylinder",
      "revisionId": 42836,
-     "fetchedAt": "2026-10-11T02:15:44.593Z"
+     "fetchedAt": "2026-12-10T19:48:36.779Z"
     }
    ],
    "verify": []
@@ -451,7 +451,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Diesel_Engine_Decoration",
      "page": "Diesel Engine Decoration",
      "revisionId": 43205,
-     "fetchedAt": "2026-10-11T02:15:44.594Z"
+     "fetchedAt": "2026-12-10T19:48:36.781Z"
     }
    ],
    "verify": []
@@ -480,8 +480,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Diesel_Engine_Exhaust",
      "page": "Diesel Engine Exhaust",
-     "revisionId": 42226,
-     "fetchedAt": "2026-10-11T02:15:44.595Z"
+     "revisionId": 44505,
+     "fetchedAt": "2026-12-10T19:48:36.782Z"
     }
    ],
    "verify": []
@@ -510,8 +510,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Diesel_Engine_Flywheel",
      "page": "Diesel Engine Flywheel",
-     "revisionId": 40900,
-     "fetchedAt": "2026-10-11T02:15:44.596Z"
+     "revisionId": 44982,
+     "fetchedAt": "2026-12-10T19:48:36.783Z"
     }
    ],
    "verify": []
@@ -540,8 +540,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Diesel_Engine_Fuel_Input",
      "page": "Diesel Engine Fuel Input",
-     "revisionId": 42826,
-     "fetchedAt": "2026-10-11T02:15:44.597Z"
+     "revisionId": 43599,
+     "fetchedAt": "2026-12-10T19:48:36.784Z"
     }
    ],
    "verify": []
@@ -573,8 +573,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Diesel_Engine_Generator",
      "page": "Diesel Engine Generator",
-     "revisionId": 40899,
-     "fetchedAt": "2026-10-11T02:15:44.598Z"
+     "revisionId": 44513,
+     "fetchedAt": "2026-12-10T19:48:36.785Z"
     }
    ],
    "verify": [
@@ -609,8 +609,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Diesel_Engine_Info_Panel",
      "page": "Diesel Engine Info Panel",
-     "revisionId": 40905,
-     "fetchedAt": "2026-10-11T02:15:44.599Z"
+     "revisionId": 44132,
+     "fetchedAt": "2026-12-10T19:48:36.787Z"
     }
    ],
    "verify": []
@@ -645,8 +645,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Diesel_Generator",
      "page": "Diesel Generator",
-     "revisionId": 42267,
-     "fetchedAt": "2026-10-11T01:03:29.684Z"
+     "revisionId": 44625,
+     "fetchedAt": "2026-12-10T19:48:22.600Z"
     }
    ],
    "verify": [
@@ -685,7 +685,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Double_MV_Battery",
      "page": "Double MV Battery",
      "revisionId": 38078,
-     "fetchedAt": "2026-10-11T02:15:44.600Z"
+     "fetchedAt": "2026-12-10T19:48:36.789Z"
     }
    ],
    "verify": []
@@ -696,10 +696,7 @@
    "category": "Power",
    "subcategory": "Non-Renewable",
    "output": null,
-   "input": [
-    300000,
-    6000000
-   ],
+   "input": null,
    "transfer": null,
    "capacity": null,
    "rangeTiles": null,
@@ -714,15 +711,20 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Electric_Water_Heater",
      "page": "Electric Water Heater",
-     "revisionId": 42503,
-     "fetchedAt": "2026-10-11T02:15:46.146Z"
+     "revisionId": 46347,
+     "fetchedAt": "2026-12-17T19:46:35.121Z"
     }
    ],
    "verify": [
     {
+     "field": "input",
+     "reason": "variable",
+     "detail": "valeur du wiki non lisible telle quelle : « Varies »"
+    },
+    {
      "field": "capacity",
      "reason": "non-sourcé",
-     "detail": "valeur du wiki non lisible telle quelle : « 5MMF (MV) 10MMF (HV) »"
+     "detail": "valeur du wiki non lisible telle quelle : « 6MMF (MV) 10MMF (HV) »"
     }
    ]
   },
@@ -751,7 +753,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Farm_Harvester",
      "page": "Farm Harvester",
      "revisionId": 43495,
-     "fetchedAt": "2026-10-12T07:24:12.830Z"
+     "fetchedAt": "2026-12-10T19:48:37.906Z"
     }
    ],
    "verify": []
@@ -780,8 +782,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Firebox",
      "page": "Firebox",
-     "revisionId": 43042,
-     "fetchedAt": "2026-10-11T01:03:29.689Z"
+     "revisionId": 46326,
+     "fetchedAt": "2026-12-17T19:46:24.481Z"
     }
    ],
    "verify": []
@@ -804,14 +806,331 @@
     "l": 8
    },
    "cost": 100000,
-   "pollutionPerHour": 0.173,
+   "pollutionPerHour": [
+    0,
+    0.173
+   ],
    "sources": [
     {
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Gas_Burner",
      "page": "Gas Burner",
-     "revisionId": 42041,
-     "fetchedAt": "2026-10-11T01:03:29.692Z"
+     "revisionId": 46456,
+     "fetchedAt": "2026-12-17T19:46:24.483Z"
+    }
+   ],
+   "verify": []
+  },
+  {
+   "id": "gas-turbine-air-intake1",
+   "name": "Gas Turbine Air Intake1",
+   "category": "Modular",
+   "subcategory": "Gas Turbine",
+   "output": null,
+   "input": null,
+   "transfer": null,
+   "capacity": {
+    "perNode": 0,
+    "nodes": 1
+   },
+   "rangeTiles": null,
+   "size": {
+    "w": 8,
+    "l": 4
+   },
+   "cost": 50000,
+   "pollutionPerHour": 0,
+   "sources": [
+    {
+     "wiki": "miraheze",
+     "url": "https://industrialist.miraheze.org/wiki/Gas_Turbine_Air_Intake1",
+     "page": "Gas Turbine Air Intake1",
+     "revisionId": 46455,
+     "fetchedAt": "2026-12-17T19:46:35.123Z"
+    }
+   ],
+   "verify": []
+  },
+  {
+   "id": "gas-turbine-air-intake2",
+   "name": "Gas Turbine Air Intake2",
+   "category": "Modular",
+   "subcategory": "Gas Turbine",
+   "output": null,
+   "input": null,
+   "transfer": null,
+   "capacity": {
+    "perNode": 0,
+    "nodes": 1
+   },
+   "rangeTiles": null,
+   "size": {
+    "w": 8,
+    "l": 4
+   },
+   "cost": 100000,
+   "pollutionPerHour": 0,
+   "sources": [
+    {
+     "wiki": "miraheze",
+     "url": "https://industrialist.miraheze.org/wiki/Gas_Turbine_Air_Intake2",
+     "page": "Gas Turbine Air Intake2",
+     "revisionId": 46113,
+     "fetchedAt": "2026-12-17T19:46:35.124Z"
+    }
+   ],
+   "verify": []
+  },
+  {
+   "id": "gas-turbine-blades",
+   "name": "Gas Turbine Blades",
+   "category": "Modular",
+   "subcategory": "Gas Turbine",
+   "output": null,
+   "input": null,
+   "transfer": null,
+   "capacity": {
+    "perNode": 0,
+    "nodes": 1
+   },
+   "rangeTiles": null,
+   "size": {
+    "w": 8,
+    "l": 6
+   },
+   "cost": 600000,
+   "pollutionPerHour": 0,
+   "sources": [
+    {
+     "wiki": "miraheze",
+     "url": "https://industrialist.miraheze.org/wiki/Gas_Turbine_Blades",
+     "page": "Gas Turbine Blades",
+     "revisionId": 46025,
+     "fetchedAt": "2026-12-17T19:46:35.125Z"
+    }
+   ],
+   "verify": []
+  },
+  {
+   "id": "gas-turbine-combustion-chamber1",
+   "name": "Gas Turbine Combustion Chamber1",
+   "category": "Modular",
+   "subcategory": "Gas Turbine",
+   "output": null,
+   "input": null,
+   "transfer": null,
+   "capacity": {
+    "perNode": 0,
+    "nodes": 1
+   },
+   "rangeTiles": null,
+   "size": {
+    "w": 8,
+    "l": 6
+   },
+   "cost": 500000,
+   "pollutionPerHour": 0,
+   "sources": [
+    {
+     "wiki": "miraheze",
+     "url": "https://industrialist.miraheze.org/wiki/Gas_Turbine_Combustion_Chamber1",
+     "page": "Gas Turbine Combustion Chamber1",
+     "revisionId": 46430,
+     "fetchedAt": "2026-12-17T19:46:35.126Z"
+    }
+   ],
+   "verify": []
+  },
+  {
+   "id": "gas-turbine-combustion-chamber2",
+   "name": "Gas Turbine Combustion Chamber2",
+   "category": "Modular",
+   "subcategory": "Gas Turbine",
+   "output": null,
+   "input": null,
+   "transfer": null,
+   "capacity": {
+    "perNode": 0,
+    "nodes": 1
+   },
+   "rangeTiles": null,
+   "size": {
+    "w": 8,
+    "l": 6
+   },
+   "cost": 500000,
+   "pollutionPerHour": 0,
+   "sources": [
+    {
+     "wiki": "miraheze",
+     "url": "https://industrialist.miraheze.org/wiki/Gas_Turbine_Combustion_Chamber2",
+     "page": "Gas Turbine Combustion Chamber2",
+     "revisionId": 46181,
+     "fetchedAt": "2026-12-17T19:46:35.127Z"
+    }
+   ],
+   "verify": []
+  },
+  {
+   "id": "gas-turbine-exhaust",
+   "name": "Gas Turbine Exhaust",
+   "category": "Modular",
+   "subcategory": "Gas Turbine",
+   "output": null,
+   "input": null,
+   "transfer": null,
+   "capacity": {
+    "perNode": 0,
+    "nodes": 1
+   },
+   "rangeTiles": null,
+   "size": {
+    "w": 8,
+    "l": 6
+   },
+   "cost": 500000,
+   "pollutionPerHour": null,
+   "sources": [
+    {
+     "wiki": "miraheze",
+     "url": "https://industrialist.miraheze.org/wiki/Gas_Turbine_Exhaust",
+     "page": "Gas Turbine Exhaust",
+     "revisionId": 46429,
+     "fetchedAt": "2026-12-17T19:46:35.128Z"
+    }
+   ],
+   "verify": []
+  },
+  {
+   "id": "gas-turbine-generator",
+   "name": "Gas Turbine Generator",
+   "category": "Modular",
+   "subcategory": "Gas Turbine",
+   "output": null,
+   "input": null,
+   "transfer": {
+    "perNode": 720000000,
+    "nodes": 1
+   },
+   "capacity": {
+    "perNode": 500000000,
+    "nodes": 1
+   },
+   "rangeTiles": null,
+   "size": {
+    "w": 14,
+    "l": 8
+   },
+   "cost": 2500000,
+   "pollutionPerHour": 0,
+   "sources": [
+    {
+     "wiki": "miraheze",
+     "url": "https://industrialist.miraheze.org/wiki/Gas_Turbine_Generator",
+     "page": "Gas Turbine Generator",
+     "revisionId": 46100,
+     "fetchedAt": "2026-12-17T19:46:35.129Z"
+    }
+   ],
+   "verify": [
+    {
+     "field": "output",
+     "reason": "variable",
+     "detail": "valeur du wiki non lisible telle quelle : « Varies »"
+    },
+    {
+     "field": "input",
+     "reason": "variable",
+     "detail": "valeur du wiki non lisible telle quelle : « Varies »"
+    }
+   ]
+  },
+  {
+   "id": "gas-turbine-heat-exchanger",
+   "name": "Gas Turbine Heat Exchanger",
+   "category": "Modular",
+   "subcategory": "Gas Turbine",
+   "output": null,
+   "input": null,
+   "transfer": null,
+   "capacity": {
+    "perNode": 0,
+    "nodes": 1
+   },
+   "rangeTiles": null,
+   "size": {
+    "w": 8,
+    "l": 6
+   },
+   "cost": 400000,
+   "pollutionPerHour": 0,
+   "sources": [
+    {
+     "wiki": "miraheze",
+     "url": "https://industrialist.miraheze.org/wiki/Gas_Turbine_Heat_Exchanger",
+     "page": "Gas Turbine Heat Exchanger",
+     "revisionId": 46068,
+     "fetchedAt": "2026-12-17T19:46:35.130Z"
+    }
+   ],
+   "verify": []
+  },
+  {
+   "id": "gas-turbine-large-compressor",
+   "name": "Gas Turbine Large Compressor",
+   "category": "Modular",
+   "subcategory": "Gas Turbine",
+   "output": null,
+   "input": null,
+   "transfer": null,
+   "capacity": {
+    "perNode": 0,
+    "nodes": 1
+   },
+   "rangeTiles": null,
+   "size": {
+    "w": 10,
+    "l": 8
+   },
+   "cost": 600000,
+   "pollutionPerHour": 0,
+   "sources": [
+    {
+     "wiki": "miraheze",
+     "url": "https://industrialist.miraheze.org/wiki/Gas_Turbine_Large_Compressor",
+     "page": "Gas Turbine Large Compressor",
+     "revisionId": 46214,
+     "fetchedAt": "2026-12-17T19:46:35.131Z"
+    }
+   ],
+   "verify": []
+  },
+  {
+   "id": "gas-turbine-medium-compressor",
+   "name": "Gas Turbine Medium Compressor",
+   "category": "Modular",
+   "subcategory": "Gas Turbine",
+   "output": null,
+   "input": null,
+   "transfer": null,
+   "capacity": {
+    "perNode": 0,
+    "nodes": 1
+   },
+   "rangeTiles": null,
+   "size": {
+    "w": 8,
+    "l": 6
+   },
+   "cost": 300000,
+   "pollutionPerHour": 0,
+   "sources": [
+    {
+     "wiki": "miraheze",
+     "url": "https://industrialist.miraheze.org/wiki/Gas_Turbine_Medium_Compressor",
+     "page": "Gas Turbine Medium Compressor",
+     "revisionId": 46198,
+     "fetchedAt": "2026-12-17T19:46:35.133Z"
     }
    ],
    "verify": []
@@ -840,14 +1159,17 @@
     "l": 2
    },
    "cost": 900,
-   "pollutionPerHour": 0.648,
+   "pollutionPerHour": [
+    0.02,
+    6.48
+   ],
    "sources": [
     {
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Gasoline_Generator",
      "page": "Gasoline Generator",
-     "revisionId": 42322,
-     "fetchedAt": "2026-10-11T01:03:29.695Z"
+     "revisionId": 46340,
+     "fetchedAt": "2026-12-17T19:46:26.102Z"
     }
    ],
    "verify": [
@@ -882,8 +1204,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Geothermal_Well",
      "page": "Geothermal Well",
-     "revisionId": 43018,
-     "fetchedAt": "2026-10-11T01:03:31.167Z"
+     "revisionId": 44650,
+     "fetchedAt": "2026-12-10T19:48:24.120Z"
     }
    ],
    "verify": []
@@ -915,8 +1237,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Hand_Crank",
      "page": "Hand Crank",
-     "revisionId": 42907,
-     "fetchedAt": "2026-10-11T02:15:46.162Z"
+     "revisionId": 44659,
+     "fetchedAt": "2026-12-10T19:48:37.923Z"
     }
    ],
    "verify": []
@@ -945,8 +1267,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Heat_Exchanger",
      "page": "Heat Exchanger",
-     "revisionId": 42611,
-     "fetchedAt": "2026-10-11T01:03:31.170Z"
+     "revisionId": 46421,
+     "fetchedAt": "2026-12-17T19:46:26.104Z"
     }
    ],
    "verify": []
@@ -976,7 +1298,7 @@
      "url": "https://industrialist.miraheze.org/wiki/High_Pressure_Turbine",
      "page": "High Pressure Turbine",
      "revisionId": 43076,
-     "fetchedAt": "2026-10-11T02:15:46.164Z"
+     "fetchedAt": "2026-12-10T19:48:37.928Z"
     }
    ],
    "verify": []
@@ -1011,8 +1333,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/HMVT",
      "page": "HMVT",
-     "revisionId": 42868,
-     "fetchedAt": "2026-10-11T02:15:46.156Z"
+     "revisionId": 44663,
+     "fetchedAt": "2026-12-10T19:48:37.912Z"
     },
     {
      "wiki": "jeu",
@@ -1049,8 +1371,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/HV_Battery",
      "page": "HV Battery",
-     "revisionId": 42422,
-     "fetchedAt": "2026-10-11T02:15:46.157Z"
+     "revisionId": 44977,
+     "fetchedAt": "2026-12-10T19:48:37.914Z"
     }
    ],
    "verify": []
@@ -1082,8 +1404,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/HV_Battery_MK2",
      "page": "HV Battery MK2",
-     "revisionId": 43161,
-     "fetchedAt": "2026-10-11T02:15:46.157Z"
+     "revisionId": 46348,
+     "fetchedAt": "2026-12-17T19:46:35.134Z"
     }
    ],
    "verify": []
@@ -1118,8 +1440,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/HV_Pole",
      "page": "HV Pole",
-     "revisionId": 42881,
-     "fetchedAt": "2026-10-11T02:15:46.158Z"
+     "revisionId": 44669,
+     "fetchedAt": "2026-12-10T19:48:37.916Z"
     }
    ],
    "verify": []
@@ -1151,8 +1473,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/HV_Power_Control",
      "page": "HV Power Control",
-     "revisionId": 43371,
-     "fetchedAt": "2026-10-11T02:15:46.159Z"
+     "revisionId": 44670,
+     "fetchedAt": "2026-12-10T19:48:37.918Z"
     }
    ],
    "verify": []
@@ -1182,7 +1504,7 @@
      "url": "https://industrialist.miraheze.org/wiki/HV_Power_Dump",
      "page": "HV Power Dump",
      "revisionId": 41916,
-     "fetchedAt": "2026-10-11T02:15:46.160Z"
+     "fetchedAt": "2026-12-10T19:48:37.919Z"
     }
    ],
    "verify": []
@@ -1214,8 +1536,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/HV_Transformer",
      "page": "HV Transformer",
-     "revisionId": 42099,
-     "fetchedAt": "2026-10-11T02:15:46.161Z"
+     "revisionId": 46310,
+     "fetchedAt": "2026-12-17T19:46:35.135Z"
     }
    ],
    "verify": []
@@ -1244,8 +1566,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Industrial_Firebox",
      "page": "Industrial Firebox",
-     "revisionId": 38141,
-     "fetchedAt": "2026-10-11T01:03:31.174Z"
+     "revisionId": 46422,
+     "fetchedAt": "2026-12-17T19:46:26.107Z"
     }
    ],
    "verify": []
@@ -1275,7 +1597,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Intermediate_Pressure_Turbine",
      "page": "Intermediate Pressure Turbine",
      "revisionId": 38151,
-     "fetchedAt": "2026-10-11T02:15:47.484Z"
+     "fetchedAt": "2026-12-10T19:48:39.640Z"
     }
    ],
    "verify": []
@@ -1313,8 +1635,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Large_Diesel_Engine",
      "page": "Large Diesel Engine",
-     "revisionId": 43068,
-     "fetchedAt": "2026-10-11T01:03:31.186Z"
+     "revisionId": 45970,
+     "fetchedAt": "2026-12-17T19:46:26.110Z"
     }
    ],
    "verify": [
@@ -1355,8 +1677,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Large_Turbine",
      "page": "Large Turbine",
-     "revisionId": 42633,
-     "fetchedAt": "2026-10-11T02:15:47.488Z"
+     "revisionId": 44850,
+     "fetchedAt": "2026-12-10T19:48:39.647Z"
     }
    ],
    "verify": [
@@ -1537,7 +1859,7 @@
      "wiki": "desmos",
      "url": "https://www.desmos.com/calculator/z9u5rwz5wr",
      "page": "Large Turbine power graph (lié depuis la page Large Turbine)",
-     "fetchedAt": "2026-10-12T08:55:58.233Z"
+     "fetchedAt": "2026-12-10T19:49:15.460Z"
     },
     "note": "Puissance à plein régime selon la température de la vapeur ; cohérente avec le code Lua cité sur la page (paliers de puissance × 66)."
    }
@@ -1557,7 +1879,7 @@
    "rangeTiles": null,
    "size": {
     "w": 1,
-    "l": 1
+    "l": 2
    },
    "cost": 2000,
    "pollutionPerHour": 0,
@@ -1566,8 +1888,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Logic_Delay",
      "page": "Logic Delay",
-     "revisionId": 42301,
-     "fetchedAt": "2026-10-11T02:15:47.498Z"
+     "revisionId": 45761,
+     "fetchedAt": "2026-12-17T19:46:36.667Z"
     }
    ],
    "verify": []
@@ -1587,7 +1909,7 @@
    "rangeTiles": null,
    "size": {
     "w": 1,
-    "l": 1
+    "l": 2
    },
    "cost": 2000,
    "pollutionPerHour": 0,
@@ -1596,8 +1918,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Logic_Pulse",
      "page": "Logic Pulse",
-     "revisionId": 38188,
-     "fetchedAt": "2026-10-11T02:15:49.195Z"
+     "revisionId": 45760,
+     "fetchedAt": "2026-12-17T19:46:36.669Z"
     }
    ],
    "verify": []
@@ -1627,7 +1949,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Low_Pressure_Turbine",
      "page": "Low Pressure Turbine",
      "revisionId": 42612,
-     "fetchedAt": "2026-10-11T02:15:49.197Z"
+     "fetchedAt": "2026-12-10T19:48:41.328Z"
     }
    ],
    "verify": []
@@ -1662,8 +1984,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/LV_Pole",
      "page": "LV Pole",
-     "revisionId": 42125,
-     "fetchedAt": "2026-10-11T02:15:47.486Z"
+     "revisionId": 44705,
+     "fetchedAt": "2026-12-10T19:48:39.643Z"
     },
     {
      "wiki": "jeu",
@@ -1701,7 +2023,7 @@
      "url": "https://industrialist.miraheze.org/wiki/MV_Battery",
      "page": "MV Battery",
      "revisionId": 39265,
-     "fetchedAt": "2026-10-11T02:15:49.198Z"
+     "fetchedAt": "2026-12-10T19:48:41.329Z"
     }
    ],
    "verify": []
@@ -1736,8 +2058,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/MV_Pole",
      "page": "MV Pole",
-     "revisionId": 42450,
-     "fetchedAt": "2026-10-11T02:15:49.199Z"
+     "revisionId": 44711,
+     "fetchedAt": "2026-12-10T19:48:41.331Z"
     },
     {
      "wiki": "jeu",
@@ -1768,8 +2090,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Nuclear_Power_Plant",
      "page": "Nuclear Power Plant",
-     "revisionId": 43451,
-     "fetchedAt": "2026-10-12T07:24:12.834Z"
+     "revisionId": 46020,
+     "fetchedAt": "2026-12-17T19:46:36.680Z"
     }
    ],
    "verify": [
@@ -1809,8 +2131,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Polisher",
      "page": "Polisher",
-     "revisionId": 40299,
-     "fetchedAt": "2026-10-11T01:03:32.712Z"
+     "revisionId": 45147,
+     "fetchedAt": "2026-12-10T19:48:25.663Z"
     }
    ],
    "verify": []
@@ -1840,7 +2162,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Pollution_Gate",
      "page": "Pollution Gate",
      "revisionId": 39751,
-     "fetchedAt": "2026-10-11T02:15:53.703Z"
+     "fetchedAt": "2026-12-10T19:48:45.844Z"
     }
    ],
    "verify": []
@@ -1872,8 +2194,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Power_Control",
      "page": "Power Control",
-     "revisionId": 42537,
-     "fetchedAt": "2026-10-11T02:15:53.705Z"
+     "revisionId": 44726,
+     "fetchedAt": "2026-12-10T19:48:45.846Z"
     }
    ],
    "verify": []
@@ -1902,8 +2224,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Power_Dump",
      "page": "Power Dump",
-     "revisionId": 42538,
-     "fetchedAt": "2026-10-11T02:15:53.706Z"
+     "revisionId": 46403,
+     "fetchedAt": "2026-12-17T19:46:36.682Z"
     }
    ],
    "verify": []
@@ -1935,8 +2257,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Power_Rate_Calculator",
      "page": "Power Rate Calculator",
-     "revisionId": 42821,
-     "fetchedAt": "2026-10-11T02:15:53.707Z"
+     "revisionId": 44972,
+     "fetchedAt": "2026-12-10T19:48:45.849Z"
     }
    ],
    "verify": []
@@ -1968,8 +2290,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Power_Rate_Calculator2",
      "page": "Power Rate Calculator2",
-     "revisionId": 38222,
-     "fetchedAt": "2026-10-11T02:15:53.708Z"
+     "revisionId": 44729,
+     "fetchedAt": "2026-12-10T19:48:45.850Z"
     }
    ],
    "verify": []
@@ -2001,8 +2323,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Power_Rate_Calculator3",
      "page": "Power Rate Calculator3",
-     "revisionId": 41866,
-     "fetchedAt": "2026-10-11T02:15:53.709Z"
+     "revisionId": 44730,
+     "fetchedAt": "2026-12-10T19:48:45.851Z"
     }
    ],
    "verify": []
@@ -2029,7 +2351,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Resistor",
      "page": "Resistor",
      "revisionId": 38240,
-     "fetchedAt": "2026-10-11T02:15:53.713Z"
+     "fetchedAt": "2026-12-10T19:48:45.859Z"
     }
    ],
    "verify": [
@@ -2067,8 +2389,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Rusty_Battery",
      "page": "Rusty Battery",
-     "revisionId": 42388,
-     "fetchedAt": "2026-10-11T02:15:53.714Z"
+     "revisionId": 44976,
+     "fetchedAt": "2026-12-10T19:48:45.860Z"
     }
    ],
    "verify": []
@@ -2103,8 +2425,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Small_MV_Pole",
      "page": "Small MV Pole",
-     "revisionId": 41847,
-     "fetchedAt": "2026-10-11T02:15:54.895Z"
+     "revisionId": 44974,
+     "fetchedAt": "2026-12-10T19:48:47.292Z"
     },
     {
      "wiki": "jeu",
@@ -2144,8 +2466,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Solar_Farm1",
      "page": "Solar Farm1",
-     "revisionId": 43032,
-     "fetchedAt": "2026-10-11T02:15:54.896Z"
+     "revisionId": 44772,
+     "fetchedAt": "2026-12-10T19:48:47.293Z"
     }
    ],
    "verify": [
@@ -2186,8 +2508,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Solar_Panel",
      "page": "Solar Panel",
-     "revisionId": 43279,
-     "fetchedAt": "2026-10-11T02:15:54.897Z"
+     "revisionId": 44879,
+     "fetchedAt": "2026-12-10T19:48:47.295Z"
     }
    ],
    "verify": [
@@ -2228,8 +2550,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Solar_Panel2",
      "page": "Solar Panel2",
-     "revisionId": 38686,
-     "fetchedAt": "2026-10-11T02:15:54.897Z"
+     "revisionId": 44905,
+     "fetchedAt": "2026-12-10T19:48:47.296Z"
     }
    ],
    "verify": [
@@ -2270,8 +2592,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Solar_Panel3",
      "page": "Solar Panel3",
-     "revisionId": 43024,
-     "fetchedAt": "2026-10-11T02:15:54.898Z"
+     "revisionId": 44906,
+     "fetchedAt": "2026-12-10T19:48:47.298Z"
     }
    ],
    "verify": [
@@ -2306,8 +2628,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Steam_Condenser",
      "page": "Steam Condenser",
-     "revisionId": 43283,
-     "fetchedAt": "2026-10-11T01:03:34.201Z"
+     "revisionId": 45148,
+     "fetchedAt": "2026-12-10T19:48:28.546Z"
     }
    ],
    "verify": []
@@ -2342,8 +2664,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Steam_Turbine",
      "page": "Steam Turbine",
-     "revisionId": 42759,
-     "fetchedAt": "2026-10-11T02:15:54.899Z"
+     "revisionId": 46033,
+     "fetchedAt": "2026-12-17T19:46:36.686Z"
     }
    ],
    "verify": [
@@ -2378,8 +2700,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Tree",
      "page": "Tree",
-     "revisionId": 43449,
-     "fetchedAt": "2026-10-12T07:24:05.182Z"
+     "revisionId": 43876,
+     "fetchedAt": "2026-12-10T19:48:28.548Z"
     }
    ],
    "verify": []
@@ -2409,7 +2731,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Tree_Farm_Controller",
      "page": "Tree Farm Controller",
      "revisionId": 41915,
-     "fetchedAt": "2026-10-11T02:15:54.901Z"
+     "fetchedAt": "2026-12-10T19:48:47.303Z"
     }
    ],
    "verify": []
@@ -2439,7 +2761,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Tree_Farm_Output",
      "page": "Tree Farm Output",
      "revisionId": 39240,
-     "fetchedAt": "2026-10-11T02:15:54.901Z"
+     "fetchedAt": "2026-12-10T19:48:47.304Z"
     }
    ],
    "verify": []
@@ -2469,7 +2791,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Tree_Farm_Sprinkler",
      "page": "Tree Farm Sprinkler",
      "revisionId": 43448,
-     "fetchedAt": "2026-10-12T07:24:12.835Z"
+     "fetchedAt": "2026-12-10T19:48:47.306Z"
     }
    ],
    "verify": []
@@ -2499,7 +2821,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Tree_Farm_Water_Tank",
      "page": "Tree Farm Water Tank",
      "revisionId": 39184,
-     "fetchedAt": "2026-10-11T02:15:54.903Z"
+     "fetchedAt": "2026-12-10T19:48:47.308Z"
     }
    ],
    "verify": []
@@ -2534,8 +2856,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Turbine_Generator",
      "page": "Turbine Generator",
-     "revisionId": 38694,
-     "fetchedAt": "2026-10-11T02:15:54.904Z"
+     "revisionId": 46075,
+     "fetchedAt": "2026-12-17T19:46:36.688Z"
     }
    ],
    "verify": [
@@ -2571,7 +2893,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Turbine_Input",
      "page": "Turbine Input",
      "revisionId": 42905,
-     "fetchedAt": "2026-10-11T02:15:54.905Z"
+     "fetchedAt": "2026-12-10T19:48:47.312Z"
     }
    ],
    "verify": []
@@ -2601,10 +2923,49 @@
      "url": "https://industrialist.miraheze.org/wiki/Turbine_Output",
      "page": "Turbine Output",
      "revisionId": 43056,
-     "fetchedAt": "2026-10-11T02:15:54.906Z"
+     "fetchedAt": "2026-12-10T19:48:47.314Z"
     }
    ],
    "verify": []
+  },
+  {
+   "id": "turbo-expander",
+   "name": "Turbo Expander",
+   "category": "Factories",
+   "subcategory": "Misc",
+   "output": null,
+   "input": null,
+   "transfer": {
+    "perNode": 30000000,
+    "nodes": 1
+   },
+   "capacity": {
+    "perNode": 5000000,
+    "nodes": 1
+   },
+   "rangeTiles": null,
+   "size": {
+    "w": 15,
+    "l": 5
+   },
+   "cost": 100000,
+   "pollutionPerHour": 0,
+   "sources": [
+    {
+     "wiki": "miraheze",
+     "url": "https://industrialist.miraheze.org/wiki/Turbo_Expander",
+     "page": "Turbo Expander",
+     "revisionId": 46471,
+     "fetchedAt": "2026-12-17T19:46:26.121Z"
+    }
+   ],
+   "verify": [
+    {
+     "field": "output",
+     "reason": "variable",
+     "detail": "valeur du wiki non lisible telle quelle : « Depends »"
+    }
+   ]
   },
   {
    "id": "vertical-heat-exchanger",
@@ -2630,8 +2991,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Vertical_Heat_Exchanger",
      "page": "Vertical Heat Exchanger",
-     "revisionId": 41951,
-     "fetchedAt": "2026-10-11T01:03:34.205Z"
+     "revisionId": 46323,
+     "fetchedAt": "2026-12-17T19:46:27.380Z"
     }
    ],
    "verify": []
@@ -2666,8 +3027,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Wind_Turbine1",
      "page": "Wind Turbine1",
-     "revisionId": 42392,
-     "fetchedAt": "2026-10-11T02:15:56.545Z"
+     "revisionId": 44867,
+     "fetchedAt": "2026-12-10T19:48:48.661Z"
     }
    ],
    "verify": [
@@ -2708,8 +3069,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Wind_Turbine2",
      "page": "Wind Turbine2",
-     "revisionId": 42391,
-     "fetchedAt": "2026-10-11T02:15:56.549Z"
+     "revisionId": 44803,
+     "fetchedAt": "2026-12-10T19:48:48.663Z"
     }
    ],
    "verify": [
@@ -2750,8 +3111,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Wind_Turbine3",
      "page": "Wind Turbine3",
-     "revisionId": 42396,
-     "fetchedAt": "2026-10-11T02:15:56.550Z"
+     "revisionId": 44804,
+     "fetchedAt": "2026-12-10T19:48:48.665Z"
     }
    ],
    "verify": [

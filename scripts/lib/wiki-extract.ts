@@ -306,8 +306,8 @@ export function desmosTreeFormula(state: unknown): { ok: true; value: Omit<TreeG
   const exact = (template: string) => (s: string) => s === template;
   try {
     const [tick] = find("T_tick", exact("T_{ick}=#"));
-    const [points] = find("P", exact("P=#*(##C_{andycanetree})"));
-    const [logs] = find("L_og", exact("L_{og}=#+I_{gloocontroller}*(#-C_{andycanetree})"));
+    const [points] = find("P", (s) => ["p=#*(##c_{andycanetree})", "p=#-(#c_{andycanetree})"].includes(s.toLowerCase()));
+    const [logs] = find("L_og", (s) => s.toLowerCase() === "l_{og}=#+i_{gloocontroller}*(#-c_{andycanetree})");
     const d = find("D(x)", exact("D(x)={x>#:#+#x#x^{#},x<#:#x+#,#}"));
     const m = find("M(x)", exact("M(x)=max(#,min(#,D(x)))"));
     const a = find("A(n)", (s) => /^A\(n\)=\{n<=#:#,#\+frac\{A\(n#\)(\+A\(n#\))*\}\{#\}\}$/.test(s));

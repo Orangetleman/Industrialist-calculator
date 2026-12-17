@@ -305,8 +305,9 @@ describe("panneau « à vérifier »", () => {
   it("propose une saisie pour les champs corrigeables", () => {
     const html = renderVerify({ data, plan, settings: DEFAULT_SETTINGS, corrections: {} });
     expect(html).toContain('data-id="tree_01"');
-    expect(html).toContain('data-field="outputs.oak-log"');
-    expect(html).toContain("au moins 2");
+    expect(html).toContain('data-field="durationS"');
+    // Le wiki dit depuis la 1.1 qu'un arbre donne deux Oak Logs (avant : « au moins 2 ») : plus de doute là-dessus.
+    expect(html).not.toContain('data-field="outputs.oak-log"');
   });
 });
 

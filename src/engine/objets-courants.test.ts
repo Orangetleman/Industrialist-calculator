@@ -54,9 +54,11 @@ describe("objets courants (priorités par défaut)", () => {
   });
 
   // Totaux mesurés le 2026-12-13 avant la correction (cases au sol, machines entières) : plafonds.
+  // Gearbox relevé le 2026-12-17 avec la 1.1 : mêmes recettes à 1/s, mais l'Oxidation Plant prend 16 × 12 cases au lieu de
+  // 8 × 6 (avant : 3 772 et 28 379) ; les anciennes recettes imposées à 10/s en feraient 40 200.
   const cases: [string, number, number][] = [
-    ["gearbox", 1, 3772],
-    ["gearbox", 10, 28379],
+    ["gearbox", 1, 4090],
+    ["gearbox", 10, 30494],
     ["crankshaft", 1, 2084],
     ["crankshaft", 10, 15517],
     ["coal", 50, 2400],

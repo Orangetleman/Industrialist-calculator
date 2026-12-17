@@ -154,6 +154,8 @@ export function buildFlowModel(data: GameData, player: Progress, chooser: Choose
   if (opts.selfPowered) {
     for (const r of [...data.recipes.values()].sort((a, b) => a.id.localeCompare(b.id))) {
       if (!(r.energyMFps !== null && r.energyMFps < 0) || !chooser.isUsable(r)) continue;
+      // Turbo Expander : rend une partie de l'énergie qui a comprimé le gaz, ce n'est pas une source.
+      if (r.machine === "turbo-expander") continue;
       if (opts.guaranteedOnly && r.energyGuaranteed === false) continue;
       if (opts.diesel && r.machine === "diesel-engine-controller" && r.id !== opts.diesel) continue;
       if (opts.onlyGenerators && !opts.onlyGenerators.includes(r.id)) continue;

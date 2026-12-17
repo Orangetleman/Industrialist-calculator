@@ -12,7 +12,8 @@ import {
 import type { SandboxAnswer, SandboxAsk } from "./sandbox.worker.ts";
 import { clipLayout, clipOf, clipToSchematic, copyZone, flipClip as flipClipItems, mergeFills, relink, rotateClip, type Clip } from "../engine/schematic/clip.ts";
 import { fromCode, type Schematic } from "../engine/schematic/msch.ts";
-import { decodeDesign, designFromFile, designFromSchematic, designLink, encodeDesign, encodeDesignBytes, schematicOf } from "../engine/share/index.ts";
+import { decodeDesign } from "./renamed.ts";
+import { designFromFile, designFromSchematic, designLink, encodeDesign, encodeDesignBytes, schematicOf } from "../engine/share/index.ts";
 import { t, type Key } from "../i18n/i18n.ts";
 import { colon, esc, fmt, fmtMoney, fmtPct, parseNum, quote } from "./format.ts";
 import { ic } from "./bac-icons.ts";

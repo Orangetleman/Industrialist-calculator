@@ -170,6 +170,7 @@ export const en: { [K in keyof typeof fr]: Msg } = {
   "form.energy.source.auto": "Automatic: modular Diesel Engine, Coal Power Plant above 100 MMF/s",
   "form.energy.source.mde": "Modular Diesel Engine",
   "form.energy.source.cpp": "Coal Power Plant",
+  "form.energy.source.gtb": "Gas Turbine (Methane)",
   "form.energy.source.free": "Let the calculation choose",
   "form.energy.turbines": "Plant turbines",
   "form.energy.turbines.05": "0:5 (steam 230 to 285 °C)",

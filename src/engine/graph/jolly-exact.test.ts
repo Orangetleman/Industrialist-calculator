@@ -41,8 +41,8 @@ describe("graphe de Jolly (vrai fichier) : le plan le suit tel quel", () => {
 
   it("mêmes recettes et mêmes machines que son graphe, Iron Drill compris", () => {
     const plan = exactFromGraph(imp.data, player, imp.graph, { criterion: "area" }, "coal")!;
-    expect(plan.status).toBe("ok");
-    expect(plan.unresolved).toEqual([]);
+    // Son graphe date de la 1.0 : depuis la 1.1 un Vaporizer donne 24 Argon/s au lieu de 90, le sien n'en fait plus assez. Rien d'autre ne manque.
+    expect(plan.unresolved.map((u) => u.item)).toEqual(["argon"]);
     expect(plan.target.ratePerMin / 60).toBeCloseTo(351.98, 1);
     const want = new Map<string, number>();
     for (const n of imp.graph.nodes) want.set(n.recipeId, (want.get(n.recipeId) ?? 0) + n.machines);

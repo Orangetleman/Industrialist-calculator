@@ -9,13 +9,15 @@
   },
   "recipes.json": {
     "Le Boiler a deux entrées d'eau (ports relevés en jeu) : « Water in (to convert to steam) » et « Hot water in », plus « Used water out ». Miraheze compte les deux entrées (6 en tout). L'eau chaude vient d'un chauffe-eau (« Coolant out (put into boiler coolant in) ») : sans chauffe-eau, pas de vapeur.": "The Boiler has two water inputs (ports recorded in game): “Water in (to convert to steam)” and “Hot water in”, plus “Used water out”. Miraheze counts both inputs (6 in total). The hot water comes from a water heater (“Coolant out (put into boiler coolant in)”): without a water heater, no steam.",
-    "« 0% - 5% (Normal) → ~363s (Normal) » : valeur arrondie (~) et dépendante de la pollution": "“0% - 5% (Normal) → ~363s (Normal)”: rounded value (~) that depends on pollution",
-    "le wiki dit « au moins 2 » Oak Logs par arbre": "the wiki says “at least 2” Oak Logs per tree"
+    "« 0% - 5% (Normal) → ~363s (Normal) » : valeur arrondie (~) et dépendante de la pollution": "“0% - 5% (Normal) → ~363s (Normal)”: rounded value (~) that depends on pollution"
   },
   "research.json": {
+    "captures de l'arbre de recherche en jeu (version 1.1), utilisateur, 2026-12-10": "in-game research tree screenshots (version 1.1), user, 2026-12-10",
     "relevé en jeu par l'utilisateur (conversation du 2026-10-12)": "recorded in game by the user (conversation of 2026-10-12)"
   },
   "energy.json": {
+    "Montage mesuré du wiki : pales, chambres de combustion, Medium Compressors, Air Intake 2 (dans l'ordre du nom), plus un Large Compressor, un Air Intake 1, un Exhaust et un Generator. Le démarrage demande de l'électricité HV jusqu'à 3 600 tr/min.": "Setup measured on the wiki: blades, combustion chambers, medium compressors, Air Intake 2 (in the order of the name), plus one large compressor, one Air Intake 1, one exhaust and one generator. Starting it takes HV power up to 3,600 RPM.",
+    "pollution de la turbine à gaz non chiffrée par le wiki": "the wiki gives no pollution figure for the gas turbine",
     "Vapeur vers 190 °C d'après le wiki (jusqu'à 215 °C en renvoyant l'eau usée du Boiler dans sa seconde entrée). Boucle d'eau fermée : seul le remplissage initial demande de l'eau.": "Steam around 190 °C according to the wiki (up to 215 °C by sending the Boiler's used water back into its second input). Closed water loop: only the first fill needs water.",
     "Vapeur observée en jeu : souvent 105 à 115 °C au plus. Chaque Large Turbine donne alors 132 à 149 kMF/s, et une installation 264 à 297 kMF/s au lieu de 640 kMF/s (2,2 à 2,4 fois moins). Prévois de la marge, ou vérifie ta température en jeu.": "Steam seen in game: often 105 to 115 °C at most. Each Large Turbine then gives 132 to 149 kMF/s, and a setup 264 to 297 kMF/s instead of 640 kMF/s (2.2 to 2.4 times less). Plan some margin, or check your temperature in game.",
     "température de la vapeur « around 190 » °C d'après la page Firebox : à confirmer en jeu": "steam temperature “around 190” °C according to the Firebox page: to be confirmed in game",

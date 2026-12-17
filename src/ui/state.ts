@@ -268,7 +268,7 @@ export function cleanSettings(s: Partial<Settings>): Settings {
   if (!(out.energyMFps > 0)) out.energyMFps = DEFAULT_SETTINGS.energyMFps;
   out.energyGuaranteed = out.energyGuaranteed === true;
   out.energyNoFuel = out.energyNoFuel === true;
-  if (!(["auto", "mde", "cpp", "libre"] as unknown[]).includes(out.energySource)) out.energySource = DEFAULT_SETTINGS.energySource;
+  if (!(["auto", "mde", "cpp", "gtb", "libre"] as unknown[]).includes(out.energySource)) out.energySource = DEFAULT_SETTINGS.energySource;
   if (!(CPP_TURBINES as readonly unknown[]).includes(out.cppTurbines)) out.cppTurbines = DEFAULT_SETTINGS.cppTurbines;
   if (out.distanceTiles !== null && !(out.distanceTiles >= 0)) out.distanceTiles = null;
   out.tier3Only = out.tier3Only === true;

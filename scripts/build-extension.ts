@@ -21,7 +21,7 @@ import type {
   StorageEntry,
   WorldFile,
 } from "../src/engine/extension-types.ts";
-import { extractEnergyFacts } from "./lib/energy-extract.ts";
+import { extractEnergyFacts, parseGasTurbines } from "./lib/energy-extract.ts";
 import { extractRpFormulas, extractWorld, parseMF, parsePerNode, parsePipeTables, parsePowerRange, parseRangeTiles, type Found } from "./lib/extension-extract.ts";
 import type { CachedPage } from "./lib/wiki-config.ts";
 import { parseTemplate, slugify } from "./lib/wiki-extract.ts";
@@ -321,6 +321,9 @@ const turbineAt = (t: number): number | null => {
 const frNum = (x: number, d: number) => new Intl.NumberFormat("fr-FR", { maximumFractionDigits: d }).format(x);
 const turbinesPerBoiler = boilerSteam && turbineSteam ? boilerSteam / turbineSteam : null;
 const setups: EnergySetup[] = [];
+const itemIds = new Map((JSON.parse(readFileSync(join(OUT, "items.json"), "utf8")) as { items: { id: string; name: string }[] }).items.map((i) => [i.name.toLowerCase(), i.id]));
+const GAS_TURBINE_NOTE =
+  "Montage mesuré du wiki : pales, chambres de combustion, Medium Compressors, Air Intake 2 (dans l'ordre du nom), plus un Large Compressor, un Air Intake 1, un Exhaust et un Generator. Le démarrage demande de l'électricité HV jusqu'à 3 600 tr/min.";
 const notComputed: EnergyFile["notComputed"] = [];
 const steamRelevé = (releves as unknown as { steamTempC?: Record<string, number> } | null)?.steamTempC ?? {};
 
@@ -409,7 +412,7 @@ function thermal(heater: string, recipeId: string, boilers: number | null, steam
   const boilers = factOf("gasBurner.boilers", ef.gasBurner.boilers);
   factOf("gasBurner.coolantTempC", ef.gasBurner.coolantTempC);
   const measured = steamRelevé["gas-burner"];
-  for (const rid of ["gas_burner_01", "gas_burner_02"]) {
+  for (const rid of ["gas_burner_01", "gas_burner_02", "gas_burner_03"]) {
     if (measured !== undefined) thermal("gas-burner", rid, boilers, { tempC: measured, note: `Vapeur à ${measured} °C (relevé en jeu).`, flag: null, sources: releves ? [releves.source] : [] });
     else if (power) {
       thermal("gas-burner", rid, boilers, {
@@ -417,6 +420,51 @@ function thermal(heater: string, recipeId: string, boilers: number | null, steam
         note: `Puissance d'un brûleur : ${frNum(power[0] / 1e6, 2)} à ${frNum(power[1] / 1e6, 2)} MMF/s d'après le wiki ; on compte la borne basse.`,
         flag: { field: "energyMFps", reason: "approximatif", detail: `${power[0] / 1e6} à ${power[1] / 1e6} MMF/s par brûleur d'après la page Gas Burner : borne basse retenue` },
         sources: srcOfPage("Gas Burner"),
+      });
+    }
+  }
+}
+// Turbines à gaz (1.1) : les montages mesurés du wiki, avec et sans Machine Oil. Aucune formule publiée pour les autres.
+{
+  const pg = pageOf("Gas Turbine");
+  const rows = pg ? parseGasTurbines(pg.content) : [];
+  if (!rows.length) issues.push("Énergie — Gas Turbine : tableau des montages introuvable");
+  const idOf = (name: string) => itemIds.get(name.toLowerCase());
+  for (const r of rows) {
+    const fuel = idOf(r.fuel);
+    const oil = idOf("Machine Oil");
+    if (!fuel) {
+      issues.push(`Énergie — Gas Turbine : combustible « ${r.fuel} » inconnu`);
+      continue;
+    }
+    const ratio = [r.blades, r.chambers, r.compressors, r.intakes];
+    const parts = [
+      { machine: "gas-turbine-generator", count: 1 },
+      { machine: "gas-turbine-exhaust", count: 1 },
+      { machine: "gas-turbine-blades", count: r.blades },
+      { machine: "gas-turbine-combustion-chamber1", count: r.chambers },
+      { machine: "gas-turbine-medium-compressor", count: r.compressors },
+      { machine: "gas-turbine-large-compressor", count: 1 },
+      { machine: "gas-turbine-air-intake2", count: r.intakes },
+      { machine: "gas-turbine-air-intake1", count: 1 },
+    ];
+    for (const [suffix, mfps, oilLps] of [["", r.mfps, null], ["-huile", r.oilMfps, r.oilLps]] as const) {
+      if (mfps === null || (oilLps !== null && !oil)) continue;
+      setups.push({
+        id: `centrale:gas-turbine-${fuel}-${ratio.join("-")}${suffix}`,
+        name: `Gas Turbine ${ratio.join(":")} (${r.fuel}${suffix ? " + Machine Oil" : ""})`,
+        kind: "thermique",
+        machine: "gas-turbine-generator",
+        parts,
+        inputsPerSec: { [fuel]: r.fuelLps, ...(oilLps !== null ? { [oil!]: oilLps } : {}) },
+        outputsPerSec: {},
+        mfps,
+        guaranteed: true,
+        wholeUnits: true,
+        pollutionPerHour: null,
+        note: GAS_TURBINE_NOTE,
+        sources: [sourceOf(pg!)],
+        verify: [{ field: "pollutionPerHour", reason: "manquant", detail: "pollution de la turbine à gaz non chiffrée par le wiki" }],
       });
     }
   }

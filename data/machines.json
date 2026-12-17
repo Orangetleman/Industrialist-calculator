@@ -1,10 +1,10 @@
 {
  "meta": {
-  "generatedAt": "2026-10-12T07:24:21.774Z",
+  "generatedAt": "2026-12-17T19:46:50.497Z",
   "primary": "miraheze",
   "counts": {
-   "machines": 264,
-   "aVerifier": 19
+   "machines": 276,
+   "aVerifier": 21
   }
  },
  "machines": [
@@ -29,8 +29,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Advanced_Assembler",
      "page": "Advanced Assembler",
-     "revisionId": 43427,
-     "fetchedAt": "2026-10-11T01:03:28.131Z"
+     "revisionId": 46390,
+     "fetchedAt": "2026-12-17T19:46:24.458Z"
     }
    ],
    "verify": []
@@ -56,8 +56,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Advanced_Coal_Drill",
      "page": "Advanced Coal Drill",
-     "revisionId": 41768,
-     "fetchedAt": "2026-10-11T01:03:28.132Z"
+     "revisionId": 46274,
+     "fetchedAt": "2026-12-17T19:46:24.459Z"
     }
    ],
    "verify": []
@@ -83,8 +83,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Advanced_Copper_Drill",
      "page": "Advanced Copper Drill",
-     "revisionId": 41767,
-     "fetchedAt": "2026-10-11T01:03:28.133Z"
+     "revisionId": 44858,
+     "fetchedAt": "2026-12-10T19:48:21.094Z"
     }
    ],
    "verify": []
@@ -110,8 +110,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Advanced_Diesel_Refinery",
      "page": "Advanced Diesel Refinery",
-     "revisionId": 42163,
-     "fetchedAt": "2026-10-11T01:03:28.134Z"
+     "revisionId": 46411,
+     "fetchedAt": "2026-12-17T19:46:24.460Z"
     }
    ],
    "verify": [
@@ -134,8 +134,8 @@
    "tier": 2,
    "cost": 100000,
    "size": {
-    "w": 9,
-    "l": 9
+    "w": 6,
+    "l": 6
    },
    "pollutionPerHour": 0.32,
    "sources": [
@@ -143,8 +143,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Advanced_Electric_Furnace",
      "page": "Advanced Electric Furnace",
-     "revisionId": 42604,
-     "fetchedAt": "2026-10-11T01:03:28.135Z"
+     "revisionId": 44583,
+     "fetchedAt": "2026-12-10T19:48:21.096Z"
     }
    ],
    "verify": [
@@ -176,8 +176,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Advanced_MV_Pole",
      "page": "Advanced MV Pole",
-     "revisionId": 40685,
-     "fetchedAt": "2026-10-11T02:15:44.582Z"
+     "revisionId": 44584,
+     "fetchedAt": "2026-12-10T19:48:36.767Z"
     }
    ],
    "verify": []
@@ -203,8 +203,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Advanced_Oil_Separator",
      "page": "Advanced Oil Separator",
-     "revisionId": 42077,
-     "fetchedAt": "2026-10-11T01:03:28.136Z"
+     "revisionId": 46313,
+     "fetchedAt": "2026-12-17T19:46:24.463Z"
     }
    ],
    "verify": []
@@ -213,7 +213,7 @@
    "id": "advanced-oxidation-plant",
    "name": "Advanced Oxidation Plant",
    "kind": "machine",
-   "description": "A large scale oxidation plant specicialized in nuclear fuel processing.",
+   "description": "A large scale oxidation plant specialized in nuclear fuel processing.",
    "category": "Factories",
    "unlockedBy": "advanced-oxidation-plant",
    "variantOf": null,
@@ -230,8 +230,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Advanced_Oxidation_Plant",
      "page": "Advanced Oxidation Plant",
-     "revisionId": 42544,
-     "fetchedAt": "2026-10-11T01:03:28.137Z"
+     "revisionId": 44586,
+     "fetchedAt": "2026-12-10T19:48:21.098Z"
     }
    ],
    "verify": []
@@ -257,8 +257,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Air_Separation_Unit",
      "page": "Air Separation Unit",
-     "revisionId": 43367,
-     "fetchedAt": "2026-10-11T01:03:28.138Z"
+     "revisionId": 46199,
+     "fetchedAt": "2026-12-17T19:46:24.465Z"
     }
    ],
    "verify": []
@@ -284,8 +284,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Alloyer",
      "page": "Alloyer",
-     "revisionId": 42749,
-     "fetchedAt": "2026-10-11T01:03:28.138Z"
+     "revisionId": 44589,
+     "fetchedAt": "2026-12-10T19:48:21.101Z"
     }
    ],
    "verify": []
@@ -311,8 +311,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/American_Oil_Rig",
      "page": "American Oil Rig",
-     "revisionId": 42060,
-     "fetchedAt": "2026-10-11T01:03:28.139Z"
+     "revisionId": 43613,
+     "fetchedAt": "2026-12-10T19:48:21.102Z"
     }
    ],
    "verify": [
@@ -335,7 +335,7 @@
    "tier": 1,
    "cost": 2500,
    "size": {
-    "w": 2,
+    "w": 1,
     "l": 2
    },
    "pollutionPerHour": 0,
@@ -344,8 +344,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/AND_Gate",
      "page": "AND Gate",
-     "revisionId": 42278,
-     "fetchedAt": "2026-10-11T02:15:44.577Z"
+     "revisionId": 45763,
+     "fetchedAt": "2026-12-17T19:46:35.115Z"
     }
    ],
    "verify": []
@@ -371,8 +371,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Atmospheric_Distillation_Plant",
      "page": "Atmospheric Distillation Plant",
-     "revisionId": 42840,
-     "fetchedAt": "2026-10-11T01:03:28.140Z"
+     "revisionId": 46395,
+     "fetchedAt": "2026-12-17T19:46:24.466Z"
     }
    ],
    "verify": []
@@ -398,8 +398,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Battery_Charger",
      "page": "Battery Charger",
-     "revisionId": 43280,
-     "fetchedAt": "2026-10-11T01:03:28.141Z"
+     "revisionId": 44593,
+     "fetchedAt": "2026-12-10T19:48:21.105Z"
     }
    ],
    "verify": []
@@ -425,8 +425,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Blast_Furnace",
      "page": "Blast Furnace",
-     "revisionId": 39882,
-     "fetchedAt": "2026-10-11T01:03:28.142Z"
+     "revisionId": 46217,
+     "fetchedAt": "2026-12-17T19:46:24.467Z"
     }
    ],
    "verify": []
@@ -452,8 +452,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Blast_Furnace_MK2",
      "page": "Blast Furnace MK2",
-     "revisionId": 39870,
-     "fetchedAt": "2026-10-11T01:03:28.143Z"
+     "revisionId": 46292,
+     "fetchedAt": "2026-12-17T19:46:24.468Z"
     }
    ],
    "verify": []
@@ -479,8 +479,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Boiler",
      "page": "Boiler",
-     "revisionId": 43471,
-     "fetchedAt": "2026-10-12T07:24:05.178Z"
+     "revisionId": 46416,
+     "fetchedAt": "2026-12-17T19:46:24.469Z"
     }
    ],
    "verify": []
@@ -506,8 +506,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Bottling_Plant",
      "page": "Bottling Plant",
-     "revisionId": 42567,
-     "fetchedAt": "2026-10-11T01:03:28.145Z"
+     "revisionId": 44600,
+     "fetchedAt": "2026-12-10T19:48:21.111Z"
     }
    ],
    "verify": []
@@ -533,8 +533,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Breaker",
      "page": "Breaker",
-     "revisionId": 42087,
-     "fetchedAt": "2026-10-11T02:15:44.584Z"
+     "revisionId": 46360,
+     "fetchedAt": "2026-12-17T19:46:35.117Z"
     }
    ],
    "verify": []
@@ -560,8 +560,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Breaker_Box",
      "page": "Breaker Box",
-     "revisionId": 42082,
-     "fetchedAt": "2026-10-11T02:15:44.585Z"
+     "revisionId": 44602,
+     "fetchedAt": "2026-12-10T19:48:36.769Z"
     }
    ],
    "verify": []
@@ -587,8 +587,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Cat_Assembler",
      "page": "Cat Assembler",
-     "revisionId": 38043,
-     "fetchedAt": "2026-10-11T01:03:28.145Z"
+     "revisionId": 45003,
+     "fetchedAt": "2026-12-10T19:48:21.112Z"
     }
    ],
    "verify": [
@@ -620,8 +620,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Chemical_Plant",
      "page": "Chemical Plant",
-     "revisionId": 42600,
-     "fetchedAt": "2026-10-11T01:03:28.147Z"
+     "revisionId": 44605,
+     "fetchedAt": "2026-12-10T19:48:21.113Z"
     }
    ],
    "verify": [
@@ -653,8 +653,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Chemical_Reactor",
      "page": "Chemical Reactor",
-     "revisionId": 42918,
-     "fetchedAt": "2026-10-11T01:03:28.148Z"
+     "revisionId": 44606,
+     "fetchedAt": "2026-12-10T19:48:21.114Z"
     }
    ],
    "verify": []
@@ -680,8 +680,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Coal_Drill",
      "page": "Coal Drill",
-     "revisionId": 42394,
-     "fetchedAt": "2026-10-11T01:03:28.149Z"
+     "revisionId": 46457,
+     "fetchedAt": "2026-12-17T19:46:24.470Z"
     }
    ],
    "verify": []
@@ -707,8 +707,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Coal_Generator",
      "page": "Coal Generator",
-     "revisionId": 43058,
-     "fetchedAt": "2026-10-11T01:03:29.675Z"
+     "revisionId": 44610,
+     "fetchedAt": "2026-12-10T19:48:22.589Z"
     }
    ],
    "verify": []
@@ -734,8 +734,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Coal_Liquefaction_Plant",
      "page": "Coal Liquefaction Plant",
-     "revisionId": 43376,
-     "fetchedAt": "2026-10-11T01:03:29.677Z"
+     "revisionId": 46245,
+     "fetchedAt": "2026-12-17T19:46:24.471Z"
     }
    ],
    "verify": []
@@ -744,7 +744,7 @@
    "id": "coal-power-plant",
    "name": "Coal Power Plant",
    "kind": "building",
-   "description": null,
+   "description": "More complex than previous powerplants including an actual startup sequence, however can produce large amounts of hot water. Requires a lot of systems to get it working.",
    "category": "Power",
    "unlockedBy": "coal-power-plant",
    "variantOf": null,
@@ -761,8 +761,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Coal_Power_Plant",
      "page": "Coal Power Plant",
-     "revisionId": 43417,
-     "fetchedAt": "2026-10-11T02:15:44.586Z"
+     "revisionId": 46254,
+     "fetchedAt": "2026-12-17T19:46:35.118Z"
     }
    ],
    "verify": []
@@ -785,8 +785,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Pipes",
      "page": "Pipes",
-     "revisionId": 42862,
-     "fetchedAt": "2026-10-12T07:24:00.787Z",
+     "revisionId": 44868,
+     "fetchedAt": "2026-12-10T19:48:45.843Z",
      "note": "page commune à plusieurs bâtiments (« Pipes ») : valeurs non reprises"
     }
    ],
@@ -813,8 +813,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Color_LED",
      "page": "Color LED",
-     "revisionId": 38052,
-     "fetchedAt": "2026-10-11T02:15:44.587Z"
+     "revisionId": 44484,
+     "fetchedAt": "2026-12-10T19:48:36.771Z"
     }
    ],
    "verify": []
@@ -840,8 +840,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Compact_Coal_Power_Plant",
      "page": "Compact Coal Power Plant",
-     "revisionId": 39868,
-     "fetchedAt": "2026-10-11T01:03:29.679Z"
+     "revisionId": 45971,
+     "fetchedAt": "2026-12-17T19:46:24.476Z"
     }
    ],
    "verify": []
@@ -867,35 +867,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Concrete_Plant",
      "page": "Concrete Plant",
-     "revisionId": 43039,
-     "fetchedAt": "2026-10-11T01:03:29.681Z"
-    }
-   ],
-   "verify": []
-  },
-  {
-   "id": "condenser",
-   "name": "Condenser",
-   "kind": "machine",
-   "description": "Refines Raw Gas into Water-Free Gas with Water & Crude Oil as side products.",
-   "category": "Factories",
-   "unlockedBy": "gas-refining",
-   "variantOf": null,
-   "limited": false,
-   "tier": 3,
-   "cost": 75000,
-   "size": {
-    "w": 14,
-    "l": 6
-   },
-   "pollutionPerHour": 0,
-   "sources": [
-    {
-     "wiki": "miraheze",
-     "url": "https://industrialist.miraheze.org/wiki/Condenser",
-     "page": "Condenser",
-     "revisionId": 41843,
-     "fetchedAt": "2026-10-11T01:03:29.681Z"
+     "revisionId": 44617,
+     "fetchedAt": "2026-12-10T19:48:22.594Z"
     }
    ],
    "verify": []
@@ -921,8 +894,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Cooling_Tower",
      "page": "Cooling Tower",
-     "revisionId": 43164,
-     "fetchedAt": "2026-10-11T02:15:44.588Z"
+     "revisionId": 44619,
+     "fetchedAt": "2026-12-10T19:48:36.772Z"
     }
    ],
    "verify": []
@@ -948,8 +921,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Copper_Drill",
      "page": "Copper Drill",
-     "revisionId": 41766,
-     "fetchedAt": "2026-10-11T01:03:29.682Z"
+     "revisionId": 44871,
+     "fetchedAt": "2026-12-10T19:48:22.596Z"
     }
    ],
    "verify": []
@@ -975,8 +948,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Craft_Assembler",
      "page": "Craft Assembler",
-     "revisionId": 39215,
-     "fetchedAt": "2026-10-11T01:03:29.683Z"
+     "revisionId": 44621,
+     "fetchedAt": "2026-12-10T19:48:22.597Z"
     }
    ],
    "verify": []
@@ -985,7 +958,7 @@
    "id": "crude-oil-separator",
    "name": "Crude Oil Separator",
    "kind": "machine",
-   "description": "Separates hot crude oil into Diesel, Gasoline and residue.",
+   "description": "Separates HOT (600) Crude Oil into Diesel, Gasoline, and Residue. To produce 600+ Crude Oil you must run it through a LiquidBoiler",
    "category": "Factories",
    "unlockedBy": "oil-refining",
    "variantOf": null,
@@ -1002,8 +975,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Crude_Oil_Separator",
      "page": "Crude Oil Separator",
-     "revisionId": 42009,
-     "fetchedAt": "2026-10-11T01:03:29.683Z"
+     "revisionId": 46470,
+     "fetchedAt": "2026-12-17T19:46:24.478Z"
     }
    ],
    "verify": []
@@ -1030,7 +1003,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Decoration",
      "page": "Decoration",
      "revisionId": 38061,
-     "fetchedAt": "2026-10-11T02:15:44.588Z"
+     "fetchedAt": "2026-12-10T19:48:36.773Z"
     }
    ],
    "verify": []
@@ -1056,8 +1029,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Diesel_Engine_Air_Input",
      "page": "Diesel Engine Air Input",
-     "revisionId": 42830,
-     "fetchedAt": "2026-10-11T02:15:44.590Z"
+     "revisionId": 44554,
+     "fetchedAt": "2026-12-10T19:48:36.774Z"
     }
    ],
    "verify": []
@@ -1083,8 +1056,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Diesel_Engine_Controller",
      "page": "Diesel Engine Controller",
-     "revisionId": 42737,
-     "fetchedAt": "2026-10-11T02:15:44.590Z"
+     "revisionId": 46024,
+     "fetchedAt": "2026-12-17T19:46:35.119Z"
     }
    ],
    "verify": []
@@ -1111,7 +1084,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Diesel_Engine_Crankshaft",
      "page": "Diesel Engine Crankshaft",
      "revisionId": 42239,
-     "fetchedAt": "2026-10-11T02:15:44.591Z"
+     "fetchedAt": "2026-12-10T19:48:36.777Z"
     }
    ],
    "verify": []
@@ -1137,8 +1110,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Diesel_Engine_Crankshaft_Sideways",
      "page": "Diesel Engine Crankshaft Sideways",
-     "revisionId": 40915,
-     "fetchedAt": "2026-10-11T02:15:44.592Z"
+     "revisionId": 44507,
+     "fetchedAt": "2026-12-10T19:48:36.778Z"
     }
    ],
    "verify": []
@@ -1165,7 +1138,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Diesel_Engine_Cylinder",
      "page": "Diesel Engine Cylinder",
      "revisionId": 42836,
-     "fetchedAt": "2026-10-11T02:15:44.593Z"
+     "fetchedAt": "2026-12-10T19:48:36.779Z"
     }
    ],
    "verify": []
@@ -1192,7 +1165,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Diesel_Engine_Decoration",
      "page": "Diesel Engine Decoration",
      "revisionId": 43205,
-     "fetchedAt": "2026-10-11T02:15:44.594Z"
+     "fetchedAt": "2026-12-10T19:48:36.781Z"
     }
    ],
    "verify": []
@@ -1218,8 +1191,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Diesel_Engine_Exhaust",
      "page": "Diesel Engine Exhaust",
-     "revisionId": 42226,
-     "fetchedAt": "2026-10-11T02:15:44.595Z"
+     "revisionId": 44505,
+     "fetchedAt": "2026-12-10T19:48:36.782Z"
     }
    ],
    "verify": []
@@ -1245,8 +1218,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Diesel_Engine_Flywheel",
      "page": "Diesel Engine Flywheel",
-     "revisionId": 40900,
-     "fetchedAt": "2026-10-11T02:15:44.596Z"
+     "revisionId": 44982,
+     "fetchedAt": "2026-12-10T19:48:36.783Z"
     }
    ],
    "verify": [
@@ -1262,7 +1235,7 @@
         "url": "https://industrialist.miraheze.org/wiki/Module:RS/Data",
         "page": "Module:RS/Data",
         "revisionId": 42735,
-        "fetchedAt": "2026-10-11T01:03:23.483Z"
+        "fetchedAt": "2026-12-10T19:48:11.904Z"
        }
       }
      ]
@@ -1290,8 +1263,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Diesel_Engine_Fuel_Input",
      "page": "Diesel Engine Fuel Input",
-     "revisionId": 42826,
-     "fetchedAt": "2026-10-11T02:15:44.597Z"
+     "revisionId": 43599,
+     "fetchedAt": "2026-12-10T19:48:36.784Z"
     }
    ],
    "verify": []
@@ -1317,8 +1290,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Diesel_Engine_Generator",
      "page": "Diesel Engine Generator",
-     "revisionId": 40899,
-     "fetchedAt": "2026-10-11T02:15:44.598Z"
+     "revisionId": 44513,
+     "fetchedAt": "2026-12-10T19:48:36.785Z"
     }
    ],
    "verify": []
@@ -1344,8 +1317,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Diesel_Engine_Info_Panel",
      "page": "Diesel Engine Info Panel",
-     "revisionId": 40905,
-     "fetchedAt": "2026-10-11T02:15:44.599Z"
+     "revisionId": 44132,
+     "fetchedAt": "2026-12-10T19:48:36.787Z"
     }
    ],
    "verify": []
@@ -1371,8 +1344,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Diesel_Generator",
      "page": "Diesel Generator",
-     "revisionId": 42267,
-     "fetchedAt": "2026-10-11T01:03:29.684Z"
+     "revisionId": 44625,
+     "fetchedAt": "2026-12-10T19:48:22.600Z"
     }
    ],
    "verify": []
@@ -1381,7 +1354,7 @@
    "id": "diesel-refinery",
    "name": "Diesel Refinery",
    "kind": "machine",
-   "description": "Refines Crude Diesel, Poor Quality Diesel & Diesel into their better counterparts.",
+   "description": "Refines all types of Diesel into their better counterparts.",
    "category": "Factories",
    "unlockedBy": "diesel-refining",
    "variantOf": null,
@@ -1398,8 +1371,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Diesel_Refinery",
      "page": "Diesel Refinery",
-     "revisionId": 39875,
-     "fetchedAt": "2026-10-11T01:03:29.685Z"
+     "revisionId": 46031,
+     "fetchedAt": "2026-12-17T19:46:24.479Z"
     }
    ],
    "verify": []
@@ -1426,7 +1399,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Double_MV_Battery",
      "page": "Double MV Battery",
      "revisionId": 38078,
-     "fetchedAt": "2026-10-11T02:15:44.600Z"
+     "fetchedAt": "2026-12-10T19:48:36.789Z"
     }
    ],
    "verify": []
@@ -1452,8 +1425,35 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Electric_Furnace",
      "page": "Electric Furnace",
-     "revisionId": 43054,
-     "fetchedAt": "2026-10-11T01:03:29.686Z"
+     "revisionId": 44866,
+     "fetchedAt": "2026-12-10T19:48:22.603Z"
+    }
+   ],
+   "verify": []
+  },
+  {
+   "id": "electric-radiator",
+   "name": "Electric Radiator",
+   "kind": "building",
+   "description": "An electric radiator. Can run without electricity too. Radiates heat from the input liquid. Works best with water. In short, turns hot water to room temperature water.",
+   "category": "Miscellaneous",
+   "unlockedBy": "advanced-cryogenics",
+   "variantOf": null,
+   "limited": false,
+   "tier": 1,
+   "cost": 100000,
+   "size": {
+    "w": 7,
+    "l": 10
+   },
+   "pollutionPerHour": 0,
+   "sources": [
+    {
+     "wiki": "miraheze",
+     "url": "https://industrialist.miraheze.org/wiki/Electric_Radiator",
+     "page": "Electric Radiator",
+     "revisionId": 46476,
+     "fetchedAt": "2026-12-17T19:46:35.120Z"
     }
    ],
    "verify": []
@@ -1462,7 +1462,7 @@
    "id": "electric-water-heater",
    "name": "Electric Water Heater",
    "kind": "building",
-   "description": "Heats Water using Electricity. Click the number for the respective temperature to set it. 320ºC requires HV Energy (needs a transformer, unlocked later on), the others normal.",
+   "description": "Heats Water using Electricity. Click the number for the respective temperature to set it. 350 requires HV Energy (needs a transformer, unlocked later on), the others normal.\n\nFull guide in the Recipe Book.",
    "category": "Power",
    "unlockedBy": "electric-water-heater",
    "variantOf": null,
@@ -1479,8 +1479,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Electric_Water_Heater",
      "page": "Electric Water Heater",
-     "revisionId": 42503,
-     "fetchedAt": "2026-10-11T02:15:46.146Z"
+     "revisionId": 46347,
+     "fetchedAt": "2026-12-17T19:46:35.121Z"
     }
    ],
    "verify": []
@@ -1506,8 +1506,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Electrolysis_Plant",
      "page": "Electrolysis Plant",
-     "revisionId": 39253,
-     "fetchedAt": "2026-10-11T01:03:29.687Z"
+     "revisionId": 44629,
+     "fetchedAt": "2026-12-10T19:48:22.605Z"
     }
    ],
    "verify": []
@@ -1536,8 +1536,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Exhaust_Stack",
      "page": "Exhaust Stack",
-     "revisionId": 43220,
-     "fetchedAt": "2026-10-11T02:15:46.150Z"
+     "revisionId": 44630,
+     "fetchedAt": "2026-12-10T19:48:37.905Z"
     }
    ],
    "verify": []
@@ -1563,8 +1563,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Fancy_Coal_Drill",
      "page": "Fancy Coal Drill",
-     "revisionId": 42165,
-     "fetchedAt": "2026-10-11T01:03:29.688Z"
+     "revisionId": 46389,
+     "fetchedAt": "2026-12-17T19:46:24.480Z"
     }
    ],
    "verify": [
@@ -1597,7 +1597,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Farm_Harvester",
      "page": "Farm Harvester",
      "revisionId": 43495,
-     "fetchedAt": "2026-10-12T07:24:12.830Z"
+     "fetchedAt": "2026-12-10T19:48:37.906Z"
     }
    ],
    "verify": []
@@ -1623,8 +1623,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Filtration_Plant",
      "page": "Filtration Plant",
-     "revisionId": 43087,
-     "fetchedAt": "2026-10-11T01:03:29.688Z"
+     "revisionId": 44636,
+     "fetchedAt": "2026-12-10T19:48:22.608Z"
     }
    ],
    "verify": []
@@ -1650,8 +1650,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Firebox",
      "page": "Firebox",
-     "revisionId": 43042,
-     "fetchedAt": "2026-10-11T01:03:29.689Z"
+     "revisionId": 46326,
+     "fetchedAt": "2026-12-17T19:46:24.481Z"
     }
    ],
    "verify": []
@@ -1678,7 +1678,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Flag",
      "page": "Flag",
      "revisionId": 38096,
-     "fetchedAt": "2026-10-11T02:15:46.152Z"
+     "fetchedAt": "2026-12-10T19:48:37.907Z"
     }
    ],
    "verify": []
@@ -1704,8 +1704,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Fluid_Meter",
      "page": "Fluid Meter",
-     "revisionId": 42856,
-     "fetchedAt": "2026-10-11T02:15:46.153Z"
+     "revisionId": 44639,
+     "fetchedAt": "2026-12-10T19:48:37.909Z"
     }
    ],
    "verify": []
@@ -1728,8 +1728,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Pipes",
      "page": "Pipes",
-     "revisionId": 42862,
-     "fetchedAt": "2026-10-12T07:24:00.787Z",
+     "revisionId": 44868,
+     "fetchedAt": "2026-12-10T19:48:45.843Z",
      "note": "page commune à plusieurs bâtiments (« Pipes ») : valeurs non reprises"
     }
    ],
@@ -1753,8 +1753,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Pipes",
      "page": "Pipes",
-     "revisionId": 42862,
-     "fetchedAt": "2026-10-12T07:24:00.787Z",
+     "revisionId": 44868,
+     "fetchedAt": "2026-12-10T19:48:45.843Z",
      "note": "page commune à plusieurs bâtiments (« Pipes ») : valeurs non reprises"
     }
    ],
@@ -1778,8 +1778,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Pipes",
      "page": "Pipes",
-     "revisionId": 42862,
-     "fetchedAt": "2026-10-12T07:24:00.787Z",
+     "revisionId": 44868,
+     "fetchedAt": "2026-12-10T19:48:45.843Z",
      "note": "page commune à plusieurs bâtiments (« Pipes ») : valeurs non reprises"
     }
    ],
@@ -1803,8 +1803,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Pipes",
      "page": "Pipes",
-     "revisionId": 42862,
-     "fetchedAt": "2026-10-12T07:24:00.787Z",
+     "revisionId": 44868,
+     "fetchedAt": "2026-12-10T19:48:45.843Z",
      "note": "page commune à plusieurs bâtiments (« Pipes ») : valeurs non reprises"
     }
    ],
@@ -1828,8 +1828,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Pipes",
      "page": "Pipes",
-     "revisionId": 42862,
-     "fetchedAt": "2026-10-12T07:24:00.787Z",
+     "revisionId": 44868,
+     "fetchedAt": "2026-12-10T19:48:45.843Z",
      "note": "page commune à plusieurs bâtiments (« Pipes ») : valeurs non reprises"
     }
    ],
@@ -1853,8 +1853,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Pipes",
      "page": "Pipes",
-     "revisionId": 42862,
-     "fetchedAt": "2026-10-12T07:24:00.787Z",
+     "revisionId": 44868,
+     "fetchedAt": "2026-12-10T19:48:45.843Z",
      "note": "page commune à plusieurs bâtiments (« Pipes ») : valeurs non reprises"
     }
    ],
@@ -1878,8 +1878,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Pipes",
      "page": "Pipes",
-     "revisionId": 42862,
-     "fetchedAt": "2026-10-12T07:24:00.787Z",
+     "revisionId": 44868,
+     "fetchedAt": "2026-12-10T19:48:45.843Z",
      "note": "page commune à plusieurs bâtiments (« Pipes ») : valeurs non reprises"
     }
    ],
@@ -1903,8 +1903,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Pipes",
      "page": "Pipes",
-     "revisionId": 42862,
-     "fetchedAt": "2026-10-12T07:24:00.787Z",
+     "revisionId": 44868,
+     "fetchedAt": "2026-12-10T19:48:45.843Z",
      "note": "page commune à plusieurs bâtiments (« Pipes ») : valeurs non reprises"
     }
    ],
@@ -1928,8 +1928,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Pipes",
      "page": "Pipes",
-     "revisionId": 42862,
-     "fetchedAt": "2026-10-12T07:24:00.787Z",
+     "revisionId": 44868,
+     "fetchedAt": "2026-12-10T19:48:45.843Z",
      "note": "page commune à plusieurs bâtiments (« Pipes ») : valeurs non reprises"
     }
    ],
@@ -1959,8 +1959,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Foundry",
      "page": "Foundry",
-     "revisionId": 41738,
-     "fetchedAt": "2026-10-11T01:03:29.691Z"
+     "revisionId": 46139,
+     "fetchedAt": "2026-12-17T19:46:24.482Z"
     }
    ],
    "verify": [
@@ -1975,7 +1975,7 @@
    "id": "gas-burner",
    "name": "Gas Burner",
    "kind": "machine",
-   "description": "Burn gas for hot water. Can use all variants of Water",
+   "description": "Burn gas for hot water. Can use all variants of Water. Normal Water heats up the hottest (up to 410C). Other variants (like Distilled Water) heat up slightly less (up to 390C).\nHydrogen burns 100% clean.",
    "category": "Power",
    "unlockedBy": "gas-burner",
    "variantOf": null,
@@ -1986,17 +1986,26 @@
     "w": 10,
     "l": 8
    },
-   "pollutionPerHour": 0.173,
+   "pollutionPerHour": [
+    0,
+    0.173
+   ],
    "sources": [
     {
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Gas_Burner",
      "page": "Gas Burner",
-     "revisionId": 42041,
-     "fetchedAt": "2026-10-11T01:03:29.692Z"
+     "revisionId": 46456,
+     "fetchedAt": "2026-12-17T19:46:24.483Z"
     }
    ],
-   "verify": []
+   "verify": [
+    {
+     "field": "pollutionPerHour",
+     "reason": "approximatif",
+     "detail": "plage 0-0.173%/h"
+    }
+   ]
   },
   {
    "id": "gas-centrifuge",
@@ -2019,35 +2028,365 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Gas_Centrifuge",
      "page": "Gas Centrifuge",
-     "revisionId": 43167,
-     "fetchedAt": "2026-10-11T01:03:29.693Z"
+     "revisionId": 44647,
+     "fetchedAt": "2026-12-10T19:48:22.614Z"
     }
    ],
    "verify": []
   },
   {
-   "id": "gas-refinery",
-   "name": "Gas Refinery",
+   "id": "gas-compressor",
+   "name": "Gas Compressor",
    "kind": "machine",
-   "description": "Refines Gas into a usable state.",
+   "description": "Compresses gasses (such as nitrogen). Compressed gas is high temperature. This is one of the important components in coolant production for the Gas Cryogenic Plant.",
+   "category": "Factories",
+   "unlockedBy": "advanced-cryogenics",
+   "variantOf": null,
+   "limited": false,
+   "tier": 2,
+   "cost": 32500,
+   "size": {
+    "w": 4,
+    "l": 2
+   },
+   "pollutionPerHour": 0,
+   "sources": [
+    {
+     "wiki": "miraheze",
+     "url": "https://industrialist.miraheze.org/wiki/Gas_Compressor",
+     "page": "Gas Compressor",
+     "revisionId": 46285,
+     "fetchedAt": "2026-12-17T19:46:24.484Z"
+    }
+   ],
+   "verify": []
+  },
+  {
+   "id": "gas-condenser",
+   "name": "Gas Condenser",
+   "kind": "machine",
+   "description": "Condenses Raw Gas into Water-Free Gas (+Crude Oil, Hydrogen Sulfide and 10°C Water). Next obvious step is to put the water-free gas into a Gas Cryogenic Plant to produce Methane.",
    "category": "Factories",
    "unlockedBy": "gas-refining",
    "variantOf": null,
    "limited": false,
-   "tier": 3,
-   "cost": 175000,
+   "tier": 2,
+   "cost": 75000,
    "size": {
-    "w": 7,
-    "l": 6
+    "w": 16,
+    "l": 10
    },
-   "pollutionPerHour": 0.216,
+   "pollutionPerHour": null,
    "sources": [
     {
      "wiki": "miraheze",
-     "url": "https://industrialist.miraheze.org/wiki/Gas_Refinery",
-     "page": "Gas Refinery",
-     "revisionId": 42576,
-     "fetchedAt": "2026-10-11T01:03:29.694Z"
+     "url": "https://industrialist.miraheze.org/wiki/Gas_Condenser",
+     "page": "Gas Condenser",
+     "revisionId": 46359,
+     "fetchedAt": "2026-12-17T19:46:26.098Z"
+    }
+   ],
+   "verify": [
+    {
+     "field": "pollutionPerHour",
+     "reason": "variable",
+     "detail": "Pollution : \"TBA\""
+    }
+   ]
+  },
+  {
+   "id": "gas-cryogenic-plant",
+   "name": "Gas Cryogenic Plant",
+   "kind": "machine",
+   "description": "A big sphere that can cool down and separate water-free gas into more useful products (notably, methane). Can also refine NGL, Tail gas and liquefy Methane into LNG.\n\nHas an in-built cooler (quite weak, can't do more than -45 efficiently). For optimal use, you need to use external coolant (such as Nitrogen)\n\nFull guide in the Recipe Book.",
+   "category": "Factories",
+   "unlockedBy": "gas-refining",
+   "variantOf": null,
+   "limited": false,
+   "tier": 2,
+   "cost": 300000,
+   "size": {
+    "w": 24,
+    "l": 20
+   },
+   "pollutionPerHour": 0,
+   "sources": [
+    {
+     "wiki": "miraheze",
+     "url": "https://industrialist.miraheze.org/wiki/Gas_Cryogenic_Plant",
+     "page": "Gas Cryogenic Plant",
+     "revisionId": 46223,
+     "fetchedAt": "2026-12-17T19:46:26.099Z"
+    }
+   ],
+   "verify": []
+  },
+  {
+   "id": "gas-turbine-air-intake1",
+   "name": "Gas Turbine Air Intake1",
+   "kind": "building",
+   "description": "Gas Turbine Air Intake. The final component of the gas turbine which ends the air input chain. More air inputs = generally more air (up to a point). The amount of air intakes that are needed depends on your compressor count and fuel choice.",
+   "category": "Modular",
+   "unlockedBy": "gas-turbines",
+   "variantOf": null,
+   "limited": false,
+   "tier": 3,
+   "cost": 50000,
+   "size": {
+    "w": 8,
+    "l": 4
+   },
+   "pollutionPerHour": 0,
+   "sources": [
+    {
+     "wiki": "miraheze",
+     "url": "https://industrialist.miraheze.org/wiki/Gas_Turbine_Air_Intake1",
+     "page": "Gas Turbine Air Intake1",
+     "revisionId": 46455,
+     "fetchedAt": "2026-12-17T19:46:35.123Z"
+    }
+   ],
+   "verify": []
+  },
+  {
+   "id": "gas-turbine-air-intake2",
+   "name": "Gas Turbine Air Intake2",
+   "kind": "building",
+   "description": "Gas Turbine Air Intake. More air inputs = generally more air (up to a point). The amount of air intakes that are needed depends on your compressor count and fuel choice",
+   "category": "Modular",
+   "unlockedBy": "gas-turbines",
+   "variantOf": null,
+   "limited": false,
+   "tier": 3,
+   "cost": 100000,
+   "size": {
+    "w": 8,
+    "l": 4
+   },
+   "pollutionPerHour": 0,
+   "sources": [
+    {
+     "wiki": "miraheze",
+     "url": "https://industrialist.miraheze.org/wiki/Gas_Turbine_Air_Intake2",
+     "page": "Gas Turbine Air Intake2",
+     "revisionId": 46113,
+     "fetchedAt": "2026-12-17T19:46:35.124Z"
+    }
+   ],
+   "verify": []
+  },
+  {
+   "id": "gas-turbine-blades",
+   "name": "Gas Turbine Blades",
+   "kind": "building",
+   "description": "Gas Turbine Blades. Operate similarly to how a steam turbine's blades operate. High pressure gas hits its blades which in turn makes it spin. This is the way your gas turbine extracts energy from compressed air that has been heated by fuel. More turbines = generally more energy extraction, BUT turbine blades contribute a lot to the total friction cost of the turbine, so too many = bad. A good starting amount is 3-4 blades.",
+   "category": "Modular",
+   "unlockedBy": "gas-turbines",
+   "variantOf": null,
+   "limited": false,
+   "tier": 3,
+   "cost": 600000,
+   "size": {
+    "w": 8,
+    "l": 6
+   },
+   "pollutionPerHour": 0,
+   "sources": [
+    {
+     "wiki": "miraheze",
+     "url": "https://industrialist.miraheze.org/wiki/Gas_Turbine_Blades",
+     "page": "Gas Turbine Blades",
+     "revisionId": 46025,
+     "fetchedAt": "2026-12-17T19:46:35.125Z"
+    }
+   ],
+   "verify": []
+  },
+  {
+   "id": "gas-turbine-combustion-chamber1",
+   "name": "Gas Turbine Combustion Chamber1",
+   "kind": "building",
+   "description": "Gas Turbine Combustion Chamber. Functionally identical to Combustion Chamber 2, just a mirrored version.\nCan burn any liquid fuel. Fuels generally fall into a few categories: Gasses (such as methane) burn the easiest and at lowest temperatures, but due to that wont reach super high temperatures. Gasolines burn at intermediary temperatures, while Diesels and oils - at very high temperatures.\nFuels burn inefficiently if the temperature or pressure is not right. The combustion chamber tells you this in its monitor display if it is very inefficient. Experimentation is advised!",
+   "category": "Modular",
+   "unlockedBy": "gas-turbines",
+   "variantOf": null,
+   "limited": false,
+   "tier": 3,
+   "cost": 500000,
+   "size": {
+    "w": 8,
+    "l": 6
+   },
+   "pollutionPerHour": 0,
+   "sources": [
+    {
+     "wiki": "miraheze",
+     "url": "https://industrialist.miraheze.org/wiki/Gas_Turbine_Combustion_Chamber1",
+     "page": "Gas Turbine Combustion Chamber1",
+     "revisionId": 46430,
+     "fetchedAt": "2026-12-17T19:46:35.126Z"
+    }
+   ],
+   "verify": []
+  },
+  {
+   "id": "gas-turbine-combustion-chamber2",
+   "name": "Gas Turbine Combustion Chamber2",
+   "kind": "building",
+   "description": "Gas Turbine Combustion Chamber. Functionally identical to Combustion Chamber 1, just a mirrored version.\nCan burn any liquid fuel. Fuels generally fall into a few categories: Gasses (such as methane) burn the easiest and at lowest temperatures, but due to that wont reach super high temperatures. Gasoline burn at intermediary temperatures, while Diesels and oils - at very high temperatures.\nFuels burn inefficiently if the temperature or pressure is not right. The combustion chamber tells you this in its monitor display if it is very inefficient. Experimentation is advised!",
+   "category": "Modular",
+   "unlockedBy": "gas-turbines",
+   "variantOf": null,
+   "limited": false,
+   "tier": 3,
+   "cost": 500000,
+   "size": {
+    "w": 8,
+    "l": 6
+   },
+   "pollutionPerHour": 0,
+   "sources": [
+    {
+     "wiki": "miraheze",
+     "url": "https://industrialist.miraheze.org/wiki/Gas_Turbine_Combustion_Chamber2",
+     "page": "Gas Turbine Combustion Chamber2",
+     "revisionId": 46181,
+     "fetchedAt": "2026-12-17T19:46:35.127Z"
+    }
+   ],
+   "verify": []
+  },
+  {
+   "id": "gas-turbine-exhaust",
+   "name": "Gas Turbine Exhaust",
+   "kind": "building",
+   "description": "Gas Turbine Exhaust. This is where all of the air and burn products exit. Darker exhaust tends to mean your turbine is more polluting. If there is visible flames, that may indicate poor efficiency of burn in combustion chambers and may need to be checked out. Though, sometimes, some burn while starting is normal and expected.",
+   "category": "Modular",
+   "unlockedBy": "gas-turbines",
+   "variantOf": null,
+   "limited": false,
+   "tier": 3,
+   "cost": 500000,
+   "size": {
+    "w": 8,
+    "l": 6
+   },
+   "pollutionPerHour": null,
+   "sources": [
+    {
+     "wiki": "miraheze",
+     "url": "https://industrialist.miraheze.org/wiki/Gas_Turbine_Exhaust",
+     "page": "Gas Turbine Exhaust",
+     "revisionId": 46429,
+     "fetchedAt": "2026-12-17T19:46:35.128Z"
+    }
+   ],
+   "verify": []
+  },
+  {
+   "id": "gas-turbine-generator",
+   "name": "Gas Turbine Generator",
+   "kind": "building",
+   "description": "This is the main brain of the entire gas turbine. It acts as both the starter and the generator for the entire turbine. Contains a monitor which helps with assembly and running of the turbine.\n\nExperimentation with designs and setups is highly advised!\n\nFull guide in the Recipe Book.",
+   "category": "Modular",
+   "unlockedBy": "gas-turbines",
+   "variantOf": null,
+   "limited": false,
+   "tier": 3,
+   "cost": 2500000,
+   "size": {
+    "w": 14,
+    "l": 8
+   },
+   "pollutionPerHour": 0,
+   "sources": [
+    {
+     "wiki": "miraheze",
+     "url": "https://industrialist.miraheze.org/wiki/Gas_Turbine_Generator",
+     "page": "Gas Turbine Generator",
+     "revisionId": 46100,
+     "fetchedAt": "2026-12-17T19:46:35.129Z"
+    }
+   ],
+   "verify": []
+  },
+  {
+   "id": "gas-turbine-heat-exchanger",
+   "name": "Gas Turbine Heat Exchanger",
+   "kind": "building",
+   "description": "Optional boiler attachment that goes after turbines and before the exhaust. It can recover any heat that would generally be lost as exhaust otherwise. Coolant should be water (ideally: Distilled Water). Hot distilled water can then be run to power modular turbines after making steam using Heat Exchangers.",
+   "category": "Modular",
+   "unlockedBy": "gas-turbines",
+   "variantOf": null,
+   "limited": false,
+   "tier": 3,
+   "cost": 400000,
+   "size": {
+    "w": 8,
+    "l": 6
+   },
+   "pollutionPerHour": 0,
+   "sources": [
+    {
+     "wiki": "miraheze",
+     "url": "https://industrialist.miraheze.org/wiki/Gas_Turbine_Heat_Exchanger",
+     "page": "Gas Turbine Heat Exchanger",
+     "revisionId": 46068,
+     "fetchedAt": "2026-12-17T19:46:35.130Z"
+    }
+   ],
+   "verify": []
+  },
+  {
+   "id": "gas-turbine-large-compressor",
+   "name": "Gas Turbine Large Compressor",
+   "kind": "building",
+   "description": "Gas Turbine Large Compressor. A transition from air inputs to compressors. It counts as one ordinary medium compressor. A large compressor is mandatory for every gas turbine. You may only have one in a gas turbine as well.",
+   "category": "Modular",
+   "unlockedBy": "gas-turbines",
+   "variantOf": null,
+   "limited": false,
+   "tier": 3,
+   "cost": 600000,
+   "size": {
+    "w": 10,
+    "l": 8
+   },
+   "pollutionPerHour": 0,
+   "sources": [
+    {
+     "wiki": "miraheze",
+     "url": "https://industrialist.miraheze.org/wiki/Gas_Turbine_Large_Compressor",
+     "page": "Gas Turbine Large Compressor",
+     "revisionId": 46214,
+     "fetchedAt": "2026-12-17T19:46:35.131Z"
+    }
+   ],
+   "verify": []
+  },
+  {
+   "id": "gas-turbine-medium-compressor",
+   "name": "Gas Turbine Medium Compressor",
+   "kind": "building",
+   "description": "Gas Turbine Compressor. Spins very fast and compresses the air input. More compressors = higher compression ratio (higher pressure achieved), but a lot more load for the turbine to keep the compressors spinning. High pressure is important for good fuel burn (especially if the fuel is a liquid).",
+   "category": "Modular",
+   "unlockedBy": "gas-turbines",
+   "variantOf": null,
+   "limited": false,
+   "tier": 3,
+   "cost": 300000,
+   "size": {
+    "w": 8,
+    "l": 6
+   },
+   "pollutionPerHour": 0,
+   "sources": [
+    {
+     "wiki": "miraheze",
+     "url": "https://industrialist.miraheze.org/wiki/Gas_Turbine_Medium_Compressor",
+     "page": "Gas Turbine Medium Compressor",
+     "revisionId": 46198,
+     "fetchedAt": "2026-12-17T19:46:35.133Z"
     }
    ],
    "verify": []
@@ -2067,17 +2406,26 @@
     "w": 2,
     "l": 2
    },
-   "pollutionPerHour": 0.648,
+   "pollutionPerHour": [
+    0.02,
+    6.48
+   ],
    "sources": [
     {
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Gasoline_Generator",
      "page": "Gasoline Generator",
-     "revisionId": 42322,
-     "fetchedAt": "2026-10-11T01:03:29.695Z"
+     "revisionId": 46340,
+     "fetchedAt": "2026-12-17T19:46:26.102Z"
     }
    ],
-   "verify": []
+   "verify": [
+    {
+     "field": "pollutionPerHour",
+     "reason": "approximatif",
+     "detail": "plage 0.02-6.48%/h"
+    }
+   ]
   },
   {
    "id": "geothermal-well",
@@ -2100,8 +2448,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Geothermal_Well",
      "page": "Geothermal Well",
-     "revisionId": 43018,
-     "fetchedAt": "2026-10-11T01:03:31.167Z"
+     "revisionId": 44650,
+     "fetchedAt": "2026-12-10T19:48:24.120Z"
     }
    ],
    "verify": []
@@ -2127,8 +2475,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Gold_Acid_Refinery",
      "page": "Gold Acid Refinery",
-     "revisionId": 43189,
-     "fetchedAt": "2026-10-11T01:03:31.168Z"
+     "revisionId": 44652,
+     "fetchedAt": "2026-12-10T19:48:24.121Z"
     }
    ],
    "verify": []
@@ -2154,8 +2502,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Gold_Fluid_Storage_Silo",
      "page": "Gold Fluid Storage Silo",
-     "revisionId": 41964,
-     "fetchedAt": "2026-10-11T02:15:46.154Z"
+     "revisionId": 44654,
+     "fetchedAt": "2026-12-10T19:48:37.910Z"
     }
    ],
    "verify": []
@@ -2181,8 +2529,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Gold_Item_Storage_Silo",
      "page": "Gold Item Storage Silo",
-     "revisionId": 41963,
-     "fetchedAt": "2026-10-11T02:15:46.155Z"
+     "revisionId": 44655,
+     "fetchedAt": "2026-12-10T19:48:37.911Z"
     }
    ],
    "verify": []
@@ -2191,7 +2539,7 @@
    "id": "grinder",
    "name": "Grinder",
    "kind": "machine",
-   "description": "Grinds coal into black dye. Outputs paper if water and oak logs have been input.",
+   "description": "Grinds ores and other materials into their crushed up variants!\n\nWho could have guessed a grinder grinds?",
    "category": "Factories",
    "unlockedBy": "grinder",
    "variantOf": null,
@@ -2208,8 +2556,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Grinder",
      "page": "Grinder",
-     "revisionId": 42006,
-     "fetchedAt": "2026-10-11T01:03:31.169Z"
+     "revisionId": 46040,
+     "fetchedAt": "2026-12-17T19:46:26.103Z"
     }
    ],
    "verify": []
@@ -2235,8 +2583,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Grinder_MK2",
      "page": "Grinder MK2",
-     "revisionId": 42865,
-     "fetchedAt": "2026-10-11T01:03:31.169Z"
+     "revisionId": 44657,
+     "fetchedAt": "2026-12-10T19:48:24.123Z"
     }
    ],
    "verify": []
@@ -2262,8 +2610,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Hand_Crank",
      "page": "Hand Crank",
-     "revisionId": 42907,
-     "fetchedAt": "2026-10-11T02:15:46.162Z"
+     "revisionId": 44659,
+     "fetchedAt": "2026-12-10T19:48:37.923Z"
     }
    ],
    "verify": []
@@ -2289,8 +2637,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Hand_Pump",
      "page": "Hand Pump",
-     "revisionId": 38950,
-     "fetchedAt": "2026-10-11T02:15:46.163Z"
+     "revisionId": 44661,
+     "fetchedAt": "2026-12-10T19:48:37.925Z"
     }
    ],
    "verify": []
@@ -2316,8 +2664,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Heat_Exchanger",
      "page": "Heat Exchanger",
-     "revisionId": 42611,
-     "fetchedAt": "2026-10-11T01:03:31.170Z"
+     "revisionId": 46421,
+     "fetchedAt": "2026-12-17T19:46:26.104Z"
     }
    ],
    "verify": []
@@ -2344,7 +2692,7 @@
      "url": "https://industrialist.miraheze.org/wiki/High_Pressure_Turbine",
      "page": "High Pressure Turbine",
      "revisionId": 43076,
-     "fetchedAt": "2026-10-11T02:15:46.164Z"
+     "fetchedAt": "2026-12-10T19:48:37.928Z"
     }
    ],
    "verify": []
@@ -2370,8 +2718,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/HMVT",
      "page": "HMVT",
-     "revisionId": 42868,
-     "fetchedAt": "2026-10-11T02:15:46.156Z"
+     "revisionId": 44663,
+     "fetchedAt": "2026-12-10T19:48:37.912Z"
     }
    ],
    "verify": []
@@ -2398,7 +2746,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Huge_Spotlight",
      "page": "Huge Spotlight",
      "revisionId": 38124,
-     "fetchedAt": "2026-10-11T02:15:46.165Z"
+     "fetchedAt": "2026-12-10T19:48:37.930Z"
     }
    ],
    "verify": []
@@ -2424,8 +2772,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Huge_Truck_Depot",
      "page": "Huge Truck Depot",
-     "revisionId": 43188,
-     "fetchedAt": "2026-10-11T02:15:46.165Z"
+     "revisionId": 44665,
+     "fetchedAt": "2026-12-10T19:48:37.931Z"
     }
    ],
    "verify": []
@@ -2451,8 +2799,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/HV_Battery",
      "page": "HV Battery",
-     "revisionId": 42422,
-     "fetchedAt": "2026-10-11T02:15:46.157Z"
+     "revisionId": 44977,
+     "fetchedAt": "2026-12-10T19:48:37.914Z"
     }
    ],
    "verify": []
@@ -2478,8 +2826,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/HV_Battery_MK2",
      "page": "HV Battery MK2",
-     "revisionId": 43161,
-     "fetchedAt": "2026-10-11T02:15:46.157Z"
+     "revisionId": 46348,
+     "fetchedAt": "2026-12-17T19:46:35.134Z"
     }
    ],
    "verify": []
@@ -2505,8 +2853,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/HV_Pole",
      "page": "HV Pole",
-     "revisionId": 42881,
-     "fetchedAt": "2026-10-11T02:15:46.158Z"
+     "revisionId": 44669,
+     "fetchedAt": "2026-12-10T19:48:37.916Z"
     }
    ],
    "verify": []
@@ -2532,8 +2880,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/HV_Power_Control",
      "page": "HV Power Control",
-     "revisionId": 43371,
-     "fetchedAt": "2026-10-11T02:15:46.159Z"
+     "revisionId": 44670,
+     "fetchedAt": "2026-12-10T19:48:37.918Z"
     }
    ],
    "verify": []
@@ -2560,7 +2908,7 @@
      "url": "https://industrialist.miraheze.org/wiki/HV_Power_Dump",
      "page": "HV Power Dump",
      "revisionId": 41916,
-     "fetchedAt": "2026-10-11T02:15:46.160Z"
+     "fetchedAt": "2026-12-10T19:48:37.919Z"
     }
    ],
    "verify": []
@@ -2586,8 +2934,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/HV_Transformer",
      "page": "HV Transformer",
-     "revisionId": 42099,
-     "fetchedAt": "2026-10-11T02:15:46.161Z"
+     "revisionId": 46310,
+     "fetchedAt": "2026-12-17T19:46:35.135Z"
     }
    ],
    "verify": []
@@ -2614,7 +2962,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Inclined_Light",
      "page": "Inclined Light",
      "revisionId": 40657,
-     "fetchedAt": "2026-10-11T02:15:46.166Z"
+     "fetchedAt": "2026-12-10T19:48:37.934Z"
     }
    ],
    "verify": []
@@ -2641,7 +2989,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Inclined_Light2",
      "page": "Inclined Light2",
      "revisionId": 40659,
-     "fetchedAt": "2026-10-11T02:15:47.480Z"
+     "fetchedAt": "2026-12-10T19:48:39.637Z"
     }
    ],
    "verify": []
@@ -2658,8 +3006,8 @@
    "tier": 3,
    "cost": 150000,
    "size": {
-    "w": 8,
-    "l": 5
+    "w": 16,
+    "l": 10
    },
    "pollutionPerHour": 0.32,
    "sources": [
@@ -2667,29 +3015,11 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Industrial_Diesel_Refinery",
      "page": "Industrial Diesel Refinery",
-     "revisionId": 43190,
-     "fetchedAt": "2026-10-11T01:03:31.171Z"
+     "revisionId": 46397,
+     "fetchedAt": "2026-12-17T19:46:26.105Z"
     }
    ],
-   "verify": [
-    {
-     "field": "unlockedBy",
-     "reason": "contradiction",
-     "detail": "RS/Data : « Industrial Diesel Refining » ; infobox : « Industrial Diesel Refinery »",
-     "alternatives": [
-      {
-       "value": "Industrial Diesel Refinery",
-       "source": {
-        "wiki": "miraheze",
-        "url": "https://industrialist.miraheze.org/wiki/Industrial_Diesel_Refinery",
-        "page": "Industrial Diesel Refinery",
-        "revisionId": 43190,
-        "fetchedAt": "2026-10-11T01:03:31.171Z"
-       }
-      }
-     ]
-    }
-   ]
+   "verify": []
   },
   {
    "id": "industrial-drill",
@@ -2712,8 +3042,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Industrial_Drill",
      "page": "Industrial Drill",
-     "revisionId": 42047,
-     "fetchedAt": "2026-10-11T01:03:31.172Z"
+     "revisionId": 44673,
+     "fetchedAt": "2026-12-10T19:48:24.126Z"
     }
    ],
    "verify": [
@@ -2736,8 +3066,8 @@
    "tier": 3,
    "cost": 1000000,
    "size": {
-    "w": 12,
-    "l": 12
+    "w": 6,
+    "l": 6
    },
    "pollutionPerHour": 0.158,
    "sources": [
@@ -2745,8 +3075,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Industrial_Electric_Furnace",
      "page": "Industrial Electric Furnace",
-     "revisionId": 43034,
-     "fetchedAt": "2026-10-11T01:03:31.173Z"
+     "revisionId": 44674,
+     "fetchedAt": "2026-12-10T19:48:24.127Z"
     }
    ],
    "verify": []
@@ -2772,8 +3102,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Industrial_Firebox",
      "page": "Industrial Firebox",
-     "revisionId": 38141,
-     "fetchedAt": "2026-10-11T01:03:31.174Z"
+     "revisionId": 46422,
+     "fetchedAt": "2026-12-17T19:46:26.107Z"
     }
    ],
    "verify": []
@@ -2799,8 +3129,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Industrial_Kiln",
      "page": "Industrial Kiln",
-     "revisionId": 39164,
-     "fetchedAt": "2026-10-11T01:03:31.175Z"
+     "revisionId": 44677,
+     "fetchedAt": "2026-12-10T19:48:24.129Z"
     }
    ],
    "verify": []
@@ -2826,8 +3156,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Industrial_Oil_Separator",
      "page": "Industrial Oil Separator",
-     "revisionId": 42953,
-     "fetchedAt": "2026-10-11T01:03:31.177Z"
+     "revisionId": 44678,
+     "fetchedAt": "2026-12-10T19:48:24.131Z"
     }
    ],
    "verify": []
@@ -2853,8 +3183,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Industrial_Plastic_Molder",
      "page": "Industrial Plastic Molder",
-     "revisionId": 43428,
-     "fetchedAt": "2026-10-11T01:03:31.178Z"
+     "revisionId": 44679,
+     "fetchedAt": "2026-12-10T19:48:24.132Z"
     }
    ],
    "verify": []
@@ -2867,7 +3197,7 @@
    "category": "Factories",
    "unlockedBy": null,
    "variantOf": null,
-   "limited": true,
+   "limited": false,
    "tier": 3,
    "cost": 150000,
    "size": {
@@ -2880,8 +3210,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Industrial_Press",
      "page": "Industrial Press",
-     "revisionId": 40265,
-     "fetchedAt": "2026-10-11T01:03:31.179Z"
+     "revisionId": 44680,
+     "fetchedAt": "2026-12-10T19:48:24.133Z"
     }
    ],
    "verify": [
@@ -2913,8 +3243,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Industrial_Roller",
      "page": "Industrial Roller",
-     "revisionId": 38832,
-     "fetchedAt": "2026-10-11T01:03:31.180Z"
+     "revisionId": 46431,
+     "fetchedAt": "2026-12-17T19:46:26.108Z"
     }
    ],
    "verify": []
@@ -2940,8 +3270,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Industrial_Sawmill",
      "page": "Industrial Sawmill",
-     "revisionId": 42825,
-     "fetchedAt": "2026-10-11T01:03:31.182Z"
+     "revisionId": 44682,
+     "fetchedAt": "2026-12-10T19:48:24.137Z"
     }
    ],
    "verify": []
@@ -2967,8 +3297,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Ingot_Molder",
      "page": "Ingot Molder",
-     "revisionId": 40978,
-     "fetchedAt": "2026-10-11T01:03:31.182Z"
+     "revisionId": 44919,
+     "fetchedAt": "2026-12-10T19:48:24.139Z"
     }
    ],
    "verify": []
@@ -2995,7 +3325,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Intermediate_Pressure_Turbine",
      "page": "Intermediate Pressure Turbine",
      "revisionId": 38151,
-     "fetchedAt": "2026-10-11T02:15:47.484Z"
+     "fetchedAt": "2026-12-10T19:48:39.640Z"
     }
    ],
    "verify": []
@@ -3021,8 +3351,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Iron_Drill",
      "page": "Iron Drill",
-     "revisionId": 41765,
-     "fetchedAt": "2026-10-11T01:03:31.183Z"
+     "revisionId": 45118,
+     "fetchedAt": "2026-12-10T19:48:24.140Z"
     }
    ],
    "verify": []
@@ -3049,7 +3379,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Item_Meter",
      "page": "Item Meter",
      "revisionId": 38154,
-     "fetchedAt": "2026-10-11T02:15:47.485Z"
+     "fetchedAt": "2026-12-10T19:48:39.642Z"
     }
    ],
    "verify": []
@@ -3072,8 +3402,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Pipes",
      "page": "Pipes",
-     "revisionId": 42862,
-     "fetchedAt": "2026-10-12T07:24:00.787Z",
+     "revisionId": 44868,
+     "fetchedAt": "2026-12-10T19:48:45.843Z",
      "note": "page commune à plusieurs bâtiments (« Pipes ») : valeurs non reprises"
     }
    ],
@@ -3097,8 +3427,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Pipes",
      "page": "Pipes",
-     "revisionId": 42862,
-     "fetchedAt": "2026-10-12T07:24:00.787Z",
+     "revisionId": 44868,
+     "fetchedAt": "2026-12-10T19:48:45.843Z",
      "note": "page commune à plusieurs bâtiments (« Pipes ») : valeurs non reprises"
     }
    ],
@@ -3125,8 +3455,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Kiln",
      "page": "Kiln",
-     "revisionId": 43142,
-     "fetchedAt": "2026-10-11T01:03:31.184Z"
+     "revisionId": 44687,
+     "fetchedAt": "2026-12-10T19:48:25.639Z"
     }
    ],
    "verify": []
@@ -3135,7 +3465,7 @@
    "id": "large-diesel-engine",
    "name": "Large Diesel Engine",
    "kind": "machine",
-   "description": "Burns any diesel into power. Burns diesel faster than the normal one but requires more inputs.\nAlways consumes 20 Water or 7.5 Filtered Water\n(Filtered Water gives power boost by 1MMF/s)",
+   "description": "Burns any diesel into power.\n(Burns diesel faster than the normal one but requires more inputs.)\n\nAlways consumes 20 Water or 7.5 Filtered Water or 15 Distilled Water\n(Filtered/Distilled Water gives power boost by 1 MMF/s).\nDistilled Water reduces pollution",
    "category": "Power",
    "unlockedBy": "large-diesel-engine",
    "variantOf": null,
@@ -3155,8 +3485,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Large_Diesel_Engine",
      "page": "Large Diesel Engine",
-     "revisionId": 43068,
-     "fetchedAt": "2026-10-11T01:03:31.186Z"
+     "revisionId": 45970,
+     "fetchedAt": "2026-12-17T19:46:26.110Z"
     }
    ],
    "verify": [
@@ -3185,8 +3515,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Pipes",
      "page": "Pipes",
-     "revisionId": 42862,
-     "fetchedAt": "2026-10-12T07:24:00.787Z",
+     "revisionId": 44868,
+     "fetchedAt": "2026-12-10T19:48:45.843Z",
      "note": "page commune à plusieurs bâtiments (« Pipes ») : valeurs non reprises"
     }
    ],
@@ -3210,8 +3540,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Pipes",
      "page": "Pipes",
-     "revisionId": 42862,
-     "fetchedAt": "2026-10-12T07:24:00.787Z",
+     "revisionId": 44868,
+     "fetchedAt": "2026-12-10T19:48:45.843Z",
      "note": "page commune à plusieurs bâtiments (« Pipes ») : valeurs non reprises"
     }
    ],
@@ -3235,8 +3565,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Pipes",
      "page": "Pipes",
-     "revisionId": 42862,
-     "fetchedAt": "2026-10-12T07:24:00.787Z",
+     "revisionId": 44868,
+     "fetchedAt": "2026-12-10T19:48:45.843Z",
      "note": "page commune à plusieurs bâtiments (« Pipes ») : valeurs non reprises"
     }
    ],
@@ -3260,8 +3590,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Pipes",
      "page": "Pipes",
-     "revisionId": 42862,
-     "fetchedAt": "2026-10-12T07:24:00.787Z",
+     "revisionId": 44868,
+     "fetchedAt": "2026-12-10T19:48:45.843Z",
      "note": "page commune à plusieurs bâtiments (« Pipes ») : valeurs non reprises"
     }
    ],
@@ -3285,8 +3615,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Pipes",
      "page": "Pipes",
-     "revisionId": 42862,
-     "fetchedAt": "2026-10-12T07:24:00.787Z",
+     "revisionId": 44868,
+     "fetchedAt": "2026-12-10T19:48:45.843Z",
      "note": "page commune à plusieurs bâtiments (« Pipes ») : valeurs non reprises"
     }
    ],
@@ -3310,8 +3640,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Pipes",
      "page": "Pipes",
-     "revisionId": 42862,
-     "fetchedAt": "2026-10-12T07:24:00.787Z",
+     "revisionId": 44868,
+     "fetchedAt": "2026-12-10T19:48:45.843Z",
      "note": "page commune à plusieurs bâtiments (« Pipes ») : valeurs non reprises"
     }
    ],
@@ -3335,8 +3665,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Pipes",
      "page": "Pipes",
-     "revisionId": 42862,
-     "fetchedAt": "2026-10-12T07:24:00.787Z",
+     "revisionId": 44868,
+     "fetchedAt": "2026-12-10T19:48:45.843Z",
      "note": "page commune à plusieurs bâtiments (« Pipes ») : valeurs non reprises"
     }
    ],
@@ -3360,8 +3690,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Pipes",
      "page": "Pipes",
-     "revisionId": 42862,
-     "fetchedAt": "2026-10-12T07:24:00.787Z",
+     "revisionId": 44868,
+     "fetchedAt": "2026-12-10T19:48:45.843Z",
      "note": "page commune à plusieurs bâtiments (« Pipes ») : valeurs non reprises"
     }
    ],
@@ -3385,8 +3715,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Pipes",
      "page": "Pipes",
-     "revisionId": 42862,
-     "fetchedAt": "2026-10-12T07:24:00.787Z",
+     "revisionId": 44868,
+     "fetchedAt": "2026-12-10T19:48:45.843Z",
      "note": "page commune à plusieurs bâtiments (« Pipes ») : valeurs non reprises"
     }
    ],
@@ -3413,8 +3743,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Large_Liquid_Truck_Depot",
      "page": "Large Liquid Truck Depot",
-     "revisionId": 42610,
-     "fetchedAt": "2026-10-11T02:15:47.487Z"
+     "revisionId": 44690,
+     "fetchedAt": "2026-12-10T19:48:39.645Z"
     }
    ],
    "verify": []
@@ -3440,8 +3770,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Large_Pumpjack",
      "page": "Large Pumpjack",
-     "revisionId": 41962,
-     "fetchedAt": "2026-10-11T01:03:32.691Z"
+     "revisionId": 44691,
+     "fetchedAt": "2026-12-10T19:48:25.643Z"
     }
    ],
    "verify": []
@@ -3467,8 +3797,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Large_Turbine",
      "page": "Large Turbine",
-     "revisionId": 42633,
-     "fetchedAt": "2026-10-11T02:15:47.488Z"
+     "revisionId": 44850,
+     "fetchedAt": "2026-12-10T19:48:39.647Z"
     }
    ],
    "verify": []
@@ -3494,8 +3824,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Lathe",
      "page": "Lathe",
-     "revisionId": 41980,
-     "fetchedAt": "2026-10-11T01:03:32.692Z"
+     "revisionId": 46424,
+     "fetchedAt": "2026-12-17T19:46:26.112Z"
     }
    ],
    "verify": []
@@ -3522,7 +3852,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Light",
      "page": "Light",
      "revisionId": 38165,
-     "fetchedAt": "2026-10-11T02:15:47.489Z"
+     "fetchedAt": "2026-12-10T19:48:39.649Z"
     }
    ],
    "verify": []
@@ -3549,7 +3879,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Light2",
      "page": "Light2",
      "revisionId": 38941,
-     "fetchedAt": "2026-10-11T02:15:47.490Z"
+     "fetchedAt": "2026-12-10T19:48:39.650Z"
     }
    ],
    "verify": []
@@ -3558,7 +3888,7 @@
    "id": "liquid-boiler",
    "name": "Liquid Boiler",
    "kind": "machine",
-   "description": "Super-heats fluids to near-boiling temperatures (mostly for producing hot Crude Oil).",
+   "description": "Super-heats fluids to near-boiling temperatures (Mostly for producing hot (600) Crude Oil).",
    "category": "Factories",
    "unlockedBy": "oil-refining",
    "variantOf": null,
@@ -3575,8 +3905,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Liquid_Boiler",
      "page": "Liquid Boiler",
-     "revisionId": 38168,
-     "fetchedAt": "2026-10-11T01:03:32.693Z"
+     "revisionId": 45714,
+     "fetchedAt": "2026-12-10T19:48:25.645Z"
     }
    ],
    "verify": []
@@ -3602,8 +3932,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Liquid_Burner",
      "page": "Liquid Burner",
-     "revisionId": 43195,
-     "fetchedAt": "2026-10-11T02:15:47.491Z"
+     "revisionId": 44697,
+     "fetchedAt": "2026-12-10T19:48:39.651Z"
     }
    ],
    "verify": [
@@ -3618,8 +3948,8 @@
         "wiki": "miraheze",
         "url": "https://industrialist.miraheze.org/wiki/Liquid_Burner",
         "page": "Liquid Burner",
-        "revisionId": 43195,
-        "fetchedAt": "2026-10-11T02:15:47.491Z"
+        "revisionId": 44697,
+        "fetchedAt": "2026-12-10T19:48:39.651Z"
        }
       }
      ]
@@ -3647,8 +3977,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Liquid_Dump",
      "page": "Liquid Dump",
-     "revisionId": 42319,
-     "fetchedAt": "2026-10-11T02:15:47.492Z"
+     "revisionId": 44857,
+     "fetchedAt": "2026-12-10T19:48:39.653Z"
     }
    ],
    "verify": []
@@ -3674,8 +4004,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Liquid_Truck_Depot",
      "page": "Liquid Truck Depot",
-     "revisionId": 42609,
-     "fetchedAt": "2026-10-11T02:15:47.493Z"
+     "revisionId": 44856,
+     "fetchedAt": "2026-12-10T19:48:39.654Z"
     }
    ],
    "verify": []
@@ -3701,8 +4031,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Lithium_Brine_Extractor",
      "page": "Lithium Brine Extractor",
-     "revisionId": 43394,
-     "fetchedAt": "2026-10-11T01:03:32.694Z"
+     "revisionId": 46393,
+     "fetchedAt": "2026-12-17T19:46:26.114Z"
     }
    ],
    "verify": []
@@ -3728,35 +4058,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Lithium_Ore_Drill",
      "page": "Lithium Ore Drill",
-     "revisionId": 38173,
-     "fetchedAt": "2026-10-11T01:03:32.695Z"
-    }
-   ],
-   "verify": []
-  },
-  {
-   "id": "lng-plant",
-   "name": "LNG Plant",
-   "kind": "machine",
-   "description": "Converts Gas into Liquid Gas (LNG) which can then be sold.",
-   "category": "Factories",
-   "unlockedBy": "lng-plant",
-   "variantOf": null,
-   "limited": false,
-   "tier": 3,
-   "cost": 1250000,
-   "size": {
-    "w": 22,
-    "l": 14
-   },
-   "pollutionPerHour": 0,
-   "sources": [
-    {
-     "wiki": "miraheze",
-     "url": "https://industrialist.miraheze.org/wiki/LNG_Plant",
-     "page": "LNG Plant",
-     "revisionId": 42404,
-     "fetchedAt": "2026-10-11T01:03:31.185Z"
+     "revisionId": 44701,
+     "fetchedAt": "2026-12-10T19:48:25.647Z"
     }
    ],
    "verify": []
@@ -3782,8 +4085,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Logic_Adder",
      "page": "Logic Adder",
-     "revisionId": 42324,
-     "fetchedAt": "2026-10-11T02:15:47.494Z"
+     "revisionId": 44225,
+     "fetchedAt": "2026-12-10T19:48:39.655Z"
     }
    ],
    "verify": []
@@ -3809,8 +4112,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Logic_Assembler",
      "page": "Logic Assembler",
-     "revisionId": 43235,
-     "fetchedAt": "2026-10-11T01:03:32.696Z"
+     "revisionId": 44703,
+     "fetchedAt": "2026-12-10T19:48:25.649Z"
     }
    ],
    "verify": []
@@ -3837,7 +4140,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Logic_Breaker",
      "page": "Logic Breaker",
      "revisionId": 41925,
-     "fetchedAt": "2026-10-11T02:15:47.494Z"
+     "fetchedAt": "2026-12-10T19:48:39.656Z"
     }
    ],
    "verify": []
@@ -3854,7 +4157,7 @@
    "tier": 1,
    "cost": 5000,
    "size": {
-    "w": 2,
+    "w": 1,
     "l": 2
    },
    "pollutionPerHour": 0,
@@ -3863,8 +4166,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Logic_Button",
      "page": "Logic Button",
-     "revisionId": 42451,
-     "fetchedAt": "2026-10-11T02:15:47.495Z"
+     "revisionId": 45751,
+     "fetchedAt": "2026-12-17T19:46:35.136Z"
     }
    ],
    "verify": []
@@ -3891,7 +4194,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Logic_Clock",
      "page": "Logic Clock",
      "revisionId": 42290,
-     "fetchedAt": "2026-10-11T02:15:47.496Z"
+     "fetchedAt": "2026-12-10T19:48:39.658Z"
     }
    ],
    "verify": []
@@ -3908,8 +4211,8 @@
    "tier": 1,
    "cost": 50000,
    "size": {
-    "w": 4,
-    "l": 4
+    "w": 3,
+    "l": 3
    },
    "pollutionPerHour": 0,
    "sources": [
@@ -3917,8 +4220,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Logic_Dabble",
      "page": "Logic Dabble",
-     "revisionId": 42231,
-     "fetchedAt": "2026-10-11T02:15:47.497Z"
+     "revisionId": 45762,
+     "fetchedAt": "2026-12-17T19:46:35.137Z"
     }
    ],
    "verify": []
@@ -3936,7 +4239,7 @@
    "cost": 2000,
    "size": {
     "w": 1,
-    "l": 1
+    "l": 2
    },
    "pollutionPerHour": 0,
    "sources": [
@@ -3944,8 +4247,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Logic_Delay",
      "page": "Logic Delay",
-     "revisionId": 42301,
-     "fetchedAt": "2026-10-11T02:15:47.498Z"
+     "revisionId": 45761,
+     "fetchedAt": "2026-12-17T19:46:36.667Z"
     }
    ],
    "verify": []
@@ -3972,7 +4275,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Logic_Fluid_Pipe_Valve",
      "page": "Logic Fluid Pipe Valve",
      "revisionId": 39167,
-     "fetchedAt": "2026-10-11T02:15:47.498Z"
+     "fetchedAt": "2026-12-10T19:48:39.662Z"
     }
    ],
    "verify": []
@@ -3999,7 +4302,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Logic_Item_Pipe_Valve",
      "page": "Logic Item Pipe Valve",
      "revisionId": 39168,
-     "fetchedAt": "2026-10-11T02:15:47.499Z"
+     "fetchedAt": "2026-12-10T19:48:39.663Z"
     }
    ],
    "verify": []
@@ -4026,7 +4329,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Logic_Knot",
      "page": "Logic Knot",
      "revisionId": 39196,
-     "fetchedAt": "2026-10-11T02:15:47.500Z"
+     "fetchedAt": "2026-12-10T19:48:39.664Z"
     }
    ],
    "verify": []
@@ -4053,7 +4356,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Logic_Memory",
      "page": "Logic Memory",
      "revisionId": 39170,
-     "fetchedAt": "2026-10-11T02:15:49.189Z"
+     "fetchedAt": "2026-12-10T19:48:41.318Z"
     }
    ],
    "verify": []
@@ -4079,8 +4382,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Logic_Pole",
      "page": "Logic Pole",
-     "revisionId": 42560,
-     "fetchedAt": "2026-10-11T02:15:49.194Z"
+     "revisionId": 44704,
+     "fetchedAt": "2026-12-10T19:48:41.321Z"
     }
    ],
    "verify": []
@@ -4098,7 +4401,7 @@
    "cost": 2000,
    "size": {
     "w": 1,
-    "l": 1
+    "l": 2
    },
    "pollutionPerHour": 0,
    "sources": [
@@ -4106,8 +4409,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Logic_Pulse",
      "page": "Logic Pulse",
-     "revisionId": 38188,
-     "fetchedAt": "2026-10-11T02:15:49.195Z"
+     "revisionId": 45760,
+     "fetchedAt": "2026-12-17T19:46:36.669Z"
     }
    ],
    "verify": []
@@ -4124,7 +4427,7 @@
    "tier": 1,
    "cost": 1500,
    "size": {
-    "w": 2,
+    "w": 1,
     "l": 2
    },
    "pollutionPerHour": 0,
@@ -4133,8 +4436,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Logic_Random",
      "page": "Logic Random",
-     "revisionId": 42420,
-     "fetchedAt": "2026-10-11T02:15:49.195Z"
+     "revisionId": 45759,
+     "fetchedAt": "2026-12-17T19:46:36.670Z"
     }
    ],
    "verify": []
@@ -4151,7 +4454,7 @@
    "tier": 1,
    "cost": 12500,
    "size": {
-    "w": 2,
+    "w": 1,
     "l": 2
    },
    "pollutionPerHour": 0,
@@ -4160,8 +4463,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Logic_Relay",
      "page": "Logic Relay",
-     "revisionId": 43168,
-     "fetchedAt": "2026-10-11T02:15:49.196Z"
+     "revisionId": 45758,
+     "fetchedAt": "2026-12-17T19:46:36.673Z"
     }
    ],
    "verify": []
@@ -4178,7 +4481,7 @@
    "tier": 1,
    "cost": 2500,
    "size": {
-    "w": 2,
+    "w": 1,
     "l": 2
    },
    "pollutionPerHour": 0,
@@ -4187,8 +4490,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Logic_Switch",
      "page": "Logic Switch",
-     "revisionId": 42346,
-     "fetchedAt": "2026-10-11T02:15:49.197Z"
+     "revisionId": 45942,
+     "fetchedAt": "2026-12-17T19:46:36.674Z"
     }
    ],
    "verify": []
@@ -4211,8 +4514,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Pipes",
      "page": "Pipes",
-     "revisionId": 42862,
-     "fetchedAt": "2026-10-12T07:24:00.787Z",
+     "revisionId": 44868,
+     "fetchedAt": "2026-12-10T19:48:45.843Z",
      "note": "page commune à plusieurs bâtiments (« Pipes ») : valeurs non reprises"
     }
    ],
@@ -4236,8 +4539,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Pipes",
      "page": "Pipes",
-     "revisionId": 42862,
-     "fetchedAt": "2026-10-12T07:24:00.787Z",
+     "revisionId": 44868,
+     "fetchedAt": "2026-12-10T19:48:45.843Z",
      "note": "page commune à plusieurs bâtiments (« Pipes ») : valeurs non reprises"
     }
    ],
@@ -4261,8 +4564,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Pipes",
      "page": "Pipes",
-     "revisionId": 42862,
-     "fetchedAt": "2026-10-12T07:24:00.787Z",
+     "revisionId": 44868,
+     "fetchedAt": "2026-12-10T19:48:45.843Z",
      "note": "page commune à plusieurs bâtiments (« Pipes ») : valeurs non reprises"
     }
    ],
@@ -4286,8 +4589,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Pipes",
      "page": "Pipes",
-     "revisionId": 42862,
-     "fetchedAt": "2026-10-12T07:24:00.787Z",
+     "revisionId": 44868,
+     "fetchedAt": "2026-12-10T19:48:45.843Z",
      "note": "page commune à plusieurs bâtiments (« Pipes ») : valeurs non reprises"
     }
    ],
@@ -4315,7 +4618,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Low_Pressure_Turbine",
      "page": "Low Pressure Turbine",
      "revisionId": 42612,
-     "fetchedAt": "2026-10-11T02:15:49.197Z"
+     "fetchedAt": "2026-12-10T19:48:41.328Z"
     }
    ],
    "verify": []
@@ -4341,8 +4644,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/LV_Pole",
      "page": "LV Pole",
-     "revisionId": 42125,
-     "fetchedAt": "2026-10-11T02:15:47.486Z"
+     "revisionId": 44705,
+     "fetchedAt": "2026-12-10T19:48:39.643Z"
     }
    ],
    "verify": []
@@ -4368,8 +4671,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Medium_Fluid_Storage_Silo",
      "page": "Medium Fluid Storage Silo",
-     "revisionId": 42500,
-     "fetchedAt": "2026-10-11T02:15:49.199Z"
+     "revisionId": 46399,
+     "fetchedAt": "2026-12-17T19:46:36.675Z"
     }
    ],
    "verify": []
@@ -4395,8 +4698,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Medium_Item_Storage_Silo",
      "page": "Medium Item Storage Silo",
-     "revisionId": 38195,
-     "fetchedAt": "2026-10-11T02:15:49.200Z"
+     "revisionId": 44707,
+     "fetchedAt": "2026-12-10T19:48:41.333Z"
     }
    ],
    "verify": []
@@ -4422,8 +4725,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Metal_Sign",
      "page": "Metal Sign",
-     "revisionId": 39174,
-     "fetchedAt": "2026-10-11T02:15:49.200Z"
+     "revisionId": 44708,
+     "fetchedAt": "2026-12-10T19:48:41.335Z"
     }
    ],
    "verify": []
@@ -4449,8 +4752,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Mineshaft_Drill",
      "page": "Mineshaft Drill",
-     "revisionId": 42462,
-     "fetchedAt": "2026-10-11T02:15:49.201Z"
+     "revisionId": 46350,
+     "fetchedAt": "2026-12-17T19:46:36.676Z"
     }
    ],
    "verify": []
@@ -4477,7 +4780,7 @@
      "url": "https://industrialist.miraheze.org/wiki/MV_Battery",
      "page": "MV Battery",
      "revisionId": 39265,
-     "fetchedAt": "2026-10-11T02:15:49.198Z"
+     "fetchedAt": "2026-12-10T19:48:41.329Z"
     }
    ],
    "verify": []
@@ -4503,8 +4806,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/MV_Pole",
      "page": "MV Pole",
-     "revisionId": 42450,
-     "fetchedAt": "2026-10-11T02:15:49.199Z"
+     "revisionId": 44711,
+     "fetchedAt": "2026-12-10T19:48:41.331Z"
     }
    ],
    "verify": []
@@ -4519,9 +4822,9 @@
    "variantOf": null,
    "limited": false,
    "tier": 1,
-   "cost": 2500,
+   "cost": 5000,
    "size": {
-    "w": 2,
+    "w": 1,
     "l": 2
    },
    "pollutionPerHour": 0,
@@ -4530,8 +4833,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/NAND_Gate",
      "page": "NAND Gate",
-     "revisionId": 42295,
-     "fetchedAt": "2026-10-11T02:15:49.201Z"
+     "revisionId": 45757,
+     "fetchedAt": "2026-12-17T19:46:36.677Z"
     }
    ],
    "verify": []
@@ -4540,16 +4843,16 @@
    "id": "natural-gas-well",
    "name": "Natural Gas Well",
    "kind": "machine",
-   "description": "Pumps raw gas out of the ground which can be further refined afterwards.",
+   "description": "Pumps raw gas out of the ground which can be further refined afterwards.\nFeed a liquid booster (Nitrogen, Pressurized Nitrogen, Machine) and/or an item booster (Sand, Aggregate) to increase output.\nSand lowers liquid booster consumption by 50%. Check recipes to see how each combination of boosters compare.",
    "category": "Extractors",
    "unlockedBy": "natural-gas-well",
    "variantOf": null,
    "limited": false,
-   "tier": 3,
+   "tier": 2,
    "cost": 60000,
    "size": {
-    "w": 12,
-    "l": 12
+    "w": 16,
+    "l": 14
    },
    "pollutionPerHour": 0.432,
    "sources": [
@@ -4557,8 +4860,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Natural_Gas_Well",
      "page": "Natural Gas Well",
-     "revisionId": 42666,
-     "fetchedAt": "2026-10-11T01:03:32.696Z"
+     "revisionId": 46229,
+     "fetchedAt": "2026-12-17T19:46:26.115Z"
     }
    ],
    "verify": []
@@ -4575,7 +4878,7 @@
    "tier": 1,
    "cost": 5000,
    "size": {
-    "w": 2,
+    "w": 1,
     "l": 2
    },
    "pollutionPerHour": 0,
@@ -4584,8 +4887,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/NOR_Gate",
      "page": "NOR Gate",
-     "revisionId": 42288,
-     "fetchedAt": "2026-10-11T02:15:49.202Z"
+     "revisionId": 45756,
+     "fetchedAt": "2026-12-17T19:46:36.678Z"
     }
    ],
    "verify": []
@@ -4602,7 +4905,7 @@
    "tier": 1,
    "cost": 1250,
    "size": {
-    "w": 2,
+    "w": 1,
     "l": 2
    },
    "pollutionPerHour": 0,
@@ -4611,8 +4914,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/NOT_Gate",
      "page": "NOT Gate",
-     "revisionId": 42297,
-     "fetchedAt": "2026-10-11T02:15:49.203Z"
+     "revisionId": 45755,
+     "fetchedAt": "2026-12-17T19:46:36.679Z"
     }
    ],
    "verify": []
@@ -4638,8 +4941,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Nuclear_Power_Plant",
      "page": "Nuclear Power Plant",
-     "revisionId": 43451,
-     "fetchedAt": "2026-10-12T07:24:12.834Z"
+     "revisionId": 46020,
+     "fetchedAt": "2026-12-17T19:46:36.680Z"
     }
    ],
    "verify": []
@@ -4666,7 +4969,7 @@
      "url": "https://industrialist.miraheze.org/wiki/OG_Oil_Rig",
      "page": "OG Oil Rig",
      "revisionId": 38205,
-     "fetchedAt": "2026-10-11T01:03:32.697Z"
+     "fetchedAt": "2026-12-10T19:48:25.651Z"
     }
    ],
    "verify": [
@@ -4698,8 +5001,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Oil_Fracking_Tower",
      "page": "Oil Fracking Tower",
-     "revisionId": 42481,
-     "fetchedAt": "2026-10-11T01:03:32.706Z"
+     "revisionId": 46154,
+     "fetchedAt": "2026-12-17T19:46:26.116Z"
     }
    ],
    "verify": []
@@ -4725,8 +5028,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Oil_Rig",
      "page": "Oil Rig",
-     "revisionId": 42833,
-     "fetchedAt": "2026-10-11T01:03:32.707Z"
+     "revisionId": 44859,
+     "fetchedAt": "2026-12-10T19:48:25.654Z"
     }
    ],
    "verify": []
@@ -4743,7 +5046,7 @@
    "tier": 1,
    "cost": 2000,
    "size": {
-    "w": 2,
+    "w": 1,
     "l": 2
    },
    "pollutionPerHour": 0,
@@ -4752,8 +5055,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/OR_Gate",
      "page": "OR Gate",
-     "revisionId": 42277,
-     "fetchedAt": "2026-10-11T02:15:49.205Z"
+     "revisionId": 45749,
+     "fetchedAt": "2026-12-17T19:46:36.682Z"
     }
    ],
    "verify": []
@@ -4770,7 +5073,7 @@
    "tier": 4,
    "cost": 4000000,
    "size": {
-    "w": 32,
+    "w": 34,
     "l": 36
    },
    "pollutionPerHour": 0,
@@ -4779,8 +5082,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Ore_Enrichment_Facility",
      "page": "Ore Enrichment Facility",
-     "revisionId": 43281,
-     "fetchedAt": "2026-10-11T01:03:32.708Z"
+     "revisionId": 44717,
+     "fetchedAt": "2026-12-10T19:48:25.656Z"
     }
    ],
    "verify": []
@@ -4803,8 +5106,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Pipes",
      "page": "Pipes",
-     "revisionId": 42862,
-     "fetchedAt": "2026-10-12T07:24:00.787Z",
+     "revisionId": 44868,
+     "fetchedAt": "2026-12-10T19:48:45.843Z",
      "note": "page commune à plusieurs bâtiments (« Pipes ») : valeurs non reprises"
     }
    ],
@@ -4822,8 +5125,8 @@
    "tier": 3,
    "cost": 200000,
    "size": {
-    "w": 8,
-    "l": 6
+    "w": 16,
+    "l": 12
    },
    "pollutionPerHour": 0,
    "sources": [
@@ -4831,8 +5134,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Oxidation_Plant",
      "page": "Oxidation Plant",
-     "revisionId": 42398,
-     "fetchedAt": "2026-10-11T01:03:32.709Z"
+     "revisionId": 44719,
+     "fetchedAt": "2026-12-10T19:48:25.657Z"
     }
    ],
    "verify": []
@@ -4858,8 +5161,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Paper_Mill",
      "page": "Paper Mill",
-     "revisionId": 42962,
-     "fetchedAt": "2026-10-11T01:03:32.709Z"
+     "revisionId": 44720,
+     "fetchedAt": "2026-12-10T19:48:25.658Z"
     }
    ],
    "verify": []
@@ -4882,8 +5185,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Pipes",
      "page": "Pipes",
-     "revisionId": 42862,
-     "fetchedAt": "2026-10-12T07:24:00.787Z",
+     "revisionId": 44868,
+     "fetchedAt": "2026-12-10T19:48:45.843Z",
      "note": "page commune à plusieurs bâtiments (« Pipes ») : valeurs non reprises"
     }
    ],
@@ -4907,8 +5210,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Pipes",
      "page": "Pipes",
-     "revisionId": 42862,
-     "fetchedAt": "2026-10-12T07:24:00.787Z",
+     "revisionId": 44868,
+     "fetchedAt": "2026-12-10T19:48:45.843Z",
      "note": "page commune à plusieurs bâtiments (« Pipes ») : valeurs non reprises"
     }
    ],
@@ -4932,8 +5235,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Pipes",
      "page": "Pipes",
-     "revisionId": 42862,
-     "fetchedAt": "2026-10-12T07:24:00.787Z",
+     "revisionId": 44868,
+     "fetchedAt": "2026-12-10T19:48:45.843Z",
      "note": "page commune à plusieurs bâtiments (« Pipes ») : valeurs non reprises"
     }
    ],
@@ -4957,8 +5260,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Pipes",
      "page": "Pipes",
-     "revisionId": 42862,
-     "fetchedAt": "2026-10-12T07:24:00.787Z",
+     "revisionId": 44868,
+     "fetchedAt": "2026-12-10T19:48:45.843Z",
      "note": "page commune à plusieurs bâtiments (« Pipes ») : valeurs non reprises"
     }
    ],
@@ -4982,8 +5285,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Pipes",
      "page": "Pipes",
-     "revisionId": 42862,
-     "fetchedAt": "2026-10-12T07:24:00.787Z",
+     "revisionId": 44868,
+     "fetchedAt": "2026-12-10T19:48:45.843Z",
      "note": "page commune à plusieurs bâtiments (« Pipes ») : valeurs non reprises"
     }
    ],
@@ -5007,8 +5310,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Pipes",
      "page": "Pipes",
-     "revisionId": 42862,
-     "fetchedAt": "2026-10-12T07:24:00.787Z",
+     "revisionId": 44868,
+     "fetchedAt": "2026-12-10T19:48:45.843Z",
      "note": "page commune à plusieurs bâtiments (« Pipes ») : valeurs non reprises"
     }
    ],
@@ -5032,8 +5335,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Pipes",
      "page": "Pipes",
-     "revisionId": 42862,
-     "fetchedAt": "2026-10-12T07:24:00.787Z",
+     "revisionId": 44868,
+     "fetchedAt": "2026-12-10T19:48:45.843Z",
      "note": "page commune à plusieurs bâtiments (« Pipes ») : valeurs non reprises"
     }
    ],
@@ -5057,8 +5360,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Pipes",
      "page": "Pipes",
-     "revisionId": 42862,
-     "fetchedAt": "2026-10-12T07:24:00.787Z",
+     "revisionId": 44868,
+     "fetchedAt": "2026-12-10T19:48:45.843Z",
      "note": "page commune à plusieurs bâtiments (« Pipes ») : valeurs non reprises"
     }
    ],
@@ -5082,8 +5385,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Pipes",
      "page": "Pipes",
-     "revisionId": 42862,
-     "fetchedAt": "2026-10-12T07:24:00.787Z",
+     "revisionId": 44868,
+     "fetchedAt": "2026-12-10T19:48:45.843Z",
      "note": "page commune à plusieurs bâtiments (« Pipes ») : valeurs non reprises"
     }
    ],
@@ -5110,8 +5413,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Plastic_Molding_Machine",
      "page": "Plastic Molding Machine",
-     "revisionId": 40259,
-     "fetchedAt": "2026-10-11T01:03:32.710Z"
+     "revisionId": 45130,
+     "fetchedAt": "2026-12-10T19:48:25.659Z"
     }
    ],
    "verify": []
@@ -5137,8 +5440,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Plastic_Production_Facility",
      "page": "Plastic Production Facility",
-     "revisionId": 43429,
-     "fetchedAt": "2026-10-11T01:03:32.711Z"
+     "revisionId": 45129,
+     "fetchedAt": "2026-12-10T19:48:25.661Z"
     }
    ],
    "verify": []
@@ -5155,7 +5458,7 @@
    "tier": 3,
    "cost": 100000,
    "size": {
-    "w": 14,
+    "w": 15,
     "l": 10
    },
    "pollutionPerHour": 0.216,
@@ -5164,8 +5467,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Plastic_Refinery",
      "page": "Plastic Refinery",
-     "revisionId": 40269,
-     "fetchedAt": "2026-10-11T01:03:32.711Z"
+     "revisionId": 46329,
+     "fetchedAt": "2026-12-17T19:46:26.117Z"
     }
    ],
    "verify": []
@@ -5191,8 +5494,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Polisher",
      "page": "Polisher",
-     "revisionId": 40299,
-     "fetchedAt": "2026-10-11T01:03:32.712Z"
+     "revisionId": 45147,
+     "fetchedAt": "2026-12-10T19:48:25.663Z"
     }
    ],
    "verify": []
@@ -5219,7 +5522,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Pollution_Gate",
      "page": "Pollution Gate",
      "revisionId": 39751,
-     "fetchedAt": "2026-10-11T02:15:53.703Z"
+     "fetchedAt": "2026-12-10T19:48:45.844Z"
     }
    ],
    "verify": []
@@ -5245,8 +5548,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Pollution_Meter",
      "page": "Pollution Meter",
-     "revisionId": 42671,
-     "fetchedAt": "2026-10-11T02:15:53.703Z"
+     "revisionId": 44897,
+     "fetchedAt": "2026-12-10T19:48:45.845Z"
     }
    ],
    "verify": []
@@ -5272,8 +5575,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Power_Control",
      "page": "Power Control",
-     "revisionId": 42537,
-     "fetchedAt": "2026-10-11T02:15:53.705Z"
+     "revisionId": 44726,
+     "fetchedAt": "2026-12-10T19:48:45.846Z"
     }
    ],
    "verify": []
@@ -5299,8 +5602,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Power_Dump",
      "page": "Power Dump",
-     "revisionId": 42538,
-     "fetchedAt": "2026-10-11T02:15:53.706Z"
+     "revisionId": 46403,
+     "fetchedAt": "2026-12-17T19:46:36.682Z"
     }
    ],
    "verify": []
@@ -5326,8 +5629,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Power_Rate_Calculator",
      "page": "Power Rate Calculator",
-     "revisionId": 42821,
-     "fetchedAt": "2026-10-11T02:15:53.707Z"
+     "revisionId": 44972,
+     "fetchedAt": "2026-12-10T19:48:45.849Z"
     }
    ],
    "verify": []
@@ -5353,8 +5656,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Power_Rate_Calculator2",
      "page": "Power Rate Calculator2",
-     "revisionId": 38222,
-     "fetchedAt": "2026-10-11T02:15:53.708Z"
+     "revisionId": 44729,
+     "fetchedAt": "2026-12-10T19:48:45.850Z"
     }
    ],
    "verify": []
@@ -5380,8 +5683,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Power_Rate_Calculator3",
      "page": "Power Rate Calculator3",
-     "revisionId": 41866,
-     "fetchedAt": "2026-10-11T02:15:53.709Z"
+     "revisionId": 44730,
+     "fetchedAt": "2026-12-10T19:48:45.851Z"
     }
    ],
    "verify": []
@@ -5407,8 +5710,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Precision_Assembler",
      "page": "Precision Assembler",
-     "revisionId": 43422,
-     "fetchedAt": "2026-10-11T01:03:32.713Z"
+     "revisionId": 44731,
+     "fetchedAt": "2026-12-10T19:48:28.528Z"
     }
    ],
    "verify": []
@@ -5434,8 +5737,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Press",
      "page": "Press",
-     "revisionId": 41983,
-     "fetchedAt": "2026-10-11T01:03:32.714Z"
+     "revisionId": 44865,
+     "fetchedAt": "2026-12-10T19:48:28.531Z"
     }
    ],
    "verify": []
@@ -5461,8 +5764,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Press_MK2",
      "page": "Press MK2",
-     "revisionId": 39667,
-     "fetchedAt": "2026-10-11T01:03:32.714Z"
+     "revisionId": 44734,
+     "fetchedAt": "2026-12-10T19:48:28.533Z"
     }
    ],
    "verify": []
@@ -5488,8 +5791,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Pressurized_Water_Filter",
      "page": "Pressurized Water Filter",
-     "revisionId": 39180,
-     "fetchedAt": "2026-10-11T01:03:34.193Z"
+     "revisionId": 45102,
+     "fetchedAt": "2026-12-10T19:48:28.534Z"
     }
    ],
    "verify": []
@@ -5515,8 +5818,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Quarry",
      "page": "Quarry",
-     "revisionId": 43392,
-     "fetchedAt": "2026-10-11T01:03:34.194Z"
+     "revisionId": 45163,
+     "fetchedAt": "2026-12-10T19:48:28.535Z"
     }
    ],
    "verify": []
@@ -5542,8 +5845,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Raw_Mill",
      "page": "Raw Mill",
-     "revisionId": 38231,
-     "fetchedAt": "2026-10-11T01:03:34.195Z"
+     "revisionId": 44737,
+     "fetchedAt": "2026-12-10T19:48:28.537Z"
     }
    ],
    "verify": []
@@ -5569,8 +5872,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Research_Station1",
      "page": "Research Station1",
-     "revisionId": 40723,
-     "fetchedAt": "2026-10-11T02:15:53.709Z"
+     "revisionId": 44875,
+     "fetchedAt": "2026-12-10T19:48:45.853Z"
     }
    ],
    "verify": []
@@ -5596,8 +5899,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Research_Station2",
      "page": "Research Station2",
-     "revisionId": 43078,
-     "fetchedAt": "2026-10-11T02:15:53.710Z"
+     "revisionId": 45976,
+     "fetchedAt": "2026-12-17T19:46:36.684Z"
     }
    ],
    "verify": []
@@ -5606,7 +5909,7 @@
    "id": "research-station3",
    "name": "Research Station3",
    "kind": "building",
-   "description": "Requires two different Items to operate, consuming 0.1 units per second from each node. Research speed is determined by the item's research value (found in the Recipe Book), while research cap is based on the item's sell value. Make sure to use the Research Tracking Panel for exact statistics. Experimentation is recommended!",
+   "description": "Requires two different items to operate, consuming 0.1 units per second from each input node. Research speed is determined by the item's research value (found in the recipe book), while research efficiency threshold (the soft cap) is based on the item's sell value. Make sure to use the Research Tracking Panel for exact statistics. Experimentation is recommended!",
    "category": "Miscellaneous",
    "unlockedBy": "research-station-3",
    "variantOf": null,
@@ -5623,8 +5926,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Research_Station3",
      "page": "Research Station3",
-     "revisionId": 43244,
-     "fetchedAt": "2026-10-11T02:15:53.711Z"
+     "revisionId": 44747,
+     "fetchedAt": "2026-12-10T19:48:45.855Z"
     }
    ],
    "verify": []
@@ -5650,8 +5953,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Research_Station4",
      "page": "Research Station4",
-     "revisionId": 43251,
-     "fetchedAt": "2026-10-11T02:15:53.711Z"
+     "revisionId": 44749,
+     "fetchedAt": "2026-12-10T19:48:45.856Z"
     }
    ],
    "verify": []
@@ -5677,8 +5980,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Research_Tracking_Panel",
      "page": "Research Tracking Panel",
-     "revisionId": 42806,
-     "fetchedAt": "2026-10-11T02:15:53.712Z"
+     "revisionId": 44752,
+     "fetchedAt": "2026-12-10T19:48:45.857Z"
     }
    ],
    "verify": []
@@ -5704,8 +6007,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Residue_Refinery",
      "page": "Residue Refinery",
-     "revisionId": 38239,
-     "fetchedAt": "2026-10-11T01:03:34.196Z"
+     "revisionId": 46303,
+     "fetchedAt": "2026-12-17T19:46:26.118Z"
     }
    ],
    "verify": [
@@ -5738,7 +6041,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Resistor",
      "page": "Resistor",
      "revisionId": 38240,
-     "fetchedAt": "2026-10-11T02:15:53.713Z"
+     "fetchedAt": "2026-12-10T19:48:45.859Z"
     }
    ],
    "verify": []
@@ -5764,8 +6067,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Roller",
      "page": "Roller",
-     "revisionId": 39202,
-     "fetchedAt": "2026-10-11T01:03:34.197Z"
+     "revisionId": 46423,
+     "fetchedAt": "2026-12-17T19:46:26.119Z"
     }
    ],
    "verify": []
@@ -5791,8 +6094,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Roller_MK2",
      "page": "Roller MK2",
-     "revisionId": 42061,
-     "fetchedAt": "2026-10-11T01:03:34.197Z"
+     "revisionId": 44757,
+     "fetchedAt": "2026-12-10T19:48:28.540Z"
     }
    ],
    "verify": []
@@ -5818,8 +6121,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Rusty_Battery",
      "page": "Rusty Battery",
-     "revisionId": 42388,
-     "fetchedAt": "2026-10-11T02:15:53.714Z"
+     "revisionId": 44976,
+     "fetchedAt": "2026-12-10T19:48:45.860Z"
     }
    ],
    "verify": []
@@ -5842,8 +6145,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Pipes",
      "page": "Pipes",
-     "revisionId": 42862,
-     "fetchedAt": "2026-10-12T07:24:00.787Z",
+     "revisionId": 44868,
+     "fetchedAt": "2026-12-10T19:48:45.843Z",
      "note": "page commune à plusieurs bâtiments (« Pipes ») : valeurs non reprises"
     }
    ],
@@ -5867,8 +6170,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Pipes",
      "page": "Pipes",
-     "revisionId": 42862,
-     "fetchedAt": "2026-10-12T07:24:00.787Z",
+     "revisionId": 44868,
+     "fetchedAt": "2026-12-10T19:48:45.843Z",
      "note": "page commune à plusieurs bâtiments (« Pipes ») : valeurs non reprises"
     }
    ],
@@ -5892,8 +6195,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Pipes",
      "page": "Pipes",
-     "revisionId": 42862,
-     "fetchedAt": "2026-10-12T07:24:00.787Z",
+     "revisionId": 44868,
+     "fetchedAt": "2026-12-10T19:48:45.843Z",
      "note": "page commune à plusieurs bâtiments (« Pipes ») : valeurs non reprises"
     }
    ],
@@ -5920,8 +6223,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Sand_Excavator",
      "page": "Sand Excavator",
-     "revisionId": 39871,
-     "fetchedAt": "2026-10-11T01:03:34.198Z"
+     "revisionId": 44760,
+     "fetchedAt": "2026-12-10T19:48:28.541Z"
     }
    ],
    "verify": [
@@ -5954,7 +6257,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Satellite_Dish",
      "page": "Satellite Dish",
      "revisionId": 38504,
-     "fetchedAt": "2026-10-11T02:15:53.714Z"
+     "fetchedAt": "2026-12-10T19:48:45.861Z"
     }
    ],
    "verify": []
@@ -5980,8 +6283,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Satellite_Dish_Controller",
      "page": "Satellite Dish Controller",
-     "revisionId": 43418,
-     "fetchedAt": "2026-10-11T02:15:53.715Z"
+     "revisionId": 44762,
+     "fetchedAt": "2026-12-10T19:48:45.862Z"
     }
    ],
    "verify": []
@@ -6007,8 +6310,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Sawmill",
      "page": "Sawmill",
-     "revisionId": 38249,
-     "fetchedAt": "2026-10-11T01:03:34.198Z"
+     "revisionId": 45121,
+     "fetchedAt": "2026-12-10T19:48:28.543Z"
     }
    ],
    "verify": []
@@ -6034,8 +6337,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Scrubber",
      "page": "Scrubber",
-     "revisionId": 43395,
-     "fetchedAt": "2026-10-11T01:03:34.199Z"
+     "revisionId": 44861,
+     "fetchedAt": "2026-12-10T19:48:28.544Z"
     }
    ],
    "verify": [
@@ -6059,7 +6362,7 @@
    "cost": 35000,
    "size": {
     "w": 2,
-    "l": 3
+    "l": 2
    },
    "pollutionPerHour": 0,
    "sources": [
@@ -6067,8 +6370,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Seven_Segment_Display",
      "page": "Seven Segment Display",
-     "revisionId": 42970,
-     "fetchedAt": "2026-10-11T02:15:53.716Z"
+     "revisionId": 45754,
+     "fetchedAt": "2026-12-17T19:46:36.685Z"
     }
    ],
    "verify": []
@@ -6091,8 +6394,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Pipes",
      "page": "Pipes",
-     "revisionId": 42862,
-     "fetchedAt": "2026-10-12T07:24:00.787Z",
+     "revisionId": 44868,
+     "fetchedAt": "2026-12-10T19:48:45.843Z",
      "note": "page commune à plusieurs bâtiments (« Pipes ») : valeurs non reprises"
     }
    ],
@@ -6116,8 +6419,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Pipes",
      "page": "Pipes",
-     "revisionId": 42862,
-     "fetchedAt": "2026-10-12T07:24:00.787Z",
+     "revisionId": 44868,
+     "fetchedAt": "2026-12-10T19:48:45.843Z",
      "note": "page commune à plusieurs bâtiments (« Pipes ») : valeurs non reprises"
     }
    ],
@@ -6141,8 +6444,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Pipes",
      "page": "Pipes",
-     "revisionId": 42862,
-     "fetchedAt": "2026-10-12T07:24:00.787Z",
+     "revisionId": 44868,
+     "fetchedAt": "2026-12-10T19:48:45.843Z",
      "note": "page commune à plusieurs bâtiments (« Pipes ») : valeurs non reprises"
     }
    ],
@@ -6166,8 +6469,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Pipes",
      "page": "Pipes",
-     "revisionId": 42862,
-     "fetchedAt": "2026-10-12T07:24:00.787Z",
+     "revisionId": 44868,
+     "fetchedAt": "2026-12-10T19:48:45.843Z",
      "note": "page commune à plusieurs bâtiments (« Pipes ») : valeurs non reprises"
     }
    ],
@@ -6191,8 +6494,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Pipes",
      "page": "Pipes",
-     "revisionId": 42862,
-     "fetchedAt": "2026-10-12T07:24:00.787Z",
+     "revisionId": 44868,
+     "fetchedAt": "2026-12-10T19:48:45.843Z",
      "note": "page commune à plusieurs bâtiments (« Pipes ») : valeurs non reprises"
     }
    ],
@@ -6219,8 +6522,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Small_Fluid_Storage_Silo",
      "page": "Small Fluid Storage Silo",
-     "revisionId": 38254,
-     "fetchedAt": "2026-10-11T02:15:53.716Z"
+     "revisionId": 44863,
+     "fetchedAt": "2026-12-10T19:48:45.865Z"
     }
    ],
    "verify": []
@@ -6246,8 +6549,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Small_Item_Storage_Silo",
      "page": "Small Item Storage Silo",
-     "revisionId": 39268,
-     "fetchedAt": "2026-10-11T02:15:54.891Z"
+     "revisionId": 44767,
+     "fetchedAt": "2026-12-10T19:48:47.290Z"
     }
    ],
    "verify": []
@@ -6273,8 +6576,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Small_MV_Pole",
      "page": "Small MV Pole",
-     "revisionId": 41847,
-     "fetchedAt": "2026-10-11T02:15:54.895Z"
+     "revisionId": 44974,
+     "fetchedAt": "2026-12-10T19:48:47.292Z"
     }
    ],
    "verify": []
@@ -6300,8 +6603,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Soil_Excavator",
      "page": "Soil Excavator",
-     "revisionId": 43041,
-     "fetchedAt": "2026-10-11T01:03:34.200Z"
+     "revisionId": 44771,
+     "fetchedAt": "2026-12-10T19:48:28.545Z"
     }
    ],
    "verify": [
@@ -6333,8 +6636,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Solar_Farm1",
      "page": "Solar Farm1",
-     "revisionId": 43032,
-     "fetchedAt": "2026-10-11T02:15:54.896Z"
+     "revisionId": 44772,
+     "fetchedAt": "2026-12-10T19:48:47.293Z"
     }
    ],
    "verify": []
@@ -6360,8 +6663,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Solar_Panel",
      "page": "Solar Panel",
-     "revisionId": 43279,
-     "fetchedAt": "2026-10-11T02:15:54.897Z"
+     "revisionId": 44879,
+     "fetchedAt": "2026-12-10T19:48:47.295Z"
     }
    ],
    "verify": []
@@ -6387,8 +6690,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Solar_Panel2",
      "page": "Solar Panel2",
-     "revisionId": 38686,
-     "fetchedAt": "2026-10-11T02:15:54.897Z"
+     "revisionId": 44905,
+     "fetchedAt": "2026-12-10T19:48:47.296Z"
     }
    ],
    "verify": []
@@ -6414,8 +6717,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Solar_Panel3",
      "page": "Solar Panel3",
-     "revisionId": 43024,
-     "fetchedAt": "2026-10-11T02:15:54.898Z"
+     "revisionId": 44906,
+     "fetchedAt": "2026-12-10T19:48:47.298Z"
     }
    ],
    "verify": []
@@ -6441,8 +6744,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Steam_Condenser",
      "page": "Steam Condenser",
-     "revisionId": 43283,
-     "fetchedAt": "2026-10-11T01:03:34.201Z"
+     "revisionId": 45148,
+     "fetchedAt": "2026-12-10T19:48:28.546Z"
     }
    ],
    "verify": []
@@ -6468,8 +6771,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Steam_Cracking_Plant",
      "page": "Steam Cracking Plant",
-     "revisionId": 42070,
-     "fetchedAt": "2026-10-11T01:03:34.201Z"
+     "revisionId": 46328,
+     "fetchedAt": "2026-12-17T19:46:26.120Z"
     }
    ],
    "verify": []
@@ -6478,7 +6781,7 @@
    "id": "steam-turbine",
    "name": "Steam Turbine",
    "kind": "building",
-   "description": "Converts hot steam into power. Uses 3 Steam/s and produces 0.1 Water/s\n\n(We strongly recommend that you use LargeTurbine instead, as it has a far higher power yield). Operates even when full on water",
+   "description": "Converts hot steam into power.\nUses 3 Steam/s and produces 0.1 Water/s\n(We strongly recommend that you use Large Turbine instead, as it has a far higher power yield). Operates even when full on water",
    "category": "Power",
    "unlockedBy": "turbines",
    "variantOf": null,
@@ -6495,8 +6798,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Steam_Turbine",
      "page": "Steam Turbine",
-     "revisionId": 42759,
-     "fetchedAt": "2026-10-11T02:15:54.899Z"
+     "revisionId": 46033,
+     "fetchedAt": "2026-12-17T19:46:36.686Z"
     }
    ],
    "verify": []
@@ -6523,7 +6826,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Time_Gate",
      "page": "Time Gate",
      "revisionId": 43067,
-     "fetchedAt": "2026-10-11T02:15:54.899Z"
+     "fetchedAt": "2026-12-10T19:48:47.301Z"
     }
    ],
    "verify": []
@@ -6549,8 +6852,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Time_Tracker",
      "page": "Time Tracker",
-     "revisionId": 40483,
-     "fetchedAt": "2026-10-11T02:15:54.900Z"
+     "revisionId": 44874,
+     "fetchedAt": "2026-12-10T19:48:47.302Z"
     }
    ],
    "verify": []
@@ -6576,8 +6879,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Tree",
      "page": "Tree",
-     "revisionId": 43449,
-     "fetchedAt": "2026-10-12T07:24:05.182Z"
+     "revisionId": 43876,
+     "fetchedAt": "2026-12-10T19:48:28.548Z"
     }
    ],
    "verify": []
@@ -6604,7 +6907,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Tree_Farm_Controller",
      "page": "Tree Farm Controller",
      "revisionId": 41915,
-     "fetchedAt": "2026-10-11T02:15:54.901Z"
+     "fetchedAt": "2026-12-10T19:48:47.303Z"
     }
    ],
    "verify": []
@@ -6631,7 +6934,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Tree_Farm_Output",
      "page": "Tree Farm Output",
      "revisionId": 39240,
-     "fetchedAt": "2026-10-11T02:15:54.901Z"
+     "fetchedAt": "2026-12-10T19:48:47.304Z"
     }
    ],
    "verify": []
@@ -6658,7 +6961,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Tree_Farm_Sprinkler",
      "page": "Tree Farm Sprinkler",
      "revisionId": 43448,
-     "fetchedAt": "2026-10-12T07:24:12.835Z"
+     "fetchedAt": "2026-12-10T19:48:47.306Z"
     }
    ],
    "verify": []
@@ -6685,7 +6988,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Tree_Farm_Water_Tank",
      "page": "Tree Farm Water Tank",
      "revisionId": 39184,
-     "fetchedAt": "2026-10-11T02:15:54.903Z"
+     "fetchedAt": "2026-12-10T19:48:47.308Z"
     }
    ],
    "verify": []
@@ -6711,8 +7014,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Trommel",
      "page": "Trommel",
-     "revisionId": 42683,
-     "fetchedAt": "2026-10-11T01:03:34.203Z"
+     "revisionId": 45166,
+     "fetchedAt": "2026-12-10T19:48:28.550Z"
     }
    ],
    "verify": []
@@ -6738,8 +7041,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Truck_Depot",
      "page": "Truck Depot",
-     "revisionId": 42606,
-     "fetchedAt": "2026-10-11T02:15:54.903Z"
+     "revisionId": 46177,
+     "fetchedAt": "2026-12-17T19:46:36.687Z"
     }
    ],
    "verify": []
@@ -6765,8 +7068,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Turbine_Generator",
      "page": "Turbine Generator",
-     "revisionId": 38694,
-     "fetchedAt": "2026-10-11T02:15:54.904Z"
+     "revisionId": 46075,
+     "fetchedAt": "2026-12-17T19:46:36.688Z"
     }
    ],
    "verify": []
@@ -6793,7 +7096,7 @@
      "url": "https://industrialist.miraheze.org/wiki/Turbine_Input",
      "page": "Turbine Input",
      "revisionId": 42905,
-     "fetchedAt": "2026-10-11T02:15:54.905Z"
+     "fetchedAt": "2026-12-10T19:48:47.312Z"
     }
    ],
    "verify": []
@@ -6820,7 +7123,34 @@
      "url": "https://industrialist.miraheze.org/wiki/Turbine_Output",
      "page": "Turbine Output",
      "revisionId": 43056,
-     "fetchedAt": "2026-10-11T02:15:54.906Z"
+     "fetchedAt": "2026-12-10T19:48:47.314Z"
+    }
+   ],
+   "verify": []
+  },
+  {
+   "id": "turbo-expander",
+   "name": "Turbo Expander",
+   "kind": "machine",
+   "description": "A highly specialized turbine that can reach very high RPM. Used for converting pressurized gasses (such as pressurized nitrogen) that is at room temperature (or lower) into very cold gas. Refunds a portion of the power used to compress gasses.\n\nFull guide in the Recipe Book.",
+   "category": "Factories",
+   "unlockedBy": "advanced-cryogenics",
+   "variantOf": null,
+   "limited": false,
+   "tier": 2,
+   "cost": 100000,
+   "size": {
+    "w": 15,
+    "l": 5
+   },
+   "pollutionPerHour": 0,
+   "sources": [
+    {
+     "wiki": "miraheze",
+     "url": "https://industrialist.miraheze.org/wiki/Turbo_Expander",
+     "page": "Turbo Expander",
+     "revisionId": 46471,
+     "fetchedAt": "2026-12-17T19:46:26.121Z"
     }
    ],
    "verify": []
@@ -6846,8 +7176,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Underground_Waste_Facility",
      "page": "Underground Waste Facility",
-     "revisionId": 40429,
-     "fetchedAt": "2026-10-11T02:15:54.907Z"
+     "revisionId": 44788,
+     "fetchedAt": "2026-12-10T19:48:47.315Z"
     }
    ],
    "verify": []
@@ -6873,8 +7203,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Uranium_Drill",
      "page": "Uranium Drill",
-     "revisionId": 42515,
-     "fetchedAt": "2026-10-11T01:03:34.204Z"
+     "revisionId": 44789,
+     "fetchedAt": "2026-12-10T19:48:28.552Z"
     }
    ],
    "verify": [
@@ -6903,8 +7233,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Pipes",
      "page": "Pipes",
-     "revisionId": 42862,
-     "fetchedAt": "2026-10-12T07:24:00.787Z",
+     "revisionId": 44868,
+     "fetchedAt": "2026-12-10T19:48:45.843Z",
      "note": "page commune à plusieurs bâtiments (« Pipes ») : valeurs non reprises"
     }
    ],
@@ -6931,8 +7261,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Van_Depot",
      "page": "Van Depot",
-     "revisionId": 42607,
-     "fetchedAt": "2026-10-11T02:15:54.908Z"
+     "revisionId": 44855,
+     "fetchedAt": "2026-12-10T19:48:47.316Z"
     }
    ],
    "verify": []
@@ -6958,8 +7288,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Vaporizer",
      "page": "Vaporizer",
-     "revisionId": 43426,
-     "fetchedAt": "2026-10-11T01:03:34.205Z"
+     "revisionId": 46426,
+     "fetchedAt": "2026-12-17T19:46:26.122Z"
     }
    ],
    "verify": []
@@ -6985,8 +7315,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Vertical_Heat_Exchanger",
      "page": "Vertical Heat Exchanger",
-     "revisionId": 41951,
-     "fetchedAt": "2026-10-11T01:03:34.205Z"
+     "revisionId": 46323,
+     "fetchedAt": "2026-12-17T19:46:27.380Z"
     }
    ],
    "verify": []
@@ -7012,8 +7342,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Water_Pump",
      "page": "Water Pump",
-     "revisionId": 38303,
-     "fetchedAt": "2026-10-11T01:03:34.206Z"
+     "revisionId": 44872,
+     "fetchedAt": "2026-12-10T19:48:29.355Z"
     }
    ],
    "verify": []
@@ -7039,8 +7369,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Water_Pump2",
      "page": "Water Pump2",
-     "revisionId": 42415,
-     "fetchedAt": "2026-10-11T01:03:34.207Z"
+     "revisionId": 44796,
+     "fetchedAt": "2026-12-10T19:48:29.356Z"
     }
    ],
    "verify": []
@@ -7066,8 +7396,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Water_Treatment_Plant",
      "page": "Water Treatment Plant",
-     "revisionId": 42244,
-     "fetchedAt": "2026-10-11T01:03:34.208Z"
+     "revisionId": 44797,
+     "fetchedAt": "2026-12-10T19:48:29.358Z"
     }
    ],
    "verify": []
@@ -7094,7 +7424,7 @@
      "url": "https://industrialist.miraheze.org/wiki/White_LED",
      "page": "White LED",
      "revisionId": 42317,
-     "fetchedAt": "2026-10-11T02:15:54.909Z"
+     "fetchedAt": "2026-12-10T19:48:47.317Z"
     }
    ],
    "verify": []
@@ -7120,8 +7450,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Wind_Turbine1",
      "page": "Wind Turbine1",
-     "revisionId": 42392,
-     "fetchedAt": "2026-10-11T02:15:56.545Z"
+     "revisionId": 44867,
+     "fetchedAt": "2026-12-10T19:48:48.661Z"
     }
    ],
    "verify": []
@@ -7147,8 +7477,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Wind_Turbine2",
      "page": "Wind Turbine2",
-     "revisionId": 42391,
-     "fetchedAt": "2026-10-11T02:15:56.549Z"
+     "revisionId": 44803,
+     "fetchedAt": "2026-12-10T19:48:48.663Z"
     }
    ],
    "verify": []
@@ -7174,8 +7504,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Wind_Turbine3",
      "page": "Wind Turbine3",
-     "revisionId": 42396,
-     "fetchedAt": "2026-10-11T02:15:56.550Z"
+     "revisionId": 44804,
+     "fetchedAt": "2026-12-10T19:48:48.665Z"
     }
    ],
    "verify": []
@@ -7192,7 +7522,7 @@
    "tier": 1,
    "cost": 2500,
    "size": {
-    "w": 2,
+    "w": 1,
     "l": 2
    },
    "pollutionPerHour": 0,
@@ -7201,8 +7531,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/XOR_Gate",
      "page": "XOR Gate",
-     "revisionId": 42289,
-     "fetchedAt": "2026-10-11T02:15:56.550Z"
+     "revisionId": 45750,
+     "fetchedAt": "2026-12-17T19:46:36.689Z"
     }
    ],
    "verify": []
@@ -7305,8 +7635,8 @@
    "wiki": "miraheze",
    "url": "https://industrialist.miraheze.org/wiki/Tree",
    "page": "Tree",
-   "revisionId": 43449,
-   "fetchedAt": "2026-10-12T07:24:05.182Z"
+   "revisionId": 43876,
+   "fetchedAt": "2026-12-10T19:48:28.548Z"
   },
   "calculatorUrl": "https://www.desmos.com/calculator/u6sonlrwl9",
   "formula": {
@@ -7336,7 +7666,7 @@
     "wiki": "desmos",
     "url": "https://www.desmos.com/calculator/u6sonlrwl9",
     "page": "Tree Calculator (communautaire, lié depuis la page Tree)",
-    "fetchedAt": "2026-10-11T01:25:33.897Z"
+    "fetchedAt": "2026-12-10T19:49:13.997Z"
    }
   }
  }

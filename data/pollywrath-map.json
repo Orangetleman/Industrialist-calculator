@@ -141,7 +141,6 @@
   "r_chemical_reactor_21": "chemical_reactor_21",
   "r_chemical_reactor_22": "chemical_reactor_22",
   "r_chemical_reactor_23": "chemical_reactor_23",
-  "r_condenser_01": "condenser_01",
   "r_liquid_boiler_01": "liquid_boiler_01",
   "r_liquid_boiler_02": "liquid_boiler_02",
   "r_paper_mill_01": "paper_mill_01",
@@ -213,7 +212,6 @@
   "r_filtration_plant_04": "filtration_plant_04",
   "r_filtration_plant_05": "filtration_plant_05",
   "r_filtration_plant_06": "filtration_plant_06",
-  "r_lng_plant_01": "lng_plant_01",
   "r_oxidation_plant_01": "oxidation_plant_01",
   "r_oxidation_plant_02": "oxidation_plant_02",
   "r_oxidation_plant_03": "oxidation_plant_03",
@@ -299,7 +297,6 @@
   "r_diesel_refinery_02": "diesel_refinery_02",
   "r_diesel_refinery_03": "diesel_refinery_03",
   "r_diesel_refinery_04": "diesel_refinery_04",
-  "r_gas_refinery_01": "gas_refinery_01",
   "r_gold_acid_refinery_01": "gold_acid_refinery_01",
   "r_gold_acid_refinery_02": "gold_acid_refinery_02",
   "r_gold_acid_refinery_03": "gold_acid_refinery_03",
@@ -375,6 +372,9 @@
   "r_residue_refinery_01": "residue_refinery_01"
  },
  "missing": {
+  "r_condenser_01": "Condenser (retiré du jeu en 1.1)",
+  "r_gas_refinery_01": "Gas Refinery (retirée du jeu en 1.1)",
+  "r_lng_plant_01": "LNG Plant (retirée du jeu en 1.1)",
   "r_hand_pump_01": "Water Extraction (Hand Pump)",
   "r_industrial_sawmill_01": "Cut Oak Log Cutting (Industrial Sawmill)",
   "r_industrial_sawmill_02": "Chunk Plank Cutting (Industrial Sawmill)",
@@ -492,7 +492,7 @@
   "r_chemical_plant_03": {
    "ins": [
     "steam",
-    "refined-gas"
+    "methane"
    ],
    "outs": [
     "hydrogen"

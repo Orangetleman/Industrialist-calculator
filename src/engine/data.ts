@@ -154,6 +154,7 @@ function addEnergy(recipes: Map<string, Recipe>, machines: Map<string, Machine>,
       ...(s.observed ? { setupObserved: s.observed.note } : {}),
       ...(s.pollutionPerHour !== null ? { pollutionPerHour: s.pollutionPerHour } : {}),
       energyGuaranteed: s.guaranteed,
+      ...(s.wholeUnits ? { wholeUnits: true } : {}),
       sources: structuredClone(s.sources),
       verify: structuredClone(s.verify),
     });

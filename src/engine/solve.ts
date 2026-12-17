@@ -22,7 +22,7 @@ import { msg, type Message } from "./message.ts";
 import { cppRecipeId, type CppTurbines } from "./modular-calc.ts";
 
 /** Source de l'objectif énergie : automatique, moteur diesel modulaire, Coal Power Plant, ou toutes comparées. */
-export type EnergySource = "auto" | "mde" | "cpp" | "libre";
+export type EnergySource = "auto" | "mde" | "cpp" | "gtb" | "libre";
 /** Seuil de la source automatique : au-delà, Coal Power Plant. Choix du site (retour d'un joueur), pas une valeur du jeu. */
 export const ENERGY_AUTO_CPP_MFPS = 100_000_000;
 
@@ -43,14 +43,15 @@ export function energyGenerators(data: GameData, chooser: Chooser, req: Pick<Sol
     .map((r) => r.id);
   const cppId = cppRecipeId(req.cppTurbines ?? "0:5");
   const cpp = usable(cppId) ? [cppId] : [];
-  if (req.noFuel) return source === "auto" ? { ids: null } : { ids: null, warning: { code: "source-énergie", message: msg(source === "mde" ? "plan.source.mde.noFuel" : "plan.source.cpp.noFuel") } };
+  const gtb = [...data.recipes.values()].filter((r) => r.machine === "gas-turbine-generator" && (r.energyMFps ?? 0) < 0 && chooser.isUsable(r)).map((r) => r.id);
+  if (req.noFuel) return source === "auto" ? { ids: null } : { ids: null, warning: { code: "source-énergie", message: msg(`plan.source.${source}.noFuel`) } };
   if (source === "auto") {
     const order = mfps > ENERGY_AUTO_CPP_MFPS ? [cpp, mde] : [mde, cpp];
     const ids = order.find((x) => x.length);
     return { ids: ids ?? null };
   }
-  const ids = source === "mde" ? mde : cpp;
-  return ids.length ? { ids } : { ids: null, warning: { code: "source-énergie", message: msg(source === "mde" ? "plan.source.mde.locked" : "plan.source.cpp.locked") } };
+  const ids = { mde, cpp, gtb }[source];
+  return ids.length ? { ids } : { ids: null, warning: { code: "source-énergie", message: msg(`plan.source.${source}.locked`) } };
 }
 
 export type PlayerState = Progress & {
@@ -122,6 +123,8 @@ export type SolveRequest = {
   exactMachines?: Record<string, number>;
   /** Filtre de machines du plan (S9) : écarter des machines, ou n'utiliser que certaines. */
   machines?: MachineFilter | null;
+  /** Recettes que le choix automatique laisse de côté (posé par solve, jamais par la page). */
+  avoidRecipes?: ReadonlySet<string>;
   /** false : plan dont seul le nombre fractionnaire de machines compte (recherche) ; le solveur saute sa recherche la plus coûteuse. */
   roundingSearch?: boolean;
   /** false : sans la recherche de proche en proche (objectif recherche : beaucoup de plans à comparer). */
@@ -312,7 +315,26 @@ export function solve(data: GameData, player: PlayerState, req: SolveRequest): P
   if (req.exactMachines) return solveInner(data, player, { ...req, tiers: false }, false);
   const fixed = Object.entries(req.fixedMachines ?? {}).filter(([, n]) => Number.isFinite(n) && n >= 1);
   if (fixed.length && req.demands === undefined) return solveFixed(data, player, req, fixed);
-  return solveAsuAware(data, player, req);
+  return solveWarm(data, player, req);
+}
+
+/**
+ * Cryogénie (1.1) : plus froid que son refroidisseur intégré, le Gas Cryogenic Plant demande un gaz réfrigérant dont le
+ * débit n'est pas connu. Ces recettes ne servent que si rien d'autre ne marche (LNG, Helium…), si le joueur les impose,
+ * ou s'il accepte les valeurs à vérifier ; le doute est alors affiché.
+ */
+function solveWarm(data: GameData, player: PlayerState, req: SolveRequest): Plan {
+  if (req.useUnverified) return solveAsuAware(data, player, req);
+  const chosen = new Set([...(req.onlyRecipes ?? []), ...Object.values(req.forced ?? {})]);
+  const avoid = new Set([...data.recipes.values()].filter((r) => r.verify.some((f) => f.field === "coolant") && !chosen.has(r.id)).map((r) => r.id));
+  if (!avoid.size) return solveAsuAware(data, player, req);
+  const warm = solveAsuAware(data, player, { ...req, avoidRecipes: avoid });
+  if (warm.status === "ok") {
+    const cryo = warm.steps.find((s) => s.machine === "gas-cryogenic-plant");
+    return cryo ? { ...warm, warnings: [...warm.warnings, { code: "cryogénie", message: msg("plan.cryo"), items: [cryo.item] }] } : warm;
+  }
+  const cold = solveAsuAware(data, player, req);
+  return cold.status === "ok" || cold.unresolved.length < warm.unresolved.length ? cold : warm;
 }
 
 /** Montage qui bride l'Air Separation Unit, d'après un guide de joueur (VID-04) : 40 L par impulsion, 6 ticks/s. */
@@ -434,7 +456,7 @@ function withRate(req: SolveRequest, rate: number): SolveRequest {
  */
 function solveFixed(data: GameData, player: PlayerState, req: SolveRequest, wanted: [string, number][]): Plan {
   const { fixedMachines: _f, ...plain } = req;
-  const base = solveAsuAware(data, player, plain);
+  const base = solveWarm(data, player, plain);
   const baseRate = base.target.ratePerMin;
   const fixable: { key: string; recipeId: string; n: number; planMachines: number }[] = [];
   const ignored: string[] = [];
@@ -511,6 +533,7 @@ function solveInner(data: GameData, player: PlayerState, req: SolveRequest, nest
     month: player.month ?? null,
     igloo: !!player.igloo,
     machines: req.machines,
+    avoid: req.avoidRecipes,
     variants: req.onlyRecipes ? new Set(req.onlyRecipes.filter((id) => id.includes("~"))) : null,
   });
   const name = (id: string) => (id === ENERGY ? "Énergie" : itemName(data, id));

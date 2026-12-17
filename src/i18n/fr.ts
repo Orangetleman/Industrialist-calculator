@@ -176,6 +176,7 @@ export const fr = {
   "form.energy.source.auto": "Automatique : moteur diesel modulaire, Coal Power Plant au-delà de 100 MMF/s",
   "form.energy.source.mde": "Moteur diesel modulaire",
   "form.energy.source.cpp": "Coal Power Plant",
+  "form.energy.source.gtb": "Gas Turbine (Methane)",
   "form.energy.source.free": "Laisser le calcul choisir",
   "form.energy.turbines": "Turbines de la centrale",
   "form.energy.turbines.05": "0 : 5 (vapeur de 230 à 285 °C)",

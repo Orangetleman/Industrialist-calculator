@@ -39,7 +39,7 @@ describe("données de l'énergie (energy.json)", () => {
       guaranteed: true,
     });
     expect(setup("centrale:firebox_01").verify[0]?.reason).toBe("approximatif");
-    expect(setup("centrale:gas_burner_01")).toMatchObject({ mfps: 4_500_000, inputsPerSec: { "refined-gas": 30 } });
+    expect(setup("centrale:gas_burner_01")).toMatchObject({ mfps: 4_500_000, inputsPerSec: { methane: 30 } });
     for (const s of energy.setups) expect(s.sources.length, s.id).toBeGreaterThan(0);
   });
 

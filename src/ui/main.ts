@@ -2,6 +2,7 @@
 // par objectif, Mon usine, arbre, données), appelle solve() et affiche le résultat. Toute la
 // logique de calcul est dans src/engine ; le rendu du plan dans plan-view.ts.
 
+import { decodeDesign } from "./renamed.ts";
 import "../styles.css";
 import "../mobile.css";
 import { setFarmLogsMult } from "./modcalc-view.ts";
@@ -192,7 +193,7 @@ import { enterLecture, leaveLecture, lecture, ownItem, ownKeys, writeOwn, PROFIL
 import { initDesigns } from "./designs-view.ts";
 import { sorted, addDesign, contentOf, duplicate, emptyTree, find, folder, free, inBin, makeDesign, place, readTree, type DesignNode, type DirNode, type Tree } from "./designs-model.ts";
 import { fnv } from "../engine/share/print.ts";
-import { ENGINE_VERSION, type DesignProfile, decodeDesign, designPrint, encodeDesign, SITE_VERSION, type Design } from "../engine/share/index.ts";
+import { ENGINE_VERSION, type DesignProfile, designPrint, encodeDesign, SITE_VERSION, type Design } from "../engine/share/index.ts";
 import { layoutFromFactory, layoutFromModule, type Converted } from "../engine/schematic/convert.ts";
 import type { Schematic } from "../engine/schematic/msch.ts";
 import type { ModRange } from "./sandbox-draw.ts";
@@ -1586,8 +1587,8 @@ function renderPlanPage(): void {
     else a.removeAttribute("aria-current");
   }
   for (const el of document.querySelectorAll<HTMLElement>("#query [data-goals], #plan-drawer [data-goals]")) el.hidden = !el.dataset.goals!.split(" ").includes(goal);
-  // Turbines de la centrale : sans objet quand la source est le moteur diesel modulaire.
-  if (goal === "énergie" && settings.energySource === "mde") $("cpp-turbines-label").hidden = true;
+  // Turbines de la centrale : sans objet quand la source est le moteur diesel modulaire ou la turbine à gaz.
+  if (goal === "énergie" && (settings.energySource === "mde" || settings.energySource === "gtb")) $("cpp-turbines-label").hidden = true;
   $("rp-rate-label").hidden = goal !== "recherche" || settings.rpMode !== "rate";
   $("rp-node-label").hidden = goal !== "recherche" || settings.rpMode !== "node";
   $("rp-minutes-label").hidden = goal !== "recherche" || settings.rpMode === "rate";

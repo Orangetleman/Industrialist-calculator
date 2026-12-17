@@ -111,6 +111,8 @@ export type EnergySetup = {
   mfps: number;
   /** Production constante, nuit et vent faible compris (sinon : moyenne sur la journée). */
   guaranteed: boolean;
+  /** Installation d'un seul tenant : elle se compte entière (turbine à gaz). */
+  wholeUnits?: boolean;
   pollutionPerHour: number | null;
   note: string;
   sources: Source[];

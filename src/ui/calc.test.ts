@@ -100,16 +100,15 @@ describe("panneau d'une flèche", () => {
     expect(t).toContain("240 /min");
   });
 
-  it("deux producteurs : le consommateur est servi au prorata (Coke Fuel → Steel Ingot)", () => {
-    const e = plan.edges.find((x) => x.from === "coke-fuel" && x.to === "steel-ingot")!;
+  it("deux producteurs : le consommateur est servi au prorata (Heavy Oil → Coke Fuel)", () => {
+    // Plan des données 1.1 (avant : Coke Fuel → Steel Ingot, qui n'a plus qu'un producteur).
+    const e = plan.edges.find((x) => x.from === "heavy-oil@advanced_oil_separator_04" && x.to === "coke-fuel")!;
     const t = text(renderEdgeCalc(v, { ...e, loop: !!e.loop }));
-    expect(t).toContain("360 × 50 ÷ 300");
-    // Chiffres du plan trouvé depuis le lot 1 des retours du 2026-12-13 (35 machines au lieu de 38).
-    expect(t).toContain("79,19 (Coke Fuel)");
-    expect(t).toContain("sous-produit : Hydrogen Sulfide");
-    expect(t).toContain("81,58 /min");
-    expect(t).toContain("60 × 97,07 %");
-    expect(t).toContain("58,24 /min");
+    expect(t).toContain("80,49 × 40 ÷ 44");
+    expect(t).toContain("11,55 (Heavy Oil, Advanced Oil Separator) + 61,62 (Heavy Oil, Coal Liquefaction Plant)");
+    expect(t).toContain("73,17 /min");
+    expect(t).toContain("73,17 × 15,79 %");
+    expect(t).toContain("11,55 /min");
   });
 
   it("le calcul affiché redonne chaque flèche", () => {
@@ -131,7 +130,7 @@ describe("source d'une valeur", () => {
     const ca = data.recipes.get("craft_assembler_05")!;
     expect(sourceTag(ca, "durationS")).toContain("relevé en jeu");
     expect(sourceTag(data.recipes.get("advanced_assembler_05")!, "durationS", "durée")).toMatch(/durée : wiki/);
-    expect(sourceTag(data.recipes.get("tree_01")!, "outputs.oak-log")).toContain("</svg> à vérifier : le wiki dit « au moins 2 »");
+    expect(sourceTag(data.recipes.get("tree_01")!, "outputs.oak-log")).toMatch(/wiki/);
   });
 });
 

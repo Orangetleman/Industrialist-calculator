@@ -93,7 +93,7 @@ describe("plan du site → schéma", () => {
   it("chaque machine garde la recette du plan ; une machine sans ports relevés garde sa taille", () => {
     const m = aModule(), c = layoutFromModule(m, sb);
     for (const b of c.layout.blocks.filter((x) => x.id === m.machine)) expect(sb.blocks.get(b.id)!.recipes.find((r) => r.id === b.choice)?.out.crankshaft).toBeGreaterThan(0);
-    expect(dims(sb.blocks.get("industrial-electric-furnace")!, 0)).toEqual([12, 12]);
+    expect(dims(sb.blocks.get("industrial-electric-furnace")!, 0)).toEqual([6, 6]);
   });
 
   it("tuyaux droits du tier III bout à bout : posés en pièces longues, dans le sens du flux", () => {

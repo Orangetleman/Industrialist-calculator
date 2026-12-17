@@ -1,6 +1,6 @@
 # Données à vérifier
 
-> Fichier généré par `node scripts/build-data.ts` à partir du cache du 2026-10-12. Ne modifie que la section « Notes manuelles » en bas : le reste est réécrit à chaque génération.
+> Fichier généré par `node scripts/build-data.ts` à partir du cache du 2026-12-17. Ne modifie que la section « Notes manuelles » en bas : le reste est réécrit à chaque génération.
 >
 > Source principale : **Miraheze**. Le Fandom, non officiel, n'est plus lu. Les corrections vont dans `data/overrides.json`, ou se saisissent directement dans l'appli.
 
@@ -8,10 +8,10 @@
 
 | Fichier | Objets | Dont à vérifier |
 |---|---|---|
-| recipes.json | 447 | 22 |
-| machines.json | 264 | 19 |
-| items.json | 213 | 2 |
-| research.json | 149 | 24 |
+| recipes.json | 473 | 49 |
+| machines.json | 276 | 21 |
+| items.json | 219 | 2 |
+| research.json | 150 | 25 |
 
 ## Concordance avec la référence (`reference/ligne-vilebrequin.html`)
 
@@ -30,7 +30,20 @@ Identiques : Steel Rod (Roller) = `roller_03` ; Steel Ingot (Blast Furnace) = `b
 
 ## Recettes
 
-### Valeurs variables (dépendent d'un réglage du jeu) — 18
+### Valeurs manquantes — 6
+
+Ces recettes donnent un résultat partiel, ou ne sont pas choisies si l'option « recettes à vérifier » est désactivée.
+
+| Recette | Machine | Entrées → sorties | Champ | Détail | Alternatives |
+|---|---|---|---|---|---|
+| [`gas_cryogenic-plant_02`](https://industrialist.miraheze.org/wiki/Module:Recipes/Gas_Cryogenic_Plant) | Gas Cryogenic Plant | 100 Water-Free Gas → 55 Methane + 12 NGL + 20 Tail Gas | coolant | réfrigérant (-95 °C) non compté |  |
+| [`gas_cryogenic-plant_03`](https://industrialist.miraheze.org/wiki/Module:Recipes/Gas_Cryogenic_Plant) | Gas Cryogenic Plant | 100 Water-Free Gas → 3 LNG + 10 Residue + 35 Tail Gas | coolant | réfrigérant (-160 °C) non compté |  |
+| [`gas_cryogenic-plant_04`](https://industrialist.miraheze.org/wiki/Module:Recipes/Gas_Cryogenic_Plant) | Gas Cryogenic Plant | 100 Tail Gas → 50 Methane + 10 NGL + 5 Residue | coolant | réfrigérant (-115 °C) non compté |  |
+| [`gas_cryogenic-plant_05`](https://industrialist.miraheze.org/wiki/Module:Recipes/Gas_Cryogenic_Plant) | Gas Cryogenic Plant | 100 Tail Gas → 50 Methane + 10 NGL + 5 Nitrogen | coolant | réfrigérant (-145 °C) non compté |  |
+| [`gas_cryogenic-plant_06`](https://industrialist.miraheze.org/wiki/Module:Recipes/Gas_Cryogenic_Plant) | Gas Cryogenic Plant | 100 Methane → 7 LNG + 1 Nitrogen + 0.2 Helium | coolant | réfrigérant (-162 °C) non compté |  |
+| [`gas_cryogenic-plant_07`](https://industrialist.miraheze.org/wiki/Module:Recipes/Gas_Cryogenic_Plant) | Gas Cryogenic Plant | 100 Methane → 7.5 LNG + 0.4 Helium | coolant | réfrigérant (-185 °C) non compté |  |
+
+### Valeurs variables (dépendent d'un réglage du jeu) — 24
 
 Le wiki donne une valeur de base et un mode (vitesse du Chemical Plant, température de vapeur, pollution…). Le moteur n'utilise ces recettes que si l'option est activée.
 
@@ -45,10 +58,10 @@ Le wiki donne une valeur de base et un mode (vitesse du Chemical Plant, tempéra
 | [`chemical_plant_02`](https://industrialist.miraheze.org/wiki/Module:Recipes/Chemical_Plant) | Chemical Plant | 25 Ammonia + 5 Naphtha → 50 Hardened Plastic Pellets | inputs.ammonia | quantité de Ammonia variable (mode « plant_speed_efficency »), valeur de base 25 |  |
 | [`chemical_plant_02`](https://industrialist.miraheze.org/wiki/Module:Recipes/Chemical_Plant) | Chemical Plant | 25 Ammonia + 5 Naphtha → 50 Hardened Plastic Pellets | inputs.naphtha | quantité de Naphtha variable (mode « plant_speed_efficency »), valeur de base 5 |  |
 | [`chemical_plant_02`](https://industrialist.miraheze.org/wiki/Module:Recipes/Chemical_Plant) | Chemical Plant | 25 Ammonia + 5 Naphtha → 50 Hardened Plastic Pellets | outputs.hardened-plastic-pellets | quantité de Hardened Plastic Pellets variable (mode « plant_speed »), valeur de base 50 |  |
-| [`chemical_plant_03`](https://industrialist.miraheze.org/wiki/Module:Recipes/Chemical_Plant) | Chemical Plant | 90 Steam + 60 Refined Gas → 15 Hydrogen | energyMFps | énergie variable (mode « plant_speed_efficency »), valeur de base 500kMF |  |
-| [`chemical_plant_03`](https://industrialist.miraheze.org/wiki/Module:Recipes/Chemical_Plant) | Chemical Plant | 90 Steam + 60 Refined Gas → 15 Hydrogen | inputs.steam | quantité de Steam variable (mode « plant_speed_efficency »), valeur de base 90 |  |
-| [`chemical_plant_03`](https://industrialist.miraheze.org/wiki/Module:Recipes/Chemical_Plant) | Chemical Plant | 90 Steam + 60 Refined Gas → 15 Hydrogen | inputs.refined-gas | quantité de Refined Gas variable (mode « plant_speed_efficency »), valeur de base 60 |  |
-| [`chemical_plant_03`](https://industrialist.miraheze.org/wiki/Module:Recipes/Chemical_Plant) | Chemical Plant | 90 Steam + 60 Refined Gas → 15 Hydrogen | outputs.hydrogen | quantité de Hydrogen variable (mode « plant_speed »), valeur de base 15 |  |
+| [`chemical_plant_03`](https://industrialist.miraheze.org/wiki/Module:Recipes/Chemical_Plant) | Chemical Plant | 90 Steam + 45 Methane → 90 Hydrogen | energyMFps | énergie variable (mode « plant_speed_efficency »), valeur de base 500kMF |  |
+| [`chemical_plant_03`](https://industrialist.miraheze.org/wiki/Module:Recipes/Chemical_Plant) | Chemical Plant | 90 Steam + 45 Methane → 90 Hydrogen | inputs.steam | quantité de Steam variable (mode « plant_speed_efficency »), valeur de base 90 |  |
+| [`chemical_plant_03`](https://industrialist.miraheze.org/wiki/Module:Recipes/Chemical_Plant) | Chemical Plant | 90 Steam + 45 Methane → 90 Hydrogen | inputs.methane | quantité de Methane variable (mode « plant_speed_efficency »), valeur de base 45 |  |
+| [`chemical_plant_03`](https://industrialist.miraheze.org/wiki/Module:Recipes/Chemical_Plant) | Chemical Plant | 90 Steam + 45 Methane → 90 Hydrogen | outputs.hydrogen | quantité de Hydrogen variable (mode « plant_speed »), valeur de base 90 |  |
 | [`chemical_plant_04`](https://industrialist.miraheze.org/wiki/Module:Recipes/Chemical_Plant) | Chemical Plant | 0.5 Yellowcake + 0.5 Hydrofluoric Acid → 1.5 Unenriched UF6 Gas | energyMFps | énergie variable (mode « plant_speed_efficency »), valeur de base 500kMF |  |
 | [`chemical_plant_04`](https://industrialist.miraheze.org/wiki/Module:Recipes/Chemical_Plant) | Chemical Plant | 0.5 Yellowcake + 0.5 Hydrofluoric Acid → 1.5 Unenriched UF6 Gas | inputs.yellowcake | quantité de Yellowcake variable (mode « plant_speed_efficency »), valeur de base 0.5 |  |
 | [`chemical_plant_04`](https://industrialist.miraheze.org/wiki/Module:Recipes/Chemical_Plant) | Chemical Plant | 0.5 Yellowcake + 0.5 Hydrofluoric Acid → 1.5 Unenriched UF6 Gas | inputs.hydrofluoric-acid | quantité de Hydrofluoric Acid variable (mode « plant_speed_efficency »), valeur de base 0.5 |  |
@@ -115,14 +128,40 @@ Le wiki donne une valeur de base et un mode (vitesse du Chemical Plant, tempéra
 | [`chemical_plant_15`](https://industrialist.miraheze.org/wiki/Module:Recipes/Chemical_Plant) | Chemical Plant | 20 Chlorine + 20 Hydrogen + 10 Distilled Water + 20 Argon → 10 Hydrochloric Acid | inputs.distilled-water | quantité de Distilled Water variable (mode « plant_speed_efficency »), valeur de base 10 |  |
 | [`chemical_plant_15`](https://industrialist.miraheze.org/wiki/Module:Recipes/Chemical_Plant) | Chemical Plant | 20 Chlorine + 20 Hydrogen + 10 Distilled Water + 20 Argon → 10 Hydrochloric Acid | inputs.argon | quantité de Argon variable (mode « plant_speed_efficency »), valeur de base 20 |  |
 | [`chemical_plant_15`](https://industrialist.miraheze.org/wiki/Module:Recipes/Chemical_Plant) | Chemical Plant | 20 Chlorine + 20 Hydrogen + 10 Distilled Water + 20 Argon → 10 Hydrochloric Acid | outputs.hydrochloric-acid | quantité de Hydrochloric Acid variable (mode « plant_speed »), valeur de base 10 |  |
+| [`gas_compressor_01`](https://industrialist.miraheze.org/wiki/Module:Recipes/Gas_Compressor) | Gas Compressor | 30 Nitrogen → 3 Pressurized Nitrogen | energyMFps | énergie variable selon la température du gaz |  |
+| [`gas_compressor_02`](https://industrialist.miraheze.org/wiki/Module:Recipes/Gas_Compressor) | Gas Compressor | 30 Hydrogen → 3 Pressurized Hydrogen | energyMFps | énergie variable selon la température du gaz |  |
+| [`gas_compressor_03`](https://industrialist.miraheze.org/wiki/Module:Recipes/Gas_Compressor) | Gas Compressor | 30 Helium → 3 Pressurized Helium | energyMFps | énergie variable selon la température du gaz |  |
 | [`logic_assembler_01`](https://industrialist.miraheze.org/wiki/Module:Recipes/Logic_Assembler) | Logic Assembler | 3 Logic Plate + 12 Copper Wire + 3 Semiconductor + 6 Gold Wire → 1 2x Microchip | durationS | durée variable (mode « semi-random ») |  |
+| [`turbo_expander_01`](https://industrialist.miraheze.org/wiki/Module:Recipes/Turbo_Expander) | Turbo Expander | 12 Pressurized Nitrogen → 120 Nitrogen | energyMFps | énergie variable selon la température du gaz |  |
+| [`turbo_expander_02`](https://industrialist.miraheze.org/wiki/Module:Recipes/Turbo_Expander) | Turbo Expander | 12 Pressurized Hydrogen → 120 Hydrogen | energyMFps | énergie variable selon la température du gaz |  |
+| [`turbo_expander_03`](https://industrialist.miraheze.org/wiki/Module:Recipes/Turbo_Expander) | Turbo Expander | 12 Pressurized Helium → 120 Helium | energyMFps | énergie variable selon la température du gaz |  |
 
-### Valeurs approximatives — 1
+### Valeurs approximatives — 16
 
 | Recette | Machine | Entrées → sorties | Champ | Détail | Alternatives |
 |---|---|---|---|---|---|
+| [`alloyer_01`](https://industrialist.miraheze.org/wiki/Module:Recipes/Alloyer) | Alloyer | 4 Iron Ingot + 2 Aluminium Ingot + 200 Steam → 2 Molten Ferroaluminium Alloy | durationS | durée variable (mode « steam_temperature »), valeur de base 10 s |  |
+| [`alloyer_02`](https://industrialist.miraheze.org/wiki/Module:Recipes/Alloyer) | Alloyer | 1 Gold Ingot + 2 Aluminium Ingot + 200 Steam → 2 Molten Purple Gold | durationS | durée variable (mode « steam_temperature »), valeur de base 10 s |  |
+| [`alloyer_03`](https://industrialist.miraheze.org/wiki/Module:Recipes/Alloyer) | Alloyer | 6 Copper Ingot + 3 Zinc + 200 Steam → 9 Liquid Brass | durationS | durée variable (mode « steam_temperature »), valeur de base 10 s |  |
+| [`coal_liquefaction_plant_01`](https://industrialist.miraheze.org/wiki/Module:Recipes/Coal_Liquefaction_Plant) | Coal Liquefaction Plant | 40 Coal + 10 Crude Oil + 200 Steam → 10 Residue + 40 Heavy Oil + 30 Light Oil | durationS | durée variable (mode « steam_temperature »), valeur de base 10 s |  |
+| [`gas_cryogenic-plant_01`](https://industrialist.miraheze.org/wiki/Module:Recipes/Gas_Cryogenic_Plant) | Gas Cryogenic Plant | 100 Water-Free Gas → 15 Methane + 1 Nitrogen + 44 Tail Gas | energyMFps | refroidisseur intégré non compté |  |
+| [`industrial_drill_01`](https://industrialist.miraheze.org/wiki/Module:Recipes/Industrial_Drill) | Industrial Drill | 720 Steam → 40 Raw Iron | outputs.raw-iron | quantité de Raw Iron variable (mode « steam_temperature »), valeur de base 40 |  |
+| [`industrial_drill_02`](https://industrialist.miraheze.org/wiki/Module:Recipes/Industrial_Drill) | Industrial Drill | 720 Steam → 40 Raw Copper | outputs.raw-copper | quantité de Raw Copper variable (mode « steam_temperature »), valeur de base 40 |  |
+| [`industrial_drill_03`](https://industrialist.miraheze.org/wiki/Module:Recipes/Industrial_Drill) | Industrial Drill | 720 Steam → 2 Bauxite Residue | outputs.bauxite-residue | quantité de Bauxite Residue variable (mode « steam_temperature »), valeur de base 2 |  |
+| [`steam_cracking_plant_01`](https://industrialist.miraheze.org/wiki/Module:Recipes/Steam_Cracking_Plant) | Steam Cracking Plant | 2 Crude Oil + 150 Steam → 2 Paraxylene + 3 Ethylene | durationS | durée variable (mode « steam_temperature »), valeur de base 3 s |  |
+| [`steam_cracking_plant_02`](https://industrialist.miraheze.org/wiki/Module:Recipes/Steam_Cracking_Plant) | Steam Cracking Plant | 15 Light Oil + 150 Steam → 12 Crude Diesel + 3 Residue | durationS | durée variable (mode « steam_temperature »), valeur de base 3 s |  |
+| [`steam_cracking_plant_03`](https://industrialist.miraheze.org/wiki/Module:Recipes/Steam_Cracking_Plant) | Steam Cracking Plant | 20 Heavy Oil + 150 Steam → 12 Light Oil + 8 Residue | durationS | durée variable (mode « steam_temperature »), valeur de base 3 s |  |
+| [`steam_cracking_plant_06`](https://industrialist.miraheze.org/wiki/Module:Recipes/Steam_Cracking_Plant) | Steam Cracking Plant | 12 NGL + 150 Steam → 12 Ethylene + 12 Hydrogen | durationS | durée variable (mode « steam_temperature »), valeur de base 3 s |  |
 | [`tree_01`](https://industrialist.miraheze.org/wiki/Tree) | Tree | ∅ → 2 Oak Log | durationS | « 0% - 5% (Normal) → ~363s (Normal) » : valeur arrondie (~) et dépendante de la pollution |  |
-| [`tree_01`](https://industrialist.miraheze.org/wiki/Tree) | Tree | ∅ → 2 Oak Log | outputs.oak-log | le wiki dit « au moins 2 » Oak Logs par arbre |  |
+| [`water_treatment_plant_01`](https://industrialist.miraheze.org/wiki/Module:Recipes/Water_Treatment_Plant) | Water Treatment Plant | 64 Water + 90 Steam → 64 Distilled Water | inputs.water | quantité de Water variable (mode « steam_temperature »), valeur de base 64 |  |
+| [`water_treatment_plant_01`](https://industrialist.miraheze.org/wiki/Module:Recipes/Water_Treatment_Plant) | Water Treatment Plant | 64 Water + 90 Steam → 64 Distilled Water | inputs.steam | quantité de Steam variable (mode « steam_temperature »), valeur de base 90 |  |
+| [`water_treatment_plant_01`](https://industrialist.miraheze.org/wiki/Module:Recipes/Water_Treatment_Plant) | Water Treatment Plant | 64 Water + 90 Steam → 64 Distilled Water | outputs.distilled-water | quantité de Distilled Water variable (mode « steam_temperature »), valeur de base 64 |  |
+| [`water_treatment_plant_02`](https://industrialist.miraheze.org/wiki/Module:Recipes/Water_Treatment_Plant) | Water Treatment Plant | 64 Condensate + 90 Steam → 64 Distilled Water | inputs.condensate | quantité de Condensate variable (mode « steam_temperature »), valeur de base 64 |  |
+| [`water_treatment_plant_02`](https://industrialist.miraheze.org/wiki/Module:Recipes/Water_Treatment_Plant) | Water Treatment Plant | 64 Condensate + 90 Steam → 64 Distilled Water | inputs.steam | quantité de Steam variable (mode « steam_temperature »), valeur de base 90 |  |
+| [`water_treatment_plant_02`](https://industrialist.miraheze.org/wiki/Module:Recipes/Water_Treatment_Plant) | Water Treatment Plant | 64 Condensate + 90 Steam → 64 Distilled Water | outputs.distilled-water | quantité de Distilled Water variable (mode « steam_temperature »), valeur de base 64 |  |
+| [`water_treatment_plant_03`](https://industrialist.miraheze.org/wiki/Module:Recipes/Water_Treatment_Plant) | Water Treatment Plant | 64 Contaminated Water + 90 Steam → 64 Distilled Water | inputs.contaminated-water | quantité de Contaminated Water variable (mode « steam_temperature »), valeur de base 64 |  |
+| [`water_treatment_plant_03`](https://industrialist.miraheze.org/wiki/Module:Recipes/Water_Treatment_Plant) | Water Treatment Plant | 64 Contaminated Water + 90 Steam → 64 Distilled Water | inputs.steam | quantité de Steam variable (mode « steam_temperature »), valeur de base 90 |  |
+| [`water_treatment_plant_03`](https://industrialist.miraheze.org/wiki/Module:Recipes/Water_Treatment_Plant) | Water Treatment Plant | 64 Contaminated Water + 90 Steam → 64 Distilled Water | outputs.distilled-water | quantité de Distilled Water variable (mode « steam_temperature »), valeur de base 64 |  |
 
 ### Valeurs sans source fiable — 3
 
@@ -144,7 +183,9 @@ Le wiki donne une valeur de base et un mode (vitesse du Chemical Plant, tempéra
 | [Diesel Engine Flywheel](https://industrialist.miraheze.org/wiki/Diesel_Engine_Flywheel) | unlockedBy | contradiction | débloquée par plusieurs nœuds : Modular Diesel Engines, Modular Diesel Engines | "modular-diesel-engines" ([miraheze](https://industrialist.miraheze.org/wiki/Module:RS/Data)) |
 | [Fancy Coal Drill](https://industrialist.miraheze.org/wiki/Fancy_Coal_Drill) | unlockedBy | manquant | aucun nœud de recherche ne la débloque (ni RS/Data, ni infobox) |  |
 | [Foundry](https://industrialist.miraheze.org/wiki/Foundry) | pollutionPerHour | approximatif | plage 0.05-0.29%/h |  |
-| [Industrial Diesel Refinery](https://industrialist.miraheze.org/wiki/Industrial_Diesel_Refinery) | unlockedBy | contradiction | RS/Data : « Industrial Diesel Refining » ; infobox : « Industrial Diesel Refinery » | "Industrial Diesel Refinery" ([miraheze](https://industrialist.miraheze.org/wiki/Industrial_Diesel_Refinery)) |
+| [Gas Burner](https://industrialist.miraheze.org/wiki/Gas_Burner) | pollutionPerHour | approximatif | plage 0-0.173%/h |  |
+| [Gas Condenser](https://industrialist.miraheze.org/wiki/Gas_Condenser) | pollutionPerHour | variable | Pollution : "TBA" |  |
+| [Gasoline Generator](https://industrialist.miraheze.org/wiki/Gasoline_Generator) | pollutionPerHour | approximatif | plage 0.02-6.48%/h |  |
 | [Industrial Drill](https://industrialist.miraheze.org/wiki/Industrial_Drill) | unlockedBy | manquant | aucun nœud de recherche ne la débloque (ni RS/Data, ni infobox) |  |
 | [Industrial Press](https://industrialist.miraheze.org/wiki/Industrial_Press) | unlockedBy | manquant | aucun nœud de recherche ne la débloque (ni RS/Data, ni infobox) |  |
 | [Large Diesel Engine](https://industrialist.miraheze.org/wiki/Large_Diesel_Engine) | pollutionPerHour | approximatif | plage 0.648 - 0.432%/h |  |
@@ -156,7 +197,7 @@ Le wiki donne une valeur de base et un mode (vitesse du Chemical Plant, tempéra
 | [Soil Excavator](https://industrialist.miraheze.org/wiki/Soil_Excavator) | unlockedBy | manquant | aucun nœud de recherche ne la débloque (ni RS/Data, ni infobox) |  |
 | [Uranium Drill](https://industrialist.miraheze.org/wiki/Uranium_Drill) | unlockedBy | manquant | aucun nœud de recherche ne la débloque (ni RS/Data, ni infobox) |  |
 
-**Variantes et éditions limitées** (13) : Advanced Diesel Refinery (variante de Diesel Refinery) [Limited] ; Advanced Electric Furnace (variante de Electric Furnace) [Limited] ; American Oil Rig (variante de Oil Rig) [Limited] ; Cat Assembler [Limited] ; Fancy Coal Drill (variante de Coal Drill) [Limited] ; Flag (variante de flag) ; Industrial Press [Limited] ; Metal Sign (variante de decoration) ; OG Oil Rig (variante de Oil Rig) [Limited] ; Residue Refinery [Limited] ; Sand Excavator [Limited] ; Soil Excavator [Limited] ; Uranium Drill (variante de Iron Drill) [Limited].
+**Variantes et éditions limitées** (12) : Advanced Diesel Refinery (variante de Diesel Refinery) [Limited] ; Advanced Electric Furnace (variante de Electric Furnace) [Limited] ; American Oil Rig (variante de Oil Rig) [Limited] ; Cat Assembler [Limited] ; Fancy Coal Drill (variante de Coal Drill) [Limited] ; Flag (variante de flag) ; Metal Sign (variante de decoration) ; OG Oil Rig (variante de Oil Rig) [Limited] ; Residue Refinery [Limited] ; Sand Excavator [Limited] ; Soil Excavator [Limited] ; Uranium Drill (variante de Iron Drill) [Limited].
 La façon dont elles se débloquent en jeu n'est pas précisée par le wiki ; à confirmer.
 
 ## Arbre de recherche
@@ -164,13 +205,14 @@ La façon dont elles se débloquent en jeu n'est pas précisée par le wiki ; à
 | Nœud | Catégorie | Champ | Détail |
 |---|---|---|---|
 | Firebox | Energy | requires | 2 parents ; règle « tous requis » déduite d'une capture du jeu (Oil Fracking), le wiki ne la précise pas (parents : Boiler, Turbines) |
+| Gas Turbines | Energy | requires | 3 parents ; règle « tous requis » déduite d'une capture du jeu (Oil Fracking), le wiki ne la précise pas (parents : Large Diesel Engine, Modular Diesel Engines, Gas Burner) |
 | HV Battery | Energy | requires | 2 parents ; règle « tous requis » déduite d'une capture du jeu (Oil Fracking), le wiki ne la précise pas (parents : Double MV Battery, High Capacity Infrastructure) |
 | HV battery MK2 | Energy | requires | 2 parents ; règle « tous requis » déduite d'une capture du jeu (Oil Fracking), le wiki ne la précise pas (parents : HV Battery, Extreme Capacity Infrastructure) |
 | Large Scale Power Production | Energy | requires | 3 parents ; règle « tous requis » déduite d'une capture du jeu (Oil Fracking), le wiki ne la précise pas (parents : Large Diesel Engine, Modular Diesel Engines, Gas Burner) |
 | Large Turbines | Energy | requires | 2 parents ; règle « tous requis » déduite d'une capture du jeu (Oil Fracking), le wiki ne la précise pas (parents : Boiler, Turbines) |
 | MV Battery | Energy | requires | 2 parents ; règle « tous requis » déduite d'une capture du jeu (Oil Fracking), le wiki ne la précise pas (parents : Medium Capacity Infrastructure, Rusty Battery) |
 | Nuclear Power Plant | Energy | requires | 2 parents ; règle « tous requis » déduite d'une capture du jeu (Oil Fracking), le wiki ne la précise pas (parents : Coal Power Plant, Modular Turbines) |
-| Air Separation Unit | Production | requires | 2 parents ; règle « tous requis » déduite d'une capture du jeu (Oil Fracking), le wiki ne la précise pas (parents : LNG Plant, Plastic Molding) |
+| Air Separation Unit | Production | requires | 2 parents ; règle « tous requis » déduite d'une capture du jeu (Oil Fracking), le wiki ne la précise pas (parents : Advanced Cryogenics, Plastic Molding) |
 | Blast Furnace MK2 | Production | requires | 2 parents ; règle « tous requis » déduite d'une capture du jeu (Oil Fracking), le wiki ne la précise pas (parents : Press MK2, Roller MK2) |
 | Chemical Reactor | Production | requires | 2 parents ; règle « tous requis » déduite d'une capture du jeu (Oil Fracking), le wiki ne la précise pas (parents : Industrial Diesel Refining, Advanced Oil Refining) |
 | Gold Acid Refinery | Production | requires | 2 parents ; règle « tous requis » déduite d'une capture du jeu (Oil Fracking), le wiki ne la précise pas (parents : Alloyer, Pressurized Water Filter) |
@@ -201,7 +243,7 @@ Le moteur les signalera comme « source inconnue » s'ils apparaissent dans une 
 <!-- extension:debut -->
 ## Extension : énergie, logistique, RP, monde
 
-Lu dans le cache du 2026-10-12 : 76 bâtiments d'énergie, 43 pièces de tuyauterie, 6 silos, 5 dépôts, formules RP et faits du monde. Ports relevés en jeu : **96** bâtiment(s) (voir RELEVES.md).
+Lu dans le cache du 2026-12-17 : 87 bâtiments d'énergie, 45 pièces de tuyauterie, 6 silos, 5 dépôts, formules RP et faits du monde. Ports relevés en jeu : **97** bâtiment(s) (voir RELEVES.md).
 
 Toutes les formules et tous les faits attendus ont été reconnus.
 
@@ -236,7 +278,10 @@ Toutes les formules et tous les faits attendus ont été reconnus.
 | Coal Power Plant | énergie · input | variable | valeur du wiki non lisible telle quelle : « Varies » |
 | Diesel Engine Generator | énergie · output | variable | valeur du wiki non lisible telle quelle : « Depends » |
 | Diesel Generator | énergie · output | approximatif | puissance variable (météo, heure, vapeur ou combustible) : 55.2kMF/s-90kMF/s |
-| Electric Water Heater | énergie · capacity | non-sourcé | valeur du wiki non lisible telle quelle : « 5MMF (MV) 10MMF (HV) » |
+| Electric Water Heater | énergie · input | variable | valeur du wiki non lisible telle quelle : « Varies » |
+| Electric Water Heater | énergie · capacity | non-sourcé | valeur du wiki non lisible telle quelle : « 6MMF (MV) 10MMF (HV) » |
+| Gas Turbine Generator | énergie · output | variable | valeur du wiki non lisible telle quelle : « Varies » |
+| Gas Turbine Generator | énergie · input | variable | valeur du wiki non lisible telle quelle : « Varies » |
 | Gasoline Generator | énergie · output | approximatif | puissance variable (météo, heure, vapeur ou combustible) : 12kMF/s-100kMF/s |
 | Large Diesel Engine | énergie · output | approximatif | puissance variable (météo, heure, vapeur ou combustible) : 5MMF/s - 6MMF/s |
 | Large Turbine | énergie · output | approximatif | puissance variable (météo, heure, vapeur ou combustible) : 1kMF/s - 515.096kMF/s — courbe température → puissance disponible (41 points, 0 à 400 °C) |
@@ -249,6 +294,7 @@ Toutes les formules et tous les faits attendus ont été reconnus.
 | Solar Panel3 | énergie · output | approximatif | puissance variable (météo, heure, vapeur ou combustible) : 0MF/s - 29.7kMF/s |
 | Steam Turbine | énergie · output | approximatif | puissance variable (météo, heure, vapeur ou combustible) : 432MF/s - 9.36kMF/s |
 | Turbine Generator | énergie · output | approximatif | puissance variable (météo, heure, vapeur ou combustible) : 0-550MMF/s |
+| Turbo Expander | énergie · output | variable | valeur du wiki non lisible telle quelle : « Depends » |
 | Wind Turbine1 | énergie · output | approximatif | puissance variable (météo, heure, vapeur ou combustible) : 700MF/s - 4.97kMF/s |
 | Wind Turbine2 | énergie · output | approximatif | puissance variable (météo, heure, vapeur ou combustible) : 2.35kMF/s - 16.24kMF/s |
 | Wind Turbine3 | énergie · output | approximatif | puissance variable (météo, heure, vapeur ou combustible) : 10.37kMF/s - 68.72kMF/s |
@@ -257,8 +303,13 @@ Toutes les formules et tous les faits attendus ont été reconnus.
 | Truck Depot | logistique · itemsPerSec | approximatif | 10 objets toutes les ~15 s d'après le wiki |
 | Steam Turbine | énergie · puissance selon la température | approximatif | Seulement une plage (432 MF/s à 9,36 kMF/s) : pas de courbe sur le wiki. |
 | Firebox (coal) + 2 Boilers + 2 Large Turbines | énergie · energyMFps | approximatif | température de la vapeur « around 190 » °C d'après la page Firebox : à confirmer en jeu |
-| Gas Burner (refined-gas) + 10 Boilers + 10 Large Turbines | énergie · energyMFps | approximatif | 4.5 à 5 MMF/s par brûleur d'après la page Gas Burner : borne basse retenue |
+| Gas Burner (methane) + 10 Boilers + 10 Large Turbines | énergie · energyMFps | approximatif | 4.5 à 5 MMF/s par brûleur d'après la page Gas Burner : borne basse retenue |
 | Gas Burner (hydrogen) + 10 Boilers + 10 Large Turbines | énergie · energyMFps | approximatif | 4.5 à 5 MMF/s par brûleur d'après la page Gas Burner : borne basse retenue |
+| Gas Burner (tail-gas) + 10 Boilers + 10 Large Turbines | énergie · energyMFps | approximatif | 4.5 à 5 MMF/s par brûleur d'après la page Gas Burner : borne basse retenue |
+| Gas Turbine 3:3:3:7 (Methane) | énergie · pollutionPerHour | manquant | pollution de la turbine à gaz non chiffrée par le wiki |
+| Gas Turbine 3:3:3:7 (Methane + Machine Oil) | énergie · pollutionPerHour | manquant | pollution de la turbine à gaz non chiffrée par le wiki |
+| Gas Turbine 4:3:4:9 (Methane) | énergie · pollutionPerHour | manquant | pollution de la turbine à gaz non chiffrée par le wiki |
+| Gas Turbine 4:3:4:9 (Methane + Machine Oil) | énergie · pollutionPerHour | manquant | pollution de la turbine à gaz non chiffrée par le wiki |
 | Industrial Firebox | énergie · non calculé | manquant | eau chaude à 300 °C, mais température de la vapeur inconnue : à relever en jeu |
 | Geothermal Well | énergie · non calculé | manquant | jusqu'à 220 °C avec trois puits en chaîne, perte d'un tiers de l'eau ; température de la vapeur inconnue : à relever en jeu |
 | Electric Water Heater | énergie · non calculé | manquant | d'après le wiki, une installation Boiler + turbine ne couvre même pas sa propre consommation |
@@ -826,4 +877,21 @@ n'est pas repris : une recette ajoutée doit avoir une sortie, ce que le moteur 
   - **VID-08** Le Mineshaft Drill demande aussi du HV (Miraheze, rév. 44241 : « Regular Power cannot be used to power
     the Mineshaft Drill ») : **fait le 2026-12-11**, il reçoit des HV Poles comme l'ASU. Ses ports ne sont pas relevés
     non plus (prise supposée au centre).
+- **MAJ-01** (2026-12-17) **Mise à jour 1.1 intégrée** d'après Miraheze (relu le 2026-12-17) et les captures de l'arbre en jeu
+  (2026-12-10). Choix faits, à confirmer en jeu :
+  - **MAJ-02** Crude Oil chaud : le wiki n'a plus qu'un seul « Crude Oil ». Les données gardent un fluide à part, « Crude Oil
+    (600 °C) », pour ne pas oublier les Liquid Boilers devant le Crude Oil Separator. Le bonus au-delà de 630 °C (Gas
+    Compressor + Boiler, jusqu'à +25 %) n'est pas compté.
+  - **MAJ-03** Gas Cryogenic Plant : −45 °C avec le refroidisseur intégré (sa consommation n'est pas chiffrée) ; plus froid,
+    réfrigérant obligatoire, débit et machines (Gas Compressor, Electric Radiator, Turbo Expander) inconnus. Le calcul évite
+    ces recettes tant qu'une autre convient ou que le joueur ne les choisit pas.
+  - **MAJ-04** Gas Turbine (rév. 46410) : seuls les quatre montages mesurés du wiki sont proposés (3:3:3:7 et 4:3:4:9, Methane
+    360 L/s, avec ou sans Machine Oil). Pollution « Depends » : inconnue. Ports et assemblage non relevés.
+  - **MAJ-05** Industrial Firebox : le wiki ne liste plus que le Coke Fuel ; les trois autres combustibles sont recalculés avec
+    ses énergies de combustion (300 kMF et 900 kMF par cycle).
+  - **MAJ-06** Modular Turbine (rév. 46473) : nouveaux tableaux de 8 à 24 kL/s, sans 0 : 5 ni 6 kL/s. La page de la Coal Power
+    Plant 1.1 ne donne ni puissance ni charbon (son guide est rangé « old ») : la centrale du site reste en chiffres 1.0,
+    marquée peu fiable (ENR-02).
+  - **MAJ-07** Tailles changées par le wiki : Natural Gas Well 16 × 14 et Plastic Refinery 15 × 10. Leurs relevés de ports,
+    faits sur les anciennes tailles, sont retirés : à relever de nouveau.
 <!-- notes-manuelles:fin -->

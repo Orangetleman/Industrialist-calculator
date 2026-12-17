@@ -10,6 +10,8 @@
 
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
+import { expandFirebox } from "./lib/firebox.ts";
+import { withGameTree } from "./lib/game-tree.ts";
 import { extractModuleTable, type LuaValue } from "./lib/lua-literal.ts";
 import type { CachedPage, WikiId } from "./lib/wiki-config.ts";
 import {
@@ -92,11 +94,32 @@ const recipeIds = new Set<string>();
 const machineNames = new Map<string, string>(); // id → nom
 const moduleTitles = Object.keys(indexes.miraheze).filter((t) => t.startsWith("Module:Recipes/")).sort();
 
+const removedMachines = new Set<string>();
+// Le wiki a renuméroté ces recettes en 1.1 : elles gardent leur ancien numéro, les plans et liens déjà enregistrés en dépendent.
+const STABLE_RECIPE_IDS: Record<string, string> = {
+  steam_cracking_plant_04: "steam_cracking_plant_06",
+  steam_cracking_plant_05: "steam_cracking_plant_04",
+  steam_cracking_plant_06: "steam_cracking_plant_05",
+  oil_fracking_tower_02: "oil_fracking_tower_03",
+  oil_fracking_tower_03: "oil_fracking_tower_02",
+  gas_burner_02: "gas_burner_03",
+  gas_burner_03: "gas_burner_02",
+};
+// Depuis la 1.1 le wiki écrit « Crude Oil » pour le pétrole froid comme pour celui à 600 °C, que seul le Liquid Boiler produit et que
+// le Crude Oil Separator exige. Les deux restent distincts ici (ancien identifiant), sinon le calcul oublierait les Liquid Boilers.
+const HOT_CRUDE = "hot-crude-oil";
+const HOT_CRUDE_NAME = "Crude Oil (600 °C)";
+const HOT_CRUDE_IN: Record<string, "inputs" | "outputs"> = { liquid_boiler_01: "outputs", crude_oil_separator_01: "inputs" };
 for (const title of moduleTitles) {
   const p = page("miraheze", title);
   if (!p) continue;
   const machineName = title.slice("Module:Recipes/".length);
   const machine = slugify(machineName);
+  // Bâtiment retiré du jeu (bandeau {{Removed}} de sa page) : ni machine, ni recette.
+  if (/^\s*\{\{Removed\}\}/.test(page("miraheze", machineName)?.content ?? "")) {
+    removedMachines.add(machine);
+    continue;
+  }
   machineNames.set(machine, machineName);
   let table: LuaValue;
   try {
@@ -109,6 +132,11 @@ for (const title of moduleTitles) {
     globalIssues.push(`Module [${title}](${p.url}) : la table renvoyée n'est pas une liste. Ignoré.`);
     continue;
   }
+  if (machine === "industrial-firebox") {
+    const all = expandFirebox(table, page("miraheze", machineName)?.content ?? "");
+    if (all) table = all;
+    else globalIssues.push(`Module [${title}](${p.url}) : combustibles de l'Industrial Firebox illisibles, recettes gardées telles quelles.`);
+  }
   for (const raw of table) {
     if (!raw || typeof raw !== "object" || Array.isArray(raw)) continue;
     const r = raw as Record<string, LuaValue>;
@@ -118,6 +146,7 @@ for (const title of moduleTitles) {
       id = `${machine}-sans-id-${recipes.length}`;
       verify.push({ field: "id", reason: "manquant", detail: "recette sans `id` dans le module" });
     }
+    id = STABLE_RECIPE_IDS[id] ?? id;
     if (recipeIds.has(id)) {
       globalIssues.push(`Identifiant de recette en double : \`${id}\` (${title}). Le second est renommé \`${id}~${machine}\`.`);
       id = `${id}~${machine}`;
@@ -125,7 +154,10 @@ for (const title of moduleTitles) {
     recipeIds.add(id);
 
     let durationS: number | null = typeof r.time === "number" ? r.time : null;
-    if (typeof r.time_mode === "string") {
+    if (r.time_mode === "steam_temperature" && durationS !== null) {
+      // Durée de base connue, la vapeur plus chaude la raccourcit : la recette reste calculable.
+      verify.push({ field: "durationS", reason: "approximatif", mode: r.time_mode, detail: `durée variable (mode « ${r.time_mode} »), valeur de base ${durationS} s` });
+    } else if (typeof r.time_mode === "string") {
       verify.push({ field: "durationS", reason: "variable", mode: r.time_mode, detail: `durée variable (mode « ${r.time_mode} »)${durationS !== null ? `, valeur de base ${durationS} s` : ""}` });
     } else if (durationS === null) verify.push({ field: "durationS", reason: "manquant", detail: "`time` absent ou non numérique" });
     else if (durationS <= 0) {
@@ -145,7 +177,7 @@ for (const title of moduleTitles) {
         if (!e || typeof e !== "object" || Array.isArray(e)) continue;
         const x = e as Record<string, LuaValue>;
         if (typeof x.item !== "string") continue;
-        const iid = itemId(x.item);
+        const iid = HOT_CRUDE_IN[id] === kind && x.item === "Crude Oil" ? HOT_CRUDE : itemId(x.item);
         const amount = typeof x.amount === "number" ? x.amount : null;
         if (Object.hasOwn(out, iid)) {
           verify.push({ field: `${kind}.${iid}`, reason: "non-sourcé", detail: `${x.item} apparaît deux fois ; quantités additionnées` });
@@ -153,7 +185,10 @@ for (const title of moduleTitles) {
           continue;
         }
         out[iid] = amount;
-        if (typeof x.amount_mode === "string") {
+        if (x.amount_mode === "steam_temperature" && amount !== null) {
+          // Quantité de base connue, la vapeur plus chaude l'augmente : la recette reste calculable.
+          verify.push({ field: `${kind}.${iid}`, reason: "approximatif", mode: x.amount_mode, detail: `quantité de ${x.item} variable (mode « ${x.amount_mode} »), valeur de base ${amount}` });
+        } else if (typeof x.amount_mode === "string") {
           verify.push({ field: `${kind}.${iid}`, reason: "variable", mode: x.amount_mode, detail: `quantité de ${x.item} variable (mode « ${x.amount_mode} »)${amount !== null ? `, valeur de base ${amount}` : ""}` });
         } else if (amount === null) verify.push({ field: `${kind}.${iid}`, reason: "manquant", detail: `quantité de ${x.item} absente` });
       }
@@ -165,6 +200,13 @@ for (const title of moduleTitles) {
     const generator = energyMFps !== null && energyMFps < 0;
     if (!Object.keys(outputs).length && !generator) verify.push({ field: "outputs", reason: "manquant", detail: "aucune sortie" });
 
+    // 1.1 : le réfrigérant de la cryogénie et la température du gaz ne sont chiffrés nulle part.
+    const cold = machine === "gas-cryogenic-plant" ? new RegExp(`--\\s*(-?\\d+)C[^\\n]*\\s+id = "${r.id}"`).exec(p.content)?.[1] : undefined;
+    // Le refroidisseur intégré suffit jusqu'à −45 °C (page du wiki) : seule sa consommation manque.
+    if (machine === "gas-cryogenic-plant" && cold !== undefined && Number(cold) >= -45) verify.push({ field: "energyMFps", reason: "approximatif", detail: "refroidisseur intégré non compté" });
+    else if (machine === "gas-cryogenic-plant") verify.push({ field: "coolant", reason: "manquant", detail: `réfrigérant (${cold ?? "?"} °C) non compté` });
+    if (machine === "gas-compressor" || machine === "turbo-expander") verify.push({ field: "energyMFps", reason: "variable", detail: "énergie variable selon la température du gaz" });
+
     recipes.push({ id, machine, durationS, inputs, outputs, energyMFps, research: null, sources: [sourceOf(p)], verify });
   }
 }
@@ -173,7 +215,9 @@ for (const title of moduleTitles) {
 const rsPage = page("miraheze", "Module:RS/Data");
 if (!rsPage) throw new Error("Module:RS/Data absent du cache");
 const rsSource = sourceOf(rsPage);
-const rawNodes = researchNodes(extractModuleTable(rsPage.content, "p"));
+const gameTree = withGameTree(researchNodes(extractModuleTable(rsPage.content, "p")), join(OUT, "releves.json"));
+const rawNodes = gameTree.nodes;
+const gameTreeSource: Source = { wiki: "jeu", fetchedAt: "2026-12-10T22:00:00Z", note: "captures de l'arbre de recherche en jeu (version 1.1), utilisateur, 2026-12-10" };
 const nodes: ResearchNode[] = [];
 const nodeByName = new Map<string, ResearchNode>();
 const CATEGORIES: ResearchCategory[] = ["Production", "Energy", "Utility"];
@@ -200,7 +244,7 @@ for (const n of rawNodes) {
     unlocksOther: [],
     reqItems: n.reqItems.map((r) => ({ item: itemNames.has(slugify(r.item)) ? slugify(r.item) : itemId(r.item), amount: r.amount })),
     isRoot: n.rp === 0 && n.name === category,
-    sources: [rsSource],
+    sources: [gameTree.touched.includes(n.name) ? gameTreeSource : rsSource],
     verify: [],
   };
   nodes.push(node);
@@ -257,7 +301,7 @@ for (const n of rawNodes) {
 machineNames.set("tree", "Tree");
 // Autres bâtiments de l'arbre (poteaux, batteries, tuyaux…) : affichés dans l'arbre, jamais utilisés par le calcul.
 const buildingNames = new Map<string, string>();
-for (const n of rawNodes) for (const b of n.buildings) if (!machineNames.has(bid(b))) buildingNames.set(bid(b), b);
+for (const n of rawNodes) for (const b of n.buildings) if (!machineNames.has(bid(b)) && !removedMachines.has(bid(b))) buildingNames.set(bid(b), b);
 const machines: Machine[] = [];
 const allBuildings = [...[...machineNames].map(([id, name]) => [id, name, false] as const), ...[...buildingNames].map(([id, name]) => [id, name, true] as const)];
 for (const [id, rawName, isBuilding] of allBuildings.sort(([a], [b]) => a.localeCompare(b))) {
@@ -334,7 +378,7 @@ for (const [id, rawName, isBuilding] of allBuildings.sort(([a], [b]) => a.locale
 }
 for (const n of rawNodes) {
   const node = nodeByName.get(n.name)!;
-  for (const b of n.buildings) if (!machineNames.has(bid(b)) && !buildingNames.has(bid(b))) node.unlocksOther.push(displayName(b));
+  for (const b of n.buildings) if (!machineNames.has(bid(b)) && !buildingNames.has(bid(b)) && !removedMachines.has(bid(b))) node.unlocksOther.push(displayName(b));
 }
 const machineById = new Map(machines.map((m) => [m.id, m]));
 for (const r of recipes) r.research = machineById.get(r.machine)?.unlockedBy ?? null;
@@ -358,14 +402,15 @@ if (treePage) {
     } else globalIssues.push(`Calculateur Desmos des arbres non utilisé : ${f.error}. Le tableau du wiki sert de repli.`);
   } else if (calculatorUrl) globalIssues.push("Calculateur Desmos des arbres absent du cache : relancer fetch-wiki. Le tableau du wiki sert de repli.");
   const normal = bands.find((b) => b.label.includes("Normal"));
-  const logs = /produces a minimum of (two|\d+) \[\[Oak Log/i.exec(treePage.content);
+  const logs = /produces (?:a minimum of )?(two|\d+) \[\[Oak Log/i.exec(treePage.content);
   const logCount = logs ? (logs[1] === "two" ? 2 : Number(logs[1])) : null;
   const tree = machineById.get("tree");
   const treeIb = parseTemplate(treePage.content, "Machine2");
   const verify: VerifyFlag[] = [];
   if (normal) verify.push({ field: "durationS", reason: "approximatif", detail: `« ${normal.label} » : valeur arrondie (~) et dépendante de la pollution` });
   else verify.push({ field: "durationS", reason: "manquant", detail: "ligne « Normal » introuvable dans le tableau Tree Growth" });
-  if (logCount !== null) verify.push({ field: `outputs.${itemId("Oak Log")}`, reason: "approximatif", detail: `le wiki dit « au moins ${logCount} » Oak Logs par arbre` });
+  if (logCount !== null && !/a minimum of/.test(logs![0])) { /* nombre exact : aucun doute */ }
+  else if (logCount !== null) verify.push({ field: `outputs.${itemId("Oak Log")}`, reason: "approximatif", detail: `le wiki dit « au moins ${logCount} » Oak Logs par arbre` });
   else verify.push({ field: `outputs.${itemId("Oak Log")}`, reason: "manquant", detail: "nombre d'Oak Logs par arbre introuvable" });
   const noPower = treeIb && !treeIb.PowerInput?.trim() && /^0\s*MF$/i.test(treeIb.Capacity?.trim() ?? "");
   if (!noPower) verify.push({ field: "energyMFps", reason: "manquant", detail: "consommation de l'arbre non indiquée" });
@@ -412,6 +457,13 @@ for (const [id, names] of [...itemNames].sort(([a], [b]) => a.localeCompare(b)))
   // Description en jeu : la citation {{Quote}} de la page, quand le wiki la donne (S5).
   const description = p ? wikiQuote(p.content) : null;
   items.push({ id, name, isFluid, sellValue, researchValue, ...(description ? { description } : {}), sources: p ? [sourceOf(p)] : [], verify });
+}
+
+{
+  const used = recipes.filter((r) => HOT_CRUDE in r.inputs || HOT_CRUDE in r.outputs).map((r) => r.id);
+  const cold = items.find((i) => i.id === "crude-oil");
+  if (used.length !== Object.keys(HOT_CRUDE_IN).length || !cold) globalIssues.push(`Crude Oil à 600 °C : recettes du Liquid Boiler et du Crude Oil Separator non reconnues (${used.join(", ") || "aucune"}).`);
+  else items.splice(items.findIndex((i) => i.id.localeCompare(HOT_CRUDE) > 0), 0, { ...cold, id: HOT_CRUDE, name: HOT_CRUDE_NAME, verify: [] });
 }
 
 const sameKeys = (a: Record<string, unknown>, b: Record<string, unknown>) => {

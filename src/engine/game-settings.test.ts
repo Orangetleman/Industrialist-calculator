@@ -50,7 +50,7 @@ describe("réglages de partie (S50)", () => {
     expect(uses("oxygen", 6000, "machines")).toBe(true); // 3 machines au lieu de 101
     expect(uses("oxygen", 600, "energy")).toBe(false); // 20 MMF/s pour une ASU presque à l'arrêt
     expect(uses("light-oil", 60, "machines")).toBe(false); // à égalité de machines, pas de sous-produits en plus
-    expect(uses("8x-microchip", 60, "machines")).toBe(false); // 4 % d'une ASU : l'usine validée reste telle quelle
+    expect(uses("8x-microchip", 8, "machines")).toBe(false); // 3 % d'une ASU : l'usine validée reste telle quelle (Vaporizer de la 1.1 : 24 Oxygen/s)
     const forced = solve(data, { unlocked }, { item: "oxygen", ratePerMin: 600, criterion: "energy", tiers: false, forced: { "liquid-oxygen": "air_separation_unit_01", oxygen: "vaporizer_02" } });
     expect(forced.steps.some((s) => s.machine === "air-separation-unit")).toBe(true);
   });

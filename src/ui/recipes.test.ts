@@ -115,7 +115,7 @@ describe("fiches", () => {
   });
 
   it("description d'un objet : celle du wiki, sinon recopiée par le joueur", () => {
-    expect(data.items.get("coal")!.description).toBe("Coal.");
+    expect(data.items.get("coal")!.description).toBe("This is where it all starts...");
     const withSaisie = buildGameData(files, [{ items: { gear: { description: { value: "Un engrenage.", source: { wiki: "saisie", fetchedAt: "2026-10-17" } } } } } as unknown as OverridesFile]).data;
     expect(renderItemCard({ data: withSaisie }, "gear")).toContain("Un engrenage.");
   });

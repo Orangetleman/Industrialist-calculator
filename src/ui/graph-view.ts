@@ -752,7 +752,8 @@ export class GraphView {
     const rowOut = t("gv.row.out");
     const p = recipePorts(data, n.recipeId, world);
     const nb = bal.nodes.get(n.id)!;
-    const main = mainOutput(data, n.recipeId, world);
+    // L'objectif porte le nom de l'objet voulu, même si la recette rend plus d'un autre (Methane et Tail Gas).
+    const main = g.target?.node === n.id && p.outs.includes(g.target.item) ? g.target.item : mainOutput(data, n.recipeId, world);
     const product = T.item(main ?? n.recipeId);
     const machineId = p.eff?.recipe.machine ?? "";
     const machine = machineId ? T.machine(machineId) : "";
@@ -1452,7 +1453,8 @@ export class GraphView {
     const world = this.opts.world();
     if (this.bubFor?.id !== n.id) this.chain = false;
     const r = data.recipes.get(n.recipeId);
-    const product = T.item(mainOutput(data, n.recipeId, world) ?? n.recipeId);
+    const goal = this.g?.target;
+    const product = T.item((goal?.node === n.id && r && goal.item in r.outputs ? goal.item : mainOutput(data, n.recipeId, world)) ?? n.recipeId);
     if (this.bubFor?.id !== n.id || this.bubFor.recipe !== n.recipeId) {
       const alts = recipeAlternatives(data, n.recipeId, world);
       const opt = (rid: string) => {

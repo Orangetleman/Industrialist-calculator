@@ -94,13 +94,16 @@ const monthOrNull = (v: unknown): number | null => (typeof v === "number" && Num
 export const EMPTY_PLAYER: PlayerInfo = { pollutionPct: null, month: null, igloo: false, difficulty: "normal", money: null, rp: null, rpPerSec: null, rpAt: null, spendRp: false, gamePass: false, plotW: null, plotH: null, research: null };
 
 const strings = (x: unknown): string[] => (Array.isArray(x) ? x.filter((v): v is string => typeof v === "string") : []);
+/** Recherches renommées par une mise à jour du jeu (1.1 : LNG Plant) : débloquées avant, elles le restent. */
+const RENAMED_NODES: Record<string, string> = { "lng-plant": "advanced-cryogenics" };
+const nodeIds = (x: unknown): string[] => [...new Set(strings(x).map((id) => RENAMED_NODES[id] ?? id))];
 const numOrNull = (x: unknown): number | null => (typeof x === "number" && Number.isFinite(x) ? x : null);
 
 export function loadProgress(): ProgressState {
   try {
     const raw = JSON.parse(getItem(KEY_PROGRESS) ?? "null");
     if (!raw || typeof raw !== "object") return { ...EMPTY_PROGRESS };
-    return { unlocked: strings(raw.unlocked), reqItemsDone: strings(raw.reqItemsDone), owned: strings(raw.owned) };
+    return { unlocked: nodeIds(raw.unlocked), reqItemsDone: nodeIds(raw.reqItemsDone), owned: strings(raw.owned) };
   } catch {
     return { ...EMPTY_PROGRESS };
   }
@@ -184,7 +187,7 @@ export function parseProgressExport(
   if (r.version !== 1) return { ok: false, error: t("prog.badVersion", { v: String(r.version) }) };
   const p = (r.progress ?? {}) as Record<string, unknown>;
   const pl = (r.player ?? {}) as Record<string, unknown>;
-  const read: ProgressState = { unlocked: strings(p.unlocked), reqItemsDone: strings(p.reqItemsDone), owned: strings(p.owned) };
+  const read: ProgressState = { unlocked: nodeIds(p.unlocked), reqItemsDone: nodeIds(p.reqItemsDone), owned: strings(p.owned) };
   const clean = sanitizeProgress(data, read);
   const dropped = read.unlocked.length + read.reqItemsDone.length + read.owned.length - (clean.unlocked.length + clean.reqItemsDone.length + clean.owned.length);
   return {

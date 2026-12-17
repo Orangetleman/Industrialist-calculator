@@ -1,9 +1,9 @@
 {
  "meta": {
-  "generatedAt": "2026-10-12T07:24:12.835Z",
+  "generatedAt": "2026-12-17T19:50:59.412Z",
   "primary": "miraheze",
   "counts": {
-   "setups": 12,
+   "setups": 17,
    "notComputed": 11,
    "scrubbers": 4
   }
@@ -41,28 +41,28 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Firebox",
      "page": "Firebox",
-     "revisionId": 43042,
-     "fetchedAt": "2026-10-11T01:03:29.689Z"
+     "revisionId": 46326,
+     "fetchedAt": "2026-12-17T19:46:24.481Z"
     },
     {
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Boiler",
      "page": "Boiler",
-     "revisionId": 43471,
-     "fetchedAt": "2026-10-12T07:24:05.178Z"
+     "revisionId": 46416,
+     "fetchedAt": "2026-12-17T19:46:24.469Z"
     },
     {
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Large_Turbine",
      "page": "Large Turbine",
-     "revisionId": 42633,
-     "fetchedAt": "2026-10-11T02:15:47.488Z"
+     "revisionId": 44850,
+     "fetchedAt": "2026-12-10T19:48:39.647Z"
     },
     {
      "wiki": "desmos",
      "url": "https://www.desmos.com/calculator/z9u5rwz5wr",
      "page": "Large Turbine power graph (lié depuis la page Large Turbine)",
-     "fetchedAt": "2026-10-12T08:55:58.233Z"
+     "fetchedAt": "2026-12-10T19:49:15.460Z"
     }
    ],
    "verify": [
@@ -86,7 +86,7 @@
   },
   {
    "id": "centrale:gas_burner_01",
-   "name": "Gas Burner (refined-gas) + 10 Boilers + 10 Large Turbines",
+   "name": "Gas Burner (methane) + 10 Boilers + 10 Large Turbines",
    "kind": "thermique",
    "machine": "gas-burner",
    "parts": [
@@ -104,7 +104,7 @@
     }
    ],
    "inputsPerSec": {
-    "refined-gas": 30
+    "methane": 30
    },
    "outputsPerSec": {},
    "mfps": 4500000,
@@ -116,28 +116,28 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Gas_Burner",
      "page": "Gas Burner",
-     "revisionId": 42041,
-     "fetchedAt": "2026-10-11T01:03:29.692Z"
+     "revisionId": 46456,
+     "fetchedAt": "2026-12-17T19:46:24.483Z"
     },
     {
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Boiler",
      "page": "Boiler",
-     "revisionId": 43471,
-     "fetchedAt": "2026-10-12T07:24:05.178Z"
+     "revisionId": 46416,
+     "fetchedAt": "2026-12-17T19:46:24.469Z"
     },
     {
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Large_Turbine",
      "page": "Large Turbine",
-     "revisionId": 42633,
-     "fetchedAt": "2026-10-11T02:15:47.488Z"
+     "revisionId": 44850,
+     "fetchedAt": "2026-12-10T19:48:39.647Z"
     },
     {
      "wiki": "desmos",
      "url": "https://www.desmos.com/calculator/z9u5rwz5wr",
      "page": "Large Turbine power graph (lié depuis la page Large Turbine)",
-     "fetchedAt": "2026-10-12T08:55:58.233Z"
+     "fetchedAt": "2026-12-10T19:49:15.460Z"
     }
    ],
    "verify": [
@@ -179,7 +179,7 @@
     }
    ],
    "inputsPerSec": {
-    "hydrogen": 20
+    "hydrogen": 120
    },
    "outputsPerSec": {},
    "mfps": 4500000,
@@ -191,28 +191,28 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Gas_Burner",
      "page": "Gas Burner",
-     "revisionId": 42041,
-     "fetchedAt": "2026-10-11T01:03:29.692Z"
+     "revisionId": 46456,
+     "fetchedAt": "2026-12-17T19:46:24.483Z"
     },
     {
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Boiler",
      "page": "Boiler",
-     "revisionId": 43471,
-     "fetchedAt": "2026-10-12T07:24:05.178Z"
+     "revisionId": 46416,
+     "fetchedAt": "2026-12-17T19:46:24.469Z"
     },
     {
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Large_Turbine",
      "page": "Large Turbine",
-     "revisionId": 42633,
-     "fetchedAt": "2026-10-11T02:15:47.488Z"
+     "revisionId": 44850,
+     "fetchedAt": "2026-12-10T19:48:39.647Z"
     },
     {
      "wiki": "desmos",
      "url": "https://www.desmos.com/calculator/z9u5rwz5wr",
      "page": "Large Turbine power graph (lié depuis la page Large Turbine)",
-     "fetchedAt": "2026-10-12T08:55:58.233Z"
+     "fetchedAt": "2026-12-10T19:49:15.460Z"
     }
    ],
    "verify": [
@@ -233,6 +233,343 @@
     ],
     "note": "Vapeur observée en jeu : souvent 105 à 115 °C au plus. Chaque Large Turbine donne alors 132 à 149 kMF/s, et une installation 1 321 à 1 486 kMF/s au lieu de 4 500 kMF/s (3 à 3,4 fois moins). Prévois de la marge, ou vérifie ta température en jeu."
    }
+  },
+  {
+   "id": "centrale:gas_burner_03",
+   "name": "Gas Burner (tail-gas) + 10 Boilers + 10 Large Turbines",
+   "kind": "thermique",
+   "machine": "gas-burner",
+   "parts": [
+    {
+     "machine": "gas-burner",
+     "count": 1
+    },
+    {
+     "machine": "boiler",
+     "count": 10
+    },
+    {
+     "machine": "large-turbine",
+     "count": 10
+    }
+   ],
+   "inputsPerSec": {
+    "tail-gas": 75
+   },
+   "outputsPerSec": {},
+   "mfps": 4500000,
+   "guaranteed": true,
+   "pollutionPerHour": 0.173,
+   "note": "Puissance d'un brûleur : 4,5 à 5 MMF/s d'après le wiki ; on compte la borne basse. Boucle d'eau fermée : seul le remplissage initial demande de l'eau.",
+   "sources": [
+    {
+     "wiki": "miraheze",
+     "url": "https://industrialist.miraheze.org/wiki/Gas_Burner",
+     "page": "Gas Burner",
+     "revisionId": 46456,
+     "fetchedAt": "2026-12-17T19:46:24.483Z"
+    },
+    {
+     "wiki": "miraheze",
+     "url": "https://industrialist.miraheze.org/wiki/Boiler",
+     "page": "Boiler",
+     "revisionId": 46416,
+     "fetchedAt": "2026-12-17T19:46:24.469Z"
+    },
+    {
+     "wiki": "miraheze",
+     "url": "https://industrialist.miraheze.org/wiki/Large_Turbine",
+     "page": "Large Turbine",
+     "revisionId": 44850,
+     "fetchedAt": "2026-12-10T19:48:39.647Z"
+    },
+    {
+     "wiki": "desmos",
+     "url": "https://www.desmos.com/calculator/z9u5rwz5wr",
+     "page": "Large Turbine power graph (lié depuis la page Large Turbine)",
+     "fetchedAt": "2026-12-10T19:49:15.460Z"
+    }
+   ],
+   "verify": [
+    {
+     "field": "energyMFps",
+     "reason": "approximatif",
+     "detail": "4.5 à 5 MMF/s par brûleur d'après la page Gas Burner : borne basse retenue"
+    }
+   ],
+   "observed": {
+    "steamC": [
+     105,
+     115
+    ],
+    "mfps": [
+     1320760,
+     1486075
+    ],
+    "note": "Vapeur observée en jeu : souvent 105 à 115 °C au plus. Chaque Large Turbine donne alors 132 à 149 kMF/s, et une installation 1 321 à 1 486 kMF/s au lieu de 4 500 kMF/s (3 à 3,4 fois moins). Prévois de la marge, ou vérifie ta température en jeu."
+   }
+  },
+  {
+   "id": "centrale:gas-turbine-methane-3-3-3-7",
+   "name": "Gas Turbine 3:3:3:7 (Methane)",
+   "kind": "thermique",
+   "machine": "gas-turbine-generator",
+   "parts": [
+    {
+     "machine": "gas-turbine-generator",
+     "count": 1
+    },
+    {
+     "machine": "gas-turbine-exhaust",
+     "count": 1
+    },
+    {
+     "machine": "gas-turbine-blades",
+     "count": 3
+    },
+    {
+     "machine": "gas-turbine-combustion-chamber1",
+     "count": 3
+    },
+    {
+     "machine": "gas-turbine-medium-compressor",
+     "count": 3
+    },
+    {
+     "machine": "gas-turbine-large-compressor",
+     "count": 1
+    },
+    {
+     "machine": "gas-turbine-air-intake2",
+     "count": 7
+    },
+    {
+     "machine": "gas-turbine-air-intake1",
+     "count": 1
+    }
+   ],
+   "inputsPerSec": {
+    "methane": 360
+   },
+   "outputsPerSec": {},
+   "mfps": 55200000,
+   "guaranteed": true,
+   "wholeUnits": true,
+   "pollutionPerHour": null,
+   "note": "Montage mesuré du wiki : pales, chambres de combustion, Medium Compressors, Air Intake 2 (dans l'ordre du nom), plus un Large Compressor, un Air Intake 1, un Exhaust et un Generator. Le démarrage demande de l'électricité HV jusqu'à 3 600 tr/min.",
+   "sources": [
+    {
+     "wiki": "miraheze",
+     "url": "https://industrialist.miraheze.org/wiki/Gas_Turbine",
+     "page": "Gas Turbine",
+     "revisionId": 46410,
+     "fetchedAt": "2026-12-17T19:50:59.412Z"
+    }
+   ],
+   "verify": [
+    {
+     "field": "pollutionPerHour",
+     "reason": "manquant",
+     "detail": "pollution de la turbine à gaz non chiffrée par le wiki"
+    }
+   ]
+  },
+  {
+   "id": "centrale:gas-turbine-methane-3-3-3-7-huile",
+   "name": "Gas Turbine 3:3:3:7 (Methane + Machine Oil)",
+   "kind": "thermique",
+   "machine": "gas-turbine-generator",
+   "parts": [
+    {
+     "machine": "gas-turbine-generator",
+     "count": 1
+    },
+    {
+     "machine": "gas-turbine-exhaust",
+     "count": 1
+    },
+    {
+     "machine": "gas-turbine-blades",
+     "count": 3
+    },
+    {
+     "machine": "gas-turbine-combustion-chamber1",
+     "count": 3
+    },
+    {
+     "machine": "gas-turbine-medium-compressor",
+     "count": 3
+    },
+    {
+     "machine": "gas-turbine-large-compressor",
+     "count": 1
+    },
+    {
+     "machine": "gas-turbine-air-intake2",
+     "count": 7
+    },
+    {
+     "machine": "gas-turbine-air-intake1",
+     "count": 1
+    }
+   ],
+   "inputsPerSec": {
+    "methane": 360,
+    "machine-oil": 1.105
+   },
+   "outputsPerSec": {},
+   "mfps": 77300000,
+   "guaranteed": true,
+   "wholeUnits": true,
+   "pollutionPerHour": null,
+   "note": "Montage mesuré du wiki : pales, chambres de combustion, Medium Compressors, Air Intake 2 (dans l'ordre du nom), plus un Large Compressor, un Air Intake 1, un Exhaust et un Generator. Le démarrage demande de l'électricité HV jusqu'à 3 600 tr/min.",
+   "sources": [
+    {
+     "wiki": "miraheze",
+     "url": "https://industrialist.miraheze.org/wiki/Gas_Turbine",
+     "page": "Gas Turbine",
+     "revisionId": 46410,
+     "fetchedAt": "2026-12-17T19:50:59.412Z"
+    }
+   ],
+   "verify": [
+    {
+     "field": "pollutionPerHour",
+     "reason": "manquant",
+     "detail": "pollution de la turbine à gaz non chiffrée par le wiki"
+    }
+   ]
+  },
+  {
+   "id": "centrale:gas-turbine-methane-4-3-4-9",
+   "name": "Gas Turbine 4:3:4:9 (Methane)",
+   "kind": "thermique",
+   "machine": "gas-turbine-generator",
+   "parts": [
+    {
+     "machine": "gas-turbine-generator",
+     "count": 1
+    },
+    {
+     "machine": "gas-turbine-exhaust",
+     "count": 1
+    },
+    {
+     "machine": "gas-turbine-blades",
+     "count": 4
+    },
+    {
+     "machine": "gas-turbine-combustion-chamber1",
+     "count": 3
+    },
+    {
+     "machine": "gas-turbine-medium-compressor",
+     "count": 4
+    },
+    {
+     "machine": "gas-turbine-large-compressor",
+     "count": 1
+    },
+    {
+     "machine": "gas-turbine-air-intake2",
+     "count": 9
+    },
+    {
+     "machine": "gas-turbine-air-intake1",
+     "count": 1
+    }
+   ],
+   "inputsPerSec": {
+    "methane": 360
+   },
+   "outputsPerSec": {},
+   "mfps": 62300000,
+   "guaranteed": true,
+   "wholeUnits": true,
+   "pollutionPerHour": null,
+   "note": "Montage mesuré du wiki : pales, chambres de combustion, Medium Compressors, Air Intake 2 (dans l'ordre du nom), plus un Large Compressor, un Air Intake 1, un Exhaust et un Generator. Le démarrage demande de l'électricité HV jusqu'à 3 600 tr/min.",
+   "sources": [
+    {
+     "wiki": "miraheze",
+     "url": "https://industrialist.miraheze.org/wiki/Gas_Turbine",
+     "page": "Gas Turbine",
+     "revisionId": 46410,
+     "fetchedAt": "2026-12-17T19:50:59.412Z"
+    }
+   ],
+   "verify": [
+    {
+     "field": "pollutionPerHour",
+     "reason": "manquant",
+     "detail": "pollution de la turbine à gaz non chiffrée par le wiki"
+    }
+   ]
+  },
+  {
+   "id": "centrale:gas-turbine-methane-4-3-4-9-huile",
+   "name": "Gas Turbine 4:3:4:9 (Methane + Machine Oil)",
+   "kind": "thermique",
+   "machine": "gas-turbine-generator",
+   "parts": [
+    {
+     "machine": "gas-turbine-generator",
+     "count": 1
+    },
+    {
+     "machine": "gas-turbine-exhaust",
+     "count": 1
+    },
+    {
+     "machine": "gas-turbine-blades",
+     "count": 4
+    },
+    {
+     "machine": "gas-turbine-combustion-chamber1",
+     "count": 3
+    },
+    {
+     "machine": "gas-turbine-medium-compressor",
+     "count": 4
+    },
+    {
+     "machine": "gas-turbine-large-compressor",
+     "count": 1
+    },
+    {
+     "machine": "gas-turbine-air-intake2",
+     "count": 9
+    },
+    {
+     "machine": "gas-turbine-air-intake1",
+     "count": 1
+    }
+   ],
+   "inputsPerSec": {
+    "methane": 360,
+    "machine-oil": 1.247
+   },
+   "outputsPerSec": {},
+   "mfps": 87300000,
+   "guaranteed": true,
+   "wholeUnits": true,
+   "pollutionPerHour": null,
+   "note": "Montage mesuré du wiki : pales, chambres de combustion, Medium Compressors, Air Intake 2 (dans l'ordre du nom), plus un Large Compressor, un Air Intake 1, un Exhaust et un Generator. Le démarrage demande de l'électricité HV jusqu'à 3 600 tr/min.",
+   "sources": [
+    {
+     "wiki": "miraheze",
+     "url": "https://industrialist.miraheze.org/wiki/Gas_Turbine",
+     "page": "Gas Turbine",
+     "revisionId": 46410,
+     "fetchedAt": "2026-12-17T19:50:59.412Z"
+    }
+   ],
+   "verify": [
+    {
+     "field": "pollutionPerHour",
+     "reason": "manquant",
+     "detail": "pollution de la turbine à gaz non chiffrée par le wiki"
+    }
+   ]
   },
   {
    "id": "solaire:solar-panel",
@@ -256,8 +593,8 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Solar_Panel",
      "page": "Solar Panel",
-     "revisionId": 43279,
-     "fetchedAt": "2026-10-11T02:15:54.897Z"
+     "revisionId": 44879,
+     "fetchedAt": "2026-12-10T19:48:47.295Z"
     }
    ],
    "verify": []
@@ -288,15 +625,15 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Solar_Panel",
      "page": "Solar Panel",
-     "revisionId": 43279,
-     "fetchedAt": "2026-10-11T02:15:54.897Z"
+     "revisionId": 44879,
+     "fetchedAt": "2026-12-10T19:48:47.295Z"
     },
     {
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Rusty_Battery",
      "page": "Rusty Battery",
-     "revisionId": 42388,
-     "fetchedAt": "2026-10-11T02:15:53.714Z"
+     "revisionId": 44976,
+     "fetchedAt": "2026-12-10T19:48:45.860Z"
     }
    ],
    "verify": []
@@ -327,15 +664,15 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Solar_Panel",
      "page": "Solar Panel",
-     "revisionId": 43279,
-     "fetchedAt": "2026-10-11T02:15:54.897Z"
+     "revisionId": 44879,
+     "fetchedAt": "2026-12-10T19:48:47.295Z"
     },
     {
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/MV_Battery",
      "page": "MV Battery",
      "revisionId": 39265,
-     "fetchedAt": "2026-10-11T02:15:49.198Z"
+     "fetchedAt": "2026-12-10T19:48:41.329Z"
     }
    ],
    "verify": []
@@ -366,15 +703,15 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Solar_Panel",
      "page": "Solar Panel",
-     "revisionId": 43279,
-     "fetchedAt": "2026-10-11T02:15:54.897Z"
+     "revisionId": 44879,
+     "fetchedAt": "2026-12-10T19:48:47.295Z"
     },
     {
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Double_MV_Battery",
      "page": "Double MV Battery",
      "revisionId": 38078,
-     "fetchedAt": "2026-10-11T02:15:44.600Z"
+     "fetchedAt": "2026-12-10T19:48:36.789Z"
     }
    ],
    "verify": []
@@ -405,15 +742,15 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Solar_Panel",
      "page": "Solar Panel",
-     "revisionId": 43279,
-     "fetchedAt": "2026-10-11T02:15:54.897Z"
+     "revisionId": 44879,
+     "fetchedAt": "2026-12-10T19:48:47.295Z"
     },
     {
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/HV_Battery",
      "page": "HV Battery",
-     "revisionId": 42422,
-     "fetchedAt": "2026-10-11T02:15:46.157Z"
+     "revisionId": 44977,
+     "fetchedAt": "2026-12-10T19:48:37.914Z"
     }
    ],
    "verify": []
@@ -444,15 +781,15 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Solar_Panel",
      "page": "Solar Panel",
-     "revisionId": 43279,
-     "fetchedAt": "2026-10-11T02:15:54.897Z"
+     "revisionId": 44879,
+     "fetchedAt": "2026-12-10T19:48:47.295Z"
     },
     {
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/HV_Battery_MK2",
      "page": "HV Battery MK2",
-     "revisionId": 43161,
-     "fetchedAt": "2026-10-11T02:15:46.157Z"
+     "revisionId": 46348,
+     "fetchedAt": "2026-12-17T19:46:35.134Z"
     }
    ],
    "verify": []
@@ -479,15 +816,15 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Wind_Turbine1",
      "page": "Wind Turbine1",
-     "revisionId": 42392,
-     "fetchedAt": "2026-10-11T02:15:56.545Z"
+     "revisionId": 44867,
+     "fetchedAt": "2026-12-10T19:48:48.661Z"
     },
     {
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Wind_Turbine3",
      "page": "Wind Turbine3",
-     "revisionId": 42396,
-     "fetchedAt": "2026-10-11T02:15:56.550Z"
+     "revisionId": 44804,
+     "fetchedAt": "2026-12-10T19:48:48.665Z"
     }
    ],
    "verify": []
@@ -514,15 +851,15 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Wind_Turbine2",
      "page": "Wind Turbine2",
-     "revisionId": 42391,
-     "fetchedAt": "2026-10-11T02:15:56.549Z"
+     "revisionId": 44803,
+     "fetchedAt": "2026-12-10T19:48:48.663Z"
     },
     {
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Wind_Turbine3",
      "page": "Wind Turbine3",
-     "revisionId": 42396,
-     "fetchedAt": "2026-10-11T02:15:56.550Z"
+     "revisionId": 44804,
+     "fetchedAt": "2026-12-10T19:48:48.665Z"
     }
    ],
    "verify": []
@@ -549,15 +886,15 @@
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Wind_Turbine3",
      "page": "Wind Turbine3",
-     "revisionId": 42396,
-     "fetchedAt": "2026-10-11T02:15:56.550Z"
+     "revisionId": 44804,
+     "fetchedAt": "2026-12-10T19:48:48.665Z"
     },
     {
      "wiki": "miraheze",
      "url": "https://industrialist.miraheze.org/wiki/Wind_Turbine3",
      "page": "Wind Turbine3",
-     "revisionId": 42396,
-     "fetchedAt": "2026-10-11T02:15:56.550Z"
+     "revisionId": 44804,
+     "fetchedAt": "2026-12-10T19:48:48.665Z"
     }
    ],
    "verify": []
@@ -617,8 +954,8 @@
     "wiki": "miraheze",
     "url": "https://industrialist.miraheze.org/wiki/Scrubber",
     "page": "Scrubber",
-    "revisionId": 43395,
-    "fetchedAt": "2026-10-11T01:03:34.199Z"
+    "revisionId": 44861,
+    "fetchedAt": "2026-12-10T19:48:28.544Z"
    },
    "quote": "Regular [[Water]] will decrease the world's [[Pollution]] by {{Pollution|3.24|negate=1}} per hour"
   },
@@ -629,8 +966,8 @@
     "wiki": "miraheze",
     "url": "https://industrialist.miraheze.org/wiki/Scrubber",
     "page": "Scrubber",
-    "revisionId": 43395,
-    "fetchedAt": "2026-10-11T01:03:34.199Z"
+    "revisionId": 44861,
+    "fetchedAt": "2026-12-10T19:48:28.544Z"
    },
    "quote": "[[Filtered Water]] will remove {{Pollution|3.57|negate=1}} per hour"
   },
@@ -641,8 +978,8 @@
     "wiki": "miraheze",
     "url": "https://industrialist.miraheze.org/wiki/Scrubber",
     "page": "Scrubber",
-    "revisionId": 43395,
-    "fetchedAt": "2026-10-11T01:03:34.199Z"
+    "revisionId": 44861,
+    "fetchedAt": "2026-12-10T19:48:28.544Z"
    },
    "quote": "[[Distilled Water]] which removes {{Pollution|6.29|negate=1}} per hour"
   },
@@ -653,8 +990,8 @@
     "wiki": "miraheze",
     "url": "https://industrialist.miraheze.org/wiki/Scrubber",
     "page": "Scrubber",
-    "revisionId": 43395,
-    "fetchedAt": "2026-10-11T01:03:34.199Z"
+    "revisionId": 44861,
+    "fetchedAt": "2026-12-10T19:48:28.544Z"
    },
    "quote": "increases world [[Pollution]] by {{Pollution|6.48}} per h"
   }
@@ -666,10 +1003,10 @@
     "wiki": "miraheze",
     "url": "https://industrialist.miraheze.org/wiki/Boiler",
     "page": "Boiler",
-    "revisionId": 43471,
-    "fetchedAt": "2026-10-12T07:24:05.178Z"
+    "revisionId": 46416,
+    "fetchedAt": "2026-12-17T19:46:24.469Z"
    },
-   "quote": "3L [[Water]] is used per second"
+   "quote": "This input will accept any fluid input at up to 3L/s"
   },
   "boiler.steamPerSec": {
    "value": 90,
@@ -677,10 +1014,10 @@
     "wiki": "miraheze",
     "url": "https://industrialist.miraheze.org/wiki/Boiler",
     "page": "Boiler",
-    "revisionId": 43471,
-    "fetchedAt": "2026-10-12T07:24:05.178Z"
+    "revisionId": 46416,
+    "fetchedAt": "2026-12-17T19:46:24.469Z"
    },
-   "quote": "will output 90L/s of [[Steam]]"
+   "quote": "with a maximum output of 90L/s"
   },
   "largeTurbine.steamPerSec": {
    "value": 90,
@@ -688,8 +1025,8 @@
     "wiki": "miraheze",
     "url": "https://industrialist.miraheze.org/wiki/Large_Turbine",
     "page": "Large Turbine",
-    "revisionId": 42633,
-    "fetchedAt": "2026-10-11T02:15:47.488Z"
+    "revisionId": 44850,
+    "fetchedAt": "2026-12-10T19:48:39.647Z"
    },
    "quote": "(90L/s of [[Steam]] is needed for a fully online turbine)"
   },
@@ -699,8 +1036,8 @@
     "wiki": "miraheze",
     "url": "https://industrialist.miraheze.org/wiki/Firebox",
     "page": "Firebox",
-    "revisionId": 43042,
-    "fetchedAt": "2026-10-11T01:03:29.689Z"
+    "revisionId": 46326,
+    "fetchedAt": "2026-12-17T19:46:24.481Z"
    },
    "quote": "should yield around {{Heat|190}} of [[Steam]]"
   },
@@ -710,8 +1047,8 @@
     "wiki": "miraheze",
     "url": "https://industrialist.miraheze.org/wiki/Firebox",
     "page": "Firebox",
-    "revisionId": 43042,
-    "fetchedAt": "2026-10-11T01:03:29.689Z"
+    "revisionId": 46326,
+    "fetchedAt": "2026-12-17T19:46:24.481Z"
    },
    "quote": "can reach up to {{Heat|215}}"
   },
@@ -721,8 +1058,8 @@
     "wiki": "miraheze",
     "url": "https://industrialist.miraheze.org/wiki/Firebox",
     "page": "Firebox",
-    "revisionId": 43042,
-    "fetchedAt": "2026-10-11T01:03:29.689Z"
+    "revisionId": 46326,
+    "fetchedAt": "2026-12-17T19:46:24.481Z"
    },
    "quote": "guaranteed to be at {{Heat|240}}"
   },
@@ -732,8 +1069,8 @@
     "wiki": "miraheze",
     "url": "https://industrialist.miraheze.org/wiki/Firebox",
     "page": "Firebox",
-    "revisionId": 43042,
-    "fetchedAt": "2026-10-11T01:03:29.689Z"
+    "revisionId": 46326,
+    "fetchedAt": "2026-12-17T19:46:24.481Z"
    },
    "quote": "can sustain two [[Boiler]]s"
   },
@@ -746,10 +1083,10 @@
     "wiki": "miraheze",
     "url": "https://industrialist.miraheze.org/wiki/Gas_Burner",
     "page": "Gas Burner",
-    "revisionId": 42041,
-    "fetchedAt": "2026-10-11T01:03:29.692Z"
+    "revisionId": 46456,
+    "fetchedAt": "2026-12-17T19:46:24.483Z"
    },
-   "quote": "expected to produce {{Power|4.5MMF/s}} to {{Power|5MMF/s}}"
+   "quote": "expected to produce {{Power|4.5-5MMF/s}}"
   },
   "gasBurner.boilers": {
    "value": 10,
@@ -757,21 +1094,21 @@
     "wiki": "miraheze",
     "url": "https://industrialist.miraheze.org/wiki/Gas_Burner",
     "page": "Gas Burner",
-    "revisionId": 42041,
-    "fetchedAt": "2026-10-11T01:03:29.692Z"
+    "revisionId": 46456,
+    "fetchedAt": "2026-12-17T19:46:24.483Z"
    },
    "quote": "can supply up to ten [[Boiler]]s"
   },
   "gasBurner.coolantTempC": {
-   "value": 400,
+   "value": 410,
    "source": {
     "wiki": "miraheze",
     "url": "https://industrialist.miraheze.org/wiki/Gas_Burner",
     "page": "Gas Burner",
-    "revisionId": 42041,
-    "fetchedAt": "2026-10-11T01:03:29.692Z"
+    "revisionId": 46456,
+    "fetchedAt": "2026-12-17T19:46:24.483Z"
    },
-   "quote": "heat [[Water]] up to {{Heat|400}}"
+   "quote": "heat [[Water]] up to {{Heat|410}}"
   },
   "industrialFirebox.coolantTempC": {
    "value": 300,
@@ -779,8 +1116,8 @@
     "wiki": "miraheze",
     "url": "https://industrialist.miraheze.org/wiki/Industrial_Firebox",
     "page": "Industrial Firebox",
-    "revisionId": 38141,
-    "fetchedAt": "2026-10-11T01:03:31.174Z"
+    "revisionId": 46422,
+    "fetchedAt": "2026-12-17T19:46:26.107Z"
    },
    "quote": "only capable of reaching {{Heat|300}}"
   },
@@ -790,10 +1127,10 @@
     "wiki": "miraheze",
     "url": "https://industrialist.miraheze.org/wiki/Industrial_Firebox",
     "page": "Industrial Firebox",
-    "revisionId": 38141,
-    "fetchedAt": "2026-10-11T01:03:31.174Z"
+    "revisionId": 46422,
+    "fetchedAt": "2026-12-17T19:46:26.107Z"
    },
-   "quote": "can support four [[Boiler]]s"
+   "quote": "can only support four [[Boiler]]s"
   },
   "geothermal.maxTempC": {
    "value": 220,
@@ -801,8 +1138,8 @@
     "wiki": "miraheze",
     "url": "https://industrialist.miraheze.org/wiki/Geothermal_Well",
     "page": "Geothermal Well",
-    "revisionId": 43018,
-    "fetchedAt": "2026-10-11T01:03:31.167Z"
+    "revisionId": 44650,
+    "fetchedAt": "2026-12-10T19:48:24.120Z"
    },
    "quote": "cannot be increased above {{Heat|220}}"
   },
@@ -837,8 +1174,8 @@
     "wiki": "miraheze",
     "url": "https://industrialist.miraheze.org/wiki/Solar_Panel",
     "page": "Solar Panel",
-    "revisionId": 43279,
-    "fetchedAt": "2026-10-11T02:15:54.897Z"
+    "revisionId": 44879,
+    "fetchedAt": "2026-12-10T19:48:47.295Z"
    },
    "quote": "tableau « Time / MamyFlux production » de la page Solar Panel"
   },
@@ -848,8 +1185,8 @@
     "wiki": "miraheze",
     "url": "https://industrialist.miraheze.org/wiki/Wind_Turbine3",
     "page": "Wind Turbine3",
-    "revisionId": 42396,
-    "fetchedAt": "2026-10-11T02:15:56.550Z"
+    "revisionId": 44804,
+    "fetchedAt": "2026-12-10T19:48:48.665Z"
    },
    "quote": "The [[Wind Speed]] can never be zero"
   },
@@ -859,8 +1196,8 @@
     "wiki": "miraheze",
     "url": "https://industrialist.miraheze.org/wiki/Scrubber",
     "page": "Scrubber",
-    "revisionId": 43395,
-    "fetchedAt": "2026-10-11T01:03:34.199Z"
+    "revisionId": 44861,
+    "fetchedAt": "2026-12-10T19:48:28.544Z"
    },
    "quote": "Regular [[Water]] will decrease the world's [[Pollution]] by {{Pollution|3.24|negate=1}} per hour"
   },
@@ -870,8 +1207,8 @@
     "wiki": "miraheze",
     "url": "https://industrialist.miraheze.org/wiki/Scrubber",
     "page": "Scrubber",
-    "revisionId": 43395,
-    "fetchedAt": "2026-10-11T01:03:34.199Z"
+    "revisionId": 44861,
+    "fetchedAt": "2026-12-10T19:48:28.544Z"
    },
    "quote": "[[Filtered Water]] will remove {{Pollution|3.57|negate=1}} per hour"
   },
@@ -881,8 +1218,8 @@
     "wiki": "miraheze",
     "url": "https://industrialist.miraheze.org/wiki/Scrubber",
     "page": "Scrubber",
-    "revisionId": 43395,
-    "fetchedAt": "2026-10-11T01:03:34.199Z"
+    "revisionId": 44861,
+    "fetchedAt": "2026-12-10T19:48:28.544Z"
    },
    "quote": "[[Distilled Water]] which removes {{Pollution|6.29|negate=1}} per hour"
   },
@@ -892,8 +1229,8 @@
     "wiki": "miraheze",
     "url": "https://industrialist.miraheze.org/wiki/Scrubber",
     "page": "Scrubber",
-    "revisionId": 43395,
-    "fetchedAt": "2026-10-11T01:03:34.199Z"
+    "revisionId": 44861,
+    "fetchedAt": "2026-12-10T19:48:28.544Z"
    },
    "quote": "increases world [[Pollution]] by {{Pollution|6.48}} per h"
   }

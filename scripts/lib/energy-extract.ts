@@ -12,6 +12,29 @@ function find<T>(page: string, content: string, re: RegExp, read: (m: RegExpExec
   return { value: read(m), page, quote: m[0] };
 }
 
+/** Montage de turbine à gaz mesuré (tableau « Blades/Combustion Chamber/Compressor/Air Intake2 Ratios »). */
+export type GasTurbineRow = { fuel: string; fuelLps: number; blades: number; chambers: number; compressors: number; intakes: number; mfps: number; oilMfps: number | null; oilLps: number | null };
+
+/** Lignes du tableau de la page Gas Turbine ; une ligne illisible est ignorée. */
+export function parseGasTurbines(content: string): GasTurbineRow[] {
+  const table = /==\s*Blades\/Combustion Chamber[^\n]*==([\s\S]*?)\|\}/.exec(content)?.[1] ?? "";
+  const power = (s: string | undefined) => {
+    const m = /\{\{(?:HV)?Power\|([\d.]+)MMF\/s\}\}/.exec(s ?? "");
+    return m ? Math.round(Number(m[1]) * 1e6) : null;
+  };
+  return table.split(/\n\|-\s*\n/).slice(1).flatMap((row) => {
+    const cells = row.split(/(?:^|\n)\|(?!\})/).map((c) => c.trim()).filter(Boolean);
+    const fuel = /\[\[([^\]|]+)/.exec(cells[0] ?? "")?.[1];
+    const lps = /([\d.]+)\s*L\/s/.exec(cells[1] ?? "")?.[1];
+    const ratio = /\{\{Ratio\|(\d+)\|(\d+)\|(\d+)\|(\d+)\}\}/.exec(cells[2] ?? "");
+    const mfps = power(cells[3]);
+    if (!fuel || !lps || !ratio || mfps === null) return [];
+    const oil = /([\d.]+)\s*L\/s/.exec(cells[5] ?? "")?.[1];
+    const [blades, chambers, compressors, intakes] = ratio.slice(1).map(Number) as [number, number, number, number];
+    return [{ fuel, fuelLps: Number(lps), blades, chambers, compressors, intakes, mfps, oilMfps: oil ? power(cells[4]) : null, oilLps: oil ? Number(oil) : null }];
+  });
+}
+
 export type EnergyFacts = {
   firebox: { coolantTempC: Found<number>; steamTempC: Found<number>; steamTempMaxC: Found<number>; boilers: Found<number> };
   boiler: { coolantPerSec: Found<number>; steamPerSec: Found<number> };
@@ -62,18 +85,18 @@ export function extractEnergyFacts(pages: Record<string, string>): EnergyFacts {
       boilers: find("Firebox", fb, /can sustain (\w+) \[\[Boiler\]\]s/, n1, "nombre de Boilers"),
     },
     boiler: {
-      coolantPerSec: find("Boiler", bo, /(\d+)L \[\[Water\]\] is used per second/, n1, "eau chaude consommée"),
-      steamPerSec: find("Boiler", bo, /will output (\d+)L\/s of \[\[Steam\]\]/, n1, "vapeur produite"),
+      coolantPerSec: find("Boiler", bo, /(?:(?<a>\d+)L (?:of )?\[\[Water\]\] is used per second|This input will accept any fluid input at up to (?<b>\d+)L\/s)/, (m) => Number(m.groups!.a ?? m.groups!.b), "eau chaude consommée"),
+      steamPerSec: find("Boiler", bo, /(?:will output (?<a>\d+)L\/s of \[\[Steam\]\]|with a maximum output of (?<b>\d+)L\/s)/, (m) => Number(m.groups!.a ?? m.groups!.b), "vapeur produite"),
     },
     largeTurbine: { steamPerSec: find("Large Turbine", lt, /\((\d+)L\/s of \[\[Steam\]\] is needed for a fully online turbine\)/, n1, "vapeur à plein régime") },
     gasBurner: {
-      powerMFps: find("Gas Burner", gb, /expected to produce \{\{Power\|([\d.]+)MMF\/s\}\} to \{\{Power\|([\d.]+)MMF\/s\}\}/, (m) => [Number(m[1]) * 1e6, Number(m[2]) * 1e6] as [number, number], "puissance par brûleur"),
+      powerMFps: find("Gas Burner", gb, /expected to produce \{\{Power\|([\d.]+)(?:MMF\/s\}\} to \{\{Power\|| ?[-–] ?)([\d.]+)MMF\/s\}\}/, (m) => [Number(m[1]) * 1e6, Number(m[2]) * 1e6] as [number, number], "puissance par brûleur"),
       boilers: find("Gas Burner", gb, /can supply up to (\w+) \[\[Boiler\]\]s/, n1, "nombre de Boilers"),
       coolantTempC: find("Gas Burner", gb, /heat \[\[Water\]\] up to \{\{Heat\|(\d+)\}\}/, n1, "température de l'eau chaude"),
     },
     industrialFirebox: {
       coolantTempC: find("Industrial Firebox", ifb, /only capable of reaching \{\{Heat\|(\d+)\}\}/, n1, "température de l'eau chaude"),
-      boilers: find("Industrial Firebox", ifb, /can support (\w+) \[\[Boiler\]\]s/, n1, "nombre de Boilers"),
+      boilers: find("Industrial Firebox", ifb, /can (?:only )?support (\w+) \[\[Boiler\]\]s/, n1, "nombre de Boilers"),
     },
     geothermal: { maxTempC: find("Geothermal Well", geo, /cannot be increased above \{\{Heat\|(\d+)\}\}/, n1, "température maximale") },
     scrubber: {

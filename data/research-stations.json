@@ -1,6 +1,6 @@
 {
  "meta": {
-  "generatedAt": "2026-10-12T07:24:12.835Z",
+  "generatedAt": "2026-12-17T19:50:59.412Z",
   "primary": "miraheze",
   "counts": {}
  },
@@ -11,8 +11,8 @@
     "wiki": "miraheze",
     "url": "https://industrialist.miraheze.org/wiki/Research_Station1",
     "page": "Research Station1",
-    "revisionId": 40723,
-    "fetchedAt": "2026-10-11T02:15:53.709Z"
+    "revisionId": 44875,
+    "fetchedAt": "2026-12-10T19:48:45.853Z"
    },
    "quote": "\\text{RP/s}=\\sqrt n"
   },
@@ -22,8 +22,8 @@
     "wiki": "miraheze",
     "url": "https://industrialist.miraheze.org/wiki/Research_Station1",
     "page": "Research Station1",
-    "revisionId": 40723,
-    "fetchedAt": "2026-10-11T02:15:53.709Z"
+    "revisionId": 44875,
+    "fetchedAt": "2026-12-10T19:48:45.853Z"
    },
    "quote": "Cap}=200\\log_{2}(n+1)"
   }
@@ -35,8 +35,8 @@
     "wiki": "miraheze",
     "url": "https://industrialist.miraheze.org/wiki/Research_Station2",
     "page": "Research Station2",
-    "revisionId": 43078,
-    "fetchedAt": "2026-10-11T02:15:53.710Z"
+    "revisionId": 45976,
+    "fetchedAt": "2026-12-17T19:46:36.684Z"
    },
    "quote": "\\text{RP/s}=2 * n^{0.6}"
   },
@@ -46,8 +46,8 @@
     "wiki": "miraheze",
     "url": "https://industrialist.miraheze.org/wiki/Research_Station2",
     "page": "Research Station2",
-    "revisionId": 43078,
-    "fetchedAt": "2026-10-11T02:15:53.710Z"
+    "revisionId": 45976,
+    "fetchedAt": "2026-12-17T19:46:36.684Z"
    },
    "quote": "\\text{RP/s}=2 * n^{0.6}"
   },
@@ -57,8 +57,8 @@
     "wiki": "miraheze",
     "url": "https://industrialist.miraheze.org/wiki/Research_Station2",
     "page": "Research Station2",
-    "revisionId": 43078,
-    "fetchedAt": "2026-10-11T02:15:53.710Z"
+    "revisionId": 45976,
+    "fetchedAt": "2026-12-17T19:46:36.684Z"
    },
    "quote": "Cap}=2000 * \\log_{2}(m +1)"
   },
@@ -68,8 +68,8 @@
     "wiki": "miraheze",
     "url": "https://industrialist.miraheze.org/wiki/Research_Station2",
     "page": "Research Station2",
-    "revisionId": 43078,
-    "fetchedAt": "2026-10-11T02:15:53.710Z"
+    "revisionId": 45976,
+    "fetchedAt": "2026-12-17T19:46:36.684Z"
    },
    "quote": "0.5u/s of any"
   }
@@ -81,10 +81,10 @@
     "wiki": "miraheze",
     "url": "https://industrialist.miraheze.org/wiki/Research_Station3",
     "page": "Research Station3",
-    "revisionId": 43244,
-    "fetchedAt": "2026-10-11T02:15:53.711Z"
+    "revisionId": 44747,
+    "fetchedAt": "2026-12-10T19:48:45.855Z"
    },
-   "quote": "\\text{RP/s}=2n^{0.6}"
+   "quote": "<math>2*T^{0.6}*10"
   },
   "rateExp": {
    "value": 0.6,
@@ -92,10 +92,10 @@
     "wiki": "miraheze",
     "url": "https://industrialist.miraheze.org/wiki/Research_Station3",
     "page": "Research Station3",
-    "revisionId": 43244,
-    "fetchedAt": "2026-10-11T02:15:53.711Z"
+    "revisionId": 44747,
+    "fetchedAt": "2026-12-10T19:48:45.855Z"
    },
-   "quote": "\\text{RP/s}=2n^{0.6}"
+   "quote": "<math>2*T^{0.6}*10"
   },
   "capCoef": {
    "value": 16500,
@@ -103,10 +103,10 @@
     "wiki": "miraheze",
     "url": "https://industrialist.miraheze.org/wiki/Research_Station3",
     "page": "Research Station3",
-    "revisionId": 43244,
-    "fetchedAt": "2026-10-11T02:15:53.711Z"
+    "revisionId": 44747,
+    "fetchedAt": "2026-12-10T19:48:45.855Z"
    },
-   "quote": "RP Cap}=16500*(log_2(C+1)+}\\sqrt{C )"
+   "quote": "<math>1.1*15000*(log_{2}(A+1)+\\sqrt{A})"
   },
   "samePenalty": {
    "value": 0.3,
@@ -114,10 +114,10 @@
     "wiki": "miraheze",
     "url": "https://industrialist.miraheze.org/wiki/Research_Station3",
     "page": "Research Station3",
-    "revisionId": 43244,
-    "fetchedAt": "2026-10-11T02:15:53.711Z"
+    "revisionId": 44747,
+    "fetchedAt": "2026-12-10T19:48:45.855Z"
    },
-   "quote": "30% penalty to the '''Research Station3s'''' sum of item {{RP}} values (n) if both input"
+   "quote": "suffers a 30% penalty"
   },
   "inputPerSecPerNode": {
    "value": 0.1,
@@ -125,10 +125,10 @@
     "wiki": "miraheze",
     "url": "https://industrialist.miraheze.org/wiki/Research_Station3",
     "page": "Research Station3",
-    "revisionId": 43244,
-    "fetchedAt": "2026-10-11T02:15:53.711Z"
+    "revisionId": 44747,
+    "fetchedAt": "2026-12-10T19:48:45.855Z"
    },
-   "quote": "consuming 0.1 units per second from each node"
+   "quote": "consuming 0.1 units per second from each input node"
   },
   "factorThreshold": {
    "value": 600,
@@ -136,10 +136,10 @@
     "wiki": "miraheze",
     "url": "https://industrialist.miraheze.org/wiki/Research_Station3",
     "page": "Research Station3",
-    "revisionId": 43244,
-    "fetchedAt": "2026-10-11T02:15:53.711Z"
+    "revisionId": 44747,
+    "fetchedAt": "2026-12-10T19:48:45.855Z"
    },
-   "quote": "x \\geq 600 \\text{:} \\qquad \\text{C} = m*(\\log_{4} (x/600) + 1)"
+   "quote": "below {{Money|600}} will negatively impact the research cap"
   }
  },
  "rs4": {
@@ -149,8 +149,8 @@
     "wiki": "miraheze",
     "url": "https://industrialist.miraheze.org/wiki/Research_Station4",
     "page": "Research Station4",
-    "revisionId": 43251,
-    "fetchedAt": "2026-10-11T02:15:53.711Z"
+    "revisionId": 44749,
+    "fetchedAt": "2026-12-10T19:48:45.856Z"
    },
    "quote": "RP_s/s = 2v^{0.6}"
   },
@@ -160,8 +160,8 @@
     "wiki": "miraheze",
     "url": "https://industrialist.miraheze.org/wiki/Research_Station4",
     "page": "Research Station4",
-    "revisionId": 43251,
-    "fetchedAt": "2026-10-11T02:15:53.711Z"
+    "revisionId": 44749,
+    "fetchedAt": "2026-12-10T19:48:45.856Z"
    },
    "quote": "RP_s/s = 2v^{0.6}"
   },
@@ -171,8 +171,8 @@
     "wiki": "miraheze",
     "url": "https://industrialist.miraheze.org/wiki/Research_Station4",
     "page": "Research Station4",
-    "revisionId": 43251,
-    "fetchedAt": "2026-10-11T02:15:53.711Z"
+    "revisionId": 44749,
+    "fetchedAt": "2026-12-10T19:48:45.856Z"
    },
    "quote": "RP_c=\\frac{C}{40000}"
   },
@@ -182,8 +182,8 @@
     "wiki": "miraheze",
     "url": "https://industrialist.miraheze.org/wiki/Research_Station4",
     "page": "Research Station4",
-    "revisionId": 43251,
-    "fetchedAt": "2026-10-11T02:15:53.711Z"
+    "revisionId": 44749,
+    "fetchedAt": "2026-12-10T19:48:45.856Z"
    },
    "quote": "RP_c/s= \\frac{C}{40000}*n_c*\\frac{6}{t}"
   },
@@ -193,8 +193,8 @@
     "wiki": "miraheze",
     "url": "https://industrialist.miraheze.org/wiki/Research_Station4",
     "page": "Research Station4",
-    "revisionId": 43251,
-    "fetchedAt": "2026-10-11T02:15:53.711Z"
+    "revisionId": 44749,
+    "fetchedAt": "2026-12-10T19:48:45.856Z"
    },
    "quote": "RP Cap}=150000(\\log_{2}(C+1)+C^{0.9})"
   },
@@ -204,8 +204,8 @@
     "wiki": "miraheze",
     "url": "https://industrialist.miraheze.org/wiki/Research_Station4",
     "page": "Research Station4",
-    "revisionId": 43251,
-    "fetchedAt": "2026-10-11T02:15:53.711Z"
+    "revisionId": 44749,
+    "fetchedAt": "2026-12-10T19:48:45.856Z"
    },
    "quote": "RP Cap}=150000(\\log_{2}(C+1)+C^{0.9})"
   },
@@ -215,8 +215,8 @@
     "wiki": "miraheze",
     "url": "https://industrialist.miraheze.org/wiki/Research_Station4",
     "page": "Research Station4",
-    "revisionId": 43251,
-    "fetchedAt": "2026-10-11T02:15:53.711Z"
+    "revisionId": 44749,
+    "fetchedAt": "2026-12-10T19:48:45.856Z"
    },
    "quote": "\\text{C} = (n+2*m)*(\\log_{4}"
   },
@@ -226,8 +226,8 @@
     "wiki": "miraheze",
     "url": "https://industrialist.miraheze.org/wiki/Research_Station4",
     "page": "Research Station4",
-    "revisionId": 43251,
-    "fetchedAt": "2026-10-11T02:15:53.711Z"
+    "revisionId": 44749,
+    "fetchedAt": "2026-12-10T19:48:45.856Z"
    },
    "quote": "x \\geq 600 \\text{:} \\qquad \\text{C} = (n+2*m)*(\\log_{4}( \\frac{x}{600}) + 1)"
   }
@@ -239,8 +239,8 @@
     "wiki": "miraheze",
     "url": "https://industrialist.miraheze.org/wiki/Satellite_Dish_Controller",
     "page": "Satellite Dish Controller",
-    "revisionId": 43418,
-    "fetchedAt": "2026-10-11T02:15:53.715Z"
+    "revisionId": 44762,
+    "fetchedAt": "2026-12-10T19:48:45.862Z"
    },
    "quote": "B \\times 0.78\\log(R + 1)"
   },
@@ -250,8 +250,8 @@
     "wiki": "miraheze",
     "url": "https://industrialist.miraheze.org/wiki/Satellite_Dish_Controller",
     "page": "Satellite Dish Controller",
-    "revisionId": 43418,
-    "fetchedAt": "2026-10-11T02:15:53.715Z"
+    "revisionId": 44762,
+    "fetchedAt": "2026-12-10T19:48:45.862Z"
    },
    "quote": "\\lceil S + \\sqrt{S * R} \\bigr \\rceil"
   },
@@ -261,8 +261,8 @@
     "wiki": "miraheze",
     "url": "https://industrialist.miraheze.org/wiki/Satellite_Dish_Controller",
     "page": "Satellite Dish Controller",
-    "revisionId": 43418,
-    "fetchedAt": "2026-10-11T02:15:53.715Z"
+    "revisionId": 44762,
+    "fetchedAt": "2026-12-10T19:48:45.862Z"
    },
    "quote": "liquid (0.5L/s)"
   }
@@ -275,7 +275,7 @@
     "url": "https://industrialist.miraheze.org/wiki/Research_System",
     "page": "Research System",
     "revisionId": 43300,
-    "fetchedAt": "2026-10-11T01:03:23.485Z"
+    "fetchedAt": "2026-12-10T19:48:11.906Z"
    },
    "quote": "\\text{CurrentRPs} * 10 ^ {1-x}"
   },
@@ -286,7 +286,7 @@
     "url": "https://industrialist.miraheze.org/wiki/Research_System",
     "page": "Research System",
     "revisionId": 43300,
-    "fetchedAt": "2026-10-11T01:03:23.485Z"
+    "fetchedAt": "2026-12-10T19:48:11.906Z"
    },
    "quote": "\\text{CurrentRPs} * 10 ^ {1-\\sqrt[]{x}}"
   },
@@ -297,7 +297,7 @@
     "url": "https://industrialist.miraheze.org/wiki/Research_System",
     "page": "Research System",
     "revisionId": 43300,
-    "fetchedAt": "2026-10-11T01:03:23.485Z"
+    "fetchedAt": "2026-12-10T19:48:11.906Z"
    },
    "quote": "x = \\max(\\frac{\\text{CurrentRP}}{\\text{RPCap}}, 1)"
   }
@@ -312,7 +312,7 @@
    "url": "https://industrialist.miraheze.org/wiki/Research_System",
    "page": "Research System",
    "revisionId": 43300,
-   "fetchedAt": "2026-10-11T01:03:23.485Z"
+   "fetchedAt": "2026-12-10T19:48:11.906Z"
   },
   "quote": "{{RP|50}} for worlds on {{Difficulties|Normal}} or with {{Difficulties|Sandbox}} enabled, and {{RP|300}} for the other"
  },
@@ -323,8 +323,8 @@
     "wiki": "miraheze",
     "url": "https://industrialist.miraheze.org/wiki/Research_Station1",
     "page": "Research Station1",
-    "revisionId": 40723,
-    "fetchedAt": "2026-10-11T02:15:53.709Z"
+    "revisionId": 44875,
+    "fetchedAt": "2026-12-10T19:48:45.853Z"
    },
    "quote": "PowerInput=2.1kMF/s"
   },
@@ -334,8 +334,8 @@
     "wiki": "miraheze",
     "url": "https://industrialist.miraheze.org/wiki/Research_Station2",
     "page": "Research Station2",
-    "revisionId": 43078,
-    "fetchedAt": "2026-10-11T02:15:53.710Z"
+    "revisionId": 45976,
+    "fetchedAt": "2026-12-17T19:46:36.684Z"
    },
    "quote": "PowerInput=17kMF/s"
   },
@@ -345,8 +345,8 @@
     "wiki": "miraheze",
     "url": "https://industrialist.miraheze.org/wiki/Research_Station3",
     "page": "Research Station3",
-    "revisionId": 43244,
-    "fetchedAt": "2026-10-11T02:15:53.711Z"
+    "revisionId": 44747,
+    "fetchedAt": "2026-12-10T19:48:45.855Z"
    },
    "quote": "PowerInput=600kMF/s"
   },
@@ -356,8 +356,8 @@
     "wiki": "miraheze",
     "url": "https://industrialist.miraheze.org/wiki/Research_Station4",
     "page": "Research Station4",
-    "revisionId": 43251,
-    "fetchedAt": "2026-10-11T02:15:53.711Z"
+    "revisionId": 44749,
+    "fetchedAt": "2026-12-10T19:48:45.856Z"
    },
    "quote": "PowerInput=5MMF/s"
   },
@@ -367,8 +367,8 @@
     "wiki": "miraheze",
     "url": "https://industrialist.miraheze.org/wiki/Satellite_Dish_Controller",
     "page": "Satellite Dish Controller",
-    "revisionId": 43418,
-    "fetchedAt": "2026-10-11T02:15:53.715Z"
+    "revisionId": 44762,
+    "fetchedAt": "2026-12-10T19:48:45.862Z"
    },
    "quote": "PowerInput=75kMF/s"
   },
@@ -379,7 +379,7 @@
     "url": "https://industrialist.miraheze.org/wiki/Satellite_Dish",
     "page": "Satellite Dish",
     "revisionId": 38504,
-    "fetchedAt": "2026-10-11T02:15:53.714Z"
+    "fetchedAt": "2026-12-10T19:48:45.861Z"
    },
    "quote": "PowerInput=75kMF/s"
   }
@@ -390,8 +390,8 @@
    "wiki": "miraheze",
    "url": "https://industrialist.miraheze.org/wiki/Research_Station4",
    "page": "Research Station4",
-   "revisionId": 43251,
-   "fetchedAt": "2026-10-11T02:15:53.711Z"
+   "revisionId": 44749,
+   "fetchedAt": "2026-12-10T19:48:45.856Z"
   },
   "quote": "fastest stable time with circuits provided below is 5 ticks per cycle"
  },

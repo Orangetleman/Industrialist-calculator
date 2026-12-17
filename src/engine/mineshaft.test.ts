@@ -133,14 +133,16 @@ describe("retour d'un joueur (2026-12-11) : « it really likes mineshaft drills 
   it("Fracking Oil : jamais pire qu'avec la Quarry seule", () => {
     const p = solve(data, all, { ...req, item: "fracking-oil" });
     expect(footprint(p)).toBeLessThanOrEqual(footprint(solve(data, all, { ...req, item: "fracking-oil", machines: noMsd })));
-    expect(footprint(p)).toBeLessThan(10141);
+    // Relevé avec la 1.1 (avant : 10 141) : Methane plus cher, Oxidation Plant quatre fois plus grande.
+    expect(footprint(p)).toBeLessThanOrEqual(12092);
   });
 
   it("Gasoline : jamais plus de place que la Quarry, et des puits tous à la même profondeur s'il y en a", () => {
     const p = solve(data, all, { ...req, item: "gasoline" });
     // Depuis le 2026-12-13 (coût réel de l'arrondi dans le simplexe), les deux plans tombent sur 40 774 cases.
     expect(footprint(p)).toBeLessThanOrEqual(footprint(solve(data, all, { ...req, item: "gasoline", machines: noMsd })));
-    expect(footprint(p)).toBeLessThan(41726);
+    // Relevé avec la 1.1 (avant : 41 726) : Industrial Diesel Refinery et Oxidation Plant quatre fois plus grandes.
+    expect(footprint(p)).toBeLessThanOrEqual(57832);
     expect(depths(p).size).toBeLessThanOrEqual(1);
   });
 });

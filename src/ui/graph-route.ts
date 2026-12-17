@@ -247,11 +247,15 @@ export function routeEdges(boxes: Box[], edges: RouteIn[], prev?: Map<string, Ro
       if (from === to) return;
       let bx = near === "lo" ? lo : hi;
       let bc = Infinity;
-      for (let n = 0; n < 30; n++) {
-        const x = near === "lo" ? up(lo) + n * LANE : down(hi) - n * LANE;
-        if (x < lo || x > hi) break;
-        const c = costV(x, from, to, e) + costH(from, prevX, x, e) + costH(to, x, nextX, e);
-        if (c < bc) [bc, bx] = [c, x];
+      // Couloir plein : une seconde passe entre deux voies (à CLOSE de chacune), plutôt que sur un autre trait.
+      for (const half of [0, LANE / 2]) {
+        for (let n = 0; n < 30; n++) {
+          const x = near === "lo" ? up(lo) + n * LANE + half : down(hi) - n * LANE - half;
+          if (x < lo || x > hi) break;
+          const c = costV(x, from, to, e) + costH(from, prevX, x, e) + costH(to, x, nextX, e);
+          if (c < bc) [bc, bx] = [c, x];
+        }
+        if (bc < W_OVER) break;
       }
       pts.push({ x: bx, y: from }, { x: bx, y: to });
     };

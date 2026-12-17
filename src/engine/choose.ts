@@ -28,6 +28,8 @@ export type ChoiceOptions = {
   machines?: MachineFilter | null;
   /** Variantes réglées d'un graphe importé (« base~réglage », pollywrath-special.ts) permises ; les autres sont écartées. */
   variants?: ReadonlySet<string> | null;
+  /** Recettes laissées de côté par le choix automatique ; elles restent proposées au joueur (cryogénie, solve.ts). */
+  avoid?: ReadonlySet<string> | null;
 };
 
 /** Recette évaluée dans le contexte du joueur (durée des arbres selon la pollution…). */
@@ -305,6 +307,10 @@ export class Chooser {
           rejected.push({ ...base, status: "à vérifier", flags: eff.blocking });
           continue;
         }
+        if (this.opts.avoid?.has(r.id)) {
+          rejected.push({ ...base, status: "ok" });
+          continue;
+        }
       }
       usable.push({ eff, forced: isForced, access });
     }
@@ -319,7 +325,9 @@ export class Chooser {
     const perUnitMachines = 1 / rate;
     const cost: Cost = { ...ZERO, machines: perUnitMachines, steps: 1 };
     if (eff.recipe.energyMFps === null) cost.energyUnknown++;
-    else cost.energy = eff.recipe.energyMFps * perUnitMachines;
+    // Énergie consommée seulement, comme l'objectif de l'optimiseur : une boucle qui en produit (eau → vapeur → eau)
+    // ferait baisser son propre coût à chaque tour, sans fin (des centaines de rondes, jusqu'à l'infini).
+    else cost.energy = Math.max(0, eff.recipe.energyMFps) * perUnitMachines;
     const produced = eff.net[item]!;
     let hasInput = false;
     for (const [input, v] of Object.entries(eff.net)) {

@@ -57,7 +57,7 @@ describe("formules des RP et faits du monde", () => {
   const pages = {
     "Research Station1": String.raw`<math>\text{RP/s}=\sqrt n</math> <math>\text{Effective RP Cap}=200\log_{2}(n+1)</math>`,
     "Research Station2": String.raw`(0.5u/s of any [[Item]]) <math>\text{RP/s}=2 * n^{0.6}</math> <math>\text{Effective RP Cap}=2000 * \log_{2}(m +1)</math>`,
-    "Research Station3": String.raw`consuming 0.1 units per second from each node. <math>\text{RP/s}=2n^{0.6}</math> There is also a 30% penalty to the sum (n) if both input [[Items]] are the same. <math>\text{RP Cap}=16500*(log_2(C+1)+}\sqrt{C )</math>`,
+    "Research Station3": String.raw`consuming 0.1 units per second from each input node. <math>1.1*15000*(log_{2}(A+1)+\sqrt{A})</math> <math>2*T^{0.6}*10^{1-Factor}</math> If both input items are the same, the {{RP}} output suffers a 30% penalty.`,
     "Satellite Dish Controller": String.raw`a liquid (0.5L/s) <math>B \times 0.78\log(R + 1)</math> <math>\bigl \lceil S + \sqrt{S * R} \bigr \rceil</math>`,
     "Research System": String.raw`{{RP|50}} for worlds on {{Difficulties|Normal}} or with {{Difficulties|Sandbox}} enabled, and {{RP|300}} for the other <math>\text{CurrentRPs} * 10 ^ {1-x}</math> <math>\text{CurrentRPs} * 10 ^ {1-\sqrt[]{x}}</math> <math>x = \max(\frac{\text{CurrentRP}}{\text{RPCap}}, 1)</math>`,
     "Weather & Time": "A day lasts around 16 minutes, with time. The default time the player spawns into the world is 7, and. The sun will rise at 6 and set at 17, and",

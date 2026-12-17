@@ -326,6 +326,38 @@ function poles(f: FactoryPlan, b: Builder) {
   // Poteau du plan sans case libre dans le bac à sable : ses câbles partent de son amont.
   const up = new Map(links.map((l) => [l.to.id, l.from.id]));
   const placedOrUp = (id: string) => { for (let k = 0; k < 50 && !at.has(id) && up.has(id); k++) id = up.get(id)!; return at.get(id); };
+  /**
+   * Détour quand un grand bâtiment barre la ligne droite : relais de case libre en case libre (grille de 2), le moins de
+   * relais possible, puis la fin la plus proche du but. Rend les relais posés, ou null s'il n'y a pas de passage.
+   */
+  const detour = (start: Placed, to: Placed, relay: { id: string; size: { w: number; h: number } }): Placed[] | null => {
+    const R = b.sb.blocks.get(relay.id)?.elec?.range, R0 = b.sb.blocks.get(start.id)?.elec?.range;
+    if (R == null || R0 == null) return null;
+    const { w, h } = relay.size, taken = b.taken(), step = 2, margin = 0.85;
+    const cells: { x: number; y: number; from: number; seen: boolean }[] = [];
+    for (let x = 0; x + w <= f.W; x += step) for (let y = 0; y + h <= f.H; y += step) {
+      let free = true;
+      for (let i = 0; i < w && free; i++) for (let j = 0; j < h && free; j++) free = !taken.has(`${x + i},${y + j}`);
+      if (free) cells.push({ x: x + w / 2, y: y + h / 2, from: -1, seen: false });
+    }
+    const a = mid(start), z = mid(to), dist = (p: { x: number; y: number }, q: { x: number; y: number }) => Math.hypot(p.x - q.x, p.y - q.y);
+    let wave: number[] = [];
+    cells.forEach((c, i) => { if (dist(a, c) <= R0 * margin) { c.seen = true; wave.push(i); } });
+    while (wave.length) {
+      const end = wave.filter((i) => dist(cells[i]!, z) <= R * margin).sort((i, j) => dist(cells[i]!, z) - dist(cells[j]!, z))[0];
+      if (end !== undefined) {
+        const way: Placed[] = [];
+        for (let i = end; i >= 0; i = cells[i]!.from) { const c = put(relay.id, w, h, cells[i]!.x, cells[i]!.y, 0); if (c) way.unshift(c); }
+        if ([start, ...way].every((p, i) => fits(p, way[i] ?? to))) return way;
+        for (const c of way) b.drop(c);
+        return null;
+      }
+      const next: number[] = [];
+      for (const i of wave) cells.forEach((c, j) => { if (!c.seen && dist(cells[i]!, c) <= R * margin) { c.seen = true; c.from = i; next.push(j); } });
+      wave = next;
+    }
+    return null;
+  };
   for (const l of links) {
     const from = placedOrUp(l.from.id), to = at.get(l.to.id);
     if (!from || !to || from === to) continue;
@@ -339,7 +371,10 @@ function poles(f: FactoryPlan, b: Builder) {
         if (fits(prev, c)) { r = c; break; }
         b.drop(c);
       }
-      if (!r) break;
+      if (!r) {
+        for (const c of detour(prev, to, l.relayType) ?? []) { b.elec.push([prev, c]); prev = c; }
+        break;
+      }
       b.elec.push([prev, r]);
       prev = r;
     }

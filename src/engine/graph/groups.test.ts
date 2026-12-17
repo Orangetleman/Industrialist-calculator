@@ -139,9 +139,10 @@ describe("Industrialist Calculator depuis l'éditeur", () => {
     // Toutes celles entre nœuds gardés passent ; la boucle du Boiler sur lui-même (eau rendue à sa propre entrée) est
     // dans le nœud (nos recettes sont nettes) ; les 4 écartées touchent le Gas Burner ou le Van Depot (sans équivalent).
     const left = new Set(gearbox.data.nodes.filter((n) => imp.unknown.some((u) => u.id === n.recipeId)).map((n) => n.id));
-    expect(imp.graph.edges).toHaveLength(25);
+    // Depuis la 1.1, deux de plus : Condenser et Gas Refinery n'existent plus dans le jeu.
+    expect(imp.graph.edges).toHaveLength(23);
     expect(imp.droppedEdges).toBe(gearbox.data.edges.filter((e) => left.has(e.source) || left.has(e.target)).length);
-    expect(imp.droppedEdges).toBe(4);
+    expect(imp.droppedEdges).toBe(6);
     expect(imp.graph.target?.item).toBe("gearbox");
     expect(imp.graph.rate).toBeGreaterThan(0);
     expect(imp.targetLost).toBe(false);
