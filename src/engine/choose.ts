@@ -191,7 +191,7 @@ function sameCost(a: Cost, b: Cost): boolean {
 }
 
 /** Recette candidate déjà filtrée (verrou, à vérifier, calculabilité). */
-type Usable = { eff: EffRecipe; forced: boolean; access: MachineAccess };
+type Usable = { eff: EffRecipe; forced: boolean; access: MachineAccess; inputs: [string, number][] };
 type Pre = { usable: Usable[]; rejected: Candidate[]; forced: boolean; recipes: Recipe[] };
 type Entry = { eff: EffRecipe; cost: Cost; area: number | null; id: string; forced: boolean };
 
@@ -312,7 +312,7 @@ export class Chooser {
           continue;
         }
       }
-      usable.push({ eff, forced: isForced, access });
+      usable.push({ eff, forced: isForced, access, inputs: Object.entries(eff.net).flatMap(([k, v]): [string, number][] => (v! < 0 ? [[k, -v!]] : [])) });
     }
     const pre: Pre = { usable, rejected, forced: forcedValid, recipes };
     this.preMemo.set(item, pre);
@@ -329,13 +329,10 @@ export class Chooser {
     // ferait baisser son propre coût à chaque tour, sans fin (des centaines de rondes, jusqu'à l'infini).
     else cost.energy = Math.max(0, eff.recipe.energyMFps) * perUnitMachines;
     const produced = eff.net[item]!;
-    let hasInput = false;
-    for (const [input, v] of Object.entries(eff.net)) {
-      if (!(v! < 0)) continue;
-      hasInput = true;
+    for (const [input, v] of u.inputs) {
       const sub = inputCost(input);
       if (!sub) return null;
-      const k = -v! / produced;
+      const k = v / produced;
       cost.unresolved += sub.unresolved;
       cost.machines += k * sub.machines;
       cost.energy += k * sub.energy;
@@ -343,7 +340,7 @@ export class Chooser {
       cost.raw += k * sub.raw;
       cost.steps += sub.steps;
     }
-    if (!hasInput) cost.raw = 1;
+    if (!u.inputs.length) cost.raw = 1;
     const a = machineArea(eff.machine);
     return { eff, cost, area: a === null ? null : a / rate, id: eff.recipe.id, forced: u.forced };
   }
@@ -358,13 +355,23 @@ export class Chooser {
       if (seen.has(it) || this.choices.has(it)) continue;
       seen.add(it);
       items.push(it);
-      for (const u of this.pre(it).usable) for (const [k, v] of Object.entries(u.eff.net)) if (v! < 0) stack.push(k);
+      for (const u of this.pre(it).usable) for (const [k] of u.inputs) stack.push(k);
     }
 
     // 2. Point fixe, puis contrôle : les recettes retenues ne doivent pas former de boucle.
     const banned = new Set<string>(); // "item|recette" interdits pour casser une boucle
-    const usableOf = (it: string) => this.pre(it).usable.filter((u) => !banned.has(`${it}|${u.eff.recipe.id}`));
+    const usable = new Map(items.map((it) => [it, this.pre(it).usable]));
+    const usableOf = (it: string) => usable.get(it)!;
     const best = new Map<string, Entry | "feuille">();
+    // Objets à réévaluer : ceux dont une entrée a changé de coût depuis leur dernier passage (les autres redonneraient
+    // le même résultat). Une boucle qui met des centaines de rondes à se stabiliser ne recalcule plus tout le reste.
+    const usedBy = new Map<string, string[]>();
+    for (const it of items) for (const k of new Set(usableOf(it).flatMap((u) => u.inputs.map(([i]) => i)))) usedBy.set(k, [...(usedBy.get(k) ?? []), it]);
+    const dirty = new Set<string>();
+    const setBest = (it: string, e: Entry | "feuille") => {
+      best.set(it, e);
+      for (const k of usedBy.get(it) ?? []) dirty.add(k);
+    };
     const costOf = (i: string): Cost | null => {
       const done = this.choices.get(i);
       if (done) return done.cost;
@@ -384,12 +391,12 @@ export class Chooser {
       for (let round = 0; round < maxRounds; round++) {
         let changed = false;
         for (const it of items) {
-          if (best.get(it) === "feuille") continue;
+          if (!dirty.delete(it) || best.get(it) === "feuille") continue;
           const current = best.get(it) as Entry | undefined;
           const candidate = bestEntry(it, costOf);
           if (!candidate) continue;
           if (!current) {
-            best.set(it, candidate);
+            setBest(it, candidate);
             changed = true;
             continue;
           }
@@ -399,11 +406,11 @@ export class Chooser {
           // On ne change de recette que pour un gain réel : les départages (taille, id)
           // ne suffisent pas, sinon une boucle « gratuite » pourrait l'emporter.
           if (candidate.id !== current.id && (!refreshed || strictlyBetter(candidate.cost, refreshed.cost, this.opts.criterion, this.opts.then))) {
-            best.set(it, candidate);
+            setBest(it, candidate);
             changed = true;
           } else if (refreshed && !sameCost(refreshed.cost, current.cost) && !strictlyBetter(current.cost, refreshed.cost, this.opts.criterion, this.opts.then)) {
             // Les coûts ne font que baisser (principe du point fixe) : une hausse vient d'une boucle, on l'ignore.
-            best.set(it, refreshed);
+            setBest(it, refreshed);
             changed = true;
           }
         }
@@ -413,14 +420,15 @@ export class Chooser {
     };
     const run = (): boolean => {
       best.clear();
-      for (const it of items) if (!usableOf(it).length) best.set(it, "feuille");
+      for (const it of items) dirty.add(it);
+      for (const it of items) if (!usableOf(it).length) setBest(it, "feuille");
       let ok = relax();
       const stuck = items.filter((it) => !best.has(it));
       if (stuck.length) {
         // Boucles sans sortie : on évalue ces items en considérant l'entrée bouclée comme non résolue.
         for (const it of stuck) {
           const e = bestEntry(it, (i) => costOf(i) ?? LEAF);
-          if (e) best.set(it, e);
+          if (e) setBest(it, e);
         }
         ok = relax() && ok;
       }
@@ -477,6 +485,8 @@ export class Chooser {
       }
       if (!ban) break;
       banned.add(ban.key);
+      const [bannedItem] = ban.key.split("|") as [string];
+      usable.set(bannedItem, usableOf(bannedItem).filter((u) => !banned.has(`${bannedItem}|${u.eff.recipe.id}`)));
       this.brokenLoops.push(cycle);
       converged = run() && converged;
     }
