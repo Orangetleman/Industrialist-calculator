@@ -112,35 +112,38 @@ class Tableau {
     });
   }
 
+  /** Colonnes non nulles de la ligne pivot (réutilisé d'un pivot à l'autre). */
+  private nz = new Int32Array(0);
+
   private pivot(p: number, q: number): void {
-    const rp = this.T[p]!;
+    const { T, z, RHS, W, banned, m } = this;
+    const rp = T[p]!;
     const inv = 1 / rp[q]!;
-    const nz: number[] = [];
-    for (let j = 0; j < this.W; j++) {
-      if (rp[j] !== 0) {
-        rp[j]! *= inv;
-        nz.push(j);
-      }
+    if (this.nz.length < W) this.nz = new Int32Array(W);
+    const nz = this.nz;
+    let n = 0;
+    for (let j = 0; j < W; j++) {
+      // Une colonne interdite ne rentrera plus en base : inutile de la tenir à jour (les deux dernières sont les RHS).
+      if (rp[j] === 0 || (j < RHS && banned[j] && j !== q)) continue;
+      rp[j]! *= inv;
+      nz[n++] = j;
     }
     rp[q] = 1;
-    const RHS = this.RHS;
-    const elim = (row: Float64Array) => {
-      const f = row[q]!;
-      if (f === 0) return;
-      for (const j of nz) {
-        const v = row[j]! - f * rp[j]!;
-        // Le bruit d'arrondi (1e-17…) remplirait le tableau et créerait de faux pivots.
-        row[j] = Math.abs(v) < 1e-13 ? 0 : v;
-      }
-      row[q] = 0;
-    };
-    for (let i = 0; i < this.m; i++) {
+    for (let i = 0; i <= m; i++) {
       if (i === p) continue;
-      const row = this.T[i]!;
-      elim(row);
-      if (row[RHS]! < 0) row[RHS] = 0; // dans la tolérance du test de Harris
+      const row = i === m ? z : T[i]!;
+      const f = row[q]!;
+      if (f !== 0) {
+        for (let k = 0; k < n; k++) {
+          const j = nz[k]!;
+          const v = row[j]! - f * rp[j]!;
+          // Le bruit d'arrondi (1e-17…) remplirait le tableau et créerait de faux pivots.
+          row[j] = v < 1e-13 && v > -1e-13 ? 0 : v;
+        }
+        row[q] = 0;
+      }
+      if (i < m && row[RHS]! < 0) row[RHS] = 0; // dans la tolérance du test de Harris
     }
-    elim(this.z);
     this.basis[p] = q;
   }
 

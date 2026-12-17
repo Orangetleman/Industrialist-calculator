@@ -41,6 +41,8 @@ export type OptimizeRequest = {
   roundingSearch?: boolean;
   /** false : sans la recherche de proche en proche de l'étape 7 (objectif recherche : beaucoup de plans à comparer). */
   localSearch?: boolean;
+  /** Seulement le simplexe, machines fractionnaires : coût d'une unité (recherche des stations), sans plan entier. */
+  fractional?: boolean;
 };
 
 export type OptimizeResult = {
@@ -226,7 +228,45 @@ export function optimize(model: FlowModel, req: OptimizeRequest): OptimizeResult
   const hasImports = b.objectives.imports.length > 0;
   // Niveau du critère, dont les coefficients peuvent être multipliés recette par recette (étape 6).
   const critLevel = lv.indexOf(b.objectives[req.criterion === "steps" ? "machines" : req.criterion]);
+  // Recettes écartées d'avance : sans elles, un objet demandé peut ne plus avoir de producteur du tout. On le voit sans
+  // simplexe (plus de la moitié des essais de l'élagage sont dans ce cas).
+  const ids = new Map([...model.items].map((i, k) => [i, k]));
+  const idOf = (i: string) => ids.get(i) ?? (ids.set(i, ids.size), ids.size - 1);
+  const flows = model.recipes.map((p) => {
+    const e = Object.entries(p.perMin);
+    return { ins: e.filter(([, v]) => v < 0).map(([k]) => idOf(k)), outs: e.filter(([, v]) => v > 0).map(([k]) => idOf(k)) };
+  });
+  const free = new Set([...b.imports, ...b.supplies].map((i) => idOf(i.item)));
+  const wanted = [...req.demand].filter(([, v]) => v > 0).map(([k]) => idOf(k));
+  const eaters: number[][] = Array.from({ length: ids.size }, () => []);
+  flows.forEach((f, j) => f.ins.forEach((k) => eaters[k]!.push(j)));
+  /** Faux si un objet demandé n'a plus aucune voie (une recette dont une entrée n'a plus de producteur ne tourne pas). */
+  const reachable = (on: boolean[]): boolean => {
+    const makers = new Int32Array(ids.size);
+    const alive = flows.map((_, j) => on[j]!);
+    flows.forEach((f, j) => alive[j] && f.outs.forEach((k) => makers[k]!++));
+    const stack: number[] = [];
+    for (let k = 0; k < makers.length; k++) if (!makers[k] && !free.has(k)) stack.push(k);
+    while (stack.length)
+      for (const j of eaters[stack.pop()!]!) {
+        if (!alive[j]) continue;
+        alive[j] = false;
+        for (const k of flows[j]!.outs) if (--makers[k]! === 0 && !free.has(k)) stack.push(k);
+      }
+    return wanted.every((k) => makers[k]! > 0 || free.has(k));
+  };
+  /** Simplexes déjà faits pour ce plan : mêmes recettes permises, mêmes coefficients → même réponse. */
+  const memo = new Map<string, number[] | null>();
   const solveOn = (allowed: (j: number) => boolean, scale?: Map<number, number>): number[] | null => {
+    const on = Array.from({ length: full.nVars }, (_, j) => allowed(j));
+    let key = "";
+    for (let j = 0; j < on.length; j++) key += on[j] ? "1" : "0";
+    if (scale) for (const [j, v] of [...scale].sort((p, q) => p[0] - q[0])) if (on[j]) key += `;${j}=${v}`;
+    let r = memo.get(key);
+    if (r === undefined) memo.set(key, (r = reachable(on) ? solveWith((j) => on[j]!, scale) : null));
+    return r;
+  };
+  const solveWith = (allowed: (j: number) => boolean, scale?: Map<number, number>): number[] | null => {
     const lp: LP = { nVars: full.nVars, rows: full.rows.map((r) => ({ ...r, terms: r.terms.filter(([j]) => allowed(j)) })) };
     const objs = lv
       .map((t, i) => t.filter(([j]) => allowed(j)).map(([j, a]): Term => (i === critLevel && scale?.has(j) ? [j, a * scale.get(j)!] : [j, a])))
@@ -291,7 +331,7 @@ export function optimize(model: FlowModel, req: OptimizeRequest): OptimizeResult
     });
   let x = solveOn(() => true);
   if (!x) return fail();
-  if (req.criterion === "machines" || req.criterion === "cost" || req.criterion === "pollution" || req.criterion === "area") {
+  if (!req.fractional && (req.criterion === "machines" || req.criterion === "cost" || req.criterion === "pollution" || req.criterion === "area")) {
     // Élagage : écarter les recettes à moins d'une machine (toutes, la moitié, puis une), en partant de `start`.
     const prune = (start: number[], allow: (j: number) => boolean): number[] => {
       const banned = new Set<number>();

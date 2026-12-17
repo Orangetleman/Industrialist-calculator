@@ -129,6 +129,8 @@ export type SolveRequest = {
   roundingSearch?: boolean;
   /** false : sans la recherche de proche en proche (objectif recherche : beaucoup de plans à comparer). */
   localSearch?: boolean;
+  /** Machines fractionnaires seulement (coût d'une unité) : aucun arrondi ni essai de plan entier. */
+  fractional?: boolean;
 };
 
 export type Flow = { item: string; perMin: number };
@@ -607,6 +609,7 @@ function solveInner(data: GameData, player: PlayerState, req: SolveRequest, nest
       keepRecipes: !!req.onlyRecipes,
       roundingSearch: req.roundingSearch,
       localSearch: req.localSearch,
+      fractional: req.fractional,
       existing: new Map(Object.entries(req.existing ?? {})),
     });
   if (!noItem && req.finalMachines !== undefined) {

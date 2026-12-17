@@ -319,19 +319,38 @@ export function designResearch(data: GameData, player: PlayerState, p: RpParams,
         return plan.steps.reduce((s, x) => s + x.machinesExact, 0) + extra.buildings;
     }
   };
-  const lpUnit = new Map<string, number>();
-  const unitOf = (id: string): number => {
-    if (!lpUnit.has(id)) {
-      const pl = solve(data, player, { item: id, ratePerMin: 1, criterion: req.criterion, then: req.then, useUnverified: req.useUnverified, existing: req.existing, tiers: false, roundingSearch: false });
-      lpUnit.set(id, pl.status === "ok" ? metricOf(pl, { buildings: 0, cost: 0, power: 0 }) : 1e12);
+  const unitPlans = new Map<string, Plan | null>();
+  const unitPlan = (id: string): Plan | null => {
+    if (!unitPlans.has(id)) {
+      const pl = solve(data, player, { item: id, ratePerMin: 1, criterion: req.criterion, then: req.then, useUnverified: req.useUnverified, existing: req.existing, tiers: false, roundingSearch: false, fractional: true });
+      unitPlans.set(id, pl.status === "ok" ? pl : null);
     }
-    return lpUnit.get(id)!;
+    return unitPlans.get(id)!;
   };
+  /** Valeur d'une machine entière selon le critère ; null : le critère ne s'arrondit pas (énergie, pollution, matières). */
+  const whole = (x: Plan["steps"][number]): number | null =>
+    req.criterion === "cost" ? (x.unitCost ?? 0) : req.criterion === "area" ? (x.area ?? 0) : req.criterion === "machines" || req.criterion === "steps" ? 1 : null;
   const proxy = (d: RpDesign) => {
-    const chain = Object.entries(d.consumption).reduce((s, [i, q]) => s + unitOf(i) * q, 0);
+    // Étapes communes aux objets réunies avant d'arrondir, comme dans le vrai plan.
+    const steps = new Map<string, { exact: number; value: number }>();
+    let chain = 0;
+    for (const [i, q] of Object.entries(d.consumption)) {
+      const pl = unitPlan(i);
+      if (!pl) return 1e12;
+      for (const x of pl.steps) {
+        const value = whole(x);
+        if (value === null) continue;
+        const s = steps.get(x.recipeId) ?? { exact: 0, value };
+        s.exact += x.machinesExact * q;
+        steps.set(x.recipeId, s);
+      }
+      if (!["cost", "area", "machines", "steps"].includes(req.criterion)) chain += metricOf(pl, { buildings: 0, cost: 0, power: 0 }) * q;
+    }
+    for (const s of steps.values()) chain += Math.ceil(s.exact - 1e-9) * s.value;
     const buildings = d.buildings.reduce((s, b) => s + b.count, 0);
-    return chain + (req.criterion === "energy" ? d.powerMFps : req.criterion === "cost" ? d.buildingCost : req.criterion === "machines" || req.criterion === "steps" ? buildings : 0);
+    return chain + (req.criterion === "energy" ? d.powerMFps : req.criterion === "cost" ? d.buildingCost : req.criterion === "area" ? stationsArea(d) : req.criterion === "machines" || req.criterion === "steps" ? buildings : 0);
   };
+  const stationsArea = (d: RpDesign) => d.buildings.reduce((s, b) => s + b.count * ((data.machines.get(b.machine)?.size?.w ?? 0) * (data.machines.get(b.machine)?.size?.l ?? 0)), 0);
 
   const candidates: RpDesign[] = [];
   const push = (d: RpDesign | null) => {
@@ -367,14 +386,15 @@ export function designResearch(data: GameData, player: PlayerState, p: RpParams,
   if (!candidates.length) return { best: null, others: [], warnings: [...warnings, msg("rs.none")] };
 
   // Calcul exact des meilleures installations estimées.
-  candidates.sort((a, b) => proxy(a) - proxy(b));
+  const estimate = new Map(candidates.map((d) => [d, proxy(d)]));
+  candidates.sort((a, b) => estimate.get(a)! - estimate.get(b)!);
   const seen = new Set<string>();
   const top = candidates.filter((d) => {
     const k = `${d.kind}|${d.items.join("+")}|${d.logic}|${d.satellites?.controllers ?? 0}`;
     if (seen.has(k)) return false;
     seen.add(k);
     return true;
-  }).slice(0, 6);
+  }).slice(0, 8);
   const evaluated: RpCandidate[] = top.map((design) => {
     const plan = solve(data, player, {
       item: "",
@@ -399,7 +419,7 @@ export function designResearch(data: GameData, player: PlayerState, p: RpParams,
             : req.criterion === "pollution"
               ? plan.totals.pollutionPerHour[1]
               : req.criterion === "area"
-                ? plan.totals.footprint + design.buildings.reduce((s, b) => s + b.count * ((data.machines.get(b.machine)?.size?.w ?? 0) * (data.machines.get(b.machine)?.size?.l ?? 0)), 0)
+                ? plan.totals.footprint + stationsArea(design)
                 : plan.totals.machines + plan.totals.farms + buildings
         : Infinity;
     return { design, plan, score };
